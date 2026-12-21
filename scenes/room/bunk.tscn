@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Frame"]
+albedo_color = Color(0.24, 0.29, 0.31, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mattress"]
+albedo_color = Color(0.84, 0.82, 0.74, 1)
+
+[sub_resource type="StandardMaterial3D" id="Sheet"]
+albedo_color = Color(0.44, 0.53, 0.56, 1)
+
+[node name="Bunk" type="Node3D"]
+
+[node name="BackLeft" type="CSGBox3D" parent="."]
+position = Vector3(-0.46, 1.05, -1)
+use_collision = true
+size = Vector3(0.08, 2.1, 0.08)
+material = SubResource("Frame")
+
+[node name="FrontLeft" type="CSGBox3D" parent="."]
+position = Vector3(-0.46, 1.05, 1)
+use_collision = true
+size = Vector3(0.08, 2.1, 0.08)
+material = SubResource("Frame")
+
+[node name="BackRight" type="CSGBox3D" parent="."]
+position = Vector3(0.46, 1.05, -1)
+use_collision = true
+size = Vector3(0.08, 2.1, 0.08)
+material = SubResource("Frame")
+
+[node name="FrontRight" type="CSGBox3D" parent="."]
+position = Vector3(0.46, 1.05, 1)
+use_collision = true
+size = Vector3(0.08, 2.1, 0.08)
+material = SubResource("Frame")
+
+[node name="LowerFrame" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.4, 0)
+use_collision = true
+size = Vector3(1, 0.12, 2)
+material = SubResource("Frame")
+
+[node name="LowerMattress" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.53, 0)
+use_collision = true
+size = Vector3(0.96, 0.14, 1.92)
+material = SubResource("Mattress")
+
+[node name="LowerSheet" type="CSGBox3D" parent="."]
+position = Vector3(0, 0.615, 0.24)
+size = Vector3(0.97, 0.03, 1.45)
+material = SubResource("Sheet")
+
+[node name="UpperFrame" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.65, 0)
+use_collision = true
+size = Vector3(1, 0.12, 2)
+material = SubResource("Frame")
+
+[node name="UpperMattress" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.7799999999999998, 0)
+use_collision = true
+size = Vector3(0.96, 0.14, 1.92)
+material = SubResource("Mattress")
+
+[node name="UpperSheet" type="CSGBox3D" parent="."]
+position = Vector3(0, 1.865, 0.24)
+size = Vector3(0.97, 0.03, 1.45)
+material = SubResource("Sheet")
