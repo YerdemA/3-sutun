@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="1_bed"]
 [ext_resource type="PackedScene" path="res://assets/models/dorm_wardrobe.glb" id="2_locker"]
-[ext_resource type="PackedScene" path="res://assets/models/study_booth.glb" id="3_desk"]
-[ext_resource type="PackedScene" path="res://assets/models/study_chair.glb" id="4_chair"]
-[ext_resource type="PackedScene" path="res://assets/models/dorm_bedding.glb" id="5_duvet"]
+[ext_resource type="PackedScene" path="res://assets/models/study_drawer.glb" id="3_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/wood_chair.glb" id="4_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_duvet.glb" id="5_duvet"]
 
 [sub_resource type="PlaneMesh" id="Floor"]
 size = Vector2(12, 12)
