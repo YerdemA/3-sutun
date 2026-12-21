@@ -8,6 +8,7 @@ radius = 0.32
 height = 1.8
 
 [node name="Player" type="CharacterBody3D"]
+collision_layer = 2
 script = ExtResource("1_player")
 settings = ExtResource("2_settings")
 

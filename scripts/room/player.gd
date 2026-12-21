@@ -1,8 +1,11 @@
 extends CharacterBody3D
 
 const MovementSettings = preload("res://scripts/room/movement_settings.gd")
+const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 
 @export var settings: MovementSettings
+
+var _interact: bool = false
 
 @onready var camera: Camera3D = $Camera3D
 
@@ -19,6 +22,13 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif (
+		event is InputEventKey
+		and event.physical_keycode == KEY_E
+		and event.is_pressed()
+		and not event.echo
+	):
+		_interact = Input.mouse_mode == Input.MOUSE_MODE_CAPTURED
+	elif (
 		event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -30,6 +40,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _interact:
+		_interact = false
+		_try_door()
 	var direction: Vector3 = Vector3.ZERO
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		direction.x = (
@@ -44,3 +57,13 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
+
+
+func _try_door() -> void:
+	var eye: Vector3 = camera.global_position
+	var end: Vector3 = eye - camera.global_basis.z * settings.door_reach
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, end, 1)
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	var door: HingedDoor = hit.get("collider") as HingedDoor
+	if door:
+		door.toggle()

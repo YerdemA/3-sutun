@@ -1,15 +1,19 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/dorm_shell.glb" id="dorm_shell"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_openings.glb" id="dorm_openings"]
+[ext_resource type="PackedScene" path="res://assets/models/room_threshold.glb" id="threshold"]
 [ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="storage_bed"]
-[ext_resource type="PackedScene" path="res://assets/models/dorm_bedding.glb" id="dorm_bedding"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_duvet.glb" id="dorm_duvet"]
 [ext_resource type="PackedScene" path="res://assets/models/bedside_unit.glb" id="bedside_unit"]
 [ext_resource type="PackedScene" path="res://assets/models/dorm_wardrobe.glb" id="dorm_wardrobe"]
-[ext_resource type="PackedScene" path="res://assets/models/study_booth.glb" id="study_booth"]
-[ext_resource type="PackedScene" path="res://assets/models/study_chair.glb" id="study_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/study_drawer.glb" id="study_drawer"]
+[ext_resource type="PackedScene" path="res://assets/models/wood_chair.glb" id="wood_chair"]
 [ext_resource type="PackedScene" path="res://assets/models/mini_fridge.glb" id="mini_fridge"]
 [ext_resource type="PackedScene" path="res://assets/models/study_items.glb" id="study_items"]
 [ext_resource type="PackedScene" path="res://assets/models/shelf_books.glb" id="shelf_books"]
+[ext_resource type="PackedScene" path="res://scenes/corridor/corridor.tscn" id="hall"]
+[ext_resource type="PackedScene" path="res://scenes/room/bathroom.tscn" id="bath"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
 [ext_resource type="Script" path="res://scripts/room/dorm_room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
@@ -24,25 +28,28 @@ size = Vector3(4.5, 2.85, 0.14)
 [sub_resource type="BoxShape3D" id="Radiator"]
 size = Vector3(1.72, 0.84, 0.25)
 
-[sub_resource type="BoxShape3D" id="Entry"]
-size = Vector3(4.5, 2.85, 0.18)
-
 [sub_resource type="BoxShape3D" id="Left"]
 size = Vector3(0.14, 2.85, 10.75)
 
-[sub_resource type="BoxShape3D" id="Bathroom"]
-size = Vector3(1.86, 2.52, 3.7)
+[sub_resource type="BoxShape3D" id="BathEnd"]
+size = Vector3(1.83, 2.52, 0.16)
 
-[sub_resource type="BoxShape3D" id="Bed1"]
+[sub_resource type="BoxShape3D" id="BathNear"]
+size = Vector3(0.16, 2.52, 1.49)
+
+[sub_resource type="BoxShape3D" id="BathFar"]
+size = Vector3(0.16, 2.52, 1.21)
+
+[sub_resource type="BoxShape3D" id="Bed4"]
 size = Vector3(2.01, 0.6, 1.03)
 
-[sub_resource type="BoxShape3D" id="Nightstand1"]
+[sub_resource type="BoxShape3D" id="Nightstand4"]
 size = Vector3(0.48, 0.56, 0.53)
 
-[sub_resource type="BoxShape3D" id="Desk1"]
-size = Vector3(0.7, 1.38, 1.26)
+[sub_resource type="BoxShape3D" id="Desk4"]
+size = Vector3(0.7, 1.22, 1.26)
 
-[sub_resource type="BoxShape3D" id="Chair1"]
+[sub_resource type="BoxShape3D" id="Chair4"]
 size = Vector3(0.49, 0.9, 0.5)
 
 [sub_resource type="BoxShape3D" id="Fridge"]
@@ -56,7 +63,9 @@ script = ExtResource("room")
 
 [node name="Interior" type="StaticBody3D" parent="."]
 
-[node name="Shell" parent="Interior" instance=ExtResource("dorm_shell")]
+[node name="Threshold" parent="Interior" instance=ExtResource("threshold")]
+
+[node name="Shell" parent="Interior" instance=ExtResource("dorm_openings")]
 position = Vector3(0, 0, 0)
 
 [node name="FloorCollision" type="CollisionShape3D" parent="Interior"]
@@ -71,10 +80,6 @@ shape = SubResource("Window")
 position = Vector3(0, 0.42, -6.38)
 shape = SubResource("Radiator")
 
-[node name="EntryCollision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(0, 1.42, 4.29)
-shape = SubResource("Entry")
-
 [node name="LeftCollision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-2.22, 1.42, -1.125)
 shape = SubResource("Left")
@@ -83,18 +88,41 @@ shape = SubResource("Left")
 position = Vector3(2.22, 1.42, -1.125)
 shape = SubResource("Left")
 
-[node name="BathroomCollision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(-1.23, 1.26, 2.42)
-shape = SubResource("Bathroom")
+[node name="BathEndCollision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(-1.235, 1.26, 0.65)
+shape = SubResource("BathEnd")
 
-[node name="Bed1" parent="Interior" instance=ExtResource("storage_bed")]
+[node name="BathNearCollision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(-0.4, 1.26, 1.395)
+shape = SubResource("BathNear")
+
+[node name="BathFarCollision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(-0.4, 1.26, 3.645)
+shape = SubResource("BathFar")
+
+[node name="Bathroom" parent="Interior" instance=ExtResource("bath")]
+
+[node name="Corridor" parent="Interior" instance=ExtResource("hall")]
+position = Vector3(0, 0, 0.005)
+
+[node name="BathDoor" parent="Interior" instance=ExtResource("door")]
+position = Vector3(-0.36, 0, 2.146)
+rotation_degrees = Vector3(0, -90, 0)
+width = 0.888
+swing_degrees = -128.0
+
+[node name="HallDoor" parent="Interior" instance=ExtResource("door")]
+position = Vector3(1.064, 0, 4.34)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Bed4" parent="Interior" instance=ExtResource("storage_bed")]
 position = Vector3(-1.076, 0, -5.13)
 
-[node name="Bed1Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Bed4Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.076, 0.3, -5.13)
-shape = SubResource("Bed1")
+shape = SubResource("Bed4")
 
-[node name="bed_1" type="Label3D" parent="Interior"]
+[node name="bed_4" type="Label3D" parent="Interior"]
 position = Vector3(-1.987, 0.943, -4.758)
 rotation_degrees = Vector3(0, 90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -102,43 +130,40 @@ pixel_size = 0.002
 font_size = 68
 outline_size = 0
 
-[node name="Bedding1" parent="Interior" instance=ExtResource("dorm_bedding")]
-position = Vector3(-1.076, 0, -5.13)
-
-[node name="Nightstand1" parent="Interior" instance=ExtResource("bedside_unit")]
+[node name="Nightstand4" parent="Interior" instance=ExtResource("bedside_unit")]
 position = Vector3(-1.9, 0, -4.275)
 
-[node name="Nightstand1Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Nightstand4Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.9, 0.28, -4.275)
-shape = SubResource("Nightstand1")
+shape = SubResource("Nightstand4")
 
-[node name="BedItems1" parent="Interior" instance=ExtResource("study_items")]
+[node name="BedItems4" parent="Interior" instance=ExtResource("study_items")]
 position = Vector3(-1.89, 0.557, -4.275)
 rotation_degrees = Vector3(0, 7, 0)
 
-[node name="Desk1" parent="Interior" instance=ExtResource("study_booth")]
+[node name="Desk4" parent="Interior" instance=ExtResource("study_drawer")]
 position = Vector3(1.789, 0, -4.72)
 
-[node name="Desk1Collision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(1.789, 0.69, -4.72)
-shape = SubResource("Desk1")
+[node name="Desk4Collision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(1.789, 0.61, -4.72)
+shape = SubResource("Desk4")
 
-[node name="Chair1" parent="Interior" instance=ExtResource("study_chair")]
+[node name="Chair4" parent="Interior" instance=ExtResource("wood_chair")]
 position = Vector3(1.22, 0, -4.72)
 rotation_degrees = Vector3(0, 3, 0)
 
-[node name="Chair1Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Chair4Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(1.22, 0.45, -4.72)
-shape = SubResource("Chair1")
+shape = SubResource("Chair4")
 
-[node name="Books1" parent="Interior" instance=ExtResource("study_items")]
+[node name="Books4" parent="Interior" instance=ExtResource("study_items")]
 position = Vector3(1.65, 0.779, -4.72)
 rotation_degrees = Vector3(0, 6, 0)
 
-[node name="ShelfBooks1" parent="Interior" instance=ExtResource("shelf_books")]
-position = Vector3(1.985, 1.204, -5.21)
+[node name="ShelfBooks4" parent="Interior" instance=ExtResource("shelf_books")]
+position = Vector3(1.985, 0.779, -5.21)
 
-[node name="locker_1" type="Label3D" parent="Interior"]
+[node name="locker_4" type="Label3D" parent="Interior"]
 position = Vector3(1.51, 1.82, 1.74)
 rotation_degrees = Vector3(0, -90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -146,17 +171,17 @@ pixel_size = 0.002
 font_size = 62
 outline_size = 0
 
-[node name="Locker1" parent="Interior" instance=ExtResource("dorm_wardrobe")]
+[node name="Locker4" parent="Interior" instance=ExtResource("dorm_wardrobe")]
 position = Vector3(1.844, 0, 1.74)
 
-[node name="Bed2" parent="Interior" instance=ExtResource("storage_bed")]
+[node name="Bed3" parent="Interior" instance=ExtResource("storage_bed")]
 position = Vector3(-1.076, 0, -3.42)
 
-[node name="Bed2Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Bed3Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.076, 0.3, -3.42)
-shape = SubResource("Bed1")
+shape = SubResource("Bed4")
 
-[node name="bed_2" type="Label3D" parent="Interior"]
+[node name="bed_3" type="Label3D" parent="Interior"]
 position = Vector3(-1.987, 0.943, -3.048)
 rotation_degrees = Vector3(0, 90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -164,36 +189,36 @@ pixel_size = 0.002
 font_size = 68
 outline_size = 0
 
-[node name="Bedding2" parent="Interior" instance=ExtResource("dorm_bedding")]
+[node name="Bedding3" parent="Interior" instance=ExtResource("dorm_duvet")]
 position = Vector3(-1.076, 0, -3.42)
 
-[node name="Nightstand2" parent="Interior" instance=ExtResource("bedside_unit")]
+[node name="Nightstand3" parent="Interior" instance=ExtResource("bedside_unit")]
 position = Vector3(-1.9, 0, -2.565)
 
-[node name="Nightstand2Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Nightstand3Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.9, 0.28, -2.565)
-shape = SubResource("Nightstand1")
+shape = SubResource("Nightstand4")
 
-[node name="Desk2" parent="Interior" instance=ExtResource("study_booth")]
+[node name="Desk3" parent="Interior" instance=ExtResource("study_drawer")]
 position = Vector3(1.789, 0, -3.4)
 
-[node name="Desk2Collision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(1.789, 0.69, -3.4)
-shape = SubResource("Desk1")
+[node name="Desk3Collision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(1.789, 0.61, -3.4)
+shape = SubResource("Desk4")
 
-[node name="Chair2" parent="Interior" instance=ExtResource("study_chair")]
+[node name="Chair3" parent="Interior" instance=ExtResource("wood_chair")]
 position = Vector3(1.06, 0, -3.4)
 rotation_degrees = Vector3(0, 24, 0)
 
-[node name="Chair2Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Chair3Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(1.06, 0.45, -3.4)
-shape = SubResource("Chair1")
+shape = SubResource("Chair4")
 
-[node name="Books2" parent="Interior" instance=ExtResource("study_items")]
+[node name="Books3" parent="Interior" instance=ExtResource("study_items")]
 position = Vector3(1.65, 0.779, -3.4)
 rotation_degrees = Vector3(0, -11, 0)
 
-[node name="locker_2" type="Label3D" parent="Interior"]
+[node name="locker_3" type="Label3D" parent="Interior"]
 position = Vector3(1.51, 1.82, 2.44)
 rotation_degrees = Vector3(0, -90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -201,17 +226,17 @@ pixel_size = 0.002
 font_size = 62
 outline_size = 0
 
-[node name="Locker2" parent="Interior" instance=ExtResource("dorm_wardrobe")]
+[node name="Locker3" parent="Interior" instance=ExtResource("dorm_wardrobe")]
 position = Vector3(1.844, 0, 2.44)
 
-[node name="Bed3" parent="Interior" instance=ExtResource("storage_bed")]
+[node name="Bed2" parent="Interior" instance=ExtResource("storage_bed")]
 position = Vector3(-1.076, 0, -1.71)
 
-[node name="Bed3Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Bed2Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.076, 0.3, -1.71)
-shape = SubResource("Bed1")
+shape = SubResource("Bed4")
 
-[node name="bed_3" type="Label3D" parent="Interior"]
+[node name="bed_2" type="Label3D" parent="Interior"]
 position = Vector3(-1.987, 0.943, -1.338)
 rotation_degrees = Vector3(0, 90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -219,39 +244,39 @@ pixel_size = 0.002
 font_size = 68
 outline_size = 0
 
-[node name="Bedding3" parent="Interior" instance=ExtResource("dorm_bedding")]
+[node name="Bedding2" parent="Interior" instance=ExtResource("dorm_duvet")]
 position = Vector3(-1.076, 0, -1.71)
 
-[node name="Nightstand3" parent="Interior" instance=ExtResource("bedside_unit")]
+[node name="Nightstand2" parent="Interior" instance=ExtResource("bedside_unit")]
 position = Vector3(-1.9, 0, -0.855)
 
-[node name="Nightstand3Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Nightstand2Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.9, 0.28, -0.855)
-shape = SubResource("Nightstand1")
+shape = SubResource("Nightstand4")
 
-[node name="BedItems3" parent="Interior" instance=ExtResource("study_items")]
+[node name="BedItems2" parent="Interior" instance=ExtResource("study_items")]
 position = Vector3(-1.89, 0.557, -0.855)
 rotation_degrees = Vector3(0, 7, 0)
 
-[node name="Desk3" parent="Interior" instance=ExtResource("study_booth")]
+[node name="Desk2" parent="Interior" instance=ExtResource("study_drawer")]
 position = Vector3(1.789, 0, -2.08)
 
-[node name="Desk3Collision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(1.789, 0.69, -2.08)
-shape = SubResource("Desk1")
+[node name="Desk2Collision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(1.789, 0.61, -2.08)
+shape = SubResource("Desk4")
 
-[node name="Chair3" parent="Interior" instance=ExtResource("study_chair")]
+[node name="Chair2" parent="Interior" instance=ExtResource("wood_chair")]
 position = Vector3(1.21, 0, -2.08)
 rotation_degrees = Vector3(0, -5, 0)
 
-[node name="Chair3Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Chair2Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(1.21, 0.45, -2.08)
-shape = SubResource("Chair1")
+shape = SubResource("Chair4")
 
-[node name="ShelfBooks3" parent="Interior" instance=ExtResource("shelf_books")]
-position = Vector3(1.985, 1.204, -1.8)
+[node name="ShelfBooks2" parent="Interior" instance=ExtResource("shelf_books")]
+position = Vector3(1.985, 0.779, -1.8)
 
-[node name="locker_3" type="Label3D" parent="Interior"]
+[node name="locker_2" type="Label3D" parent="Interior"]
 position = Vector3(1.51, 1.82, 3.14)
 rotation_degrees = Vector3(0, -90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -259,17 +284,17 @@ pixel_size = 0.002
 font_size = 62
 outline_size = 0
 
-[node name="Locker3" parent="Interior" instance=ExtResource("dorm_wardrobe")]
+[node name="Locker2" parent="Interior" instance=ExtResource("dorm_wardrobe")]
 position = Vector3(1.844, 0, 3.14)
 
-[node name="Bed4" parent="Interior" instance=ExtResource("storage_bed")]
+[node name="Bed1" parent="Interior" instance=ExtResource("storage_bed")]
 position = Vector3(-1.076, 0, 0)
 
-[node name="Bed4Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Bed1Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(-1.076, 0.3, 0)
-shape = SubResource("Bed1")
+shape = SubResource("Bed4")
 
-[node name="bed_4" type="Label3D" parent="Interior"]
+[node name="bed_1" type="Label3D" parent="Interior"]
 position = Vector3(-1.987, 0.943, 0.372)
 rotation_degrees = Vector3(0, 90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -277,29 +302,32 @@ pixel_size = 0.002
 font_size = 68
 outline_size = 0
 
-[node name="Desk4" parent="Interior" instance=ExtResource("study_booth")]
+[node name="Bedding1" parent="Interior" instance=ExtResource("dorm_duvet")]
+position = Vector3(-1.076, 0, 0)
+
+[node name="Desk1" parent="Interior" instance=ExtResource("study_drawer")]
 position = Vector3(1.789, 0, -0.76)
 
-[node name="Desk4Collision" type="CollisionShape3D" parent="Interior"]
-position = Vector3(1.789, 0.69, -0.76)
-shape = SubResource("Desk1")
+[node name="Desk1Collision" type="CollisionShape3D" parent="Interior"]
+position = Vector3(1.789, 0.61, -0.76)
+shape = SubResource("Desk4")
 
-[node name="Chair4" parent="Interior" instance=ExtResource("study_chair")]
+[node name="Chair1" parent="Interior" instance=ExtResource("wood_chair")]
 position = Vector3(1.15, 0, -0.76)
 rotation_degrees = Vector3(0, -14, 0)
 
-[node name="Chair4Collision" type="CollisionShape3D" parent="Interior"]
+[node name="Chair1Collision" type="CollisionShape3D" parent="Interior"]
 position = Vector3(1.15, 0.45, -0.76)
-shape = SubResource("Chair1")
+shape = SubResource("Chair4")
 
-[node name="Books4" parent="Interior" instance=ExtResource("study_items")]
+[node name="Books1" parent="Interior" instance=ExtResource("study_items")]
 position = Vector3(1.65, 0.779, -0.76)
 rotation_degrees = Vector3(0, 16, 0)
 
-[node name="ShelfBooks4" parent="Interior" instance=ExtResource("shelf_books")]
-position = Vector3(1.985, 1.204, -0.48)
+[node name="ShelfBooks1" parent="Interior" instance=ExtResource("shelf_books")]
+position = Vector3(1.985, 0.779, -0.48)
 
-[node name="locker_4" type="Label3D" parent="Interior"]
+[node name="locker_1" type="Label3D" parent="Interior"]
 position = Vector3(1.51, 1.82, 3.84)
 rotation_degrees = Vector3(0, -90, 0)
 modulate = Color(0.06, 0.047, 0.04, 1)
@@ -307,7 +335,7 @@ pixel_size = 0.002
 font_size = 62
 outline_size = 0
 
-[node name="Locker4" parent="Interior" instance=ExtResource("dorm_wardrobe")]
+[node name="Locker1" parent="Interior" instance=ExtResource("dorm_wardrobe")]
 position = Vector3(1.844, 0, 3.84)
 
 [node name="Fridge" parent="Interior" instance=ExtResource("mini_fridge")]

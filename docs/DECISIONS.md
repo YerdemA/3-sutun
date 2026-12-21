@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-21 | T-007 keeps the room, bathroom and corridor in one physics world. Doors use layer 1 and check layer 2 for the player before swinging. | Walk through both openings without loading or pushing the player. E is local to the controller for now. | codex |
 | 2026-12-21 | T-006 uses four single storage beds and the same numbered headboard for the corridor clue | Owner confirmed the reference layout and GDD change. Dimensions are approximate. Only original Sculta assets ship. | codex |
 | 2026-12-21 | T-002 uses a scene-local PS1View with a shared 3D world, nearest scaling toward 216 lines and the existing PSX dither material | Keep future subtitle UI outside the low-resolution pass and avoid global settings. The solid-color shader snaps to viewport pixels without a global precision uniform. | codex |
 | 2026-12-21 | T-001 player origin is at floor level, with the camera offset inside the player scene | Spawn positions stay independent of eye height and capsule size | codex |

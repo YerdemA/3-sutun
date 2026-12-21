@@ -1,0 +1,127 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/residence_hall.glb" id="model"]
+[ext_resource type="PackedScene" path="res://assets/models/hall_bin.glb" id="bin"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(22, 0.12, 2.63)
+
+[sub_resource type="BoxShape3D" id="Back"]
+size = Vector3(22, 2.68, 0.19)
+
+[sub_resource type="BoxShape3D" id="Left"]
+size = Vector3(9.05, 2.68, 0.17)
+
+[sub_resource type="BoxShape3D" id="Right"]
+size = Vector3(11.93, 2.68, 0.17)
+
+[sub_resource type="BoxShape3D" id="West"]
+size = Vector3(0.25, 2.68, 2.52)
+
+[sub_resource type="BoxShape3D" id="Bin0"]
+size = Vector3(0.37, 0.5, 0.37)
+
+[node name="Corridor" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+position = Vector3(2, -0.06, 5.65)
+shape = SubResource("Floor")
+
+[node name="BackCollision" type="CollisionShape3D" parent="."]
+position = Vector3(2, 1.34, 6.94)
+shape = SubResource("Back")
+
+[node name="LeftCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-4.475, 1.34, 4.35)
+shape = SubResource("Left")
+
+[node name="RightCollision" type="CollisionShape3D" parent="."]
+position = Vector3(7.035, 1.34, 4.35)
+shape = SubResource("Right")
+
+[node name="WestCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-8.93, 1.34, 5.65)
+shape = SubResource("West")
+
+[node name="EastCollision" type="CollisionShape3D" parent="."]
+position = Vector3(12.93, 1.34, 5.65)
+shape = SubResource("West")
+
+[node name="Bin0" parent="." instance=ExtResource("bin")]
+position = Vector3(-5.3, 0, 4.72)
+
+[node name="Bin0Collision" type="CollisionShape3D" parent="."]
+position = Vector3(-5.3, 0.25, 4.72)
+shape = SubResource("Bin0")
+
+[node name="Bin1" parent="." instance=ExtResource("bin")]
+position = Vector3(2.99, 0, 6.61)
+
+[node name="Bin1Collision" type="CollisionShape3D" parent="."]
+position = Vector3(2.99, 0.25, 6.61)
+shape = SubResource("Bin0")
+
+[node name="Bin2" parent="." instance=ExtResource("bin")]
+position = Vector3(9.17, 0, 4.72)
+
+[node name="Bin2Collision" type="CollisionShape3D" parent="."]
+position = Vector3(9.17, 0.25, 4.72)
+shape = SubResource("Bin0")
+
+[node name="Panel0" type="OmniLight3D" parent="."]
+position = Vector3(-8.1, 2.399, 5.65)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.45
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel1" type="OmniLight3D" parent="."]
+position = Vector3(-5.22, 2.399, 5.65)
+light_color = Color(0.87, 0.945, 1, 1)
+light_energy = 1.16
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel2" type="OmniLight3D" parent="."]
+position = Vector3(-2.34, 2.399, 5.65)
+light_color = Color(0.87, 0.945, 1, 1)
+light_energy = 0.9
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel3" type="OmniLight3D" parent="."]
+position = Vector3(0.54, 2.399, 5.65)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.52
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel4" type="OmniLight3D" parent="."]
+position = Vector3(3.42, 2.399, 5.65)
+light_color = Color(0.87, 0.945, 1, 1)
+light_energy = 1.38
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel5" type="OmniLight3D" parent="."]
+position = Vector3(6.3, 2.399, 5.65)
+light_color = Color(0.87, 0.945, 1, 1)
+light_energy = 0.78
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel6" type="OmniLight3D" parent="."]
+position = Vector3(9.18, 2.399, 5.65)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 1.3
+omni_range = 3.65
+shadow_enabled = true
+
+[node name="Panel7" type="OmniLight3D" parent="."]
+position = Vector3(12.06, 2.399, 5.65)
+light_color = Color(0.87, 0.945, 1, 1)
+light_energy = 1.07
+omni_range = 3.65
+shadow_enabled = true

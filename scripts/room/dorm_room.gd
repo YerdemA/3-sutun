@@ -3,7 +3,21 @@ extends Node3D
 const NUMBERS: Resource = preload("res://data/dorm_numbers.tres")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
 const FINISHES: Dictionary[String, int] = {
-	"ceramic": 1, "oak": 2, "ash": 2, "wood": 2, "quilt": 3, "night": 4, "fixture": 5, "shade": 6
+	"ceramic": 1,
+	"oak": 2,
+	"ash": 2,
+	"wood": 2,
+	"birch": 2,
+	"honey": 2,
+	"quilt": 3,
+	"night": 4,
+	"fixture": 5,
+	"shade": 6,
+	"tile": 7,
+	"band": 7,
+	"stripe": 8,
+	"mirror": 9,
+	"ceiling": 10
 }
 
 

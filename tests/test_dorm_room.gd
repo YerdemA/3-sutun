@@ -28,6 +28,10 @@ func test_aisle_is_clear_and_fourth_bed_is_bare() -> void:
 	assert_eq(interior.find_children("Bed?", "Node3D", false).size(), 4)
 	assert_eq(interior.find_children("Bedding?", "Node3D", false).size(), 3)
 	assert_false(interior.has_node("Bedding4"))
+	for index: int in range(1, 4):
+		var near_bed: Node3D = interior.get_node("Bed%d" % index)
+		var far_bed: Node3D = interior.get_node("Bed%d" % (index + 1))
+		assert_gt(near_bed.position.z, far_bed.position.z)
 
 
 func test_low_resolution_camera_shares_the_room_world() -> void:
