@@ -17,7 +17,8 @@
 [ext_resource type="Script" path="res://scripts/room/dorm_room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
-[ext_resource type="Environment" path="res://data/ps1_environment.tres" id="environment"]
+[ext_resource type="PackedScene" path="res://scenes/exterior/grounds.tscn" id="grounds"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/entrance_hall.tscn" id="lobby"]
 
 [sub_resource type="BoxShape3D" id="Floor"]
 size = Vector3(4.5, 0.14, 10.95)
@@ -62,6 +63,9 @@ size = Vector3(0.66, 2.15, 2.8)
 script = ExtResource("room")
 
 [node name="Interior" type="StaticBody3D" parent="."]
+
+[node name="Lobby" parent="Interior" instance=ExtResource("lobby")]
+position = Vector3(0, 0, 14.915)
 
 [node name="Threshold" parent="Interior" instance=ExtResource("threshold")]
 
@@ -370,8 +374,8 @@ light_energy = 0.64
 shadow_enabled = true
 omni_range = 4.6
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = ExtResource("environment")
+[node name="Grounds" parent="." instance=ExtResource("grounds")]
+position = Vector3(0, 0, 14.915)
 
 [node name="PS1View" parent="." instance=ExtResource("view")]
 

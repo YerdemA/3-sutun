@@ -2,6 +2,8 @@ extends Node3D
 
 const NUMBERS: Resource = preload("res://data/dorm_numbers.tres")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
+const INTERIOR: Environment = preload("res://data/ps1_environment.tres")
+const GLASS: Material = preload("res://data/lobby_glass.tres")
 const FINISHES: Dictionary[String, int] = {
 	"ceramic": 1,
 	"oak": 2,
@@ -17,16 +19,60 @@ const FINISHES: Dictionary[String, int] = {
 	"band": 7,
 	"stripe": 8,
 	"mirror": 9,
-	"ceiling": 10
+	"ceiling": 10,
+	"amber": 5
 }
+
+@export var start_in_garden: bool = false
+
+var _last_weight: float = -1.0
+
+@onready var player: CharacterBody3D = %Player
+@onready var outside: Environment = $Grounds/Sky.environment
+@onready var lighting: Environment = outside.duplicate()
 
 
 func _ready() -> void:
+	if start_in_garden:
+		player.global_position = $Grounds/Arrival.global_position
+		var camera: Camera3D = player.get_viewport().get_camera_3d()
+		camera.rotation_degrees.x = 15.5
+		camera.fov = 64.0
+	$Grounds/Sky.environment = lighting
+	_update_lighting()
+	_apply_finishes()
+	for label: Label3D in $Interior.find_children("*", "Label3D", false):
+		label.text = NUMBERS.get_meta(String(label.name).replace("locker_", "bed_"))
+
+
+func _physics_process(_delta: float) -> void:
+	_update_lighting()
+
+
+func _update_lighting() -> void:
+	var weight: float = smoothstep(0.0, 8.0, $Grounds.global_position.z - player.global_position.z)
+	if is_equal_approx(weight, _last_weight):
+		return
+	_last_weight = weight
+	lighting.ambient_light_energy = lerpf(
+		outside.ambient_light_energy, INTERIOR.ambient_light_energy, weight
+	)
+	lighting.ambient_light_color = outside.ambient_light_color.lerp(
+		INTERIOR.ambient_light_color, weight
+	)
+	lighting.fog_density = lerpf(outside.fog_density, INTERIOR.fog_density, weight)
+	lighting.fog_light_color = outside.fog_light_color.lerp(INTERIOR.fog_light_color, weight)
+
+
+func _apply_finishes() -> void:
 	var finishes: Dictionary[String, ShaderMaterial] = {}
 	for part: MeshInstance3D in $Interior.find_children("*", "MeshInstance3D", true, false):
 		for surface: int in part.mesh.get_surface_count():
 			var original: StandardMaterial3D = part.get_active_material(surface)
 			var key: String = original.resource_name
+			if key == "tinted":
+				part.set_surface_override_material(surface, GLASS)
+				continue
 			if not finishes.has(key):
 				var finish: ShaderMaterial = ShaderMaterial.new()
 				finish.shader = SURFACE
@@ -34,5 +80,3 @@ func _ready() -> void:
 				finish.set_shader_parameter("finish", FINISHES.get(key, 0))
 				finishes[key] = finish
 			part.set_surface_override_material(surface, finishes[key])
-	for label: Label3D in $Interior.find_children("*", "Label3D"):
-		label.text = NUMBERS.get_meta(String(label.name).replace("locker_", "bed_"))

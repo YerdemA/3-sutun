@@ -14,14 +14,9 @@ const FINISHES: Dictionary[String, int] = {
 	"roof": 7
 }
 
-@onready var player: CharacterBody3D = %Player
-
 
 func _ready() -> void:
 	$Building/Sign.text = TEXT.get_meta("dorm_name")
-	var camera: Camera3D = player.get_viewport().get_camera_3d()
-	camera.rotation_degrees.x = 15.5
-	camera.fov = 64.0
 	var surfaces: Dictionary[String, ShaderMaterial] = {}
 	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		if part.mesh is not ArrayMesh:

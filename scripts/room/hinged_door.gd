@@ -1,7 +1,10 @@
 extends AnimatableBody3D
 
+signal toggled(opening: bool)
+
 @export var swing_seconds: float = 0.55
 @export var width: float = 1.0
+@export var height: float = 2.12
 @export var swing_degrees: float = 90.0
 
 var _opening: bool = false
@@ -14,9 +17,10 @@ var _clearance: PhysicsShapeQueryParameters3D = PhysicsShapeQueryParameters3D.ne
 
 func _ready() -> void:
 	$Leaf.scale.x = width
-	_panel.position.x = width / 2.0
+	_panel.position = Vector3(width / 2.0, height / 2.0 + 0.015, 0.0)
 	var slab: BoxShape3D = _panel.shape.duplicate()
 	slab.size.x = width
+	slab.size.y = height
 	_panel.shape = slab
 	_clearance.shape = _panel.shape
 	_clearance.collision_mask = 2
@@ -24,7 +28,12 @@ func _ready() -> void:
 
 
 func toggle() -> void:
-	_opening = not _opening
+	set_open(not _opening)
+	toggled.emit(_opening)
+
+
+func set_open(opening: bool) -> void:
+	_opening = opening
 	set_physics_process(true)
 
 

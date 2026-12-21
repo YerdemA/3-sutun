@@ -14,7 +14,7 @@ func before_each() -> void:
 
 
 func test_arrival_faces_three_distinct_pillars() -> void:
-	var building: StaticBody3D = yard.get_node("Building")
+	var building: StaticBody3D = yard.get_node("Grounds/Building")
 	var camera: Camera3D = player.get_viewport().get_camera_3d()
 	assert_eq(building.find_children("Pillar?", "Node3D", false).size(), 3)
 	for index: int in range(1, 4):
