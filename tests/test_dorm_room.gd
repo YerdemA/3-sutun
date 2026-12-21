@@ -1,11 +1,48 @@
 extends GutTest
 
 const ROOM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
+const MOVEMENT = preload("res://data/room_movement.tres")
 
 
 func test_player_spawns_in_center_aisle() -> void:
 	var room: Node3D = ROOM.instantiate()
 	add_child_autofree(room)
-	var player: CharacterBody3D = room.get_node("Player")
+	var player: CharacterBody3D = room.get_node("%Player")
 	assert_eq(player.global_position, Vector3(0, 0, 2.2))
 	assert_eq(-player.global_basis.z, Vector3.FORWARD)
+
+
+func test_low_resolution_camera_shares_the_room_world() -> void:
+	var room: Node3D = ROOM.instantiate()
+	add_child_autofree(room)
+	var player: CharacterBody3D = room.get_node("%Player")
+	var viewport: SubViewport = player.get_viewport()
+	assert_eq(viewport.get_camera_3d(), player.get_node("Camera3D"))
+	assert_eq(player.get_world_3d(), room.get_world_3d())
+	assert_true(room.get_world_3d().environment.fog_enabled)
+
+
+func test_window_scaling_and_mouse_look() -> void:
+	# Isolate game input from the test runner's controls.
+	var window: Window = Window.new()
+	window.size = Vector2i(1152, 648)
+	add_child_autofree(window)
+	window.show()
+	var room: Node3D = ROOM.instantiate()
+	window.add_child(room)
+	await get_tree().process_frame
+	var player: CharacterBody3D = room.get_node("%Player")
+	var viewport: SubViewport = player.get_viewport()
+	assert_eq(viewport.size, Vector2i(384, 216))
+	if DisplayServer.get_name() != "headless":
+		var start_yaw: float = player.rotation.y
+		var motion: InputEventMouseMotion = InputEventMouseMotion.new()
+		motion.position = Vector2(window.size) / 2.0
+		motion.relative = Vector2(50, 20)
+		motion.screen_relative = motion.relative
+		window.push_input(motion, true)
+		var expected_yaw: float = start_yaw - motion.screen_relative.x * MOVEMENT.radians_per_pixel
+		assert_almost_eq(player.rotation.y, expected_yaw, 0.001)
+	window.size = Vector2i(1920, 1080)
+	await get_tree().process_frame
+	assert_eq(viewport.size, Vector2i(384, 216))

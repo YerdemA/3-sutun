@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-21 | T-002 uses a scene-local PS1View with a shared 3D world, nearest scaling toward 216 lines and the existing PSX dither material | Keep future subtitle UI outside the low-resolution pass and avoid global settings. The solid-color shader snaps to viewport pixels without a global precision uniform. | codex |
 | 2026-12-21 | T-001 player origin is at floor level, with the camera offset inside the player scene | Spawn positions stay independent of eye height and capsule size | codex |
 | 2026-12-21 | GUT 9.7.1 in `addons/gut/` | GUT README lists 9.7.1 (godot_4_7 branch) as the only release for Godot 4.7.x; 9.6.1 and main target 4.6 | claude |
 | 2026-12-21 | Dialogue Manager 4.2.0 in `addons/dialogue_manager/` | v4 is officially released; 4.2.0 is the newest "for Godot 4.7" release, 4.3.0 targets Godot 4.8 | claude |
