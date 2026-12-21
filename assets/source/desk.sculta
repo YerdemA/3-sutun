@@ -1,0 +1,11 @@
+# Metres, floor origin, front faces -Y. Export with --scene --pivot origin.
+left_front = box(0.045, 0.045, 0.71, at=(-0.55, -0.26, 0.355)) | mat("steel", color=(0.14,0.19,0.21))
+left_rear = box(0.045, 0.045, 0.71, at=(-0.55, 0.26, 0.355)) | mat("steel", color=(0.14,0.19,0.21))
+right_front = box(0.045, 0.045, 0.71, at=(0.55, -0.26, 0.355)) | mat("steel", color=(0.14,0.19,0.21))
+right_rear = box(0.045, 0.045, 0.71, at=(0.55, 0.26, 0.355)) | mat("steel", color=(0.14,0.19,0.21))
+desktop = box(1.24, 0.65, 0.05, at=(0, 0, 0.735)) | mat("wood", color=(0.54,0.35,0.21))
+lip = box(1.24, 0.002, 0.014, at=(0, -0.326, 0.717)) | mat("edge", color=(0.28,0.16,0.09))
+back = box(1.055, 0.028, 0.32, at=(0, 0.26, 0.55)) | mat("wood", color=(0.54,0.35,0.21))
+drawer = box(0.416, 0.46, 0.145, at=(0.317, 0, 0.6375)) | mat("edge", color=(0.28,0.16,0.09))
+front = box(0.41, 0.03, 0.126, at=(0.317, -0.245, 0.638)) | mat("wood", color=(0.54,0.35,0.21))
+pull = box(0.145, 0.04, 0.024, at=(0.317, -0.28, 0.632)) | mat("steel", color=(0.14,0.19,0.21))
