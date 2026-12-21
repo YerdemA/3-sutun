@@ -4,6 +4,12 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-21 | GUT 9.7.1 in `addons/gut/` | GUT README lists 9.7.1 (godot_4_7 branch) as the only release for Godot 4.7.x; 9.6.1 and main target 4.6 | claude |
+| 2026-12-21 | Dialogue Manager 4.2.0 in `addons/dialogue_manager/` | v4 is officially released; 4.2.0 is the newest "for Godot 4.7" release, 4.3.0 targets Godot 4.8 | claude |
+| 2026-12-21 | Godot AI 4.6.2 in `addons/godot_ai/`, from release asset `godot-ai-v4-plugin.zip` | Latest stable release; README requires Godot 4.7+ and names this zip for manual install | claude |
+| 2026-12-21 | PSX shaders from godot-psx-style-demo v2.3.0 in `shaders/psx/` | Latest release (Godot 4 format); only shaders, dither texture and texture-free materials copied | claude |
+| 2026-12-21 | Autoloads added by addons: `DialogueManager` (set in project.godot) and `_mcp_game_helper` (written by Godot AI in the editor) | Required by the addons themselves; not game autoloads, so §5 list is unchanged for game code | claude |
+| 2026-12-21 | Godot project lives in the repo root (moved from nested `3-sutun/`) | AGENTS.md layout and `--path .` commands expect it there | erdem |
 | 2026-12-21 | Godot 4.7.x, GDScript only | Addon support (Godot AI 4.7+, GUT 4.7 branch); Godot AI cannot build C# | erdem |
 | 2026-12-21 | PS1 / retro low-poly style | Zero budget, hides imperfect agent-made assets, strengthens atmosphere | erdem |
 | 2026-12-21 | Both agents may take any task; coordination via TASKS.md and branches | Work split by availability, not by domain | erdem |
