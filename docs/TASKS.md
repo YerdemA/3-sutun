@@ -1,0 +1,12 @@
+# Tasks
+
+Status: `todo` → `doing` → `review` → `done`. Owner: `claude`, `codex` or `erdem`.
+Take only `todo` tasks with no owner. One agent per task.
+
+| ID | Task | Status | Owner | Notes |
+| --- | --- | --- | --- | --- |
+| T-001 | Playable room: empty 4-bed dorm room (graybox), first-person controller (walk, look, crouch off), basic lighting | todo | | Done when the room runs and a GUT test checks player spawn |
+| T-002 | PS1 rendering: low internal resolution, vertex snapping, dithering, fog using `shaders/` | todo | | After T-001 |
+| T-003 | Dialogue setup: Dialogue Manager installed, `dialogue/intro.dialogue` with 3 sample inner-voice lines, subtitle UI | todo | | Text from docs/GDD.md only |
+| T-004 | Sculta props v1: bunk bed with number plate, locker, desk, chair as .glb | todo | | Low poly, see AGENTS.md §7 |
+| T-005 | `data/exam_config.tres`: exam duration, random time-cut range, extra-time, hint turns + GUT tests | todo | | Numbers from docs/GDD.md Bölüm 1 |

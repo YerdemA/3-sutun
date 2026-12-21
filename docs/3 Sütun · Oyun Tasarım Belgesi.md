@@ -1,0 +1,297 @@
+# 3 Sütun · Oyun Tasarım Belgesi
+
+21 Ara 2026 · @Yusuf Erdem Aykaç · Sürüm 1.0
+
+## Özet
+
+3 Sütun, Türkiye’de bir KYK yurdunda geçen, en az 1 saatlik, birinci şahıs 3D psikolojik korku oyunudur. Yorgun bir öğrenci odasında uyuyakalır ve yurdun kötü duygularla beslenen “öteki katmanında” uyanır. Gerçeğe dönmek için stresini, yalnızlığını ve özlemini yenmesi gerekir; yendiği her duygu yurdun üç sütunundan birini yıkar.
+
+| Başlık | Karar |
+| --- | --- |
+| Ad | 3 Sütun |
+| Tür | Psikolojik korku, keşif + bulmaca, hikâye odaklı |
+| Bakış | Birinci şahıs |
+| Platform | PC (önce itch.io, ileride Steam) |
+| Motor | Godot |
+| Dil | Sadece Türkçe |
+| Süre | En az 1 saat, olabildiğince uzun ve sürükleyici |
+| Bütçe | Sıfır bütçe |
+| Geliştirme | Claude Code ve Codex ajanları; 3D için Blender ve Sculta |
+
+## Oyunun özü
+
+Gerilim jump scare ile değil; müzik, ses, ışık ve ortamla, her an bir şey olacakmış hissiyle kurulur. Oyuncuya zarar veren hiçbir canlı yoktur, tehdit tamamen psikolojiktir.
+
+**Tasarım ilkeleri**
+
+- **Görünmeyen korku:** Varlıklar asla gösterilmez; yalnızca izleri, çizimleri ve başkalarının tepkileri görülür.
+- **Keşifle anlamak:** Oyun doğrusal yönlendirmez. Oyuncu ne yapması gerektiğini ipuçlarından yavaş yavaş kendisi çözer.
+- **Duygu = mekanik:** Her bölümün çözümü, o bölümün duygusunu yenmenin kendisidir. Stres bölümünde bırakmak, yalnızlık bölümünde bağ kurmak, özlem bölümünde vazgeçmeden kabullenmek.
+- **Görünür ilerleme:** Yenilen her duygu yurt binasındaki üç sütundan birini yıkar.
+- **İkinci oynayışı ödüllendirmek:** Girişe, ilk oynayışta fark edilmeyen ve sonda yerine oturan ipuçları ekilir.
+
+## Hikâye
+
+Yurt, içinde yaşayan öğrencilerin stresiyle, yalnızlığıyla ve özlemiyle beslenir; yükü ağır olanları kendi katmanına hapseder. Oyunun sırrı budur ve karakter onu, yıllar içinde bu yurtta kaybolan üç öğrencinin izlerini takip ederek öğrenir.
+
+**Yapı**
+
+1. **Giriş:** Akşamüstü yurda dönüş, odada uyuyakalma, gece 03:33’te tek başına uyanış.
+2. **Bölüm 1 · Stres:** Bitmeyen sınav. Çözüm kalemi bırakmak.
+3. **Bölüm 2 · Yalnızlık:** Kendisinden önce düşmüş Defne’yi bulmak.
+4. **Bölüm 3 · Özlem:** Annesinin saç telini sonsuz koridordaki 4 numaralı yatağa bırakmak.
+5. **Final:** Sabah odada uyanış; her şeyin gerçek olduğunun kanıtları.
+
+**Kaybolan üç öğrenci**
+
+Her biri bir duyguya yenilmiştir; izleri o duygunun bölümünde bulunur.
+
+| Kayıp | Zaman | Yenildiği duygu | Oyundaki izi |
+| --- | --- | --- | --- |
+| 1 | 1998 | Özlem | Girişteki solmuş kayıp ilanı; odadaki boş 4 numaralı yatak onun; sonsuz koridorda bırakamadığı hatırasıyla kalıntıları |
+| 2 | 2013 | Yalnızlık | Defne’nin bulduğu kural notları onun el yazısı; Defne’nin kapandığı oda onun eşyalarıyla dolu |
+| 3 | 2025 (geçen sene) | Stres | Girişteki “geçen sene biri kaybolmuş” sohbeti; sınav salonundaki fotoğrafı silinmiş öğrenci kartı |
+
+Kemik ve kalıntılar yalnızca ima edilir: kıyafetler, öğrenci kartları, yarım kalmış notlar ve mektuplar. Açık vahşet yoktur.
+
+## Karakterler
+
+**Ana karakter**
+
+- Adı yoktur; gündelik bir isim oyunun büyüsünü bozar. Diyaloglarda arkadaşları “kanka”, annesi “oğlum” der.
+- Bölümü, sınıfı ve yaşı önemli değildir; gerekirse ileride belirlenir.
+- Yıllar önce annesini kaybetmiştir ve onun saç telini cüzdanındaki küçük bir kesede taşır.
+- Taşıdığı üç yük: sınavlardan gelen stres, bir partnerin eksikliğinden gelen yalnızlık ve annesine duyduğu özlem.
+
+**Defne**
+
+- Karşıdaki Yüksektepe Kız Öğrenci Yurdu’nda kalır, memleketinden çok uzakta okur. Gerçek dünyada da vardır ama dönüş sonrası bu oyunda işlenmez.
+- **Yükü görünmezliktir:** Oda arkadaşlarıyla bağ kuramamış, yemekhanede tek yer, eve telefonda hep “iyiyim” der.
+- **Çocukluk travması:** Çocukken pazarda kaybolmuş, ailesi saatlerce fark etmemiştir. “Beni kimse aramaz” inancının kökü budur.
+- Karakterle aynı gece düşmüştür ama öteki katmanda zaman farklı aktığı için içeride haftalardır vardır. Pes etmenin eşiğindedir ve bir sonraki kayıp olmak üzeredir.
+- Halisünasyonlar görür: karanlık varlıklar, yüzü olmayan insanlar. Bunlar hiç var olmamıştır; oyuncu onları yalnızca Defne’nin çizimlerinden ve fısıltılarından bilir.
+- Kırmızı atkısı babaannesinden kalmıştır. Yalnızlık soğuksa atkı sıcaklıktır.
+- İsim notu: Mitolojide Daphne kaçmak için ağaca dönüşerek kaybolur; oyundaki Defne ise biri onu bulduğu için kurtulur. Oyunda açıkça söylenmez.
+
+**Anne**
+
+- Yüzü hiçbir zaman net görünmez: ışığa ters durur, kadraj dışında kalır ya da yalnızca silüettir.
+- Öteki katmandaki anne, yurdun karakteri tuzağa çekmek için kullandığı bir yansımadır.
+
+**Oda arkadaşları (2 kişi)**
+
+- Girişte biri yatağında telefonla uğraşır, diğeri masada ders çalışır.
+- Gerçekte hiçbir yere gitmemişlerdir. Finalde “Okuldan geldin, yattın, sabaha kadar uyudun” derler.
+
+## Mekân
+
+Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat Elazığ’daki gerçek bir KYK yurdundan alınır; adı, numaraları ve tanınabilir detayları değiştirilir. Bu hem anonimliği korur hem de izin sorununu ortadan kaldırır.
+
+**Yurt binası**
+
+- Giriş cephesine gömülü, göze batan üç kalın sütun vardır. Bunlar oyunun adı ve ilerleme göstergesidir.
+- Turnike, güvenlik kulübesi ve kayıp ilanının asılı olduğu pano.
+- Dört kişilik oda. Yataklar KYK’daki gibi numaralıdır ve 4 numaralı yatak yıllardır boştur.
+- Ortak alanlar: koridorlar, etüt salonu, TV salonu, çamaşırhane, yemekhane, merdivenler, bodrum.
+
+**Öteki katmanın kuralları**
+
+- Yurdun aynısıdır ama bozulmuştur: koridorlar fazla uzundur, kapılar yanlış yerlere açılır, eşyalar oyuncu bakmadığında yer değiştirir.
+- Zaman dışarıdakinden farklı akar. Bir gece, içeride haftalara denk gelebilir.
+- Mekânlar birbirine sızar: okulun sınav salonu, karşıdaki Yüksektepe Kız Öğrenci Yurdu’nun koridorları ve annenin evinin parçaları yurdun içinde belirir.
+- Koridorlarda kimse yoktur, ama sesler vardır.
+
+**Fotoğraf referansı kuralları**
+
+- Karede insan, yüz, isim levhası ya da oda numarası olmaz.
+- Güvenlik noktaları, kameralar ve giriş sistemleri çekilmez.
+- Fotoğraflar yalnızca referanstır; modeller sıfırdan yapılır.
+
+## Giriş
+
+Giriş otomatik oynanır: oyuncu müdahale edemez, yalnızca baktığı yönü değiştirerek etrafı inceleyebilir. Kontrol, karakterin arkadaşlarına ulaşamadığı anda oyuncuya geçer.
+
+1. **Yurda dönüş, akşamüstü.** Karakter okuldan yorgun döner. Öğrenciler girip çıkıyor, güvenlik yerinde, dışarıda sesler var. Giriş cephesindeki üç sütun görünür.
+2. **İlk tohumlar.** Turnikenin yanındaki panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Yanından geçen iki öğrencinin sohbeti: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
+3. **Oda.** Bir arkadaş yatağında telefonla uğraşıyor, diğeri masada ders çalışıyor. 4 numaralı yatakta çıplak bir şilte var.
+4. **Saç teli.** Karakter cüzdanını komodine bırakırken içindeki keseden annesinin saç teli kısa bir an görünür.
+5. **Uyku.** Duvardaki saat 19:47’yi gösterir. Karakter uzanır, uyuyakalır.
+6. **Uyanış.** Saat 03:33, oda karanlık, karakter yalnız. İki arkadaşını da arar; ikisinde de “Aradığınız kişiye şu an ulaşılamıyor” anonsu çıkar.
+7. **Kontrol oyuncuya geçer.** Karakter arkadaşlarının nerede olduğuna bakmak için kalktığında hiçbir şeyin uyumadan önceki gibi olmadığını fark eder.
+
+**İkinci oynayış ipucu:** Uyanıştaki saat 03:33’te durmuştur, saniye ibresi kıpırdamaz. Arkadaşlar gerçekte hep odadaydı; yani geçiş anı uykuya dalıştır ve karakter zaten öteki katmanda uyanır.
+
+## Bölüm 1 · Stres
+
+Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. Tek çıkış, hiçbir soruya dokunmadan sürenin dolmasını sakince beklemektir.
+
+**Akış**
+
+1. **Bozulmuş yurt.** Oda neredeyse aynıdır ama 4 numaralı yatağın çarşafları serilmiştir. Koridor biraz fazla uzundur, bütün kapılar kapalıdır.
+2. **Akan takvim.** Kat panosundaki sınav takvimi oyuncu her baktığında bir gün ilerler; telefondaki tarih sürekli atlar. İç ses: “Yarın sınav vardı... Bugün müydü?” Karakter sınav haftasının tamamını içeride kaçırdığını hisseder.
+3. **Bulmacalar.** Kapı şifreleri ders notlarındaki formüllerde saklıdır. Etüt salonunda sıralar her girişte yer değiştirir; doğru oturma düzeni bir sonraki kapıyı açar. Kat panosundaki takvimde doğru gün bulununca takvim bir an durur ve kapalı yol açılır.
+4. **İz.** Bir sıranın altında kayıp 3’ün, fotoğrafı silinmiş öğrenci kartı bulunur.
+5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar.
+
+**Sınav mekaniği**
+
+- Kâğıtta 5 soru vardır: oyuncunun gerçekten çözebileceği basit örüntü ve matematik soruları (örnek: 2, 6, 12, 20, ?).
+- Süre 2 dakikadır ve yalnızca duvardaki analog saatte görünür: uzakta ve hafif bulanık. Dijital sayaç yoktur.
+- Çözülen her soru süreden 25 ile 50 saniye arası rastgele bir miktar keser. Kesinti sıçrama olarak değil, saatin daha hızlı tıklaması olarak hissedilir.
+- **Yanlış umut:** İlk turda ilk doğru cevap görünür şekilde +10 saniye kazandırır. Sonraki turlarda tersi gizlice olur.
+- Sorular giderek zorlaşır. Oyuncu “biraz daha hızlı olsam yetişirdim” der ve yetişememeyi kendi hatası sanır.
+- **Yedek kilit:** 5. soru zaten çözülemez; kâğıdın o kısmı yırtık ya da mürekkebi akmıştır. Sınavı bitirmek hiçbir şekilde mümkün değildir.
+
+**Döngü**
+
+- Süre bitince salon kararır, zil çalar ve sınav baştan başlar. Sorular her turda değişir, ezberlenemez.
+- Her tur daha bunaltıcıdır: ışık azalır, takvim yaprakları daha hızlı dökülür, iç ses sertleşir.
+- 3-4. turda patlama gelir: “Neden hep benim başıma geliyor?”
+
+**Çözüm: irade**
+
+1. Oyuncu hiçbir soruya dokunmadan 2 dakikanın dolmasını bekler. Etrafa bakmak serbesttir, kâğıda dokunmak yoktur.
+2. Süre dolunca gözetmenin anonsu gelir: “30 saniye ek süre verilmiştir.” Asıl sınav budur.
+3. Oyuncu ek sürede de dokunmazsa iç ses gelir: “Bazı şeyler benim elimde değil.” Ek sürede tek bir soru bile çözerse döngü yeniden başlar.
+4. **Birinci sütun yıkılır.** Pencereden bakınca dışarıdaki sütunlardan biri çöker.
+
+**Takılan oyuncu için ipuçları** (yalnızca gerçekten takılanlara)
+
+- 5\. turdan sonra: Sıraya kazınmış bir yazı, “Bitirmeye çalışma.”
+- 7\. turdan sonra: İç ses, “Belki de mesele çözmek değil.”
+- 10\. turdan sonra: Gözetmen kâğıdı yavaşça karakterin önünden çeker.
+
+## Bölüm 2 · Yalnızlık
+
+Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbest bir keşif bölümüdür. Oyun doğrusal yönlendirmez; oyuncu ne yapması gerektiğini ipuçlarından kendisi anlar. Birinci ve üçüncü bölüm “bırakmak” üzerine kurulu olduğu için bu bölümün temposu bilerek yüksek tutulur.
+
+**Yapı: kademeli açılan yurt**
+
+- Bodrumdaki çamaşırhanenin arka kapısı normalde orada olmayan bir koridora açılır. Koridor Yüksektepe Kız Öğrenci Yurdu’nun tabelalarıyla doludur.
+- Katlar, çamaşırhane, yemekhane ve kız yurduna bağlanan koridorlar oyuncu iz buldukça erişilebilir olur.
+- Belirli bir sıra yoktur. Oyun bir sonraki adımı “kaç iz bulundu” ile açar, “hangi sırayla bulundu” ile değil. Toplam 15 iz vardır (5 atkı parçası, 6 defter sayfası, 4 duvar yazısı): 4 iz kız yurdu koridorunu, 8 iz üst katları ve yemekhaneyi açar; oda, 6 defter sayfasının hepsi bulununca belirir.
+- Telefon görüşmesi yoktur. Defne ile ilk birebir temas bölümün sonunda, odada gerçekleşir.
+
+**Üç tür iz** (bina geneline dağınık, her sırayla bulunabilir)
+
+1. **Kırmızı atkının parçaları.** Çamaşır makinesinin kapağına sıkışmış uç (etiketinde “Defne”), kapı kollarına takılmış iplikler, merdiven korkuluğunda bir parça. Soluk ve karanlık ortamda kırmızı, oyuncunun gözünün kendiliğinden takıldığı tek renktir.
+2. **Defne’nin not defterinin sayfaları.**
+   - Gördüğü şeylerin çizimleri: uzun, karanlık figürler, yüzü olmayan insanlar.
+   - Kayıp 2’nin notlarından kopyaladığı kurallar: “Aynaya uzun bakma”, “Anonsu takip etme”, “Yoklamada adın okununca cevap ver”, “Sütunları ancak kendi yükünü bırakınca yıkabilirsin.” Bildikleri yarım kalır.
+   - Çocukluk anısı: pazarda kaybolan küçük bir kız çizimi, altında “Kimse aramadı.”
+3. **Duvar yazıları ve çizimleri.** “Burası neresi?”, “12. gün”, “Biri bunu okuyorsa lütfen...”; el yazısı giderek bozulur. Gülen bir çöp kız çizimi her seferinde biraz daha silinir, en sonunda yalnızca kalem izi kalır.
+
+**Fısıltılar ve halüsinasyonlar**
+
+- Koridorlarda çok kısık sesle Defne duyulur: “Ne olur peşimi bırak”, “Gitti mi?”, “Kimse yok mu?”
+- Oyuncu yalnızca Defne’nin tepkisini duyar, kaçtığı şeyi asla görmez. O şeyler hiç var olmamıştır.
+- Fısıltılar Defne’ye yaklaştıkça çok hafif netleşir: fark edilmeyen bir yön göstergesi.
+- Bir koridor kalabalık bir pazar sesiyle dolar; kimse yoktur ama ses vardır. Defne’nin fısıltısı: “Yine kimse aramayacak.”
+- Ses tasarımı belirsizliği destekler: uzaktan gelen adım sesi gibi duyulan bir su borusu.
+
+**Son ipucu: oda nerede?**
+
+6 defter sayfasının hepsi toplandığında defterin son sayfası tamamlanır: üzerinde numarası çizilmiş bir kapı. Atkının son iplikleri de oraya çıkar. Bu kapı, oyuncunun daha önce geçtiği bir koridorda belirir; oyuncu yeterince iz toplamadan orada değildi.
+
+**Kurtarma**
+
+1. Oda kayıp 2’nin eşyalarıyla doludur. Defne köşede, neredeyse saydamdır; bir sonraki kayıp olmak üzeredir.
+2. Karakter kırmızı atkıyı onun boynuna sarar ve Defne’nin rengi geri gelir.
+3. Defne kalemle karakterin eline bir kalp çizer: “Beni gördüğün için.” Kalp, onu kurtarmanın ödülüdür.
+4. Defne yalnızlığını yendiği için gülümser ve yavaşça kaybolur.
+5. **İkinci sütun yıkılır.**
+
+**Görsel ayrım:** Bölüm boyunca Defne’nin silinmesi gri ve renksizdir. Finaldeki kayboluş ise sıcak bir ışıkla olur ve atkının kırmızısı en son söner. Oyuncu Defne’nin öldüğünü değil, kurtulup çıktığını anlar.
+
+## Bölüm 3 · Özlem
+
+Özlem bölümü oyunun duygusal zirvesidir. Karakter annesinin silüetini sonu olmayan bir koridorda takip eder ve kurtuluşun tek yolu saç telini orada bırakmaktır.
+
+**Akış**
+
+1. **Annenin izleri.** Okul katmana sızar: Oyuncunun girdiği her salonda ve sınıfta annesinden izler vardır. Akıllı tahtalarda annesiyle bebeklik ve çocukluk anıları oynar. Anılar ev videosu estetiğindedir (titrek görüntü, cızırtı) ve motor içinde çekilmiş low-poly sahnelerdir; annenin yüzü hiç net görünmez. Mutfak sesi, çocukluk odasının halısı ve uzaktan bir mırıldanma yurdun koridorlarına karışır.
+2. **Çağrı.** Oyuncunun keşfetmesi gereken bir mekânda annenin silüeti belirir ve onu bodrum katında buluşmaya çağırır: “Saçımı hâlâ taşıyor musun oğlum? Bodrumda bekliyorum.”
+3. **Sonsuz koridor.** Bodrumda oyuncu sonu olmayan bir koridor bulur ve bundan habersiz ilerler.
+   - İlerledikçe karanlık artar, çevredeki detaylar ve dekorlar azalır.
+   - Yolun sonunda sürekli annenin silüeti görünür ama ona ulaşmak imkânsızdır.
+   - Belli bir ilerlemeden sonra geri dönüş yoktur: arkadaki kapı sessizce kapanır ve oyuncu bunu ancak geri dönmeye çalışınca fark eder.
+4. **Sır.** Koridorda kaybolan öğrencilerin izleri en yoğun hâlini alır: kıyafetler, kartlar, yarım kalmış mektuplar. Yıllar farklıdır, hikâye aynıdır: hepsi bir yükün içinde kalmıştır. Karakter yurdun kötü duygularla beslenip insanları hapsettiğini anlar. Koridorun derinlerinde kayıp 1’in kalıntıları vardır: elinde sımsıkı tuttuğu, bırakamadığı kendi hatırası. Bu, oyuncuya çözümü hiçbir yazı göstermeden fısıldar.
+5. **4 numaralı yatak.** Koridorun en karanlık noktasında tek başına bir ranza çerçevesi belirir; üzerinde belirgin bir “4” vardır. Odadaki boş yatağın, yani kayıp 1’in yatağının aynısıdır.
+6. **Çözüm.** Kurtuluşun tek yolu saç telini bu çıkmaz koridorda, 4 numaralı yatağa bırakmaktır. Karakter en eski kaybın yapamadığını yapar. Annenin silüeti ilk kez yaklaşılabilir olur ama dokunmadan söner; ışık geri gelir ve koridorun sonunda bir kapı belirir.
+7. **Üçüncü sütun yıkılır.** Öteki katman çöker.
+
+**Mekân notu:** Bu koridor ilerledikçe daha az asset gerektirir. Oyunun en uzun hissettiren bölümü, üretimi en ucuz bölümüdür.
+
+## Final
+
+Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların gerçek olduğunu dört kanıtla tescil eder.
+
+1. **Sabah.** Saat 07:40, oda aydınlık. İki arkadaş da odadadır ve hiçbir yere gitmediklerini söylerler: “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
+2. **Rahatlama.** Karakter ve oyuncu her şeyin bir rüyadan ibaret olduğunu sanar.
+3. **Kanıtlar.**
+   - Cüzdandaki kese boştur.
+   - Saç teli 4 numaralı yatağın üzerindedir. Karakter onu oraya gerçekte hiç koymamıştır; öteki katmanda bıraktığı hatıra ona ödül olarak geri verilmiştir.
+   - Elinde Defne’nin çizdiği mürekkep kalp vardır.
+4. **Son kare.** Pencereden yurdun girişi görünür. Üç sütun ayaktadır ama birinde ince bir çatlak vardır.
+
+**Anlam:** Saç telinin geri verilmesi “anneden vazgeçilmez” fikrini yumuşatır. Karakter kaybı kabullenmiştir ama hatırayı taşımaya devam eder.
+
+## Atmosfer, gerilim ve ses
+
+Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ekranda hiçbir varlık görünmez.
+
+**Gerilim araçları**
+
+- Oyuncu bakmadığında değişen ortam: kapılar, eşyalar, yazılar yer değiştirir.
+- Sonsuz ya da tekrar eden koridorlar, yanlış kattaki aynı oda.
+- Uzaktan gelen sesler: su, adım, yoklama anonsu, kalabalık bir pazar.
+- Karakterle birlikte sönen ışıklar.
+- Başkasının korkusu: Defne’nin fısıltıları ve çizimleri, oyuncunun görmediği şeyleri anlatır.
+- Durmuş saatler, atlayan tarihler, akıp giden takvim.
+
+**Seslendirme**
+
+- Hedef tam seslendirmedir. Maliyet, girişteki 5-10 replik yerel ve açık kaynak bir Türkçe TTS ile seslendirilerek test edilecek.
+- Maliyet yüksek çıkarsa: iç ses altyazı olarak verilir, altında karakterin mırıldanma sesi olur.
+- Teknik karar: Bütün diyaloglar tek bir dosyadan okunur. Böylece sesler ileride kodu bozmadan eklenebilir.
+
+**Müzik**
+
+Müzik ve sesler gerilimi taşıyan ana araçlardır ve sıfır bütçeyle üç kaynaktan gelir: CC0 / telifsiz kütüphaneler (Freesound, OpenGameArt; lisansı her dosyada kontrol edilir), ücretsiz bir DAW ile kendi üretilen ambient ve drone parçalar, ve ajanlarla kullanılabilen yerel müzik üretim modelleri. Bu sonuncusu için aday \[ACE-Step 1.5\](https://github.com/ACE-Music/ACE-Step-1.5): MIT lisanslı, yerelde 4 GB’tan az VRAM ile çalışabiliyor, CLI ve REST API’si var. Proje sayfası telif riskine karşı üretilen parçaların özgünlüğünün kontrol edilmesini istiyor.
+
+## Görsel stil, teknik ve geliştirme
+
+Oyun Godot ile, sıfır bütçeyle ve kodun büyük kısmını Claude Code ile Codex’in yazdığı bir süreçle geliştirilir.
+
+**Görsel stil**
+
+- PS1/retro low-poly. Sis, düşük çözünürlük ve dithering, ajanların ürettiği kusurlu modelleri saklar ve tekinsizliği artırır. Sıfır bütçeyle gerçekçi grafik bu atmosferi tutturmakta zorlanır.
+- Annenin yüzü ve Defne’nin halüsinasyonları gibi detaylar zaten gösterilmediği için karakter modelleme yükü düşüktür.
+
+**Araçlar**
+
+| Araç | Kullanım | Not |
+| --- | --- | --- |
+| Godot | Oyun motoru | Sahne ve kod dosyaları düz metin; ajanların okuyup yazması kolay |
+| [Sculta](https://github.com/wrong-nebula/sculta) | Basit, sert yüzeyli modeller: ranza, dolap, masa, koridor, kapı, sütun | Rust ile yazılmış headless 3D modelleme motoru; MCP sunucusu var, .glb ve .obj çıktı veriyor; GPL-3.0 lisanslı |
+| Blender | Detay isteyen ve organik modeller: silüetler, kıyafetler, kalıntılar | Ajanlara bağlanarak kullanılacak |
+
+**Platform ve yayın**
+
+- Yalnızca PC. İlk yayın itch.io (ücretsiz).
+- Steam’in oyun başına yaklaşık 100 $ yayın ücreti var; sıfır bütçeyle sonraya kalır.
+- Anonimlik: Platformlar kimlik ve vergi bilgisi ister ama mağazada görünen geliştirici adı takma ad olabilir.
+
+**Ajanlarla geliştirme**
+
+- Claude Code ve Codex her işe girer; iş bölümü alana göre yapılmaz.
+- Çakışmayı önlemek için:
+  - Tüm proje Git ile yönetilir; her ajan ayrı dalda, ayrı görevde çalışır.
+  - Ortak bir kural dosyası (AGENTS.md / CLAUDE.md) iki ajanın da uyduğu kod ve klasör kurallarını tutar.
+  - Bu belge, ajanların hikâye ve dünya kuralları için tek kaynağıdır.
+- Diyaloglar tek bir veri dosyasından okunur (seslendirme için de gerekli).
+
+## Açık konular
+
+- [ ] Seslendirme: TTS testinin sonucuna göre tam seslendirme ya da altyazı + mırıldanma kararı.
+- [ ] Instagram serisi: kullanıcı talep ettiğinde ele alınacak.

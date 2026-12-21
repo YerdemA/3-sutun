@@ -1,0 +1,32 @@
+# Godot 4.1+
+.godot/
+*.translation
+
+# Exports and builds
+exports/
+build/
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Personal agent settings (never commit)
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Secrets
+.env
+.env.*
+
+# OS / editors
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+
+# Python tools
+__pycache__/
+.venv/
+
+# Raw recordings (keep cleaned .ogg/.wav in assets/audio instead)
+recordings_raw/
