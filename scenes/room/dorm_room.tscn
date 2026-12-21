@@ -1,13 +1,19 @@
 [gd_scene format=3]
 
+[ext_resource type="Shader" path="res://shaders/ps1_surface.gdshader" id="3_surface"]
+
 [ext_resource type="PackedScene" path="res://scenes/room/bunk.tscn" id="1_bunk"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="4_view"]
+[ext_resource type="Environment" path="res://data/ps1_environment.tres" id="5_environment"]
 
-[sub_resource type="StandardMaterial3D" id="Plaster"]
-albedo_color = Color(0.75, 0.76, 0.72, 1)
+[sub_resource type="ShaderMaterial" id="Plaster"]
+shader = ExtResource("3_surface")
+shader_parameter/tint = Color(0.75, 0.76, 0.72, 1)
 
-[sub_resource type="StandardMaterial3D" id="Floor"]
-albedo_color = Color(0.42, 0.44, 0.45, 1)
+[sub_resource type="ShaderMaterial" id="Floor"]
+shader = ExtResource("3_surface")
+shader_parameter/tint = Color(0.42, 0.44, 0.45, 1)
 
 [node name="DormRoom" type="Node3D"]
 
@@ -62,7 +68,13 @@ light_energy = 2.2
 shadow_enabled = true
 omni_range = 7.0
 
-[node name="Player" parent="." instance=ExtResource("2_player")]
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("5_environment")
+
+[node name="PS1View" parent="." instance=ExtResource("4_view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("2_player")]
+unique_name_in_owner = true
 position = Vector3(0, 0, 2.2)
 
 [editable path="RightBunk"]
