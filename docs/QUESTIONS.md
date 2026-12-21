@@ -5,6 +5,7 @@ then the answer moves into docs/GDD.md or docs/DECISIONS.md.
 
 | Date | Asked by | Question | Answer |
 | --- | --- | --- | --- |
+| 2026-12-22 | codex | T-010 — Oda koridoru hangi katta olmalı? Şimdilik asansörler Z ile 1 arasında çalışıyor. | |
 | 2026-12-21 | codex | T-008 — Bahçeden içeri girildiğinde giriş holü ile mevcut kat koridoru nasıl bağlanmalı? | T-009 — Hol doğrudan koridora açılır. Karşıda oda kapısı bulunur. |
 | 2026-12-21 | codex | T-001 — Oda ölçüleri ve yatak düzeni nasıl olmalı? | T-007 — Ölçüler esnek. Dört tek kişilik baza aynı duvarda. Girişte 1, pencere kenarında boş 4 numaralı yatak. |
 | 2026-12-21 | codex | T-007 — Kapılar için kullanılan E tuşu ileride genel etkileşim tuşu olarak kalsın mı? | |

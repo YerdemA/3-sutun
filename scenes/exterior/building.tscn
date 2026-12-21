@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/open_facade.glb" id="residence_facade"]
+[ext_resource type="PackedScene" path="res://assets/models/upper_facade.glb" id="residence_facade"]
 [ext_resource type="PackedScene" path="res://assets/models/entrance_pillar.glb" id="entrance_pillar"]
 
 [sub_resource type="BoxShape3D" id="Front"]

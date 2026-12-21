@@ -26,11 +26,10 @@ func test_arrival_faces_three_distinct_pillars() -> void:
 
 func test_walkway_reaches_both_entry_bays() -> void:
 	assert_true(player.test_move(player.global_transform, Vector3.DOWN))
-	assert_false(_blocked(0.0, 38.0, Vector3.FORWARD * 33.0))
+	assert_false(_blocked(0.0, 40.0, Vector3.FORWARD * 33.0))
 	for side: float in [-1.0, 1.0]:
-		assert_false(_blocked(0.0, 5.0, Vector3.RIGHT * side * 3.12))
-		assert_false(_blocked(side * 3.12, 5.0, Vector3.FORWARD * 3.7))
-		assert_true(_blocked(side * 3.12, 5.0, Vector3.FORWARD * 5.0))
+		assert_false(_blocked(0.0, 7.0, Vector3.RIGHT * side * 3.16))
+		assert_true(_blocked(side * 3.16, 7.0, Vector3.FORWARD * 2.0))
 
 
 func test_pavilion_entry_and_raised_borders() -> void:

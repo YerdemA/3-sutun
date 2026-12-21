@@ -6,6 +6,12 @@ const INTERIOR: Environment = preload("res://data/ps1_environment.tres")
 const GLASS: Material = preload("res://data/lobby_glass.tres")
 const FINISHES: Dictionary[String, int] = {
 	"ceramic": 1,
+	"tilecream": 1,
+	"onyx": 11,
+	"brushed": 12,
+	"steel": 12,
+	"ledgreen": 13,
+	"carpet": 14,
 	"oak": 2,
 	"ash": 2,
 	"wood": 2,

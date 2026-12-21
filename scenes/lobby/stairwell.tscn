@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/stairwell.glb" id="stairwell"]
+[ext_resource type="PackedScene" path="res://assets/models/main_stairs.glb" id="main_stairs"]
+[ext_resource type="PackedScene" path="res://assets/models/inner_vestibule.glb" id="inner_vestibule"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/entry_pair.tscn" id="pair"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/lift.tscn" id="lift"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(7.65, 0.15, 10)
+
+[sub_resource type="BoxShape3D" id="Flight"]
+size = Vector3(2.4, 0.18, 6.9971)
+
+[sub_resource type="BoxShape3D" id="Landing"]
+size = Vector3(7.65, 0.14, 2)
+
+[sub_resource type="BoxShape3D" id="Guard"]
+size = Vector3(2.42, 1.06, 0.08)
+
+[sub_resource type="BoxShape3D" id="West"]
+size = Vector3(0.11, 6.72, 10)
+
+[sub_resource type="BoxShape3D" id="Rear"]
+size = Vector3(7.66, 3.46, 0.08)
+
+[sub_resource type="BoxShape3D" id="UpperWall"]
+size = Vector3(7.66, 4.29, 0.12)
+
+[sub_resource type="BoxShape3D" id="Left"]
+size = Vector3(5.48, 2.44, 0.14)
+
+[sub_resource type="BoxShape3D" id="Right"]
+size = Vector3(4.38, 2.44, 0.14)
+
+[sub_resource type="BoxShape3D" id="WestBalcony"]
+size = Vector3(2.61, 0.14, 6)
+
+[sub_resource type="BoxShape3D" id="WestRail"]
+size = Vector3(0.085, 4.7, 6)
+
+[sub_resource type="BoxShape3D" id="WestReturn"]
+size = Vector3(0.096, 6.72, 2)
+
+[sub_resource type="BoxShape3D" id="UnderStairs"]
+size = Vector3(2.4, 3.4, 0.1)
+
+[node name="Stairwell" type="StaticBody3D"]
+
+[node name="Shell" parent="." instance=ExtResource("stairwell")]
+
+[node name="Steps" parent="." instance=ExtResource("main_stairs")]
+
+[node name="Vestibule" parent="." instance=ExtResource("inner_vestibule")]
+
+[node name="InnerEntry" parent="." instance=ExtResource("pair")]
+position = Vector3(0.56, 0, -7.9)
+
+[node name="NearLift" parent="." instance=ExtResource("lift")]
+position = Vector3(4.35, 0, -11.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="FarLift" parent="." instance=ExtResource("lift")]
+position = Vector3(4.35, 0, -14.5)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, -0.075, -13)
+shape = SubResource("Floor")
+
+[node name="FlightCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 1.7228, -13.0463)
+rotation_degrees = Vector3(30.96376, 0, 0)
+shape = SubResource("Flight")
+
+[node name="LandingCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 3.53, -17)
+shape = SubResource("Landing")
+
+[node name="BridgeCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 3.53, -9)
+shape = SubResource("Landing")
+
+[node name="GuardCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 4.13, -9.944)
+shape = SubResource("Guard")
+
+[node name="WestCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-3.31, 3.36, -13)
+shape = SubResource("West")
+
+[node name="RearCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 1.73, -17.96)
+shape = SubResource("Rear")
+
+[node name="UpperWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 4.575, -8.01)
+shape = SubResource("UpperWall")
+
+[node name="LeftCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-3.28, 1.22, -7.95)
+shape = SubResource("Left")
+
+[node name="RightCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.85, 1.22, -7.95)
+shape = SubResource("Right")
+
+[node name="WestBalconyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-1.945, 3.53, -13)
+shape = SubResource("WestBalcony")
+
+[node name="WestRailCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.64, 2.35, -13)
+shape = SubResource("WestRail")
+
+[node name="WestReturnCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.383, 3.36, -17)
+shape = SubResource("WestReturn")
+
+[node name="EastBalconyCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.065, 3.53, -13)
+shape = SubResource("WestBalcony")
+
+[node name="EastRailCollision" type="CollisionShape3D" parent="."]
+position = Vector3(1.76, 2.35, -13)
+shape = SubResource("WestRail")
+
+[node name="EastReturnCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.383, 3.36, -9)
+shape = SubResource("WestReturn")
+
+[node name="UnderStairsCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.56, 1.7, -15.95)
+shape = SubResource("UnderStairs")
+
+[node name="Light0" type="OmniLight3D" parent="."]
+position = Vector3(2.8, 2.88, -9.8)
+light_color = Color(0.964, 0.95, 0.898, 1)
+light_energy = 1.48
+shadow_enabled = true
+omni_range = 5.6
+
+[node name="Light1" type="OmniLight3D" parent="."]
+position = Vector3(3, 2.93, -14.57)
+light_color = Color(0.964, 0.95, 0.898, 1)
+light_energy = 1.48
+shadow_enabled = true
+omni_range = 5.6
+
+[node name="Light2" type="OmniLight3D" parent="."]
+position = Vector3(-1.87, 2.78, -13)
+light_color = Color(0.964, 0.95, 0.898, 1)
+light_energy = 1.48
+shadow_enabled = true
+omni_range = 5.6
+
+[node name="Light3" type="OmniLight3D" parent="."]
+position = Vector3(0.56, 6.14, -15.9)
+light_color = Color(0.964, 0.95, 0.898, 1)
+light_energy = 1.48
+shadow_enabled = true
+omni_range = 5.6
+
+[node name="Light4" type="OmniLight3D" parent="."]
+position = Vector3(1.5, 6.11, -11)
+light_color = Color(0.964, 0.95, 0.898, 1)
+light_energy = 1.48
+shadow_enabled = true
+omni_range = 5.6

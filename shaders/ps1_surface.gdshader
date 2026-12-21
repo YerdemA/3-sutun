@@ -66,5 +66,16 @@ void fragment() {
 			(stripe < 0.55 ? vec3(0.84,0.68,0.57) : vec3(0.64,0.39,0.34));
 	} else if (finish == 9) {
 		ALBEDO += vec3(0.19) * smoothstep(0.1, 0.9, VIEW.y + 0.55);
+	} else if (finish == 11) {
+		vec2 p = world.zy * 4.0;
+		float vein = sin(p.x + 1.7*p.y + sin(p.x*1.7) + 0.2*sin(p.y*8.0));
+		ALBEDO += vec3(0.09) * smoothstep(0.96,1.0,vein) * hash(floor(p*23.0));
+	} else if (finish == 12) {
+		ALBEDO *= 0.91 + 0.12 * hash(vec2(floor(local.y*160.0),0.0));
+		ALBEDO += vec3(0.18) * pow(abs(dot(VIEW,NORMAL)),12.0);
+	} else if (finish == 13) {
+		EMISSION = tint.rgb;
+	} else if (finish == 14) {
+		ALBEDO = vec3(0.33,0.026,0.018) * (0.87 + 0.22 * hash(floor(world.xz * 48.0)));
 	}
 }

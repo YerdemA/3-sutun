@@ -9,6 +9,10 @@ const FINISHES: Dictionary[String, int] = {
 	"pave": 2,
 	"stone": 3,
 	"grass": 4,
+	"pine": 8,
+	"sage": 8,
+	"leaf": 8,
+	"cedar": 9,
 	"glow": 5,
 	"lobby": 6,
 	"roof": 7

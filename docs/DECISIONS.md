@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | T-010 replaces the level passage in T-009 with stairs and two independent lifts. Keep room coordinates local and place the hall 3.6 m below the corridor. | Both starts share one continuous route and retain door and lift positions. Only the ground floor and the room floor are playable. | codex |
 | 2026-12-21 | T-009 shares one world and player between the garden, lobby and room. The courtyard scene inherits the room scene and starts outdoors. | Both start points remain playable. A level passage opposite the room connects the corridor to the lobby, preserving open doors on return. | codex |
 | 2026-12-21 | T-008 keeps the courtyard in its own playable scene with three separate pillar instances on the entrance facade | The pillars can change independently later. The exterior uses dusk lighting without changing the room or project settings. | codex |
 | 2026-12-21 | T-007 keeps the room, bathroom and corridor in one physics world. Doors use layer 1 and check layer 2 for the player before swinging. | Walk through both openings without loading or pushing the player. E is local to the controller for now. | codex |

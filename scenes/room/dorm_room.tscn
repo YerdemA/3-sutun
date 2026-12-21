@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/lobby/stairwell.tscn" id="stairs"]
+
 [ext_resource type="PackedScene" path="res://assets/models/dorm_openings.glb" id="dorm_openings"]
 [ext_resource type="PackedScene" path="res://assets/models/room_threshold.glb" id="threshold"]
 [ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="storage_bed"]
@@ -65,7 +67,10 @@ script = ExtResource("room")
 [node name="Interior" type="StaticBody3D" parent="."]
 
 [node name="Lobby" parent="Interior" instance=ExtResource("lobby")]
-position = Vector3(0, 0, 14.915)
+position = Vector3(0, -3.6, 24.915)
+
+[node name="Stairwell" parent="Interior" instance=ExtResource("stairs")]
+position = Vector3(0, -3.6, 24.915)
 
 [node name="Threshold" parent="Interior" instance=ExtResource("threshold")]
 
@@ -375,7 +380,7 @@ shadow_enabled = true
 omni_range = 4.6
 
 [node name="Grounds" parent="." instance=ExtResource("grounds")]
-position = Vector3(0, 0, 14.915)
+position = Vector3(0, -4.8, 24.915)
 
 [node name="PS1View" parent="." instance=ExtResource("view")]
 

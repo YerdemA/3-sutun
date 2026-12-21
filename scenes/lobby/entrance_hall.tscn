@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/lobby/entry_pair.tscn" id="pair"]
-[ext_resource type="PackedScene" path="res://scenes/exterior/bench.tscn" id="bench"]
+[ext_resource type="PackedScene" path="res://assets/models/lounge_sofa.glb" id="bench"]
 [ext_resource type="Script" path="res://scripts/lobby/entrance_hall.gd" id="hall"]
 [ext_resource type="PackedScene" path="res://assets/models/entrance_lobby.glb" id="entrance_lobby"]
 [ext_resource type="PackedScene" path="res://assets/models/lobby_gate.glb" id="lobby_gate"]
@@ -22,6 +22,9 @@ size = Vector3(2.66, 2.614, 2.19)
 
 [sub_resource type="BoxShape3D" id="Notices"]
 size = Vector3(2.64, 2.3, 0.158)
+
+[sub_resource type="BoxShape3D" id="Sofa"]
+size = Vector3(1.68, 0.92, 0.74)
 
 [node name="Lobby" type="StaticBody3D"]
 script = ExtResource("hall")
@@ -75,10 +78,18 @@ position = Vector3(3.64, 1.15, -4.321)
 shape = SubResource("Notices")
 
 [node name="Waiting" parent="." instance=ExtResource("bench")]
-position = Vector3(3.96, 0, -7.452)
+position = Vector3(3.96, 0, -7.4)
+
+[node name="Sofa0" type="CollisionShape3D" parent="."]
+position = Vector3(3.96, 0.46, -7.4)
+shape = SubResource("Sofa")
 
 [node name="WestBench" parent="." instance=ExtResource("bench")]
-position = Vector3(-3.72, 0, -7.452)
+position = Vector3(-4.88, 0, -7.4)
+
+[node name="Sofa1" type="CollisionShape3D" parent="."]
+position = Vector3(-4.88, 0.46, -7.4)
+shape = SubResource("Sofa")
 
 [node name="PosterTitle" type="Label3D" parent="."]
 position = Vector3(2.849, 1.987, -4.205)

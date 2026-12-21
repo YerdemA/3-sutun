@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/exterior/approach.tscn" id="approach"]
+
 [ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
 [ext_resource type="PackedScene" path="res://scenes/exterior/garden.tscn" id="garden"]
 [ext_resource type="Environment" path="res://data/courtyard_dusk.tres" id="dusk"]
@@ -9,6 +11,9 @@
 script = ExtResource("script")
 
 [node name="Building" parent="." instance=ExtResource("building")]
+position = Vector3(0, 1.2, 0)
+
+[node name="Approach" parent="." instance=ExtResource("approach")]
 
 [node name="Garden" parent="." instance=ExtResource("garden")]
 
@@ -23,4 +28,4 @@ shadow_enabled = true
 directional_shadow_max_distance = 85.0
 
 [node name="Arrival" type="Marker3D" parent="."]
-position = Vector3(0, 0.008, 38)
+position = Vector3(0, 0.008, 35)

@@ -29,7 +29,7 @@ void fragment() {
 	vec2 wall = vec2(axis.x > 0.7 ? world.z : world.x, world.y);
 	if (finish == 1 && axis.y < 0.5) {
 		// Keep each bay on a single plane, including distant curtains and mullions.
-		vec2 grid = wall / vec2(3.3,2.9);
+		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,2.9);
 		vec2 id = floor(grid);
 		vec2 p = (fract(grid) - vec2(0.5,0.55)) * vec2(3.3,2.9);
 		vec2 edge = abs(p);
@@ -41,7 +41,7 @@ void fragment() {
 			if (edge.x < 0.759 && edge.y < 0.677 && edge.x > 0.036) {
 				float shade = smoothstep(-0.69,0.68,p.y);
 				ALBEDO = mix(vec3(0.026,0.044,0.06),vec3(0.15,0.205,0.26),shade);
-				if (seed > 0.83) {
+				if (seed > 0.72) {
 					EMISSION = vec3(1.0,0.56,0.218) * (0.48 + 0.31*shade);
 				}
 				if (p.x < seed*1.04 - 0.88 || p.x > 0.96 - hash(id+8.7)*0.78) {
@@ -83,7 +83,13 @@ void fragment() {
 		}
 		ALBEDO *= mix(0.21,0.42+stone*1.01,smoothstep(0.045,0.095,d.y-d.x));
 	} else if (finish == 4) {
-		ALBEDO *= 0.75 + 0.19*hash(floor(world.xz*7.0)) + 0.16*hash(floor(world.xz*1.65));
+		float drift = hash(floor(world.xz*1.65)) + 0.44*hash(floor(world.xz*7.0));
+		ALBEDO = mix(ALBEDO,vec3(0.84,0.9,0.98),smoothstep(0.06,0.47,drift));
+	} else if (finish == 8) {
+		float snow = fract(world.y * 1.5 + 0.32*hash(floor(world.xz*6.0)) + 0.16*sin(world.x*4.0));
+		ALBEDO = mix(ALBEDO,vec3(0.72,0.81,0.95),smoothstep(0.5,0.72,snow));
+	} else if (finish == 9 && axis.y > 0.8) {
+		ALBEDO = mix(ALBEDO,vec3(0.88,0.92,1.0),smoothstep(0.0,0.2,hash(floor(world.xz*9.0))));
 	} else if (finish == 5) {
 		EMISSION = vec3(1.55,0.824,0.314);
 	} else if (finish == 6) {
