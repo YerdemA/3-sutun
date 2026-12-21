@@ -13,4 +13,4 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-005 | `data/exam_config.tres`: exam duration, random time-cut range, extra-time, hint turns + GUT tests | review | codex | Numbers from docs/GDD.md Bölüm 1 |
 | T-006 | Rebuild the playable dorm room and furniture from local reference proportions | review | codex | Keep photos local |
 | T-007 | Match furniture and bed order, connect the room, bathroom and corridor with working doors | review | codex | Local references only |
-| T-008 | Build the dorm facade and walkable courtyard from local references | doing | codex | Fictional signage, three entrance pillars |
+| T-008 | Build the dorm facade and walkable courtyard from local references | review | codex | Fictional signage, three entrance pillars |

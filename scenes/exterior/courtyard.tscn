@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
+[ext_resource type="PackedScene" path="res://scenes/exterior/garden.tscn" id="garden"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
+[ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
+[ext_resource type="Environment" path="res://data/courtyard_dusk.tres" id="dusk"]
+[ext_resource type="Script" path="res://scripts/exterior/courtyard.gd" id="script"]
+
+[node name="Courtyard" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Building" parent="." instance=ExtResource("building")]
+
+[node name="Garden" parent="." instance=ExtResource("garden")]
+
+[node name="Sky" type="WorldEnvironment" parent="."]
+environment = ExtResource("dusk")
+
+[node name="EveningSun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-24, -53, 0)
+light_color = Color(1, 0.81, 0.65, 1)
+light_energy = 1.65
+shadow_enabled = true
+directional_shadow_max_distance = 85.0
+
+[node name="PS1View" parent="." instance=ExtResource("view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("player")]
+unique_name_in_owner = true
+position = Vector3(0, 0.008, 38)

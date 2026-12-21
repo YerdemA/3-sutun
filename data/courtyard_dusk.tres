@@ -1,0 +1,21 @@
+[gd_resource type="Environment" format=3]
+
+[ext_resource type="Shader" path="res://shaders/dusk_sky.gdshader" id="sky"]
+
+[sub_resource type="ShaderMaterial" id="Dusk"]
+shader = ExtResource("sky")
+
+[sub_resource type="Sky" id="Sky"]
+sky_material = SubResource("Dusk")
+
+[resource]
+background_mode = 2
+sky = SubResource("Sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.72, 0.773, 0.93, 1)
+ambient_light_energy = 0.54
+ambient_light_sky_contribution = 0.0
+fog_enabled = true
+fog_light_color = Color(0.787, 0.708, 0.652, 1)
+fog_density = 0.003
+fog_sky_affect = 0.12
