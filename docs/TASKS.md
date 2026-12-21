@@ -11,4 +11,4 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-003 | Dialogue setup: Dialogue Manager installed, `dialogue/intro.dialogue` with 3 sample inner-voice lines, subtitle UI | review | codex | Text from docs/GDD.md only |
 | T-004 | Sculta props v1: bunk bed with number plate, locker, desk, chair as .glb | review | codex | Low poly, see AGENTS.md §7 |
 | T-005 | `data/exam_config.tres`: exam duration, random time-cut range, extra-time, hint turns + GUT tests | review | codex | Numbers from docs/GDD.md Bölüm 1 |
-| T-006 | Rebuild the playable dorm room and furniture from local reference proportions | doing | codex | Keep photos local |
+| T-006 | Rebuild the playable dorm room and furniture from local reference proportions | review | codex | Keep photos local |

@@ -8,8 +8,26 @@ func test_player_spawns_in_center_aisle() -> void:
 	var room: Node3D = ROOM.instantiate()
 	add_child_autofree(room)
 	var player: CharacterBody3D = room.get_node("%Player")
-	assert_eq(player.global_position, Vector3(0, 0, 2.2))
+	assert_eq(player.global_position, Vector3(0.45, 0, 0.68))
 	assert_eq(-player.global_basis.z, Vector3.FORWARD)
+
+
+func test_aisle_is_clear_and_fourth_bed_is_bare() -> void:
+	var room: Node3D = ROOM.instantiate()
+	add_child_autofree(room)
+	await get_tree().physics_frame
+	var player: CharacterBody3D = room.get_node("%Player")
+	var start: Transform3D = player.global_transform
+	start.origin.y += 0.01
+	assert_false(player.test_move(start, Vector3.FORWARD * 6.5))
+	assert_true(player.test_move(start, Vector3.FORWARD * 7.5))
+	start.origin.z = 0.0
+	assert_true(player.test_move(start, Vector3.LEFT))
+	assert_true(player.test_move(start, Vector3.RIGHT * 2.0))
+	var interior: StaticBody3D = room.get_node("Interior")
+	assert_eq(interior.find_children("Bed?", "Node3D", false).size(), 4)
+	assert_eq(interior.find_children("Bedding?", "Node3D", false).size(), 3)
+	assert_false(interior.has_node("Bedding4"))
 
 
 func test_low_resolution_camera_shares_the_room_world() -> void:

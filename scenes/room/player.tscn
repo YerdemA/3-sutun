@@ -17,4 +17,5 @@ shape = SubResource("Capsule")
 
 [node name="Camera3D" type="Camera3D" parent="."]
 position = Vector3(0, 1.62, 0)
+rotation_degrees = Vector3(-7, 0, 0)
 current = true

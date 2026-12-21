@@ -91,7 +91,7 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 
 - Giriş cephesine gömülü, göze batan üç kalın sütun vardır. Bunlar oyunun adı ve ilerleme göstergesidir.
 - Turnike, güvenlik kulübesi ve kayıp ilanının asılı olduğu pano.
-- Dört kişilik oda. Yataklar KYK’daki gibi numaralıdır ve 4 numaralı yatak yıllardır boştur.
+- Dört kişilik oda. Bir duvar boyunca dört tek kişilik baza, karşılarında bölmeli çalışma masaları vardır. Girişte ahşap dolaplar, odanın sonunda pencere ve petek bulunur. Başlıklar numaralıdır ve 4 numaralı yatak yıllardır boştur.
 - Ortak alanlar: koridorlar, etüt salonu, TV salonu, çamaşırhane, yemekhane, merdivenler, bodrum.
 
 **Öteki katmanın kuralları**
@@ -216,7 +216,7 @@ Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbe
    - Yolun sonunda sürekli annenin silüeti görünür ama ona ulaşmak imkânsızdır.
    - Belli bir ilerlemeden sonra geri dönüş yoktur: arkadaki kapı sessizce kapanır ve oyuncu bunu ancak geri dönmeye çalışınca fark eder.
 4. **Sır.** Koridorda kaybolan öğrencilerin izleri en yoğun hâlini alır: kıyafetler, kartlar, yarım kalmış mektuplar. Yıllar farklıdır, hikâye aynıdır: hepsi bir yükün içinde kalmıştır. Karakter yurdun kötü duygularla beslenip insanları hapsettiğini anlar. Koridorun derinlerinde kayıp 1’in kalıntıları vardır: elinde sımsıkı tuttuğu, bırakamadığı kendi hatırası. Bu, oyuncuya çözümü hiçbir yazı göstermeden fısıldar.
-5. **4 numaralı yatak.** Koridorun en karanlık noktasında tek başına bir ranza çerçevesi belirir; üzerinde belirgin bir “4” vardır. Odadaki boş yatağın, yani kayıp 1’in yatağının aynısıdır.
+5. **4 numaralı yatak.** Koridorun en karanlık noktasında tek başına bir baza belirir; başlığında belirgin bir “4” vardır. Odadaki boş yatağın, yani kayıp 1’in yatağının aynısıdır.
 6. **Çözüm.** Kurtuluşun tek yolu saç telini bu çıkmaz koridorda, 4 numaralı yatağa bırakmaktır. Karakter en eski kaybın yapamadığını yapar. Annenin silüeti ilk kez yaklaşılabilir olur ama dokunmadan söner; ışık geri gelir ve koridorun sonunda bir kapı belirir.
 7. **Üçüncü sütun yıkılır.** Öteki katman çöker.
 
