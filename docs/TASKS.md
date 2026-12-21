@@ -5,6 +5,7 @@ Take only `todo` tasks with no owner. One agent per task.
 
 | ID | Task | Status | Owner | Notes |
 | --- | --- | --- | --- | --- |
+| T-000 | Dev environment setup: tool check, folder layout, addons, MCP check, smoke test | doing | claude | Branch claude/T-000-setup |
 | T-001 | Playable room: empty 4-bed dorm room (graybox), first-person controller (walk, look, crouch off), basic lighting | todo | | Done when the room runs and a GUT test checks player spawn |
 | T-002 | PS1 rendering: low internal resolution, vertex snapping, dithering, fog using `shaders/` | todo | | After T-001 |
 | T-003 | Dialogue setup: Dialogue Manager installed, `dialogue/intro.dialogue` with 3 sample inner-voice lines, subtitle UI | todo | | Text from docs/GDD.md only |
