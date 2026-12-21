@@ -1,0 +1,10 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+plinth = box(1.84, 0.88, 0.075, at=(0, 0, 0.0375)) | mat("dark", color=(0.2235, 0.1804, 0.1608))
+storage = box(1.98, 0.99, 0.29, at=(0, 0, 0.22)) | bevel(all, 0.025, segs=1) | mat("base", color=(0.5686, 0.5373, 0.5098))
+welt = box(1.97, 0.985, 0.028, at=(0, 0, 0.361)) | mat("pad", color=(0.6392, 0.5686, 0.498))
+mattress = box(1.97, 0.98, 0.196, at=(0, 0, 0.473)) | bevel(all, 0.044, segs=2) | mat("linen", color=(0.9255, 0.8941, 0.8078))
+backing = box(0.076, 1.035, 0.918, at=(-1.026, 0, 0.559)) | bevel(all, 0.025, segs=1) | mat("base", color=(0.5686, 0.5373, 0.5098))
+headboard_0 = box(0.1, 1.03, 0.115, at=(-0.973, 0, 0.6225)) | bevel(all, 0.022, segs=2) | mat("pad", color=(0.6392, 0.5686, 0.498))
+headboard_1 = box(0.1, 1.03, 0.115, at=(-0.973, 0, 0.7385)) | bevel(all, 0.022, segs=2) | mat("pad", color=(0.6392, 0.5686, 0.498))
+headboard_2 = box(0.1, 1.03, 0.115, at=(-0.973, 0, 0.8545)) | bevel(all, 0.022, segs=2) | mat("pad", color=(0.6392, 0.5686, 0.498))
+headboard_3 = box(0.1, 1.03, 0.115, at=(-0.973, 0, 0.9705)) | bevel(all, 0.022, segs=2) | mat("pad", color=(0.6392, 0.5686, 0.498))

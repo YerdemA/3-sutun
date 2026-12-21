@@ -1,9 +1,10 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/bunk_bed.glb" id="1_bed"]
-[ext_resource type="PackedScene" path="res://assets/models/locker.glb" id="2_locker"]
-[ext_resource type="PackedScene" path="res://assets/models/desk.glb" id="3_desk"]
-[ext_resource type="PackedScene" path="res://assets/models/chair.glb" id="4_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="1_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_wardrobe.glb" id="2_locker"]
+[ext_resource type="PackedScene" path="res://assets/models/study_booth.glb" id="3_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/study_chair.glb" id="4_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_bedding.glb" id="5_duvet"]
 
 [sub_resource type="PlaneMesh" id="Floor"]
 size = Vector2(12, 12)
@@ -13,19 +14,25 @@ size = Vector2(12, 12)
 [node name="Floor" type="MeshInstance3D" parent="."]
 mesh = SubResource("Floor")
 
-[node name="BunkBed" parent="." instance=ExtResource("1_bed")]
-position = Vector3(-1.55, 0, 0)
-rotation_degrees = Vector3(0, 25, 0)
+[node name="StorageBed" parent="." instance=ExtResource("1_bed")]
+position = Vector3(-1.82, 0, 0.14)
+rotation_degrees = Vector3(0, -45, 0)
+
+[node name="Duvet" parent="." instance=ExtResource("5_duvet")]
+position = Vector3(-1.82, 0, 0.14)
+rotation_degrees = Vector3(0, -45, 0)
 
 [node name="Locker" parent="." instance=ExtResource("2_locker")]
-position = Vector3(-0.15, 0, -0.55)
+position = Vector3(-0.31, 0, -0.65)
+rotation_degrees = Vector3(0, 77, 0)
 
 [node name="Desk" parent="." instance=ExtResource("3_desk")]
-position = Vector3(1.12, 0, -0.25)
+position = Vector3(1.03, 0, -0.26)
+rotation_degrees = Vector3(0, 110, 0)
 
 [node name="Chair" parent="." instance=ExtResource("4_chair")]
 position = Vector3(1.3, 0, 0.65)
-rotation_degrees = Vector3(0, -55, 0)
+rotation_degrees = Vector3(0, -23, 0)
 
 [node name="Key" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-50, -30, 0)

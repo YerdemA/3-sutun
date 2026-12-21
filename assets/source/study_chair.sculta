@@ -1,0 +1,7 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+leg_0_0 = box(0.034, 0.034, 0.858, at=(-0.193, 0.19, 0.429)) | mat("metal", color=(0.5216, 0.5098, 0.502))
+leg_0_1 = box(0.034, 0.034, 0.858, at=(-0.193, -0.19, 0.429)) | mat("metal", color=(0.5216, 0.5098, 0.502))
+leg_1_0 = box(0.034, 0.034, 0.43, at=(0.193, 0.19, 0.215)) | mat("metal", color=(0.5216, 0.5098, 0.502))
+leg_1_1 = box(0.034, 0.034, 0.43, at=(0.193, -0.19, 0.215)) | mat("metal", color=(0.5216, 0.5098, 0.502))
+seat_pad = box(0.46, 0.454, 0.071, at=(0, 0, 0.4635)) | bevel(all, 0.025, segs=1) | mat("seat", color=(0.1882, 0.2078, 0.2235))
+back_pad = box(0.078, 0.481, 0.306, at=(-0.19, 0, 0.755)) | bevel(all, 0.025, segs=1) | mat("slate", color=(0.2549, 0.2824, 0.2902))
