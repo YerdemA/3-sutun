@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lift_landing.glb" id="lift_landing"]
+[ext_resource type="PackedScene" path="res://assets/models/lift_panel.glb" id="lift_panel"]
+
+[sub_resource type="BoxShape3D" id="LeftWall"]
+size = Vector3(0.87, 3.34, 0.17)
+
+[sub_resource type="BoxShape3D" id="Barrier"]
+size = Vector3(1.29, 2.22, 0.05)
+
+[node name="Landing" type="StaticBody3D"]
+
+[node name="Structure" parent="." instance=ExtResource("lift_landing")]
+
+[node name="Left" parent="." instance=ExtResource("lift_panel")]
+position = Vector3(-0.3155, 0, 0)
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-1.075, 1.67, 0.02)
+shape = SubResource("LeftWall")
+
+[node name="Right" parent="." instance=ExtResource("lift_panel")]
+position = Vector3(0.3155, 0, 0)
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(1.075, 1.67, 0.02)
+shape = SubResource("LeftWall")
+
+[node name="BarrierCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.11, 0)
+shape = SubResource("Barrier")
+
+[node name="Display" type="Label3D" parent="."]
+position = Vector3(0, 2.284, 0.197)
+modulate = Color(1, 0.255, 0.068, 1)
+pixel_size = 0.00185
+font_size = 64
+outline_size = 0

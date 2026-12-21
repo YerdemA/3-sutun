@@ -1,5 +1,7 @@
 extends CharacterBody3D
 
+const Lift = preload("res://scripts/lobby/lift.gd")
+
 const MovementSettings = preload("res://scripts/room/movement_settings.gd")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 
@@ -60,10 +62,24 @@ func _physics_process(delta: float) -> void:
 
 
 func _try_door() -> void:
+	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
+	var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		global_position + Vector3.UP * 0.2, global_position + Vector3.DOWN * 0.15, 1
+	)
+	var floor_body: PhysicsBody3D = space.intersect_ray(down).get("collider")
+	if floor_body and floor_body.get_parent() is Lift:
+		var lift: Lift = floor_body.get_parent()
+		lift.request(floor_body, self)
+		return
 	var eye: Vector3 = camera.global_position
 	var end: Vector3 = eye - camera.global_basis.z * settings.door_reach
 	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, end, 1)
-	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	var hit: Dictionary = space.intersect_ray(ray)
 	var door: HingedDoor = hit.get("collider") as HingedDoor
 	if door:
 		door.toggle()
+	elif hit:
+		var body: PhysicsBody3D = hit.collider
+		if body.get_parent() is Lift:
+			var lift: Lift = body.get_parent()
+			lift.request(body, self)

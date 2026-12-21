@@ -1,0 +1,8 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/ground = "Z"
+metadata/upper = "1"
+metadata/slide_seconds = 0.45
+metadata/travel_seconds = 2.4
+metadata/threshold_clearance = 0.51

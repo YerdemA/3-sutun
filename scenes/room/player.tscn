@@ -9,6 +9,9 @@ height = 1.8
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 2
+floor_snap_length = 0.24
+floor_constant_speed = true
+platform_on_leave = 2
 script = ExtResource("1_player")
 settings = ExtResource("2_settings")
 
