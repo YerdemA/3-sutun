@@ -15,3 +15,4 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-007 | Match furniture and bed order, connect the room, bathroom and corridor with working doors | review | codex | Local references only |
 | T-008 | Build the dorm facade and walkable courtyard from local references | review | codex | Fictional signage, three entrance pillars |
 | T-009 | Connect the garden, entrance hall, corridor and dorm room | review | codex | Walkable in both directions |
+| T-010 | Rework the garden and entry, connect the upstairs room by stairs and elevator | doing | codex | Local references only |
