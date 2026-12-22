@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/number_format = "%s%02d"
+metadata/storage = "Depo"
+metadata/office = "Personel"
+metadata/linen = PackedColorArray(0.76, 0.93, 1.0, 1, 1, 0.69, 0.53, 1, 0.65, 0.95, 0.73, 1, 0.85, 0.7, 1.0, 1, 1, 0.9, 0.61, 1, 0.6, 0.8, 0.92, 1)
+metadata/desk_offsets = PackedFloat32Array(-0.14, 0.1, 0.04, -0.08)
+metadata/chair_angles = PackedFloat32Array(11, -19, 4, -6)
+metadata/preview_distance = 3.5
+metadata/lamp_fade = Vector2(10, 6)

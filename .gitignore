@@ -31,3 +31,7 @@ __pycache__/
 
 # Raw recordings (keep cleaned .ogg/.wav in assets/audio instead)
 recordings_raw/
+
+# Keep private reference photos out of Git and Godot imports.
+/assets/reference-images/*
+!/assets/reference-images/.gdignore

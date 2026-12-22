@@ -1,0 +1,110 @@
+extends Node3D
+
+enum State { CLOSED, OPENING, OPEN, CLOSING, TRAVELLING }
+
+const SETTINGS: Resource = preload("res://data/lift.tres")
+
+const LANDING: PackedScene = preload("res://scenes/lobby/lift_landing.tscn")
+const FloorPanel = preload("res://scripts/lobby/floor_panel.gd")
+
+var _state: State = State.CLOSED
+var _floor: int = 1
+var _target: int = 1
+var _landings: Array[StaticBody3D] = []
+var _stops: PackedStringArray = SETTINGS.get_meta("stops")
+var _elapsed: float = 0.0
+
+@onready var cabin: AnimatableBody3D = $Cabin
+
+
+func _ready() -> void:
+	var height: float = SETTINGS.get_meta("storey")
+	for index: int in _stops.size():
+		var landing: StaticBody3D = LANDING.instantiate()
+		landing.position.y = (index - 1) * height
+		landing.name = "Stop%d" % index
+		add_child(landing)
+		_landings.append(landing)
+	_show_floor(_floor)
+
+
+func request(body: PhysicsBody3D, actor: CharacterBody3D) -> void:
+	if _state != State.CLOSED and _state != State.OPEN:
+		return
+	if body == cabin:
+		if _state == State.OPEN and _clear_threshold(actor):
+			var panel: FloorPanel = FloorPanel.new()
+			add_child(panel)
+			panel.selected.connect(_select.bind(actor))
+			panel.present(actor, _stops, _floor)
+		return
+	var index: int = _landings.find(body)
+	if index >= 0:
+		_select(index, actor)
+
+
+func _select(index: int, actor: CharacterBody3D) -> void:
+	if index == _floor:
+		if _state == State.CLOSED:
+			_state = State.OPENING
+		return
+	if _state == State.OPEN and not _clear_threshold(actor):
+		return
+	_target = index
+	_set_barriers(true)
+	_state = State.CLOSING if _state == State.OPEN else State.TRAVELLING
+
+
+func _clear_threshold(actor: CharacterBody3D) -> bool:
+	var feet: Vector3 = cabin.to_local(actor.global_position)
+	return absf(feet.y) > 1.0 or absf(feet.z) > float(SETTINGS.get_meta("threshold_clearance"))
+
+
+func _physics_process(delta: float) -> void:
+	if _state == State.OPEN or _state == State.CLOSED:
+		return
+	_elapsed += delta
+	var moving: bool = _state == State.TRAVELLING
+	var duration: float = SETTINGS.get_meta("travel_seconds" if moving else "slide_seconds")
+	if moving:
+		duration *= abs(_target - _floor)
+	var fraction: float = smoothstep(0.0, duration, _elapsed)
+	if moving:
+		_show_floor(roundi(lerpf(_floor, _target, fraction)))
+		cabin.position.y = lerpf(
+			_landings[_floor].position.y, _landings[_target].position.y, fraction
+		)
+	else:
+		_slide(fraction if _state == State.OPENING else 1.0 - fraction)
+	if _elapsed < duration:
+		return
+	_elapsed = 0.0
+	match _state:
+		State.CLOSING:
+			_state = State.TRAVELLING
+		State.TRAVELLING:
+			_floor = _target
+			_show_floor(_floor)
+			_state = State.OPENING
+		State.OPENING:
+			_set_barriers(false)
+			_state = State.OPEN
+
+
+func _set_barriers(closed: bool) -> void:
+	for body: PhysicsBody3D in [cabin, _landings[_floor]]:
+		var barrier: CollisionShape3D = body.get_node("BarrierCollision")
+		barrier.disabled = not closed
+
+
+func _slide(progress: float) -> void:
+	var offset: float = lerpf(0.3155, 0.956, progress)
+	for body: PhysicsBody3D in [cabin, _landings[_floor]]:
+		body.get_node("Left").position.x = -offset
+		body.get_node("Right").position.x = offset
+
+
+func _show_floor(index: int) -> void:
+	cabin.get_node("Display").text = _stops[index]
+	for landing: StaticBody3D in _landings:
+		landing.get_node("Display").text = _stops[index]

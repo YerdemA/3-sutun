@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/garden_island.glb" id="garden_island"]
+[ext_resource type="PackedScene" path="res://assets/models/courtyard_fir.glb" id="courtyard_fir"]
+
+[sub_resource type="BoxShape3D" id="Core"]
+size = Vector3(8.8, 0.9, 10.16)
+
+[sub_resource type="BoxShape3D" id="Inner"]
+size = Vector3(18.18, 0.9, 0.8)
+
+[sub_resource type="CylinderShape3D" id="CurveWN"]
+radius = 4.69
+height = 0.9
+
+[node name="Island" type="StaticBody3D"]
+
+[node name="Terrace" parent="." instance=ExtResource("garden_island")]
+
+[node name="CoreCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("Core")
+
+[node name="InnerCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("Inner")
+
+[node name="CurveWNCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-4.4, 0.45, -0.4)
+shape = SubResource("CurveWN")
+
+[node name="CurveWSCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-4.4, 0.45, 0.4)
+shape = SubResource("CurveWN")
+
+[node name="CurveENCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.4, 0.45, -0.4)
+shape = SubResource("CurveWN")
+
+[node name="CurveESCollision" type="CollisionShape3D" parent="."]
+position = Vector3(4.4, 0.45, 0.4)
+shape = SubResource("CurveWN")
+
+[node name="Fir1" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-5.8, 0.905, 1.1)
+rotation_degrees = Vector3(0, 37, 0)
+scale = Vector3(0.81, 0.81, 0.81)
+
+[node name="Fir2" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-1.5, 0.905, -2)
+rotation_degrees = Vector3(0, 74, 0)
+scale = Vector3(0.65, 0.65, 0.65)
+
+[node name="Fir3" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(3.5, 0.905, 1.8)
+rotation_degrees = Vector3(0, 111, 0)
+scale = Vector3(0.93, 0.93, 0.93)
+
+[node name="Fir4" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(6.6, 0.905, -1.2)
+rotation_degrees = Vector3(0, 148, 0)
+scale = Vector3(0.53, 0.53, 0.53)

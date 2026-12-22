@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lobby/sliding_entry.gd" id="door"]
+[ext_resource type="PackedScene" path="res://assets/models/entry_leaf.glb" id="leaf"]
+
+[sub_resource type="BoxShape3D" id="Panel"]
+size = Vector3(1.1, 2.43, 0.085)
+
+[sub_resource type="BoxShape3D" id="Sensor"]
+size = Vector3(3.8, 2.6, 4.4)
+
+[node name="EntryPair" type="Node3D"]
+script = ExtResource("door")
+
+[node name="West" type="AnimatableBody3D" parent="."]
+position = Vector3(-1.1, 0, 0)
+rotation_degrees = Vector3(0, 0, 0)
+
+[node name="Leaf" parent="West" instance=ExtResource("leaf")]
+scale = Vector3(1.1, 1, 1)
+
+[node name="Panel" type="CollisionShape3D" parent="West"]
+position = Vector3(0.55, 1.23, 0)
+shape = SubResource("Panel")
+
+[node name="East" type="AnimatableBody3D" parent="."]
+position = Vector3(1.1, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Leaf" parent="East" instance=ExtResource("leaf")]
+scale = Vector3(1.1, 1, 1)
+
+[node name="Panel" type="CollisionShape3D" parent="East"]
+position = Vector3(0.55, 1.23, 0)
+shape = SubResource("Panel")
+
+[node name="Sensor" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Volume" type="CollisionShape3D" parent="Sensor"]
+position = Vector3(0, 1.2, 0)
+shape = SubResource("Sensor")

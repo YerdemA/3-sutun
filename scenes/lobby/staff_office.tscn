@@ -1,0 +1,125 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/staff_office.glb" id="staff_office"]
+[ext_resource type="PackedScene" path="res://assets/models/corridor_trim.glb" id="corridor_trim"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://assets/models/study_items.glb" id="study_items"]
+[ext_resource type="PackedScene" path="res://assets/models/wood_chair.glb" id="wood_chair"]
+[ext_resource type="PackedScene" path="res://assets/models/lounge_sofa.glb" id="lounge_sofa"]
+[ext_resource type="PackedScene" path="res://assets/models/dorm_wardrobe.glb" id="dorm_wardrobe"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(4.6, 0.14, 7.1)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(4.6, 3.12, 0.13)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(0.12, 3.14, 7.1)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(0.12, 3.14, 7.1)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(2.35, 3.15, 0.14)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(1.23, 3.15, 0.14)
+
+[sub_resource type="BoxShape3D" id="Box9"]
+size = Vector3(2.38, 0.78, 0.89)
+
+[sub_resource type="BoxShape3D" id="Box10"]
+size = Vector3(0.55, 0.9, 0.55)
+
+[sub_resource type="BoxShape3D" id="Box11"]
+size = Vector3(0.76, 0.92, 1.68)
+
+[sub_resource type="BoxShape3D" id="Box12"]
+size = Vector3(0.7, 2.16, 2.13)
+
+[node name="staff_office" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("staff_office")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, 0.84)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.56, -2.7)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(-2.26, 1.57, 0.84)
+shape = SubResource("Box3")
+
+[node name="Lamp4" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.59, -0.88)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.3
+shadow_enabled = true
+
+[node name="Box5" type="CollisionShape3D" parent="."]
+position = Vector3(2.26, 1.57, 0.84)
+shape = SubResource("Box5")
+
+[node name="Lamp6" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.59, 2.56)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.3
+shadow_enabled = true
+
+[node name="Box7" type="CollisionShape3D" parent="."]
+position = Vector3(-1.125, 1.575, 4.32)
+shape = SubResource("Box7")
+
+[node name="Box8" type="CollisionShape3D" parent="."]
+position = Vector3(1.685, 1.575, 4.32)
+shape = SubResource("Box8")
+
+[node name="Trim" parent="." instance=ExtResource("corridor_trim")]
+position = Vector3(0, 0, 0)
+
+[node name="HallDoor" parent="." instance=ExtResource("door")]
+position = Vector3(1.064, 0, 4.34)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Box9" type="CollisionShape3D" parent="."]
+position = Vector3(-0.08, 0.39, -0.41)
+shape = SubResource("Box9")
+
+[node name="Books" parent="." instance=ExtResource("study_items")]
+position = Vector3(0.48, 0.786, -0.36)
+
+[node name="Chair" parent="." instance=ExtResource("wood_chair")]
+position = Vector3(0, 0, -1.35)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Box10" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.45, -1.35)
+shape = SubResource("Box10")
+
+[node name="Bench" parent="." instance=ExtResource("lounge_sofa")]
+position = Vector3(-1.76, 0, 2.5)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Box11" type="CollisionShape3D" parent="."]
+position = Vector3(-1.76, 0.46, 2.5)
+shape = SubResource("Box11")
+
+[node name="Cabinet0" parent="." instance=ExtResource("dorm_wardrobe")]
+position = Vector3(1.84, 0, 1.1)
+
+[node name="Cabinet1" parent="." instance=ExtResource("dorm_wardrobe")]
+position = Vector3(1.84, 0, 1.81)
+
+[node name="Cabinet2" parent="." instance=ExtResource("dorm_wardrobe")]
+position = Vector3(1.84, 0, 2.52)
+
+[node name="Box12" type="CollisionShape3D" parent="."]
+position = Vector3(1.84, 1.08, 1.81)
+shape = SubResource("Box12")

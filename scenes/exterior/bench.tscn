@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/park_bench.glb" id="park_bench"]
+
+[sub_resource type="BoxShape3D" id="Seat"]
+size = Vector3(1.94, 0.956, 0.593)
+
+[node name="Bench" type="StaticBody3D"]
+
+[node name="Slats" parent="." instance=ExtResource("park_bench")]
+
+[node name="SeatCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.478, -0.036)
+shape = SubResource("Seat")

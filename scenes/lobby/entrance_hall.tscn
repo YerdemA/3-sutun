@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/lobby/entry_pair.tscn" id="pair"]
+[ext_resource type="PackedScene" path="res://assets/models/lounge_sofa.glb" id="bench"]
+[ext_resource type="Script" path="res://scripts/lobby/entrance_hall.gd" id="hall"]
+[ext_resource type="PackedScene" path="res://assets/models/entrance_lobby.glb" id="entrance_lobby"]
+[ext_resource type="PackedScene" path="res://assets/models/lobby_gate.glb" id="lobby_gate"]
+[ext_resource type="PackedScene" path="res://assets/models/lobby_booth.glb" id="lobby_booth"]
+[ext_resource type="PackedScene" path="res://assets/models/lobby_board.glb" id="lobby_board"]
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(12.24, 0.14, 8.04)
+
+[sub_resource type="BoxShape3D" id="WestWall"]
+size = Vector3(0.16, 3.14, 8.42)
+
+[sub_resource type="BoxShape3D" id="WestGate"]
+size = Vector3(0.367, 1.036, 1.365)
+
+[sub_resource type="BoxShape3D" id="SecurityBooth"]
+size = Vector3(2.66, 2.614, 2.19)
+
+[sub_resource type="BoxShape3D" id="Notices"]
+size = Vector3(2.64, 2.3, 0.158)
+
+[sub_resource type="BoxShape3D" id="Sofa"]
+size = Vector3(1.68, 0.92, 0.74)
+
+[node name="Lobby" type="StaticBody3D"]
+script = ExtResource("hall")
+
+[node name="Architecture" parent="." instance=ExtResource("entrance_lobby")]
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, -4)
+shape = SubResource("Floor")
+
+[node name="WestEntry" parent="." instance=ExtResource("pair")]
+position = Vector3(-3.16, 0, 0.555)
+
+[node name="WestWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-6.04, 1.57, -3.75)
+shape = SubResource("WestWall")
+
+[node name="WestGate" parent="." instance=ExtResource("lobby_gate")]
+position = Vector3(-0.296, 0, -4.294)
+
+[node name="WestGateCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.296, 0.518, -4.294)
+shape = SubResource("WestGate")
+
+[node name="EastEntry" parent="." instance=ExtResource("pair")]
+position = Vector3(3.16, 0, 0.555)
+
+[node name="EastWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(6.04, 1.57, -3.75)
+shape = SubResource("WestWall")
+
+[node name="EastGate" parent="." instance=ExtResource("lobby_gate")]
+position = Vector3(1.416, 0, -4.294)
+
+[node name="EastGateCollision" type="CollisionShape3D" parent="."]
+position = Vector3(1.416, 0.518, -4.294)
+shape = SubResource("WestGate")
+
+[node name="SecurityBooth" parent="." instance=ExtResource("lobby_booth")]
+position = Vector3(-4.54, 0, -4.49)
+
+[node name="SecurityBoothCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-4.54, 1.307, -4.49)
+shape = SubResource("SecurityBooth")
+
+[node name="Notices" parent="." instance=ExtResource("lobby_board")]
+position = Vector3(3.64, 0, -4.321)
+
+[node name="NoticesCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.64, 1.15, -4.321)
+shape = SubResource("Notices")
+
+[node name="Waiting" parent="." instance=ExtResource("bench")]
+position = Vector3(3.96, 0, -7.4)
+
+[node name="Sofa0" type="CollisionShape3D" parent="."]
+position = Vector3(3.96, 0.46, -7.4)
+shape = SubResource("Sofa")
+
+[node name="WestBench" parent="." instance=ExtResource("bench")]
+position = Vector3(-4.88, 0, -7.4)
+
+[node name="Sofa1" type="CollisionShape3D" parent="."]
+position = Vector3(-4.88, 0.46, -7.4)
+shape = SubResource("Sofa")
+
+[node name="PosterTitle" type="Label3D" parent="."]
+position = Vector3(2.849, 1.987, -4.205)
+modulate = Color(0.43, 0.168, 0.116, 1)
+pixel_size = 0.0025
+font_size = 65
+outline_size = 0
+
+[node name="WestLight" type="OmniLight3D" parent="."]
+position = Vector3(-3.18, 2.72, -1.64)
+light_color = Color(1, 0.87, 0.72, 1)
+light_energy = 1.36
+shadow_enabled = true
+omni_range = 4.52
+
+[node name="EastLight" type="OmniLight3D" parent="."]
+position = Vector3(3.18, 2.72, -1.64)
+light_color = Color(1, 0.87, 0.72, 1)
+light_energy = 1.54
+shadow_enabled = true
+omni_range = 4.64
+
+[node name="GateLight" type="OmniLight3D" parent="."]
+position = Vector3(0.56, 2.6, -4.8)
+light_color = Color(0.88, 0.928, 1, 1)
+light_energy = 1.26
+shadow_enabled = true
+omni_range = 4.54
+
+[node name="RearWestLight" type="OmniLight3D" parent="."]
+position = Vector3(-3.18, 2.69, -5.85)
+light_color = Color(0.894, 0.94, 1, 1)
+light_energy = 1.21
+shadow_enabled = true
+omni_range = 4.23
+
+[node name="RearEastLight" type="OmniLight3D" parent="."]
+position = Vector3(3.18, 2.69, -5.85)
+light_color = Color(0.894, 0.94, 1, 1)
+light_energy = 1.23
+shadow_enabled = true
+omni_range = 4.32
+
+[node name="BoothLight" type="OmniLight3D" parent="."]
+position = Vector3(-4.56, 2.267, -4.47)
+light_color = Color(1, 0.764, 0.514, 1)
+light_energy = 0.79
+shadow_enabled = true
+omni_range = 2.23

@@ -1,0 +1,5 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+pillow = box(0.398, 0.75, 0.169, at=(-0.704, 0, 0.6415)) | bevel(all, 0.078, segs=2) | mat("quilt", color=(0.7333, 0.5647, 0.4392))
+duvet = box(1.31, 0.92, 0.108, at=(0.22, 0, 0.617)) | bevel(all, 0.045, segs=2) | mat("quilt", color=(0.7333, 0.5647, 0.4392))
+fold = box(0.362, 0.93, 0.066, at=(-0.251, 0, 0.682)) | bevel(all, 0.025, segs=1) | mat("quilt", color=(0.7333, 0.5647, 0.4392))
+hem = box(0.031, 0.908, 0.014, at=(-0.09, 0, 0.71)) | mat("linen", color=(0.9255, 0.8941, 0.8078))

@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/lift_cabin.glb" id="lift_cabin"]
+[ext_resource type="PackedScene" path="res://assets/models/lift_panel.glb" id="lift_panel"]
+
+[sub_resource type="BoxShape3D" id="LeftWall"]
+size = Vector3(0.08, 2.44, 2.22)
+
+[sub_resource type="BoxShape3D" id="LeftReturn"]
+size = Vector3(0.36, 2.42, 0.06)
+
+[sub_resource type="BoxShape3D" id="Barrier"]
+size = Vector3(1.29, 2.22, 0.05)
+
+[sub_resource type="BoxShape3D" id="Floor"]
+size = Vector3(2.05, 0.1, 2.23)
+
+[sub_resource type="BoxShape3D" id="Rear"]
+size = Vector3(2.05, 2.44, 0.12)
+
+[node name="Cabin" type="AnimatableBody3D"]
+
+[node name="Structure" parent="." instance=ExtResource("lift_cabin")]
+
+[node name="Left" parent="." instance=ExtResource("lift_panel")]
+position = Vector3(-0.3155, 0, -0.13)
+
+[node name="LeftWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.99, 1.22, -1.11)
+shape = SubResource("LeftWall")
+
+[node name="LeftReturnCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-0.805, 1.21, -0.079)
+shape = SubResource("LeftReturn")
+
+[node name="Right" parent="." instance=ExtResource("lift_panel")]
+position = Vector3(0.3155, 0, -0.13)
+
+[node name="RightWallCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.99, 1.22, -1.11)
+shape = SubResource("LeftWall")
+
+[node name="RightReturnCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0.805, 1.21, -0.079)
+shape = SubResource("LeftReturn")
+
+[node name="BarrierCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.11, -0.13)
+shape = SubResource("Barrier")
+
+[node name="FloorCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.05, -1.115)
+shape = SubResource("Floor")
+
+[node name="RearCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.22, -2.16)
+shape = SubResource("Rear")
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.19, -1.1)
+light_color = Color(0.86, 0.94, 1, 1)
+light_energy = 1.36
+omni_range = 3.0
+shadow_enabled = true
+
+[node name="Display" type="Label3D" parent="."]
+position = Vector3(0, 1.718, -2.073)
+modulate = Color(1, 0.255, 0.068, 1)
+pixel_size = 0.0028
+font_size = 64
+outline_size = 0

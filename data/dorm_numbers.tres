@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/bed_1 = "1"
+metadata/bed_2 = "2"
+metadata/bed_3 = "3"
+metadata/bed_4 = "4"

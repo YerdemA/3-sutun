@@ -1,0 +1,9 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+skirt = box(0.354, 1.333, 0.104, at=(0, 0, 0.052)) | mat("tealtrim", color=(0.1412, 0.251, 0.2431))
+body = box(0.337, 1.305, 0.867, at=(0, 0, 0.5325)) | bevel(vertical,0.056,segs=2) | mat("aluminium", color=(0.6275, 0.6745, 0.6824))
+top = box(0.363, 1.355, 0.08, at=(0, 0, 0.992)) | bevel(vertical,0.062,segs=2) | mat("slate", color=(0.2549, 0.2824, 0.2902))
+line = box(0.143, 0.019, 0.545, at=(0, -0.657, 0.4885)) | mat("teal", color=(0.2392, 0.3765, 0.3647))
+cap_0 = box(0.17, 0.131, 0.009, at=(0, 0.504, 1.0315)) | mat("amber", color=(0.9882, 0.8471, 0.5922))
+fin_0 = box(0.038, 0.515, 0.621, at=(-0.161, 0.03, 0.5745)) | mat("teal", color=(0.2392, 0.3765, 0.3647))
+cap_2 = box(0.17, 0.131, 0.009, at=(0, -0.504, 1.0315)) | mat("amber", color=(0.9882, 0.8471, 0.5922))
+fin_2 = box(0.038, 0.515, 0.621, at=(0.161, 0.03, 0.5745)) | mat("teal", color=(0.2392, 0.3765, 0.3647))

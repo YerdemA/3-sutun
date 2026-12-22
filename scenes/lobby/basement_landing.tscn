@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/basement_landing.glb" id="basement_landing"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(11.8, 0.14, 3)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.13, 3.2, 3)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(0.13, 3.2, 3)
+
+[node name="basement_landing" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("basement_landing")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, -9.5)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(-5.9, 1.6, -9.5)
+shape = SubResource("Box2")
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+position = Vector3(-3, 2.68, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.2
+shadow_enabled = true
+
+[node name="Box4" type="CollisionShape3D" parent="."]
+position = Vector3(5.9, 1.6, -9.5)
+shape = SubResource("Box4")
+
+[node name="Lamp5" type="OmniLight3D" parent="."]
+position = Vector3(3, 2.68, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.2
+shadow_enabled = true

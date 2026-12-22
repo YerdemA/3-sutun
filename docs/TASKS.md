@@ -6,8 +6,16 @@ Take only `todo` tasks with no owner. One agent per task.
 | ID | Task | Status | Owner | Notes |
 | --- | --- | --- | --- | --- |
 | T-000 | Dev environment setup: tool check, folder layout, addons, MCP check, smoke test | done | claude | Branch claude/T-000-setup |
-| T-001 | Playable room: empty 4-bed dorm room (graybox), first-person controller (walk, look, crouch off), basic lighting | todo | | Done when the room runs and a GUT test checks player spawn |
-| T-002 | PS1 rendering: low internal resolution, vertex snapping, dithering, fog using `shaders/` | todo | | After T-001 |
-| T-003 | Dialogue setup: Dialogue Manager installed, `dialogue/intro.dialogue` with 3 sample inner-voice lines, subtitle UI | todo | | Text from docs/GDD.md only |
-| T-004 | Sculta props v1: bunk bed with number plate, locker, desk, chair as .glb | todo | | Low poly, see AGENTS.md §7 |
-| T-005 | `data/exam_config.tres`: exam duration, random time-cut range, extra-time, hint turns + GUT tests | todo | | Numbers from docs/GDD.md Bölüm 1 |
+| T-001 | Playable room: empty 4-bed dorm room (graybox), first-person controller (walk, look, crouch off), basic lighting | review | codex | Done when the room runs and a GUT test checks player spawn |
+| T-002 | PS1 rendering: low internal resolution, vertex snapping, dithering, fog using `shaders/` | review | codex | After T-001 |
+| T-003 | Dialogue setup: Dialogue Manager installed, `dialogue/intro.dialogue` with 3 sample inner-voice lines, subtitle UI | review | codex | Text from docs/GDD.md only |
+| T-004 | Sculta props v1: bunk bed with number plate, locker, desk, chair as .glb | review | codex | Low poly, see AGENTS.md §7 |
+| T-005 | `data/exam_config.tres`: exam duration, random time-cut range, extra-time, hint turns + GUT tests | review | codex | Numbers from docs/GDD.md Bölüm 1 |
+| T-006 | Rebuild the playable dorm room and furniture from local reference proportions | review | codex | Keep photos local |
+| T-007 | Match furniture and bed order, connect the room, bathroom and corridor with working doors | review | codex | Local references only |
+| T-008 | Build the dorm facade and walkable courtyard from local references | review | codex | Fictional signage, three entrance pillars |
+| T-009 | Connect the garden, entrance hall, corridor and dorm room | review | codex | Walkable in both directions |
+| T-010 | Rework the garden and entry, connect the upstairs room by stairs and elevator | review | codex | Two working lifts and stairs between Z and 1 |
+| T-011 | Connect mirrored wings, floor selection and garden access | review | codex | B and 1–10, twin wings and automatic entrances |
+| T-012 | Open all room doors, rebuild basement and restore exterior views | review | codex | 136 rooms, 40 landing windows and separate basement wings |
+| T-013 | Stabilize rendering, seal gaps and differentiate numbered rooms | review | codex | 134 student rooms, two service rooms and shared furniture meshes |

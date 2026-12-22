@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/missing_title = "KAYIP"
+metadata/entry_speed = 2.8
+metadata/scan_range = 2.0
+metadata/prayer = "Mescit"
+metadata/wash = "Lavabolar"
+metadata/laundry = "Çamaşırhane"
+metadata/exit = "Çıkış"

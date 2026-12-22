@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/prayer_partition.glb" id="prayer_partition"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(0.11, 3.15, 4.5)
+
+[node name="prayer_partition" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("prayer_partition")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0.32, 1.575, 3.75)
+shape = SubResource("Box1")
+
+[node name="Lamp2" type="OmniLight3D" parent="."]
+position = Vector3(-1.26, 2.66, 4)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 3
+shadow_enabled = true
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+position = Vector3(1.26, 2.66, 4)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 3
+shadow_enabled = true

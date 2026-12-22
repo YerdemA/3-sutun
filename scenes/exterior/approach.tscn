@@ -1,0 +1,84 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/lobby/access_point.tscn" id="reader"]
+
+[ext_resource type="PackedScene" path="res://assets/models/garden_gate.glb" id="garden_gate"]
+[ext_resource type="PackedScene" path="res://assets/models/blue_entry_steps.glb" id="blue_entry_steps"]
+
+[sub_resource type="BoxShape3D" id="Booth"]
+size = Vector3(2.96, 2.96, 3.32)
+
+[sub_resource type="BoxShape3D" id="Glass"]
+size = Vector3(0.1, 2.96, 3.32)
+
+[sub_resource type="BoxShape3D" id="Base"]
+size = Vector3(66, 1.18, 0.36)
+
+[sub_resource type="BoxShape3D" id="WestLanding"]
+size = Vector3(4.33, 1.2, 2.72)
+
+[sub_resource type="BoxShape3D" id="WestSlope"]
+size = Vector3(4.33, 0.18, 3.4176)
+
+[sub_resource type="BoxShape3D" id="WestLeft"]
+size = Vector3(0.11, 2.2, 5.56)
+
+[node name="Approach" type="StaticBody3D"]
+
+[node name="Gate" parent="." instance=ExtResource("garden_gate")]
+position = Vector3(0, 0, 38)
+
+[node name="BoothCollision" type="CollisionShape3D" parent="."]
+position = Vector3(2.538, 1.48, 38)
+shape = SubResource("Booth")
+
+[node name="GlassCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-1.426, 1.48, 38)
+shape = SubResource("Glass")
+
+[node name="BaseCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.59, -0.1)
+shape = SubResource("Base")
+
+[node name="WestSteps" parent="." instance=ExtResource("blue_entry_steps")]
+position = Vector3(-10.5, 0, 0)
+
+[node name="WestLandingCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-10.5, 0.6, 1.44)
+shape = SubResource("WestLanding")
+
+[node name="WestSlopeCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-10.5, 0.5157, 4.3684)
+rotation_degrees = Vector3(20.55605, 0, 0)
+shape = SubResource("WestSlope")
+
+[node name="WestLeftCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-12.59, 1.1, 3.2)
+shape = SubResource("WestLeft")
+
+[node name="WestRightCollision" type="CollisionShape3D" parent="."]
+position = Vector3(-8.41, 1.1, 3.2)
+shape = SubResource("WestLeft")
+
+[node name="EastSteps" parent="." instance=ExtResource("blue_entry_steps")]
+position = Vector3(10.5, 0, 0)
+
+[node name="EastLandingCollision" type="CollisionShape3D" parent="."]
+position = Vector3(10.5, 0.6, 1.44)
+shape = SubResource("WestLanding")
+
+[node name="EastSlopeCollision" type="CollisionShape3D" parent="."]
+position = Vector3(10.5, 0.5157, 4.3684)
+rotation_degrees = Vector3(20.55605, 0, 0)
+shape = SubResource("WestSlope")
+
+[node name="EastLeftCollision" type="CollisionShape3D" parent="."]
+position = Vector3(8.41, 1.1, 3.2)
+shape = SubResource("WestLeft")
+
+[node name="EastRightCollision" type="CollisionShape3D" parent="."]
+position = Vector3(12.59, 1.1, 3.2)
+shape = SubResource("WestLeft")
+
+[node name="Access" parent="." instance=ExtResource("reader")]
+position = Vector3(0, 0, 38)

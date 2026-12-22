@@ -1,0 +1,2 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+threshold = box(1.022, 0.147, 0.034, at=(0.56, -4.36, -0.013)) | mat("metal", color=(0.5216, 0.5098, 0.502))

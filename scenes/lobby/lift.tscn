@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/lobby/lift.gd" id="lift"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/lift_cabin.tscn" id="cabin"]
+
+[node name="Lift" type="Node3D"]
+script = ExtResource("lift")
+
+[node name="Cabin" parent="." instance=ExtResource("cabin")]

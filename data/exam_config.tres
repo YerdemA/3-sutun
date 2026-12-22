@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/exam_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+duration_seconds = 120
+min_cut_seconds = 25
+max_cut_seconds = 50
+first_round_first_correct_bonus_seconds = 10
+extra_time_seconds = 30
+desk_hint_after_round = 5
+inner_voice_hint_after_round = 7
+paper_removal_after_round = 10

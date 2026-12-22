@@ -1,0 +1,76 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/entry_wing.glb" id="entry_wing"]
+[ext_resource type="PackedScene" path="res://assets/models/lounge_sofa.glb" id="lounge_sofa"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/entry_pair.tscn" id="pair"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(5, 0.14, 8)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.12, 3.1, 8.4)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(1.4, 2.44, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(0.12, 3.1, 8.4)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(1.4, 2.44, 0.11)
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(0.78, 0.9, 1.72)
+
+[node name="entry_wing" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("entry_wing")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, -4)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(-2.5, 1.55, -3.8)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(-1.8, 1.22, -7.9)
+shape = SubResource("Box3")
+
+[node name="Box4" type="CollisionShape3D" parent="."]
+position = Vector3(2.5, 1.55, -3.8)
+shape = SubResource("Box4")
+
+[node name="Box5" type="CollisionShape3D" parent="."]
+position = Vector3(1.8, 1.22, -7.9)
+shape = SubResource("Box5")
+
+[node name="Sofa" parent="." instance=ExtResource("lounge_sofa")]
+position = Vector3(1.99, 0, -4)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Box6" type="CollisionShape3D" parent="."]
+position = Vector3(1.99, 0.45, -4)
+shape = SubResource("Box6")
+
+[node name="Lamp7" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.68, -2)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.2
+shadow_enabled = true
+
+[node name="Lamp8" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.68, -6)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.2
+shadow_enabled = true
+
+[node name="Outer" parent="." instance=ExtResource("pair")]
+position = Vector3(0, 0, 0.555)
+
+[node name="Inner" parent="." instance=ExtResource("pair")]
+position = Vector3(0, 0, -7.78)

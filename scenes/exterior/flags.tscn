@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/courtyard_flag.gdshader" id="cloth"]
+[ext_resource type="PackedScene" path="res://assets/models/flag_mast.glb" id="flag_mast"]
+
+[sub_resource type="QuadMesh" id="Fabric"]
+size = Vector2(3.75, 2.5)
+subdivide_width = 18
+subdivide_depth = 6
+
+[sub_resource type="CylinderShape3D" id="PoleRed"]
+radius = 0.16
+height = 10
+
+[sub_resource type="ShaderMaterial" id="Red"]
+shader = ExtResource("cloth")
+shader_parameter/emblem = true
+
+[sub_resource type="ShaderMaterial" id="White"]
+shader = ExtResource("cloth")
+shader_parameter/emblem = false
+
+[node name="Flags" type="StaticBody3D"]
+
+[node name="MastRed" parent="." instance=ExtResource("flag_mast")]
+
+[node name="PoleRedCollision" type="CollisionShape3D" parent="."]
+position = Vector3(0, 5, 0)
+shape = SubResource("PoleRed")
+
+[node name="RedFlag" type="MeshInstance3D" parent="."]
+position = Vector3(1.875, 9.02, 0)
+material_override = SubResource("Red")
+mesh = SubResource("Fabric")
+
+[node name="MastWhite" parent="." instance=ExtResource("flag_mast")]
+position = Vector3(3.65, 0, -2)
+
+[node name="PoleWhiteCollision" type="CollisionShape3D" parent="."]
+position = Vector3(3.65, 5, -2)
+shape = SubResource("PoleRed")
+
+[node name="WhiteFlag" type="MeshInstance3D" parent="."]
+position = Vector3(5.525, 8.37, -2)
+material_override = SubResource("White")
+mesh = SubResource("Fabric")

@@ -1,0 +1,4 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+case_fridge = box(0.525, 0.55, 0.86, at=(0, 0, 0.43)) | bevel(all, 0.025, segs=1) | mat("heater", color=(0.902, 0.8863, 0.8549))
+seal = box(0.012, 0.522, 0.784, at=(-0.266, 0, 0.425)) | mat("slate", color=(0.2549, 0.2824, 0.2902))
+front_panel = box(0.061, 0.545, 0.819, at=(-0.298, 0, 0.4305)) | bevel(all, 0.025, segs=1) | mat("heater", color=(0.902, 0.8863, 0.8549))

@@ -1,0 +1,190 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/laundry_suite.glb" id="laundry_suite"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://assets/models/washer_stack.glb" id="washer_stack"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(9.6, 0.14, 9.6)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(9.6, 3.16, 0.14)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(0.14, 3.15, 9.6)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(4.16, 3.15, 0.14)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(0.14, 3.15, 9.6)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(4.16, 3.15, 0.14)
+
+[sub_resource type="BoxShape3D" id="Box11"]
+size = Vector3(7.3, 2.16, 1)
+
+[sub_resource type="BoxShape3D" id="Box12"]
+size = Vector3(1, 2.16, 7.3)
+
+[sub_resource type="BoxShape3D" id="Box13"]
+size = Vector3(1, 2.16, 7.3)
+
+[node name="laundry_suite" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("laundry_suite")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, 4.8)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.58, 9.6)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(-4.8, 1.575, 4.8)
+shape = SubResource("Box3")
+
+[node name="Box4" type="CollisionShape3D" parent="."]
+position = Vector3(-2.72, 1.575, 0)
+shape = SubResource("Box4")
+
+[node name="Lamp5" type="OmniLight3D" parent="."]
+position = Vector3(-2, 2.79, 2.4)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.9
+shadow_enabled = true
+
+[node name="Lamp6" type="OmniLight3D" parent="."]
+position = Vector3(-2, 2.79, 7.2)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.9
+shadow_enabled = true
+
+[node name="Box7" type="CollisionShape3D" parent="."]
+position = Vector3(4.8, 1.575, 4.8)
+shape = SubResource("Box7")
+
+[node name="Box8" type="CollisionShape3D" parent="."]
+position = Vector3(2.72, 1.575, 0)
+shape = SubResource("Box8")
+
+[node name="Lamp9" type="OmniLight3D" parent="."]
+position = Vector3(2, 2.79, 2.4)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.9
+shadow_enabled = true
+
+[node name="Lamp10" type="OmniLight3D" parent="."]
+position = Vector3(2, 2.79, 7.2)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 5.9
+shadow_enabled = true
+
+[node name="LaundryDoor" parent="." instance=ExtResource("door")]
+position = Vector3(0.64, 0, 0)
+rotation_degrees = Vector3(0, 180, 0)
+width = 1.28
+
+[node name="Back0" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-3.12, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left0" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 1.31)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right0" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 1.31)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back1" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-2.08, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left1" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 2.35)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right1" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 2.35)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back2" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-1.04, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left2" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 3.39)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right2" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 3.39)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back3" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(0, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left3" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 4.43)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right3" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 4.43)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back4" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(1.04, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left4" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 5.47)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right4" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 5.47)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back5" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(2.08, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left5" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 6.51)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right5" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 6.51)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Back6" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(3.12, 0, 9)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Left6" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(-4.16, 0, 7.55)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Right6" parent="." instance=ExtResource("washer_stack")]
+position = Vector3(4.16, 0, 7.55)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Box11" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.08, 9)
+shape = SubResource("Box11")
+
+[node name="Box12" type="CollisionShape3D" parent="."]
+position = Vector3(-4.16, 1.08, 4.43)
+shape = SubResource("Box12")
+
+[node name="Box13" type="CollisionShape3D" parent="."]
+position = Vector3(4.16, 1.08, 4.43)
+shape = SubResource("Box13")

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/winter_yard.glb" id="winter_yard"]
+[ext_resource type="PackedScene" path="res://assets/models/courtyard_fir.glb" id="courtyard_fir"]
+
+[node name="winter_yard" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("winter_yard")]
+position = Vector3(0, 0, 0)
+
+[node name="Fir0" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-32.4, 0, -39)
+rotation_degrees = Vector3(0, -138, 0)
+
+[node name="Fir1" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-27, 0, -41.4)
+rotation_degrees = Vector3(0, -115, 0)
+
+[node name="Fir2" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-21.6, 0, -40.2)
+rotation_degrees = Vector3(0, -92, 0)
+
+[node name="Fir3" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-16.2, 0, -39)
+rotation_degrees = Vector3(0, -69, 0)
+
+[node name="Fir4" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-10.8, 0, -41.4)
+rotation_degrees = Vector3(0, -46, 0)
+
+[node name="Fir5" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(-5.4, 0, -40.2)
+rotation_degrees = Vector3(0, -23, 0)
+
+[node name="Fir6" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(0, 0, -39)
+
+[node name="Fir7" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(5.4, 0, -40.2)
+rotation_degrees = Vector3(0, 23, 0)
+
+[node name="Fir8" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(10.8, 0, -41.4)
+rotation_degrees = Vector3(0, 46, 0)
+
+[node name="Fir9" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(16.2, 0, -39)
+rotation_degrees = Vector3(0, 69, 0)
+
+[node name="Fir10" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(21.6, 0, -40.2)
+rotation_degrees = Vector3(0, 92, 0)
+
+[node name="Fir11" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(27, 0, -41.4)
+rotation_degrees = Vector3(0, 115, 0)
+
+[node name="Fir12" parent="." instance=ExtResource("courtyard_fir")]
+position = Vector3(32.4, 0, -39)
+rotation_degrees = Vector3(0, 138, 0)

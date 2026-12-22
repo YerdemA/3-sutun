@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/dialogue/subtitles.gd" id="1_ui"]
+[ext_resource type="Resource" path="res://dialogue/intro.dialogue" id="2_lines"]
+
+[sub_resource type="StyleBoxFlat" id="Backing"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.025, 0.03, 0.04, 0.86)
+
+[node name="Subtitles" type="CanvasLayer"]
+script = ExtResource("1_ui")
+dialogue = ExtResource("2_lines")
+
+[node name="Caption" type="Label" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -108.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("Backing")
+horizontal_alignment = 1
+vertical_alignment = 1

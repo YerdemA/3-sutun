@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room/hinged_door.gd" id="1_door"]
+[ext_resource type="PackedScene" path="res://assets/models/panic_leaf.glb" id="2_leaf"]
+
+[sub_resource type="BoxShape3D" id="Slab"]
+size = Vector3(1, 2.12, 0.065)
+
+[node name="HingedDoor" type="AnimatableBody3D"]
+script = ExtResource("1_door")
+swing_degrees = -90.0
+
+[node name="Leaf" parent="." instance=ExtResource("2_leaf")]
+
+[node name="Panel" type="CollisionShape3D" parent="."]
+position = Vector3(0.5, 1.075, 0)
+shape = SubResource("Slab")

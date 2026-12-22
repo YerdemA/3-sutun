@@ -1,0 +1,100 @@
+shader_type spatial;
+render_mode diffuse_lambert, specular_disabled;
+
+uniform vec4 tint : source_color = vec4(1.0);
+uniform int finish = 0;
+uniform vec3 garden_origin;
+varying vec3 world;
+varying vec3 axis;
+
+float hash(vec2 p) {
+	vec3 v = fract(p.xyx * vec3(0.1031,0.11369,0.13787));
+	v += dot(v, v.yzx + 19.19);
+	return fract((v.x + v.y) * v.z);
+}
+
+void vertex() {
+	world = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
+	axis = abs(MODEL_NORMAL_MATRIX * NORMAL);
+}
+
+void fragment() {
+	ALBEDO = tint.rgb;
+	vec2 wall = vec2(axis.x > 0.7 ? world.z : world.x, world.y);
+	if (finish == 1 && axis.y < 0.5) {
+		// Keep each bay on a single plane, including distant curtains and mullions.
+		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,3.6);
+		vec2 id = floor(grid);
+		vec2 p = (fract(grid) - vec2(0.5,0.55)) * vec2(3.3,3.6);
+		vec2 edge = abs(p);
+		float seed = hash(id);
+		bool blank_return = axis.x > 0.7 && world.z > -2.5;
+		ALBEDO *= 0.96 + 0.04 * hash(floor(wall*4.0));
+		if (!blank_return && edge.x < 0.846 && edge.y < 0.766) {
+			ALBEDO = vec3(0.095,0.071,0.068);
+			if (edge.x < 0.759 && edge.y < 0.677 && edge.x > 0.036) {
+				float shade = smoothstep(-0.69,0.68,p.y);
+				ALBEDO = mix(vec3(0.026,0.044,0.06),vec3(0.15,0.205,0.26),shade);
+				if (seed > 0.72) {
+					EMISSION = vec3(1.0,0.56,0.218) * (0.48 + 0.31*shade);
+				}
+				if (p.x < seed*1.04 - 0.88 || p.x > 0.96 - hash(id+8.7)*0.78) {
+					ALBEDO = mix(vec3(0.19,0.20,0.235),vec3(0.58,0.51,0.43),hash(id+4.0));
+					ALBEDO *= 0.84 + 0.16*cos(p.x*38.0);
+					EMISSION *= 0.28;
+				}
+				if (p.y > 0.47 || p.x < -0.61) {
+					ALBEDO *= 0.42;
+				}
+			}
+			if (p.y < -0.69) {
+				ALBEDO = vec3(0.36,0.31,0.28);
+			}
+		}
+	} else if (finish == 2) {
+		vec2 uv = world.xz * vec2(1.65, 2.9);
+		uv.x += 0.5 * mod(floor(uv.y),2.0);
+		vec2 e = abs(fract(uv) - 0.5);
+		float seams = smoothstep(0.449,0.495,max(e.x,e.y));
+		ALBEDO *= (0.868+0.132*hash(floor(uv))) * (1.0 - 0.24*seams);
+	} else if (finish == 3) {
+		// Irregular laid stone with mortar between the two closest cells.
+		vec2 uv = vec2(world.x + world.z,world.y) * vec2(2.65,3.84);
+		if (axis.x > 0.8) { uv.x = world.z * 2.65; }
+		vec2 d = vec2(4.0);
+		float stone = 0.0;
+		for(int x=-1;x<=1;x++) {
+			for(int y=-1;y<=1;y++) {
+				vec2 id = floor(uv) + vec2(float(x),float(y));
+				vec2 delta = id + 0.17 + vec2(hash(id),hash(id+34.1))*0.66 - uv;
+				float r = dot(delta,delta);
+				if (r < d.x) {
+					d.y = d.x;
+					d.x = r;
+					stone = hash(id + 2.73);
+				} else { d.y = min(d.y,r); }
+			}
+		}
+		ALBEDO *= mix(0.21,0.42+stone*1.01,smoothstep(0.045,0.095,d.y-d.x));
+	} else if (finish == 4) {
+		// Cut the building footprint out of the distant ground, including its shadow.
+		vec3 site = world - garden_origin;
+		if (site.z < 0.0 && site.z > -33.0 && abs(site.x) < 33.0) {
+			discard;
+		}
+		float drift = hash(floor(world.xz*1.65)) + 0.44*hash(floor(world.xz*7.0));
+		ALBEDO = mix(ALBEDO,vec3(0.84,0.9,0.98),smoothstep(0.06,0.47,drift));
+	} else if (finish == 8) {
+		float snow = fract(world.y * 1.5 + 0.32*hash(floor(world.xz*6.0)) + 0.16*sin(world.x*4.0));
+		ALBEDO = mix(ALBEDO,vec3(0.72,0.81,0.95),smoothstep(0.5,0.72,snow));
+	} else if (finish == 9 && axis.y > 0.8) {
+		ALBEDO = mix(ALBEDO,vec3(0.88,0.92,1.0),smoothstep(0.0,0.2,hash(floor(world.xz*9.0))));
+	} else if (finish == 5) {
+		EMISSION = vec3(1.55,0.824,0.314);
+	} else if (finish == 6) {
+		ALBEDO *= 0.72 + 0.27*world.y/5.6;
+		EMISSION = vec3(0.47,0.259,0.105) * step(2.08,world.y) * step(world.y,2.26);
+	} else if (finish == 7) {
+		ALBEDO *= 0.84 + 0.16*step(0.18,fract(atan(world.z-15.0,world.x-12.0)*17.825));
+	}
+}

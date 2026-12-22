@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/wash_row.glb" id="wash_row"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(0.76, 0.16, 0.6)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.76, 0.16, 0.6)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(0.76, 0.16, 0.6)
+
+[node name="wash_row" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("wash_row")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(-0.84, 0.77, 0)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.77, 0)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(0.84, 0.77, 0)
+shape = SubResource("Box3")

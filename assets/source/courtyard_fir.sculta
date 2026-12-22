@@ -1,0 +1,6 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+trunk = cyl(0.102, 2.87, segs=10, at=(0, 0, 1.435)) | mat("wood", color=(0.5373, 0.3765, 0.2627))
+bough_0 = cone(1.08,0.037,1.895,segs=7,at=(0,0,1.63)) | rot(0,0,0) | mat("pine", color=(0.1882, 0.3098, 0.2588))
+bough_1 = cone(0.91,0.037,1.762,segs=7,at=(0,0,2.27)) | rot(0,0,27) | mat("sage", color=(0.2863, 0.3882, 0.2941))
+bough_2 = cone(0.74,0.037,1.629,segs=7,at=(0,0,2.91)) | rot(0,0,54) | mat("pine", color=(0.1882, 0.3098, 0.2588))
+bough_3 = cone(0.5700000000000001,0.037,1.496,segs=7,at=(0,0,3.55)) | rot(0,0,81) | mat("leaf", color=(0.3922, 0.4706, 0.3059))

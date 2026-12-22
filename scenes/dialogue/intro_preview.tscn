@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/room/dorm_room.tscn" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="2_ui"]
+
+[node name="IntroPreview" type="Node"]
+
+[node name="DormRoom" parent="." instance=ExtResource("1_room")]
+
+[node name="Subtitles" parent="." instance=ExtResource("2_ui")]
+
+[node name="PreviewTimer" type="Timer" parent="."]
+wait_time = 4.0
+autostart = true
+
+[connection signal="ready" from="." to="Subtitles" method="advance"]
+[connection signal="timeout" from="PreviewTimer" to="Subtitles" method="advance"]
+[connection signal="finished" from="Subtitles" to="PreviewTimer" method="stop"]

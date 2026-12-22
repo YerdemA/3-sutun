@@ -1,0 +1,25 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/landing_window.glb" id="window"]
+[ext_resource type="PackedScene" path="res://assets/models/sash.glb" id="sash"]
+[ext_resource type="Script" path="res://scripts/room/hinged_door.gd" id="hinge"]
+
+[sub_resource type="BoxShape3D" id="Glass"]
+size = Vector3(0.795, 1.52, 0.067)
+
+[node name="LandingWindow" type="Node3D"]
+
+[node name="Frame" parent="." instance=ExtResource("window")]
+
+[node name="Sash" type="AnimatableBody3D" parent="."]
+position = Vector3(0.83, 0.975, 0.115)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("hinge")
+width = 0.795
+height = 1.52
+swing_degrees = 64.0
+
+[node name="Leaf" parent="Sash" instance=ExtResource("sash")]
+
+[node name="Panel" type="CollisionShape3D" parent="Sash"]
+shape = SubResource("Glass")

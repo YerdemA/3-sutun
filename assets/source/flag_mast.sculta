@@ -1,0 +1,4 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+base = cyl(0.275, 0.25, segs=10, at=(0, 0, 0.125)) | mat("cap", color=(0.7608, 0.6745, 0.5765))
+mast = cyl(0.061, 10.237, segs=10, at=(0, 0, 5.3445)) | mat("metal", color=(0.5216, 0.5098, 0.502))
+ball = icosphere(0.105,subdiv=1,at=(0,0,10.51)) | mat("brass", color=(0.7843, 0.651, 0.4157))

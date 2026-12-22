@@ -5,3 +5,10 @@ then the answer moves into docs/GDD.md or docs/DECISIONS.md.
 
 | Date | Asked by | Question | Answer |
 | --- | --- | --- | --- |
+| 2026-12-22 | codex | T-012 — Oda sayıları ve diğer odaların eşya düzeni kesinleşti mi? Şimdilik bodrumda 2, giriş katında 8, üst katlarda 14'er oda var. | T-013 ile bodrum depo ve personel odası oldu. Öğrenci odalarının düzeni değişiyor. Kat başına sayılar geçici. |
+| 2026-12-22 | codex | T-011 — Asansör hangi katlarda duracak? | Bodrum ve 1–10. Zemin 1. kat. Şimdilik tüm katlar seçilebilir. |
+| 2026-12-22 | codex | T-010 — Oda koridoru hangi katta olmalı? Girişin bir üstü yeni düzenle 2. kat. | |
+| 2026-12-21 | codex | T-008 — Bahçeden içeri girildiğinde giriş holü ile mevcut kat koridoru nasıl bağlanmalı? | T-009 — Hol doğrudan koridora açılır. Karşıda oda kapısı bulunur. |
+| 2026-12-21 | codex | T-001 — Oda ölçüleri ve yatak düzeni nasıl olmalı? | T-007 — Ölçüler esnek. Dört tek kişilik baza aynı duvarda. Girişte 1, pencere kenarında boş 4 numaralı yatak. |
+| 2026-12-21 | codex | T-007 — Kapılar için kullanılan E tuşu ileride genel etkileşim tuşu olarak kalsın mı? | |
+| 2026-12-21 | codex | T-001 — Oyuncu nerede ve hangi yöne bakarak başlamalı? | T-006 önizlemesinde girişten pencereye bakıyor. Hikâye başlangıcı henüz belirlenmedi. |

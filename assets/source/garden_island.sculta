@@ -1,0 +1,4 @@
+# Metres, Z up, floor origin. Export with --scene --pivot origin.
+wall = box(18, 10, 0.78, at=(0, 0, 0.39)) | bevel(vertical,4.6,segs=7) | mat("stone", color=(0.5216, 0.4902, 0.4392))
+rim = box(18.18, 10.18, 0.105, at=(0, 0, 0.8205)) | bevel(vertical,4.69,segs=7) | mat("cap", color=(0.7608, 0.6745, 0.5765))
+turf = box(17.73, 9.73, 0.05, at=(0, 0, 0.893)) | bevel(vertical,4.465,segs=7) | mat("grass", color=(0.4745, 0.5176, 0.2784))
