@@ -1,13 +1,14 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/half_flight.glb" id="half_flight"]
+[ext_resource type="ArrayMesh" path="res://assets/models/half_flight.res" id="half_flight"]
 
 [sub_resource type="BoxShape3D" id="Box1"]
 size = Vector3(1.8, 0.18, 3.49857)
 
 [node name="half_flight" type="StaticBody3D"]
 
-[node name="Architecture" parent="." instance=ExtResource("half_flight")]
+[node name="Architecture" type="MeshInstance3D" parent="."]
+mesh = ExtResource("half_flight")
 position = Vector3(0, 0, 0)
 
 [node name="Box1" type="CollisionShape3D" parent="."]
