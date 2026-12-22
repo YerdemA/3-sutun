@@ -2,6 +2,8 @@ extends Node3D
 
 @export var lens: ShaderMaterial
 @export var sweep_seconds: float = .18
+## Won time turns the hands back slowly enough to notice.
+@export var rewind_seconds: float = .7
 var _shown: float = 0
 var _target: float = 0
 var _speed: float = 0
@@ -27,7 +29,8 @@ func show_time(remaining: float, rate: float) -> void:
 		_snap_next = false
 		_draw_hands(_target)
 		return
-	_speed = maxf(absf(rate), absf(_shown - _target) / sweep_seconds)
+	var sweep: float = rewind_seconds if _target > _shown else sweep_seconds
+	_speed = maxf(absf(rate), absf(_shown - _target) / sweep)
 	set_process(true)
 
 

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/story/study_story.gd" id="story"]
-[ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interact"]
 
 [ext_resource type="PackedScene" path="res://assets/models/erased_student_card.glb" id="card"]
 

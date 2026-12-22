@@ -12,7 +12,6 @@ const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 var _fade: Tween
 var _slide: Tween
 var _loop: Node
-var _inspect: bool = false
 var _cue: int = 0
 
 @onready var _paper: Node3D = %AnswerSheet
@@ -23,47 +22,22 @@ func _ready() -> void:
 	if not auto_start:
 		return
 	var exam: ExamLoop = $ExamLoop
-	$AnswerForm.attach(exam)
-	_paper.interacted.connect($AnswerForm.open)
+	_paper.attach(exam)
+	_paper.pencil_taken.connect($Desks/Desk18/Pencil.hide)
+	_paper.interacted.connect(%Seat.interact)
+	%Player.sat_down.connect(_on_sat_down)
+	%Player.stood_up.connect(_paper.set_writing.bind(false))
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
-	$BonusTimer.timeout.connect($Bonus.hide)
-	exam.bonus_granted.connect(_bonus)
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
 	bind_loop(exam)
 	exam.start_exam()
 	show_time(exam.remaining, 1)
+	%Player.sit(%Seat, true)
 
 
-# Standalone hall input until the shared player dispatch lands in T-018.
-func _unhandled_input(event: InputEvent) -> void:
-	if not auto_start or Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
-		return
-	if (
-		event is InputEventKey
-		and event.pressed
-		and not event.echo
-		and event.physical_keycode == KEY_E
-	):
-		_inspect = true
-
-
-func _physics_process(_delta: float) -> void:
-	if not _inspect:
-		return
-	_inspect = false
-	var camera: Camera3D = %Player.camera
-	var eye: Vector3 = camera.global_position
-	var end: Vector3 = eye - camera.global_basis.z * %Player.settings.door_reach
-	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, end, 1)
-	if get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == _paper:
-		_paper.interact(%Player)
-
-
-func _bonus(seconds: int) -> void:
-	$Bonus.text = STYLE.get_meta("bonus") % seconds
-	$Bonus.show()
-	$BonusTimer.start(STYLE.get_meta("caption_seconds"))
+func _on_sat_down(_seat: Node3D) -> void:
+	_paper.set_writing(true)
 
 
 func _caption(id: StringName) -> void:
@@ -112,8 +86,7 @@ func show_round(pressure: float) -> void:
 	if _slide:
 		_slide.kill()
 	_paper.transform = _origin
-	_paper.get_node("Hit").set_deferred("disabled", false)
-	$Bonus.hide()
+	$Desks/Desk18/Pencil.show()
 	$WallClock.reset_face()
 	var intensity: float = clampf(pressure, 0, 1)
 	$Calendar.set_pressure(intensity)
@@ -132,7 +105,7 @@ func show_hint(id: StringName) -> void:
 		return
 	if id != &"paper_removal" or (_slide and _slide.is_running()):
 		return
-	_paper.get_node("Hit").set_deferred("disabled", true)
+	_paper.slide_away()
 	_slide = create_tween()
 	_slide.tween_interval(STYLE.get_meta("paper_delay"))
 	_slide.set_trans(Tween.TRANS_SINE)

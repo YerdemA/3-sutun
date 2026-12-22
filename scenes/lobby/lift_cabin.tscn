@@ -1,7 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interactive"]
-[ext_resource type="PackedScene" path="res://assets/models/lift_cabin.glb" id="lift_cabin"]
+[ext_resource type="PackedScene" path="res://assets/models/lift_control_cabin.glb" id="lift_cabin"]
 [ext_resource type="PackedScene" path="res://assets/models/lift_panel.glb" id="lift_panel"]
 
 [sub_resource type="BoxShape3D" id="LeftWall"]
@@ -20,8 +19,6 @@ size = Vector3(2.05, 0.1, 2.23)
 size = Vector3(2.05, 2.44, 0.12)
 
 [node name="Cabin" type="AnimatableBody3D"]
-script = ExtResource("interactive")
-works_underfoot = true
 
 [node name="Structure" parent="." instance=ExtResource("lift_cabin")]
 

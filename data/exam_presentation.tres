@@ -4,11 +4,8 @@
 metadata/paper_delay = 2.5
 metadata/caption_seconds = 3.5
 metadata/title = "Sınav kâğıdı"
-metadata/instructions = "Sonraki sayıyı yaz. Enter ile yanıtla."
-metadata/close = "Esc  ·  Kâğıdı bırak"
-metadata/pattern = "%d.    %s,  ?"
-metadata/ink = "▓▓▓▓▓▓▓"
-metadata/bonus = "+%d sn"
-metadata/retry = "Tekrar dene"
-metadata/correct = "Doğru"
+metadata/instructions = "Sıradaki sayıyı işaretle."
+metadata/pattern = "%d.  %s,  ?"
 metadata/separator = ",  "
+metadata/choice = "%s) %d"
+metadata/letters = PackedStringArray("A", "B", "C", "D")
