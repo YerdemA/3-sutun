@@ -42,13 +42,18 @@ func _ready() -> void:
 	if start_in_garden:
 		player.global_position = $Grounds/Arrival.global_position
 		var camera: Camera3D = player.get_viewport().get_camera_3d()
-		camera.rotation_degrees.x = 15.5
+		player.rotation_degrees.y = -18.0
+		camera.rotation_degrees.x = -6.0
 		camera.fov = 64.0
+	else:
+		$Grounds/Approach/Access.grant_entry()
 	$Grounds/Sky.environment = lighting
 	_update_lighting()
 	_apply_finishes()
-	for label: Label3D in $Interior.find_children("*", "Label3D", false):
-		label.text = NUMBERS.get_meta(String(label.name).replace("locker_", "bed_"))
+	for label: Label3D in find_children("*", "Label3D", true, false):
+		var key: String = String(label.name).replace("locker_", "bed_")
+		if NUMBERS.has_meta(key):
+			label.text = NUMBERS.get_meta(key)
 
 
 func _physics_process(_delta: float) -> void:
@@ -56,6 +61,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _update_lighting() -> void:
+	$Block.update_visibility(player.global_position.y - $Block.global_position.y)
 	var weight: float = smoothstep(0.0, 8.0, $Grounds.global_position.z - player.global_position.z)
 	if is_equal_approx(weight, _last_weight):
 		return
@@ -72,7 +78,9 @@ func _update_lighting() -> void:
 
 func _apply_finishes() -> void:
 	var finishes: Dictionary[String, ShaderMaterial] = {}
-	for part: MeshInstance3D in $Interior.find_children("*", "MeshInstance3D", true, false):
+	var parts: Array[Node] = $Interior.find_children("*", "MeshInstance3D", true, false)
+	parts.append_array($Block.find_children("*", "MeshInstance3D", true, false))
+	for part: MeshInstance3D in parts:
 		for surface: int in part.mesh.get_surface_count():
 			var original: StandardMaterial3D = part.get_active_material(surface)
 			var key: String = original.resource_name

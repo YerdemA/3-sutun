@@ -3,6 +3,7 @@ render_mode diffuse_lambert, specular_disabled;
 
 uniform vec4 tint : source_color = vec4(1.0);
 uniform int finish = 0;
+uniform vec3 garden_origin;
 varying vec3 world;
 varying vec3 axis;
 
@@ -83,6 +84,11 @@ void fragment() {
 		}
 		ALBEDO *= mix(0.21,0.42+stone*1.01,smoothstep(0.045,0.095,d.y-d.x));
 	} else if (finish == 4) {
+		// Cut the building footprint out of the distant ground, including its shadow.
+		vec3 site = world - garden_origin;
+		if (site.z < 0.0 && site.z > -33.0 && abs(site.x) < 33.0) {
+			discard;
+		}
 		float drift = hash(floor(world.xz*1.65)) + 0.44*hash(floor(world.xz*7.0));
 		ALBEDO = mix(ALBEDO,vec3(0.84,0.9,0.98),smoothstep(0.06,0.47,drift));
 	} else if (finish == 8) {

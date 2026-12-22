@@ -33,5 +33,6 @@ func _ready() -> void:
 				surface.shader = SURFACE
 				surface.set_shader_parameter("tint", original.albedo_color)
 				surface.set_shader_parameter("finish", FINISHES.get(key, 0))
+				surface.set_shader_parameter("garden_origin", global_position)
 				surfaces[key] = surface
 			part.set_surface_override_material(index, surfaces[key])

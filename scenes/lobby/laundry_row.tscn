@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/laundry_row.glb" id="laundry_row"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(0.84, 1.11, 0.81)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.84, 1.11, 0.81)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(0.84, 1.11, 0.81)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(0.84, 1.11, 0.81)
+
+[node name="laundry_row" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("laundry_row")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(-1.32, 0.555, 0)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(-0.44, 0.555, 0)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(0.44, 0.555, 0)
+shape = SubResource("Box3")
+
+[node name="Box4" type="CollisionShape3D" parent="."]
+position = Vector3(1.32, 0.555, 0)
+shape = SubResource("Box4")

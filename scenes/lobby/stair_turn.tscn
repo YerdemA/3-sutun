@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/stair_turn.glb" id="stair_turn"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(3.6, 0.14, 1.9)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.07, 3.6, 3)
+
+[node name="stair_turn" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("stair_turn")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.73, -3.95)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.8, -1.5)
+shape = SubResource("Box2")
+
+[node name="Lamp3" type="OmniLight3D" parent="."]
+position = Vector3(0.45, 4.55, -3.83)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.8
+shadow_enabled = true

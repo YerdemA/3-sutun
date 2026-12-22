@@ -1,0 +1,141 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/gallery.glb" id="gallery"]
+
+[sub_resource type="BoxShape3D" id="Box1"]
+size = Vector3(38, 0.14, 3)
+
+[sub_resource type="BoxShape3D" id="Box2"]
+size = Vector3(0.12, 3.2, 3)
+
+[sub_resource type="BoxShape3D" id="Box3"]
+size = Vector3(4.8, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box4"]
+size = Vector3(2.4, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box5"]
+size = Vector3(6, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(0.12, 3.2, 3)
+
+[sub_resource type="BoxShape3D" id="Box7"]
+size = Vector3(4.8, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box8"]
+size = Vector3(2.4, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box9"]
+size = Vector3(6, 3.2, 0.12)
+
+[sub_resource type="BoxShape3D" id="Box10"]
+size = Vector3(16, 3.2, 0.12)
+
+[node name="gallery" type="StaticBody3D"]
+
+[node name="Architecture" parent="." instance=ExtResource("gallery")]
+position = Vector3(0, 0, 0)
+
+[node name="Box1" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, -9.5)
+shape = SubResource("Box1")
+
+[node name="Box2" type="CollisionShape3D" parent="."]
+position = Vector3(-19, 1.6, -9.5)
+shape = SubResource("Box2")
+
+[node name="Box3" type="CollisionShape3D" parent="."]
+position = Vector3(-16.6, 1.6, -11)
+shape = SubResource("Box3")
+
+[node name="Box4" type="CollisionShape3D" parent="."]
+position = Vector3(-5.8, 1.6, -11)
+shape = SubResource("Box4")
+
+[node name="Box5" type="CollisionShape3D" parent="."]
+position = Vector3(-16, 1.6, -8)
+shape = SubResource("Box5")
+
+[node name="Box6" type="CollisionShape3D" parent="."]
+position = Vector3(19, 1.6, -9.5)
+shape = SubResource("Box6")
+
+[node name="Box7" type="CollisionShape3D" parent="."]
+position = Vector3(16.6, 1.6, -11)
+shape = SubResource("Box7")
+
+[node name="Box8" type="CollisionShape3D" parent="."]
+position = Vector3(5.8, 1.6, -11)
+shape = SubResource("Box8")
+
+[node name="Box9" type="CollisionShape3D" parent="."]
+position = Vector3(16, 1.6, -8)
+shape = SubResource("Box9")
+
+[node name="Box10" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.6, -8)
+shape = SubResource("Box10")
+
+[node name="Lamp11" type="OmniLight3D" parent="."]
+position = Vector3(-16, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp12" type="OmniLight3D" parent="."]
+position = Vector3(-12, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp13" type="OmniLight3D" parent="."]
+position = Vector3(-8, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp14" type="OmniLight3D" parent="."]
+position = Vector3(-4, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp15" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp16" type="OmniLight3D" parent="."]
+position = Vector3(4, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp17" type="OmniLight3D" parent="."]
+position = Vector3(8, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp18" type="OmniLight3D" parent="."]
+position = Vector3(12, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
+
+[node name="Lamp19" type="OmniLight3D" parent="."]
+position = Vector3(16, 2.79, -9.5)
+light_color = Color(0.97, 0.94, 0.86, 1)
+light_energy = 1.28
+omni_range = 4.96
+shadow_enabled = true
