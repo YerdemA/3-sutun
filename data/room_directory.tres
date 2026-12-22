@@ -8,4 +8,5 @@ metadata/linen = PackedColorArray(0.76, 0.93, 1.0, 1, 1, 0.69, 0.53, 1, 0.65, 0.
 metadata/desk_offsets = PackedFloat32Array(-0.14, 0.1, 0.04, -0.08)
 metadata/chair_angles = PackedFloat32Array(11, -19, 4, -6)
 metadata/preview_distance = 3.5
-metadata/lamp_fade = Vector2(10, 6)
+metadata/lamp_fade = Vector2(13.4, 2.6)
+metadata/shadow_fade_start = 3.7

@@ -35,17 +35,23 @@ var levels: Array[Node3D] = []
 var _factory: RoomFactory = RoomFactory.new()
 var _doors: Array[Vector3] = []
 var _rooms: Array[StaticBody3D] = []
+var _floor_starts: Array[int] = []
+var _landings: Dictionary[Node3D, Array] = {}
+var _active_floor: int = -1
 var _preview: float = DIRECTORY.get_meta("preview_distance")
 
 
 func _ready() -> void:
 	_factory.geometry = preload("res://assets/models/room_geometry.res")
 	var fade: Vector2 = DIRECTORY.get_meta("lamp_fade")
+	var shadow_start: float = DIRECTORY.get_meta("shadow_fade_start")
 	for index: int in stops.size():
+		_floor_starts.append(_rooms.size())
 		var level: Node3D = Node3D.new()
 		level.position.y = (index - 1) * height_step
 		level.name = "Level%d" % index
 		level.visible = false
+		_landings[level] = []
 		levels.append(level)
 		if index > 0:
 			_place(level, GALLERY, 0, 0)
@@ -53,6 +59,7 @@ func _ready() -> void:
 			_wing(level, side, index)
 			_units(level, side, index)
 		_number_doors(level, index)
+	_floor_starts.append(_rooms.size())
 	_factory.release_templates()
 	for level: Node3D in levels:
 		add_child(level)
@@ -60,10 +67,14 @@ func _ready() -> void:
 		for z: float in [-12.5, -15.5]:
 			var lift: Node3D = _place(self, LIFT, side * 7.0, z, 0, side * 90.0)
 			lift.name = ("West" if side < 0 else "East") + ("Near" if z > -14 else "Far")
+			for index: int in levels.size():
+				var stop: Node3D = lift.get_node("Stop%d" % index)
+				stop.hide()
+				_landings[levels[index]].append(stop)
 	for lamp: OmniLight3D in find_children("*", "OmniLight3D", true, false):
 		lamp.distance_fade_enabled = true
 		lamp.distance_fade_begin = fade.x
-		lamp.distance_fade_shadow = fade.x
+		lamp.distance_fade_shadow = shadow_start
 		lamp.distance_fade_length = fade.y
 
 
@@ -72,15 +83,24 @@ func update_visibility(player: Vector3) -> void:
 		var nearby: bool = absf(level.position.y - player.y) < height_step * 1.8
 		if level.visible != nearby:
 			level.visible = nearby
+			for stop: Node3D in _landings[level]:
+				stop.visible = nearby
+	var floor_index: int = clampi(roundi(player.y / height_step) + 1, 0, levels.size() - 1)
+	if _active_floor != floor_index:
+		if _active_floor >= 0:
+			for i: int in range(_floor_starts[_active_floor], _floor_starts[_active_floor + 1]):
+				_rooms[i].get_node("Contents").hide()
+		_active_floor = floor_index
 	var world_position: Vector3 = to_global(player)
-	for room: StaticBody3D in _rooms:
+	for i: int in range(_floor_starts[_active_floor], _floor_starts[_active_floor + 1]):
+		var room: StaticBody3D = _rooms[i]
 		var local: Vector3 = room.to_local(world_position)
 		var contents: Node3D = room.get_node("Contents")
 		var door: AnimatableBody3D = room.get_node("HallDoor")
 		var inside: bool = absf(local.x) < 2.3 and local.z < 4.4 and local.z > -6.6
 		var near: bool = local.distance_to(door.position) < _preview
 		var open: bool = door.is_physics_processing() or absf(door.basis.x.z) > .01
-		var active: bool = absf(local.y) < 1.8 and (inside or near or open)
+		var active: bool = absf(local.y) < height_step * .5 and (inside or near or open)
 		if contents.visible != active:
 			contents.visible = active
 
