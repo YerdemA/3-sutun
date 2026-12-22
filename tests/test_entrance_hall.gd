@@ -164,6 +164,26 @@ func test_room_directory_and_only_one_bare_fourth_bed() -> void:
 	assert_true(contents.is_visible_in_tree())
 
 
+func test_changing_floors_updates_all_lift_landings_and_room_lights() -> void:
+	var block: Node3D = residence.get_node("Block")
+	var room: StaticBody3D = block.get_node("Level2/EastRoom")
+	var lamp: OmniLight3D = room.get_node("Contents/BathLight")
+	var inside: Vector3 = block.to_local(room.to_global(Vector3(.45, .01, .68)))
+	block.update_visibility(inside)
+	assert_true(lamp.is_visible_in_tree())
+	block.update_visibility(inside + Vector3.UP * block.height_step)
+	assert_false(lamp.is_visible_in_tree())
+	for floor_index: int in [10, 0, 2]:
+		block.update_visibility(block.levels[floor_index].position)
+		for lift_name: String in ["WestNear", "WestFar", "EastNear", "EastFar"]:
+			var lift: Node3D = block.get_node(lift_name)
+			for index: int in block.levels.size():
+				var stop: StaticBody3D = lift.get_node("Stop%d" % index)
+				assert_eq(stop.visible, absi(index - floor_index) <= 1)
+	block.update_visibility(inside)
+	assert_true(lamp.is_visible_in_tree())
+
+
 func test_all_room_thresholds_can_be_crossed() -> void:
 	var doors: Array[Node] = residence.find_children("HallDoor", "AnimatableBody3D", true, false)
 	assert_eq(doors.size(), 136)
