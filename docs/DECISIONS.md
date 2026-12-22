@@ -4,6 +4,8 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | T-014 follows the approved staging in PR #14. Arm WindowView for pillars 1 and 2 in the player's room, DoorView for pillar 3 in the final corridor. Reuse the facade only during these views. | Room 206 faces the rear yard. The real front pillars are behind the observer. Separate views preserve the floor plan and let earlier rubble be restored without replaying it. | codex |
+| 2026-12-22 | T-014 supersedes the December 21 ownership rule. Codex owns spaces, models, lighting, animation and scenes. Claude owns gameplay, dialogue, audio logic and saves. | Keep parallel work separate. Claude manages the task rows for T-014 and T-015. | codex |
 | 2026-12-22 | Split work by ability (AGENTS.md §8) and let Claude settle shared choices. Replaces the 2026-12-21 rule that both agents take any task. | Erdem asked for parallel work without collisions. | erdem |
 | 2026-12-22 | The 10 open story points are settled with the proposals in `docs/SENARYO.md` (PR #14) | Erdem accepted all of them. | erdem |
 | 2026-12-22 | T-015: a time cut is paid off by a faster clock, never by a jump. In round one the first correct answer only adds time. A wrong answer costs nothing and can be retried. | The GDD wants cuts to be felt as faster ticking and does not define wrong answers. | claude |

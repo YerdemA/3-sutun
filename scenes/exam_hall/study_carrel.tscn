@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/study_carrel.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(2.12, 1.08, 1.36)
+
+[node name="Furniture" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.54, 0.205)
+shape = SubResource("Bounds")

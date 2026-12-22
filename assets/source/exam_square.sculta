@@ -1,0 +1,4 @@
+# Metres, Z up. Export with --scene --pivot origin.
+part_0 = box(64,38,0.21, at=(0,0,-0.11)) | mat("pave", color=(0.47451,0.4902,0.50196))
+part_1 = box(3,32,0.05, at=(-10,0,0.025)) | mat("tile", color=(0.6,0.61176,0.58431))
+part_2 = box(3,32,0.05, at=(10,0,0.025)) | mat("tile", color=(0.6,0.61176,0.58431))

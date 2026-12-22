@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
+
+[node name="FacadeView" type="Node3D"]
+
+[node name="Building" parent="." instance=ExtResource("building")]
+position = Vector3(0, 1.2, 0)
+
+[node name="Wash1" type="SpotLight3D" parent="."]
+position = Vector3(-7.94, 5, 7.5)
+rotation_degrees = Vector3(-17, -18, 0)
+light_color = Color(1, 0.79, 0.53, 1)
+light_energy = 4.5
+spot_range = 10.5
+spot_angle = 32
+spot_attenuation = 0.7
+shadow_enabled = true
+
+[node name="Wash2" type="SpotLight3D" parent="."]
+position = Vector3(-1.7, 5, 7.5)
+rotation_degrees = Vector3(-17, -18, 0)
+light_color = Color(1, 0.79, 0.53, 1)
+light_energy = 4.5
+spot_range = 10.5
+spot_angle = 32
+spot_attenuation = 0.7
+shadow_enabled = true
+
+[node name="Wash3" type="SpotLight3D" parent="."]
+position = Vector3(4.54, 5, 7.5)
+rotation_degrees = Vector3(-17, -18, 0)
+light_color = Color(1, 0.79, 0.53, 1)
+light_energy = 4.5
+spot_range = 10.5
+spot_angle = 32
+spot_attenuation = 0.7
+shadow_enabled = true

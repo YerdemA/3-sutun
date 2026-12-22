@@ -1,0 +1,2 @@
+# Metres, Z up. Export with --scene --pivot origin.
+part_0 = cyl(0.51,0.012,segs=32,axis=y,at=(0,-0.14,0)) | mat("paper", color=(0.97647,0.93333,0.84706))

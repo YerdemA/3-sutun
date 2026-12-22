@@ -1,0 +1,133 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/hall_shell.glb" id="shell"]
+[ext_resource type="PackedScene" path="res://assets/models/hall_light.glb" id="lamp"]
+[ext_resource type="Environment" path="res://data/hall_environment.tres" id="env"]
+
+[sub_resource type="BoxShape3D" id="Slab"]
+size = Vector3(12.4, 0.22, 12.4)
+
+[sub_resource type="BoxShape3D" id="Wall"]
+size = Vector3(12.4, 4.2, 0.2)
+
+[node name="Hall" type="StaticBody3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Shell" parent="." instance=ExtResource("shell")]
+position = Vector3(0, 0, 0)
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.11, 0)
+shape = SubResource("Slab")
+
+[node name="Back" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.1, 6.1)
+shape = SubResource("Wall")
+
+[node name="Front" type="CollisionShape3D" parent="."]
+position = Vector3(0, 2.1, -6.1)
+shape = SubResource("Wall")
+
+[node name="Left" type="CollisionShape3D" parent="."]
+position = Vector3(-6.1, 2.1, 0)
+shape = SubResource("Wall")
+rotation_degrees = Vector3(0,90,0)
+
+[node name="Right" type="CollisionShape3D" parent="."]
+position = Vector3(6.1, 2.1, 0)
+shape = SubResource("Wall")
+rotation_degrees = Vector3(0,90,0)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="Fixture1" parent="." instance=ExtResource("lamp")]
+position = Vector3(-3, 4.12, -3.6)
+
+[node name="Light1" type="OmniLight3D" parent="Lights"]
+position = Vector3(-3, 3.77, -3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
+
+[node name="Fixture2" parent="." instance=ExtResource("lamp")]
+position = Vector3(-3, 4.12, 0)
+
+[node name="Light2" type="OmniLight3D" parent="Lights"]
+position = Vector3(-3, 3.77, 0)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
+
+[node name="Fixture3" parent="." instance=ExtResource("lamp")]
+position = Vector3(-3, 4.12, 3.6)
+
+[node name="Light3" type="OmniLight3D" parent="Lights"]
+position = Vector3(-3, 3.77, 3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
+
+[node name="Fixture4" parent="." instance=ExtResource("lamp")]
+position = Vector3(0, 4.12, -3.6)
+
+[node name="Light4" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 3.77, -3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = true
+
+[node name="Fixture5" parent="." instance=ExtResource("lamp")]
+position = Vector3(0, 4.12, 0)
+
+[node name="Light5" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 3.77, 0)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = true
+
+[node name="Fixture6" parent="." instance=ExtResource("lamp")]
+position = Vector3(0, 4.12, 3.6)
+
+[node name="Light6" type="OmniLight3D" parent="Lights"]
+position = Vector3(0, 3.77, 3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = true
+
+[node name="Fixture7" parent="." instance=ExtResource("lamp")]
+position = Vector3(3, 4.12, -3.6)
+
+[node name="Light7" type="OmniLight3D" parent="Lights"]
+position = Vector3(3, 3.77, -3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
+
+[node name="Fixture8" parent="." instance=ExtResource("lamp")]
+position = Vector3(3, 4.12, 0)
+
+[node name="Light8" type="OmniLight3D" parent="Lights"]
+position = Vector3(3, 3.77, 0)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
+
+[node name="Fixture9" parent="." instance=ExtResource("lamp")]
+position = Vector3(3, 4.12, 3.6)
+
+[node name="Light9" type="OmniLight3D" parent="Lights"]
+position = Vector3(3, 3.77, 3.6)
+light_color = Color(1, 0.94, 0.81, 1)
+omni_range = 6.5
+omni_attenuation = 0.78
+shadow_enabled = false
