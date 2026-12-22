@@ -48,7 +48,7 @@ func is_area_open(area: StringName) -> bool:
 
 
 func is_room_revealed() -> bool:
-	return config.page_ids.all(has)
+	return not config.page_ids.is_empty() and config.page_ids.all(has)
 
 
 func is_scarf_complete() -> bool:

@@ -10,6 +10,7 @@ signal time_changed(remaining: float, rate: float)
 signal bonus_granted(seconds: int)
 signal answer_checked(question_id: int, correct: bool)
 signal overtime_started
+## Follows `round_started`, so the paper is on the desk before it slides away.
 signal hint_triggered(id: StringName)
 ## `line_id` is a dialogue line ID.
 signal voice_requested(line_id: StringName)
@@ -86,7 +87,7 @@ func submit_answer(question_id: int, answer: int) -> bool:
 
 ## 0 in the first round, 1 from `full_pressure_round` on.
 func pressure() -> float:
-	return clampf(float(round_index - 1) / float(config.full_pressure_round - 1), 0.0, 1.0)
+	return clampf(float(round_index - 1) / float(maxi(config.full_pressure_round - 1, 1)), 0.0, 1.0)
 
 
 func advance(delta: float) -> void:
