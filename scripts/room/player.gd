@@ -78,7 +78,12 @@ func _update_focus() -> void:
 	var target: PhysicsBody3D = null
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		target = _looked_at()
-	if target == focus:
+	_set_focus(target)
+
+
+func _set_focus(target: PhysicsBody3D) -> void:
+	# A freed target compares equal to null, so the dot is checked as well.
+	if target == focus and _dot.visible == (target != null):
 		return
 	focus = target
 	_dot.visible = focus != null

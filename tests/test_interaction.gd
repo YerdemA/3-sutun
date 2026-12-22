@@ -55,3 +55,14 @@ func test_standing_on_a_body_counts_only_when_it_allows_it() -> void:
 	ground.set("works_underfoot", true)
 	player.interact()
 	assert_signal_emitted(ground, "interacted")
+
+
+func test_dot_follows_focus_and_clears_when_the_target_is_removed() -> void:
+	var dot: Control = player.get_node("Focus/Dot")
+	var trace: StaticBody3D = StaticBody3D.new()
+	player._set_focus(trace)
+	assert_true(dot.visible)
+	trace.free()
+	player._set_focus(null)
+	assert_false(dot.visible)
+	assert_null(player.focus)
