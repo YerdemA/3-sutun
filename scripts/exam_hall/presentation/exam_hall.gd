@@ -1,6 +1,7 @@
 extends Node3D
 
 const STYLE: Resource = preload("res://data/exam_presentation.tres")
+const WEAR: Material = preload("res://data/wear_overlay.tres")
 const LINES: DialogueResource = preload("res://dialogue/exam.dialogue")
 const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 
@@ -8,6 +9,10 @@ const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 @export var slide_seconds: float = 2.4
 @export var minimum_light: float = .28
 @export var fade_seconds: float = .65
+@export var lamp_energy: float = .62
+## Lamps further than this from the player's desk fade faster.
+@export var near_light: float = 5.0
+@export var dark_reach: float = .35
 
 var _fade: Tween
 var _slide: Tween
@@ -19,6 +24,8 @@ var _cue: int = 0
 
 
 func _ready() -> void:
+	for part: MeshInstance3D in $Hall/Shell.find_children("*", "MeshInstance3D", true, false):
+		part.material_overlay = WEAR
 	if not auto_start:
 		return
 	var exam: ExamLoop = $ExamLoop
@@ -30,6 +37,7 @@ func _ready() -> void:
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
+	$Sounds.attach(exam)
 	bind_loop(exam)
 	exam.start_exam()
 	show_time(exam.remaining, 1)
@@ -121,4 +129,10 @@ func _fade_lights(energy: float) -> void:
 		_fade.kill()
 	_fade = create_tween().set_parallel()
 	for light: OmniLight3D in $Hall/Lights.get_children():
-		_fade.tween_property(light, "light_energy", energy, fade_seconds)
+		_fade.tween_property(light, "light_energy", _lamp_level(light, energy), fade_seconds)
+
+
+## The far end of the hall goes dark first and the darkness comes closer every round.
+func _lamp_level(light: OmniLight3D, energy: float) -> float:
+	var gap: float = light.global_position.distance_to($Desks/Desk18.global_position)
+	return pow(energy, 1.0 + maxf(gap - near_light, 0.0) * dark_reach) * lamp_energy

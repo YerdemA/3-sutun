@@ -3,6 +3,7 @@ extends Node3D
 ## Turns the residence into the empty building the player wakes up in: most lamps are
 ## dead, the last ones hum, and the light changes only where nobody is looking.
 
+const Sight = preload("res://scripts/atmosphere/sight.gd")
 const NightConfig = preload("res://scripts/atmosphere/night_config.gd")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
 const TEXT: Resource = preload("res://data/lobby_text.tres")
@@ -22,6 +23,7 @@ var _flicker_left: float = 0.0
 var _flickering: OmniLight3D
 var _unsteady: ShaderMaterial
 
+@onready var _unseen: Node3D = $Unseen
 @onready var _tone: AudioStreamPlayer = $Tone
 @onready var _far: AudioStreamPlayer3D = $Far
 @onready var _click: AudioStreamPlayer3D = $Click
@@ -43,6 +45,7 @@ func begin(residence: Node3D) -> void:
 	var block: Node3D = residence.get_node("Block")
 	for index: int in block.levels.size():
 		_darken_level(block.levels[index], index)
+	_unseen.begin(residence)
 	_tone.volume_db = config.tone_volume_db
 	_far.volume_db = config.far_volume_db
 	_click.volume_db = config.click_volume_db
@@ -67,7 +70,7 @@ func move_light(camera: Camera3D) -> bool:
 	var lit: Array[OmniLight3D] = []
 	var dead: Array[OmniLight3D] = []
 	for lamp: OmniLight3D in _near_lamps(camera.global_position):
-		if _hidden_from(camera, lamp):
+		if Sight.is_behind(camera, lamp.global_position, config.change_distance):
 			(lit if is_lit(lamp) else dead).append(lamp)
 	if lit.is_empty() or dead.is_empty():
 		return false
@@ -86,6 +89,7 @@ func _process(delta: float) -> void:
 	_change_in -= delta
 	if _change_in <= 0.0:
 		_change_in = _between(config.change_seconds) if move_light(camera) else 1.0
+	_unseen.advance(delta, camera)
 	_far_in -= delta
 	if _far_in <= 0.0:
 		_far_in = _between(config.far_seconds)
@@ -250,14 +254,6 @@ func _nearest_lit(from: Vector3) -> OmniLight3D:
 		):
 			best = lamp
 	return best
-
-
-func _hidden_from(camera: Camera3D, lamp: OmniLight3D) -> bool:
-	var away: Vector3 = lamp.global_position - camera.global_position
-	away.y = 0.0
-	if away.length() < config.change_distance:
-		return false
-	return away.normalized().dot(-camera.global_basis.z) < -0.7
 
 
 func _closest_mesh(lamp: OmniLight3D, meshes: Array[MeshInstance3D]) -> MeshInstance3D:

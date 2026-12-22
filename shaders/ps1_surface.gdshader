@@ -1,6 +1,12 @@
 shader_type spatial;
 render_mode diffuse_lambert, specular_disabled;
 
+#include "res://shaders/wear.gdshaderinc"
+
+// Zero on parts that move, because the dirt is fixed in the world.
+uniform float wear : hint_range(0.0, 1.0) = 0.0;
+uniform float floor_height = 0.0;
+uniform float storey = 3.6;
 uniform vec4 tint : source_color = vec4(1.0);
 uniform int finish = 0;
 uniform vec4 linen = vec4(1.0);
@@ -68,5 +74,9 @@ void fragment() {
 		EMISSION = tint.rgb;
 	} else if (finish == 14) {
 		ALBEDO = vec3(0.33,0.026,0.018) * (0.87 + 0.22 * mix(hash(floor(world.xz * 48.0)), 0.5, smoothstep(0.008, 0.025, length(fwidth(world.xz)))));
+	}
+	if (wear > 0.0 && (finish == 0 || finish == 1 || finish == 7 || finish == 10)) {
+		float h = mod(world.y - floor_height + 0.02, storey);
+		ALBEDO *= wear_tint(world, axis, h, wear);
 	}
 }

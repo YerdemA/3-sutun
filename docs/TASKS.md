@@ -31,7 +31,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | done | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
 | T-024 | First-person arm model with press and write animations for T-022 and T-023 | done | claude | Blender, low poly |
 | T-025 | Bölüm 2 moments, logic only: roll call, Defne's whispers, long look into the mirror, all spoken lines | done | claude | `RollCall`, `WhisperGuide`, `MirrorGaze` in `scripts/loneliness/`. No scenes or sounds yet |
-| T-030 | Night in the dorm: dead and moving lamps, moonlight, hum, far sounds, footsteps | review | claude | First atmosphere pass. Numbers in `data/night.tres`, sounds from `tools/build_sounds.py` |
-| T-031 | Exam hall and final corridor: same dread in light and sound (clock tick, empty chairs, breathing room tone) | todo | claude | After Erdem has heard T-030 |
-| T-032 | Things that change while the player looks away: doors, chairs, writing (GDD "Gerilim araçları") | todo | claude | Reuses the "behind the player" test in `night.gd` |
-| T-033 | Wear and dirt on walls, floors and doors, so the building stops looking new | todo | codex | Shader or small textures, low poly style |
+| T-030 | Night in the dorm: dead and moving lamps, moonlight, hum, far sounds, footsteps | done | claude | First atmosphere pass. Numbers in `data/night.tres`, sounds from `tools/build_sounds.py` |
+| T-031 | Exam hall and final corridor: dark windows, lamps that die from the far end, clock ticks, unseen invigilator steps, bell | review | claude | `scripts/exam_hall/presentation/exam_sounds.gd`. The spoken announcement waits for voice-over |
+| T-032 | Things that change while the player looks away: chairs turn to bed 4, doors stand ajar | review | claude | `scripts/atmosphere/unseen.gd`. Writing on walls follows with the T-021 models |
+| T-033 | Wear and dirt on walls, floors and ceilings | review | claude | `shaders/wear.gdshaderinc`, taken over while Codex was out of quota |

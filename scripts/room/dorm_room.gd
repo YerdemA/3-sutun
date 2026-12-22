@@ -30,6 +30,9 @@ const FINISHES: Dictionary[String, int] = {
 
 @export var start_in_garden: bool = false
 
+## How old the walls, floors and ceilings look.
+@export_range(0.0, 1.0) var wear: float = 1.0
+
 var _last_weight: float = -1.0
 var _interior: Environment = INTERIOR
 
@@ -98,11 +101,26 @@ func _apply_finishes() -> void:
 				part.get_meta("linen", Color.WHITE) if key in ["quilt", "stripe"] else Color.WHITE
 			)
 			var cache_key: String = key if linen == Color.WHITE else key + linen.to_html()
+			var moves: bool = _moves(part)
+			if moves:
+				cache_key += "moving"
 			if not finishes.has(cache_key):
 				var finish: ShaderMaterial = ShaderMaterial.new()
 				finish.shader = SURFACE
 				finish.set_shader_parameter("tint", original.albedo_color)
 				finish.set_shader_parameter("finish", FINISHES.get(key, 0))
 				finish.set_shader_parameter("linen", linen)
+				finish.set_shader_parameter("wear", 0.0 if moves else wear)
+				finish.set_shader_parameter("floor_height", global_position.y)
+				finish.set_shader_parameter("storey", $Block.height_step)
 				finishes[cache_key] = finish
 			part.set_surface_override_material(surface, finishes[cache_key])
+
+
+func _moves(part: Node) -> bool:
+	var node: Node = part
+	while node != self:
+		if node is AnimatableBody3D:
+			return true
+		node = node.get_parent()
+	return false

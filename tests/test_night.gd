@@ -66,3 +66,41 @@ func test_the_night_is_heard() -> void:
 	assert_true(room.get_node("Night/Tone").stream.loop)
 	assert_true(room.get_node("PS1View/World").audio_listener_enable_3d)
 	assert_eq(room.get_node("%Player").get_node("Footsteps").steps.size(), 4)
+
+
+func test_chairs_turn_only_behind_the_player() -> void:
+	var room: Node3D = add_child_autofree(ROOM.instantiate())
+	var unseen: Node3D = room.get_node("Night/Unseen")
+	room.get_node("Night").set_process(false)
+	var camera: Camera3D = room.get_node("%Player").camera
+	var chair: Node3D = room.get_node("Interior/Chair4")
+	var before: float = chair.global_rotation.y
+	camera.global_position = chair.global_position + Vector3(0, 1.6, 3)
+	camera.global_rotation = Vector3.ZERO
+	assert_false(unseen.turn_chair(camera))
+	assert_eq(chair.global_rotation.y, before)
+	camera.global_rotation = Vector3(0, PI, 0)
+	assert_true(unseen.turn_chair(camera))
+	assert_ne(chair.global_rotation.y, before)
+
+
+func test_doors_open_a_little_behind_the_player_and_still_work() -> void:
+	var room: Node3D = add_child_autofree(ROOM.instantiate())
+	var night: Node3D = room.get_node("Night")
+	var unseen: Node3D = night.get_node("Unseen")
+	night.set_process(false)
+	var camera: Camera3D = room.get_node("%Player").camera
+	camera.global_position = night.corridors[2][5].global_position - Vector3(0, 1.2, 0)
+	camera.global_rotation = Vector3(0, -PI / 2, 0)
+	var opened: Array[Node3D] = []
+	for i: int in 9:
+		var left: Array = unseen._doors.duplicate()
+		if unseen.open_door(camera):
+			for door: Node3D in left:
+				if door not in unseen._doors:
+					opened.append(door)
+	assert_between(opened.size(), 1, unseen.most_doors)
+	for door: Node3D in opened:
+		assert_lt((door.global_position - camera.global_position).dot(-camera.global_basis.z), 0.0)
+	opened[0].toggle()
+	assert_true(opened[0]._opening)

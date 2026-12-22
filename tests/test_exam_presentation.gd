@@ -55,7 +55,13 @@ func test_sample_events_drive_pressure_and_paper_without_collapsing_pillars() ->
 	loop.round_started.emit(2)
 	loop.time_changed.emit(15, 1)
 	await hall._fade.finished
-	assert_almost_eq(light.light_energy, lerpf(1, hall.minimum_light, loop.pressure()), .001)
+	assert_almost_eq(
+		light.light_energy,
+		hall._lamp_level(light, lerpf(1, hall.minimum_light, loop.pressure())),
+		.001
+	)
+	var near: OmniLight3D = hall.get_node("Hall/Lights/Light9")
+	assert_lt(light.light_energy, near.light_energy, "the far end goes dark first")
 	assert_lt(timer.wait_time, hall.get_node("Calendar").slow_interval)
 	assert_almost_eq(hall.get_node("WallClock/Second").basis.y.x, -1.0, .001)
 	loop.hint_triggered.emit(&"inner_voice")
