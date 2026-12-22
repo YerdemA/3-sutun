@@ -28,4 +28,4 @@ shadow_enabled = true
 directional_shadow_max_distance = 85.0
 
 [node name="Arrival" type="Marker3D" parent="."]
-position = Vector3(0, 0.008, 35)
+position = Vector3(0, 0.008, 41.15)

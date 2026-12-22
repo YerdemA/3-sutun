@@ -29,9 +29,9 @@ void fragment() {
 	vec2 wall = vec2(axis.x > 0.7 ? world.z : world.x, world.y);
 	if (finish == 1 && axis.y < 0.5) {
 		// Keep each bay on a single plane, including distant curtains and mullions.
-		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,2.9);
+		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,3.6);
 		vec2 id = floor(grid);
-		vec2 p = (fract(grid) - vec2(0.5,0.55)) * vec2(3.3,2.9);
+		vec2 p = (fract(grid) - vec2(0.5,0.55)) * vec2(3.3,3.6);
 		vec2 edge = abs(p);
 		float seed = hash(id);
 		bool blank_return = axis.x > 0.7 && world.z > -2.5;

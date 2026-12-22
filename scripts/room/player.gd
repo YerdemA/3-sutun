@@ -1,6 +1,7 @@
 extends CharacterBody3D
 
 const Lift = preload("res://scripts/lobby/lift.gd")
+const Reader = preload("res://scripts/lobby/access_point.gd")
 
 const MovementSettings = preload("res://scripts/room/movement_settings.gd")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
@@ -80,6 +81,8 @@ func _try_door() -> void:
 		door.toggle()
 	elif hit:
 		var body: PhysicsBody3D = hit.collider
-		if body.get_parent() is Lift:
+		if body is Reader:
+			body.scan(self)
+		elif body.get_parent() is Lift:
 			var lift: Lift = body.get_parent()
 			lift.request(body, self)
