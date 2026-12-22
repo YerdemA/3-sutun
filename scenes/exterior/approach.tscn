@@ -23,6 +23,12 @@ size = Vector3(4.33, 0.18, 3.4176)
 [sub_resource type="BoxShape3D" id="WestLeft"]
 size = Vector3(0.11, 2.2, 5.56)
 
+[sub_resource type="BoxShape3D" id="PierFront"]
+size = Vector3(1.26, 4.5, 0.57)
+
+[sub_resource type="BoxShape3D" id="PierBack"]
+size = Vector3(1.26, 4.5, 0.48)
+
 [node name="Approach" type="StaticBody3D"]
 
 [node name="Gate" parent="." instance=ExtResource("garden_gate")]
@@ -82,3 +88,35 @@ shape = SubResource("WestLeft")
 
 [node name="Access" parent="." instance=ExtResource("reader")]
 position = Vector3(0, 0, 38)
+
+[node name="WestLeftPierFront" type="CollisionShape3D" parent="."]
+position = Vector3(-12.23, 2.25, 0.915)
+shape = SubResource("PierFront")
+
+[node name="WestLeftPierBack" type="CollisionShape3D" parent="."]
+position = Vector3(-12.23, 2.25, 0.25)
+shape = SubResource("PierBack")
+
+[node name="WestRightPierFront" type="CollisionShape3D" parent="."]
+position = Vector3(-8.77, 2.25, 0.915)
+shape = SubResource("PierFront")
+
+[node name="WestRightPierBack" type="CollisionShape3D" parent="."]
+position = Vector3(-8.77, 2.25, 0.25)
+shape = SubResource("PierBack")
+
+[node name="EastLeftPierFront" type="CollisionShape3D" parent="."]
+position = Vector3(8.77, 2.25, 0.915)
+shape = SubResource("PierFront")
+
+[node name="EastLeftPierBack" type="CollisionShape3D" parent="."]
+position = Vector3(8.77, 2.25, 0.25)
+shape = SubResource("PierBack")
+
+[node name="EastRightPierFront" type="CollisionShape3D" parent="."]
+position = Vector3(12.23, 2.25, 0.915)
+shape = SubResource("PierFront")
+
+[node name="EastRightPierBack" type="CollisionShape3D" parent="."]
+position = Vector3(12.23, 2.25, 0.25)
+shape = SubResource("PierBack")

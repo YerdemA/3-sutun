@@ -4,6 +4,8 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Nothing may float, end in the air or be illogical unless it is recorded here as a story anomaly. `tests/test_supports.gd` scans the dorm, garden, exam hall, study hall and final corridor | The human reported a front door without a frame and stair rails that ended before the wall | human |
+| 2026-12-23 | The sliding front doors run into wall pockets inside a portal, and open 1.95 m from the middle so that the handles stop at the wall | The portal also carries the stair rails and the glass canopy | claude |
 | 2026-12-22 | The market corridor is a closed ring of four equal sides. Voice, crowd and the only lit lamp are always at the next bend in the walking direction. Before four traces the back door of the laundry opens onto a bare wall | Following the voice returns the player to the start without teleporting, and the door has been there all along | claude |
 | 2026-12-22 | The two rear foundation walls moved from 24 m to 32.3 m, inside the new side walls | They crossed the space of the market corridor | claude |
 | 2026-12-22 | During the roll call each of the three lost names puts out one corridor lamp. Using empty air, not a door, is the answer while the fourth name waits | Shows the three losses without text and keeps the answer free of on-screen prompts | claude |

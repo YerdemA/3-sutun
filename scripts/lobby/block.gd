@@ -166,7 +166,7 @@ func _basement(level: Node3D, side: int) -> void:
 		_wall(level, -15.9, -8, 5.8)
 		var bay: Node3D = _place(level, BAY, -10.5, -8)
 		_place(bay, PARTITION, 0, 0)
-		_place(bay, WASH, -1.03, 5.5)
+		_place(bay, WASH, -1.03, 5.61)
 		_label(bay, TEXT.get_meta("wash"), -1.03, 2.35, 5.85, 180.0)
 		_label(bay, TEXT.get_meta("prayer"), 1.48, 2.35, 5.85, 180.0)
 

@@ -255,7 +255,7 @@ position = Vector3(4.4, 0, 2.6)
 position = Vector3(0, 0.759, 0)
 
 [node name="WallClock" parent="." instance=ExtResource("clock")]
-position = Vector3(4.48, 2.963, -5.91)
+position = Vector3(4.48, 2.963, -5.955)
 
 [node name="PS1View" parent="." instance=ExtResource("view")]
 
@@ -273,7 +273,7 @@ position = Vector3(0, 0.56, 0)
 shape = SubResource("Podium")
 
 [node name="Calendar" parent="." instance=ExtResource("calendar")]
-position = Vector3(-5.94, 1.75, -2.6)
+position = Vector3(-5.98, 1.75, -2.6)
 rotation_degrees = Vector3(0, 90, 0)
 
 [node name="Footsteps" type="Node3D" parent="."]

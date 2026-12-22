@@ -1,0 +1,74 @@
+extends GutTest
+
+## Nothing in the game may hang in the air or end in it. Every part has to touch a wall,
+## a floor or something that does.
+
+const SupportScan = preload("res://tests/support_scan.gd")
+const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
+const HALL: PackedScene = preload("res://scenes/exam_hall/exam_hall.tscn")
+const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
+const CORRIDOR: PackedScene = preload("res://scenes/exam_hall/final_corridor.tscn")
+## Floors 3 to 9 repeat floor 2, and most rooms repeat the first ones.
+const FLOORS: String = "Level[3-9]/|Stop[3-9]/|Mullions"
+const ROOMS: String = "Level(2|10)/(Interior[2-9]|Interior1\\d|Plate)"
+## The frame of the roof sign reaches past its supports, and the far fence ends out of sight.
+const FREE_ENDS: String = "sign_rail|Access/Architecture"
+
+
+func after_each() -> void:
+	GameState.reset()
+
+
+func _check(scene: PackedScene, skip: String, least: int) -> void:
+	var place: Node3D = add_child_autofree(scene.instantiate())
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await wait_physics_frames(3)
+	place.process_mode = Node.PROCESS_MODE_DISABLED
+	var scan: SupportScan = SupportScan.new(place, skip)
+	await wait_physics_frames(2)
+	gut.p("%d parts" % scan.count())
+	assert_eq(scan.floating(least), [] as Array[String], "parts that touch nothing")
+	var allowed: RegEx = RegEx.create_from_string(FREE_ENDS)
+	var loose: Array[String] = scan.loose_ends().filter(
+		func(part: String) -> bool: return allowed.search(part) == null
+	)
+	assert_eq(loose, [] as Array[String], "ends in the air")
+	scan.free_bodies()
+
+
+func test_nothing_floats_in_the_dorm() -> void:
+	await _check(DORM, FLOORS + "|" + ROOMS, 1000)
+
+
+func test_nothing_floats_in_the_exam_hall() -> void:
+	await _check(HALL, "", 100)
+
+
+func test_nothing_floats_in_the_study_hall() -> void:
+	await _check(STUDY, "", 100)
+
+
+func test_nothing_floats_in_the_final_corridor() -> void:
+	await _check(CORRIDOR, "", 100)
+
+
+func test_the_scan_finds_a_floating_part_and_a_loose_rail() -> void:
+	var place: Node3D = add_child_autofree(Node3D.new())
+	for spot: Array in [
+		[Vector3(4, 0.2, 4), Vector3.ZERO],
+		[Vector3(0.1, 1, 0.1), Vector3(0, 0.6, 0)],
+		[Vector3(2, 0.05, 0.05), Vector3(0.95, 1, 0)],
+		[Vector3(0.3, 0.3, 0.3), Vector3(-1, 1, 0)],
+	]:
+		var part: MeshInstance3D = MeshInstance3D.new()
+		var box: BoxMesh = BoxMesh.new()
+		box.size = spot[0]
+		part.mesh = box
+		part.position = spot[1]
+		part.name = "Part%d" % place.get_child_count()
+		place.add_child(part)
+	var scan: SupportScan = SupportScan.new(place)
+	await wait_physics_frames(2)
+	assert_eq(scan.floating(2), ["Part3"] as Array[String])
+	assert_eq(scan.loose_ends(), ["Part2"] as Array[String])
+	scan.free_bodies()
