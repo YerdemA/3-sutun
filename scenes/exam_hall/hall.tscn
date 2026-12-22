@@ -47,7 +47,7 @@ position = Vector3(-3, 4.12, -3.6)
 
 [node name="Light1" type="OmniLight3D" parent="Lights"]
 position = Vector3(-3, 3.77, -3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false
@@ -57,7 +57,7 @@ position = Vector3(-3, 4.12, 0)
 
 [node name="Light2" type="OmniLight3D" parent="Lights"]
 position = Vector3(-3, 3.77, 0)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false
@@ -67,7 +67,7 @@ position = Vector3(-3, 4.12, 3.6)
 
 [node name="Light3" type="OmniLight3D" parent="Lights"]
 position = Vector3(-3, 3.77, 3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false
@@ -77,7 +77,7 @@ position = Vector3(0, 4.12, -3.6)
 
 [node name="Light4" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 3.77, -3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = true
@@ -87,7 +87,7 @@ position = Vector3(0, 4.12, 0)
 
 [node name="Light5" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 3.77, 0)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = true
@@ -97,7 +97,7 @@ position = Vector3(0, 4.12, 3.6)
 
 [node name="Light6" type="OmniLight3D" parent="Lights"]
 position = Vector3(0, 3.77, 3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = true
@@ -107,7 +107,7 @@ position = Vector3(3, 4.12, -3.6)
 
 [node name="Light7" type="OmniLight3D" parent="Lights"]
 position = Vector3(3, 3.77, -3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false
@@ -117,7 +117,7 @@ position = Vector3(3, 4.12, 0)
 
 [node name="Light8" type="OmniLight3D" parent="Lights"]
 position = Vector3(3, 3.77, 0)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false
@@ -127,7 +127,7 @@ position = Vector3(3, 4.12, 3.6)
 
 [node name="Light9" type="OmniLight3D" parent="Lights"]
 position = Vector3(3, 3.77, 3.6)
-light_color = Color(1, 0.94, 0.81, 1)
+light_color = Color(0.93, 0.95, 0.76, 1)
 omni_range = 6.5
 omni_attenuation = 0.78
 shadow_enabled = false

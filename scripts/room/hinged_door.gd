@@ -41,6 +41,13 @@ func set_open(opening: bool) -> void:
 	set_physics_process(true)
 
 
+## Leaves the door standing partly open at once. The next use opens it fully.
+func set_ajar(degrees: float) -> void:
+	_opening = false
+	_angle = deg_to_rad(degrees)
+	transform = _closed.rotated_local(Vector3.UP, _angle)
+
+
 func _physics_process(delta: float) -> void:
 	var arc: float = deg_to_rad(swing_degrees)
 	var target: float = arc if _opening else 0.0

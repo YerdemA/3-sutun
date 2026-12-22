@@ -22,6 +22,14 @@
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_hall.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/models/exam_sheet.glb" id="sheet"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/wall_clock.tscn" id="clock"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/clock_tick.wav" id="tick"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/clock_tock.wav" id="tock"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/heel_1.wav" id="heel1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/heel_2.wav" id="heel2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/heel_3.wav" id="heel3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/far_bell.ogg" id="bell"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_sounds.gd" id="sounds"]
 
 [sub_resource type="BoxShape3D" id="Podium"]
 size = Vector3(1.04, 1.12, 0.7)
@@ -58,7 +66,7 @@ position = Vector3(0, 0, -21)
 
 [node name="Daylight" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-39, -27, 0)
-light_energy = 0.67
+light_energy = 0.3
 light_color = Color(0.66,0.8,1,1)
 shadow_enabled = true
 directional_shadow_max_distance = 45.0
@@ -300,3 +308,30 @@ one_shot = true
 [node name="Story" type="Node" parent="." node_paths=PackedStringArray("exam")]
 script = ExtResource("story")
 exam = NodePath("../ExamLoop")
+
+[node name="Sounds" type="Node3D" parent="." node_paths=PackedStringArray("route")]
+script = ExtResource("sounds")
+ticks = Array[AudioStream]([ExtResource("tick"), ExtResource("tock")])
+heels = Array[AudioStream]([ExtResource("heel1"), ExtResource("heel2"), ExtResource("heel3")])
+route = NodePath("../Footsteps")
+
+[node name="Clock" type="AudioStreamPlayer3D" parent="Sounds"]
+position = Vector3(4.48, 2.96, -5.8)
+volume_db = -6.0
+unit_size = 8.0
+max_polyphony = 3
+
+[node name="Shoes" type="AudioStreamPlayer3D" parent="Sounds"]
+volume_db = -8.0
+unit_size = 3.0
+max_polyphony = 2
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="Sounds"]
+position = Vector3(-6, 3, 7)
+stream = ExtResource("bell")
+volume_db = -9.0
+unit_size = 9.0
+
+[node name="Tone" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("tone")
+volume_db = -20.0
