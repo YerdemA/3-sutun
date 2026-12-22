@@ -3,9 +3,12 @@
 [ext_resource type="PackedScene" path="res://scenes/room/unit.tscn" id="room_unit"]
 [ext_resource type="PackedScene" path="res://scenes/ending/morning_room.tscn" id="ending_morning_room"]
 
+[ext_resource type="Environment" path="res://data/morning_environment.tres" id="interior"]
 
+[node name="MorningPreview" type="Node3D"]
 
-[node name="MorningPreview" type="Node3D" ]
+[node name="Daylight" type="WorldEnvironment" parent="."]
+environment = ExtResource("interior")
 
 [node name="Interior" parent="." instance=ExtResource("room_unit")]
 

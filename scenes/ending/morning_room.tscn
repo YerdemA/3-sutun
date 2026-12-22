@@ -18,7 +18,7 @@ size = Vector2(2.56, 3.54)
 [node name="MorningRoom" type="Node3D" ]
 
 [node name="MateBed" type="Node3D" parent="."]
-position = Vector3(-1.55, 0, -3.42)
+position = Vector3(-1.615, 0, -3.42)
 
 [node name="Student" parent="MateBed" instance=ExtResource("mate_bed")]
 
