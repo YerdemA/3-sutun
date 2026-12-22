@@ -21,11 +21,11 @@ func after_each() -> void:
 
 func test_clock_ticks_once_for_each_second() -> void:
 	exam.advance(0.1)
-	var tock: bool = sounds._tock
+	var heard: int = sounds.ticked
 	exam.advance(0.2)
-	assert_eq(sounds._tock, tock)
+	assert_eq(sounds.ticked, heard)
 	exam.advance(1.0)
-	assert_ne(sounds._tock, tock)
+	assert_eq(sounds.ticked, heard + 1)
 
 
 func test_shoes_walk_between_the_desks() -> void:

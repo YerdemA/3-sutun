@@ -13,9 +13,11 @@ extends Node3D
 @export var pause_seconds: Vector2 = Vector2(1.5, 5.5)
 @export var steps_between_pauses: Vector2i = Vector2i(5, 13)
 
+## Ticks heard since the exam began.
+var ticked: int = 0
+
 var _exam: ExamLoop
 var _second: int = -1
-var _tock: bool = false
 var _goal: int = 0
 var _next_step: float = 2.0
 var _steps_left: int = 7
@@ -30,6 +32,9 @@ var _visit: Variant = null
 
 func _ready() -> void:
 	set_process(false)
+	# Set once: changing the stream of a playing node would cut off its echo.
+	_clock.stream = _mix(ticks, AudioStreamRandomizer.PLAYBACK_SEQUENTIAL)
+	_shoes.stream = _mix(heels, AudioStreamRandomizer.PLAYBACK_RANDOM_NO_REPEATS)
 
 
 func attach(exam: ExamLoop) -> void:
@@ -69,8 +74,6 @@ func _step() -> void:
 		_goal = (_goal + 1) % route.get_child_count()
 		goal = _stop(_goal)
 	_shoes.position = _shoes.position.move_toward(goal, stride)
-	_shoes.stream = heels.pick_random()
-	_shoes.pitch_scale = randf_range(0.95, 1.04)
 	_shoes.play()
 	_next_step = lerpf(slow_pace, fast_pace, _exam.pressure())
 	_steps_left -= 1
@@ -84,8 +87,7 @@ func _on_time_changed(remaining: float, _rate: float) -> void:
 	if second == _second:
 		return
 	_second = second
-	_tock = not _tock
-	_clock.stream = ticks[int(_tock)]
+	ticked += 1
 	_clock.play()
 
 
@@ -101,3 +103,14 @@ func _on_hint(id: StringName) -> void:
 
 func _stop(index: int) -> Vector3:
 	return to_local((route.get_child(index) as Node3D).global_position)
+
+
+static func _mix(
+	streams: Array[AudioStream], mode: AudioStreamRandomizer.PlaybackMode
+) -> AudioStreamRandomizer:
+	var mix: AudioStreamRandomizer = AudioStreamRandomizer.new()
+	mix.playback_mode = mode
+	mix.random_pitch = 1.04
+	for stream: AudioStream in streams:
+		mix.add_stream(-1, stream)
+	return mix
