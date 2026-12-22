@@ -17,3 +17,4 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-009 | Connect the garden, entrance hall, corridor and dorm room | review | codex | Walkable in both directions |
 | T-010 | Rework the garden and entry, connect the upstairs room by stairs and elevator | review | codex | Two working lifts and stairs between Z and 1 |
 | T-011 | Connect mirrored wings, floor selection and garden access | review | codex | B and 1–10, twin wings and automatic entrances |
+| T-012 | Open all room doors, rebuild basement and restore exterior views | doing | codex | Local references only |
