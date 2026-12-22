@@ -16,6 +16,9 @@ func _ready() -> void:
 
 
 func _begin() -> void:
+	# In the morning all three stand again.
+	if GameState.chapter == GameState.Chapter.ENDING:
+		return
 	for index: int in range(1, GameState.fallen_pillars + 1):
 		facade.collapse(index, true)
 	# The third pillar is seen from the final corridor instead.

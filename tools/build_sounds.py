@@ -361,3 +361,26 @@ t = np.arange(int(6 * RATE)) / RATE
 breath = band(rng.standard_normal(len(t)), 120, 900) * np.sin(np.pi * t / 6) ** 2
 low = np.sin(2 * np.pi * np.cumsum(55 + 2 * t) / RATE) * np.sin(np.pi * t / 6)
 save("let_go", hall(breath / breath.std() * 0.5 + low, 3, 0.5), -13)
+
+# The morning. A friend who has slept well, birds outside, the pouch and nothing in it.
+save("roommate_what", hall(voice("ne oldu sana", pitch=118, size=0.96, pace=0.95), 0.4, 0.12), -9, folder=VO)
+friend = voice("okuldan geldin yattın  sabaha kadar uyudun", pitch=114, size=0.96, pace=0.92)
+save("roommate_slept", hall(friend, 0.4, 0.12), -9, folder=VO)
+
+
+def chirp(kind):
+    out = []
+    for i in range(rng.integers(2, 7)):
+        t = np.arange(int(rng.uniform(0.05, 0.11) * RATE)) / RATE
+        turn = t / t[-1]
+        pitch = kind * (1 + 0.22 * np.sin(np.pi * turn * (1 + i % 2)) - 0.1 * turn)
+        out.append(np.sin(2 * np.pi * np.cumsum(pitch) / RATE) * np.sin(np.pi * turn) ** 2)
+        out.append(np.zeros(int(rng.uniform(0.03, 0.1) * RATE)))
+    return np.concatenate(out)
+
+
+calls = []
+for at in np.sort(rng.uniform(0.2, 17, 17)):
+    calls.append((at, rng.uniform(0.15, 0.8) * chirp(rng.choice((2900, 3600, 4400)))))
+birds = place(20, calls)
+save("morning_birds", hall(birds + 0.02 * band(rng.standard_normal(len(birds)), 150, 900), 1.2, 0.35), -20)

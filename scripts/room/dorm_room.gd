@@ -32,6 +32,8 @@ const FINISHES: Dictionary[String, int] = {
 
 ## How old the walls, floors and ceilings look.
 @export_range(0.0, 1.0) var wear: float = 1.0
+## The real dorm is only a little worn.
+@export_range(0.0, 1.0) var morning_wear: float = 0.12
 
 var _last_weight: float = -1.0
 var _interior: Environment = INTERIOR
@@ -50,9 +52,18 @@ func _ready() -> void:
 		camera.fov = 64.0
 	else:
 		$Grounds/Approach/Access.grant_entry()
+	if GameState.chapter == GameState.Chapter.ENDING:
+		wear = morning_wear
 	_apply_finishes()
-	# The garden is seen at dusk. Everyone who starts inside wakes up at 03:33.
-	if not start_in_garden:
+	# The garden is seen at dusk. Everyone who starts inside wakes up at 03:33, until the
+	# last pillar has fallen.
+	if not start_in_garden and GameState.chapter == GameState.Chapter.ENDING:
+		_interior = $Morning.interior
+		outside = $Morning.sky
+		lighting = outside.duplicate()
+		$Morning.over.connect(_on_story_over)
+		$Morning.begin(self)
+	elif not start_in_garden:
 		_interior = $Night.config.interior
 		outside = $Night.config.sky
 		lighting = outside.duplicate()
@@ -67,6 +78,13 @@ func _ready() -> void:
 
 func _physics_process(_delta: float) -> void:
 	_update_lighting()
+
+
+## The next start is a new game.
+func _on_story_over() -> void:
+	GameState.reset()
+	SaveSystem.save_game()
+	SceneFade.change_to(get_tree(), ProjectSettings.get_setting("application/run/main_scene"))
 
 
 func _update_lighting() -> void:
