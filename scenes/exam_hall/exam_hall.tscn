@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/story/exam_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/logic/exam_loop.gd" id="loop"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/answer_form.tscn" id="form"]
@@ -249,3 +250,7 @@ visible = false
 
 [node name="BonusTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Story" type="Node" parent="." node_paths=PackedStringArray("exam")]
+script = ExtResource("story")
+exam = NodePath("../ExamLoop")

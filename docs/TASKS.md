@@ -25,8 +25,8 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-017 | Connect `ExamLoop` to the exam hall | review | codex | After T-014 and T-015. No answer window: see T-023 and AGENTS.md §3.8 |
 | T-018 | General interaction: `player.gd` calls `interact(actor)` on whatever the player looks at, instead of naming doors, lifts and the reader one by one | review | claude | Attach `InteractiveBody` or define `interact(actor)`. A small dot shows when something is usable; not yet checked on screen |
 | T-019 | Lower draw calls and frame time in corridors and stairs | doing | codex | T-013 measured a 22 ms median on a GTX 1650 Ti; 60 FPS needs under 16.7 ms. Checkpoint 4afcdb1 on `codex/T-019-corridor-performance` |
-| T-020 | `GameState` autoload: chapter, fallen pillars, exam result, found traces, and the chapter controller that calls `WindowView.arm` | todo | claude | Next after T-018. Autoload change goes in its own small PR |
-| T-021 | Pick up traces and the student card in the world, using `TraceProgress` and `InteractiveBody` | todo | claude | After T-020 |
+| T-020 | `GameState`, `SaveSystem`, and the way from the exam back to the room with the falling pillar | review | claude | Start menu must call `SaveSystem.load_game()`; no menu exists yet |
+| T-021 | Pick up traces and the student card in the world | doing | claude | `TracePickup`, `AreaGate` and the card are ready. Traces still need models and places in the building |
 | T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | todo | codex | AGENTS.md §3.8 |
 | T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | todo | codex | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
 | T-024 | First-person arm model with press and write animations for T-022 and T-023 | todo | codex | Blender, low poly |
