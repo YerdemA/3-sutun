@@ -5,13 +5,14 @@ enum State { CLOSED, OPENING, OPEN, CLOSING, TRAVELLING }
 const SETTINGS: Resource = preload("res://data/lift.tres")
 
 const LANDING: PackedScene = preload("res://scenes/lobby/lift_landing.tscn")
-const FloorPanel = preload("res://scripts/lobby/floor_panel.gd")
+const KEY: PackedScene = preload("res://scenes/lobby/lift_key.tscn")
 
 var _state: State = State.CLOSED
 var _floor: int = 1
 var _target: int = 1
 var _landings: Array[StaticBody3D] = []
 var _stops: PackedStringArray = SETTINGS.get_meta("stops")
+var _selected: StaticBody3D
 var _elapsed: float = 0.0
 
 @onready var cabin: AnimatableBody3D = $Cabin
@@ -26,7 +27,13 @@ func _ready() -> void:
 		add_child(landing)
 		_landings.append(landing)
 		landing.connect("interacted", _on_part_used.bind(landing))
-	cabin.connect("interacted", _on_part_used.bind(cabin))
+		var button: StaticBody3D = KEY.instantiate()
+		button.name = "Floor%d" % index
+		var x: float = 0 if index == 0 else (-.069 if index % 2 else .069)
+		button.position = Vector3(x, .81 + .14 * ceilf(index * .5), -2.087)
+		button.get_node("Cap/Number").text = _stops[index]
+		button.connect("interacted", _press.bind(index, button))
+		cabin.add_child(button)
 	_show_floor(_floor)
 
 
@@ -37,16 +44,37 @@ func _on_part_used(actor: CharacterBody3D, body: PhysicsBody3D) -> void:
 func request(body: PhysicsBody3D, actor: CharacterBody3D) -> void:
 	if _state != State.CLOSED and _state != State.OPEN:
 		return
-	if body == cabin:
-		if _state == State.OPEN and _clear_threshold(actor):
-			var panel: FloorPanel = FloorPanel.new()
-			add_child(panel)
-			panel.selected.connect(_select.bind(actor))
-			panel.present(actor, _stops, _floor)
-		return
 	var index: int = _landings.find(body)
 	if index >= 0:
 		_select(index, actor)
+
+
+func _press(actor: CharacterBody3D, index: int, button: StaticBody3D) -> void:
+	if _state != State.OPEN or not _clear_threshold(actor):
+		return
+	var feet: Vector3 = cabin.to_local(actor.global_position)
+	if feet.z >= 0 or feet.z < -2.1 or absf(feet.x) > .95 or absf(feet.y) > .5:
+		return
+	if _selected:
+		return
+	_selected = button
+	var cap: Node3D = button.get_node("Cap")
+	cap.get_node("Number").modulate = Color(1, .68, .22)
+	cap.get_node("Glow").light_energy = .14
+	var push: Tween = create_tween()
+	push.tween_property(cap, "position:z", -.015, .1)
+	push.tween_property(cap, "position:z", 0.0, .17)
+	if index == _floor:
+		push.tween_callback(_release_key)
+	else:
+		_select(index, actor)
+
+
+func _release_key() -> void:
+	if _selected:
+		_selected.get_node("Cap/Number").modulate = Color.WHITE
+		_selected.get_node("Cap/Glow").light_energy = 0
+		_selected = null
 
 
 func _select(index: int, actor: CharacterBody3D) -> void:
@@ -89,6 +117,7 @@ func _physics_process(delta: float) -> void:
 		State.CLOSING:
 			_state = State.TRAVELLING
 		State.TRAVELLING:
+			_release_key()
 			_floor = _target
 			_show_floor(_floor)
 			_state = State.OPENING

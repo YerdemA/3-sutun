@@ -65,7 +65,7 @@ func test_stairs_to_room_and_down_to_basement() -> void:
 	_walk_to(12.9, -4)
 
 
-func test_lift_panel_and_threshold() -> void:
+func test_cabin_keys_and_threshold() -> void:
 	player.position = Vector3(-8.4, 1.21, block_z - 12.5)
 	await get_tree().physics_frame
 	player.camera.look_at(Vector3(-7, 2.6, block_z - 12.5))
@@ -79,20 +79,27 @@ func test_lift_panel_and_threshold() -> void:
 	_walk_to(-5.92, -12.5)
 	await wait_seconds(.1)
 	player.interact()
-	var top: Button = residence.find_child("Floor10", true, false)
-	assert_not_null(top)
-	if not top:
-		return
-	assert_true(residence.find_child("Floor1", true, false).disabled)
-	assert_not_null(residence.find_child("Floor0", true, false))
-	var key: Button = residence.find_child("Floor2", true, false)
-	key.pressed.emit()
+	var cabin: AnimatableBody3D = residence.get_node("Block/WestNear/Cabin")
+	assert_false(cabin.get("works_underfoot"))
+	var mode: Input.MouseMode = Input.mouse_mode
+	for i: int in 11:
+		var button: StaticBody3D = cabin.get_node("Floor%d" % i)
+		assert_eq(button.collision_layer, 1)
+		player.camera.look_at(button.global_position)
+		await get_tree().physics_frame
+		assert_eq(player.call("_looked_at"), button)
+	var key: StaticBody3D = cabin.get_node("Floor2")
+	player.camera.look_at(key.global_position)
+	player.interact()
+	assert_eq(Input.mouse_mode, mode)
+	assert_gt(key.get_node("Cap/Glow").light_energy, 0.0)
 	await wait_seconds(1.55)
 	assert_between(player.position.y, 1.4, 4.6)
 	var above_floor: Transform3D = player.global_transform.translated(Vector3.UP * .12)
 	assert_true(player.test_move(above_floor, Vector3.LEFT * 1.5))
 	await wait_seconds(2.1)
 	assert_almost_eq(player.position.y, 4.8, .02)
+	assert_eq(key.get_node("Cap/Glow").light_energy, 0.0)
 	_walk_to(-8.4, -12.5)
 	_walk_to(-8.4, -9.5)
 	_walk_to(1.74, -9.5)

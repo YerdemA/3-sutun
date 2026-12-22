@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interactive"]
+[ext_resource type="PackedScene" path="res://assets/models/lift_key.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="hit"]
+size = Vector3(0.122, 0.12, 0.032)
+
+[node name="Key" type="StaticBody3D"]
+script = ExtResource("interactive")
+collision_layer = 1
+
+[node name="Hit" type="CollisionShape3D" parent="."]
+shape = SubResource("hit")
+
+[node name="Cap" parent="." instance=ExtResource("model")]
+
+[node name="Number" type="Label3D" parent="Cap"]
+position = Vector3(0, 0, 0.022)
+font_size = 52
+pixel_size = 0.0011
+outline_size = 0
+
+[node name="Glow" type="OmniLight3D" parent="Cap"]
+position = Vector3(0, 0, 0.045)
+light_color = Color(1, 0.48, 0.08, 1)
+omni_range = 0.14
+light_energy = 0.0
