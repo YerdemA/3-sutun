@@ -54,17 +54,17 @@ func test_sample_events_drive_pressure_and_paper_without_collapsing_pillars() ->
 	hall.slide_seconds = .05
 	loop.round_started.emit(2)
 	loop.time_changed.emit(15, 1)
-	await wait_seconds(.1)
+	await hall._fade.finished
 	assert_almost_eq(light.light_energy, lerpf(1, hall.minimum_light, loop.pressure()), .001)
 	assert_lt(timer.wait_time, hall.get_node("Calendar").slow_interval)
 	assert_almost_eq(hall.get_node("WallClock/Second").basis.y.x, -1.0, .001)
 	loop.hint_triggered.emit(&"inner_voice")
 	assert_eq(paper.position, start)
 	loop.hint_triggered.emit(&"paper_removal")
-	await wait_seconds(.18)
+	await hall._slide.finished
 	assert_lt(paper.position.z, start.z)
 	loop.round_failed.emit()
-	await wait_seconds(.1)
+	await hall._fade.finished
 	assert_almost_eq(light.light_energy, 0.0, .001)
 	loop.round_started.emit(3)
 	assert_eq(paper.position, start)
