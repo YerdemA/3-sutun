@@ -4,6 +4,8 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | T-013 reserves B01 and B02 for storage and staff. Number the 134 student rooms by floor and west-to-east door order. Only the player's room has a bare fourth bed. | Preserve mirrored pairs and keep the story clue unique. | codex |
+| 2026-12-22 | T-013 keeps dithering but removes vertex snapping. Share static Sculta geometry for non-player rooms. Run `godot --headless --path . -s tools/bake_room_geometry.gd` after changing their layout, variants or meshes. | Prevent thin surfaces from crossing and avoid rebuilding meshes from GPU buffers at startup. Doors and collisions remain independent. | codex |
 | 2026-12-22 | T-012 uses the same furnished unit for all 136 rooms. Reflect each adjacent unit before it enters the scene tree. Place landing windows outside reflected stair nodes. | Door hinges and collisions follow the reflected layout, while the operable sash stays on the right on both sides. The basement has two independent landings. | codex |
 | 2026-12-22 | T-011 replaces the two-stop layout with B and floors 1–10. Floor 1 is the garden entrance level. Each wing has a normal stair, an escape stair and two lifts. | Keep every stop selectable until story restrictions are defined. Both scenes share the same building, with the original unit on floor 2. | codex |
 | 2026-12-22 | T-010 replaces the level passage in T-009 with stairs and two independent lifts. Keep room coordinates local and place the hall 3.6 m below the corridor. | Both starts share one continuous route and retain door and lift positions. Only the ground floor and the room floor are playable. | codex |
