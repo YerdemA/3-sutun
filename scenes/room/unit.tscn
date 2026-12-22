@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/corridor_trim.glb" id="trim"]
+
 [ext_resource type="PackedScene" path="res://assets/models/dorm_openings.glb" id="dorm_openings"]
 [ext_resource type="PackedScene" path="res://assets/models/room_threshold.glb" id="threshold"]
 [ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="storage_bed"]
@@ -54,6 +56,8 @@ size = Vector3(0.6, 0.86, 0.55)
 size = Vector3(0.66, 2.15, 2.8)
 
 [node name="Interior" type="StaticBody3D"]
+
+[node name="Trim" parent="." instance=ExtResource("trim")]
 
 [node name="Threshold" parent="." instance=ExtResource("threshold")]
 

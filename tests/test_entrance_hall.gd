@@ -6,16 +6,19 @@ const Door = preload("res://scripts/room/hinged_door.gd")
 
 var residence: Node3D
 var player: Player
+var block_z: float
 
 
 func before_each() -> void:
 	residence = RESIDENCE.instantiate()
 	add_child_autofree(residence)
+	block_z = residence.get_node("Block").global_position.z
 	player = residence.get_node("%Player")
 	await get_tree().physics_frame
 
 
 func test_check_in_and_cross_both_sensor_entries() -> void:
+	block_z = 0.0
 	_walk_to(0, 39.4)
 	assert_true(_blocked(Vector3.FORWARD * 3))
 	player.camera.look_at(Vector3(.86, 1.3, 38))
@@ -28,7 +31,8 @@ func test_check_in_and_cross_both_sensor_entries() -> void:
 	_walk_to(-10.5, -6.2)
 	await wait_seconds(.6)
 	assert_true(_blocked(Vector3.BACK * 8))
-	_walk_to(-10.5, -9.5)
+	_walk_to(-10.5, -12.7)
+	_walk_to(10.5, -12.7)
 	_walk_to(10.5, -9.5)
 	await wait_seconds(.6)
 	_walk_to(10.5, -1)
@@ -38,7 +42,7 @@ func test_check_in_and_cross_both_sensor_entries() -> void:
 
 
 func test_stairs_to_room_and_down_to_basement() -> void:
-	player.position = Vector3(-11.5, 1.21, -16)
+	player.position = Vector3(-11.5, 1.21, block_z - 16)
 	await get_tree().physics_frame
 	await _walk_flight(-21, 3.0)
 	_walk_to(-13.3, -21)
@@ -56,14 +60,15 @@ func test_stairs_to_room_and_down_to_basement() -> void:
 		await _walk_flight(-16, height)
 		_walk_to(13.3, -16)
 	_walk_to(13.3, -9.5)
-	_walk_to(10.5, -9.5)
-	_walk_to(10.5, -4)
+	_walk_to(12.9, -9.5)
+	await _use_door(residence.get_node("Block/Level0/Laundry/LaundryDoor"))
+	_walk_to(12.9, -4)
 
 
 func test_lift_panel_and_threshold() -> void:
-	player.position = Vector3(-8.4, 1.21, -12.5)
+	player.position = Vector3(-8.4, 1.21, block_z - 12.5)
 	await get_tree().physics_frame
-	player.camera.look_at(Vector3(-7, 2.6, -12.5))
+	player.camera.look_at(Vector3(-7, 2.6, block_z - 12.5))
 	assert_true(_blocked(Vector3.RIGHT * 2))
 	player.call("_try_door")
 	await wait_seconds(.7)
@@ -96,7 +101,7 @@ func test_lift_panel_and_threshold() -> void:
 
 
 func test_fire_door_and_highest_landing() -> void:
-	player.position = Vector3(-8.8, 30.01, -15.5)
+	player.position = Vector3(-8.8, 30.01, block_z - 15.5)
 	await get_tree().physics_frame
 	var door: Door = residence.get_node("Block/Level9/West/HingedDoor")
 	await _use_door(door)
@@ -112,17 +117,52 @@ func test_fire_door_and_highest_landing() -> void:
 func test_all_upper_landings_and_basement() -> void:
 	for index: int in 11:
 		var y: float = 1.22 + (index - 1) * 3.6
-		var start: Transform3D = Transform3D(Basis.IDENTITY, Vector3(-13.3, y, -9.5))
-		assert_false(player.test_move(start, Vector3.RIGHT * 26.6))
+		var start: Transform3D = Transform3D(Basis.IDENTITY, Vector3(-13.3, y, block_z - 9.5))
+		assert_eq(player.test_move(start, Vector3.RIGHT * 26.6), index == 0)
 		assert_true(player.test_move(start, Vector3.DOWN * .1))
 		for side: float in [-1.0, 1.0]:
-			start.origin = Vector3(side * 8.8, y, -15)
+			start.origin = Vector3(side * 8.8, y, block_z - 15)
 			assert_true(player.test_move(start, Vector3.FORWARD * 3))
-			start.origin = Vector3(side * 11.5, y, -16)
+			start.origin = Vector3(side * 11.5, y, block_z - 16)
 			assert_true(player.test_move(start, Vector3.DOWN * .1))
 
 
+func test_all_room_thresholds_can_be_crossed() -> void:
+	var doors: Array[Node] = residence.find_children("HallDoor", "AnimatableBody3D", true, false)
+	assert_eq(doors.size(), 136)
+	var starts: Array[Transform3D] = []
+	for door: Door in doors:
+		var panel: CollisionShape3D = door.get_node("Panel")
+		var center: Vector3 = panel.global_position
+		center.y = door.global_position.y + .02
+		var start: Transform3D = Transform3D(Basis.IDENTITY, center - door.global_basis.z * 1.42)
+		starts.append(start)
+		assert_true(player.test_move(start, door.global_basis.z * 2.84), str(door.get_path()))
+		door.toggle()
+	await wait_seconds(.8)
+	for i: int in doors.size():
+		var direction: Vector3 = doors[i].get_parent().global_basis.z * -2.84
+		assert_false(player.test_move(starts[i], direction), str(doors[i].get_path()))
+
+
+func test_landing_windows_face_the_same_way() -> void:
+	var sashes: Array[Node] = residence.find_children("Sash", "AnimatableBody3D", true, false)
+	assert_eq(sashes.size(), 40)
+	for sash: Door in sashes:
+		var frame: Node3D = sash.get_parent()
+		assert_gt(sash.global_position.x, frame.global_position.x)
+	var first: Door = sashes[0]
+	player.position = first.get_parent().global_position + Vector3(.3, .02, 1.44)
+	await get_tree().physics_frame
+	await _use_door(first)
+	var panel: CollisionShape3D = first.get_node("Panel")
+	assert_gt(panel.global_position.z, first.global_position.z + .32)
+	await _use_door(first)
+	assert_almost_eq(panel.global_position.z, first.global_position.z, .01)
+
+
 func _walk_flight(z: float, height: float) -> void:
+	z += block_z
 	player.set_physics_process(false)
 	var direction: float = signf(z - player.position.z)
 	for tick: int in 240:
@@ -138,7 +178,7 @@ func _walk_flight(z: float, height: float) -> void:
 
 
 func _walk_to(x: float, z: float) -> void:
-	var destination: Vector3 = Vector3(x, player.global_position.y, z)
+	var destination: Vector3 = Vector3(x, player.global_position.y, block_z + z)
 	var motion: Vector3 = destination - player.global_position
 	player.move_and_collide(motion)
 	assert_lt(player.global_position.distance_to(destination), 0.02, str(destination))

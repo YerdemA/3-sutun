@@ -18,7 +18,7 @@ position = Vector3(2.3, -3.6, 15.35)
 script = ExtResource("block")
 
 [node name="Grounds" parent="." instance=ExtResource("grounds")]
-position = Vector3(2.3, -4.8, 15.35)
+position = Vector3(2.3, -4.8, 18.55)
 
 [node name="PS1View" parent="." instance=ExtResource("view")]
 
