@@ -24,6 +24,7 @@ func _ready() -> void:
 	$Building/Sign.text = TEXT.get_meta("dorm_name")
 	var surfaces: Dictionary[String, ShaderMaterial] = {}
 	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		part.layers = 2
 		if part.mesh is not ArrayMesh:
 			continue
 		for index: int in part.mesh.get_surface_count():

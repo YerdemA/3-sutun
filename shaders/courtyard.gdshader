@@ -16,13 +16,6 @@ float hash(vec2 p) {
 void vertex() {
 	world = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
 	axis = abs(MODEL_NORMAL_MATRIX * NORMAL);
-	vec4 clip = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
-	// Snapping large ground planes across the near plane can lift them above the path.
-	if (clip.w > 0.0 && finish != 4 && finish != 2 && world.y > 0.1) {
-		vec2 grid = VIEWPORT_SIZE * 0.5;
-		clip.xy = round(clip.xy / clip.w * grid) / grid * clip.w;
-	}
-	POSITION = clip;
 }
 
 void fragment() {

@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/rear_foundation.glb" id="base"]
+[ext_resource type="PackedScene" path="res://assets/models/window_aprons.glb" id="aprons"]
+
 [ext_resource type="PackedScene" path="res://scenes/lobby/winter_yard.tscn" id="rear"]
 
 [ext_resource type="PackedScene" path="res://scenes/exterior/approach.tscn" id="approach"]
@@ -28,8 +31,15 @@ light_color = Color(1, 0.81, 0.65, 1)
 light_energy = 1.65
 shadow_enabled = true
 directional_shadow_max_distance = 85.0
+light_cull_mask = 2
+shadow_caster_mask = 2
 
 [node name="Arrival" type="Marker3D" parent="."]
 position = Vector3(0, 0.008, 41.15)
 
 [node name="Rear" parent="." instance=ExtResource("rear")]
+
+[node name="Foundation" parent="." instance=ExtResource("base")]
+position = Vector3(0, 0, -2.1)
+
+[node name="Aprons" parent="." instance=ExtResource("aprons")]

@@ -1,0 +1,7 @@
+# Metres, Z up. Export the full scene with origin pivot.
+part_1 = box(67, 7.6, 3.36, at=(0, 31, -1.92)) | mat("grout", color=(0.55,0.49,0.42))
+part_2 = box(67, 5.8, 0.239, at=(0, 30.1, -0.1285)) | mat("ceramic", color=(0.75,0.71,0.65))
+part_3 = box(67, 2.04, 3.39, at=(0, 26.18, -1.955)) | mat("grout", color=(0.55,0.49,0.42))
+part_4 = box(67, 2.04, 0.253, at=(0, 26.18, -0.1385)) | mat("ceramic", color=(0.75,0.71,0.65))
+part_5 = box(1.14, 25.5, 3.61, at=(-24, 12.72, -1.795)) | mat("grout", color=(0.55,0.49,0.42))
+part_6 = box(1.14, 25.5, 3.61, at=(24, 12.72, -1.795)) | mat("grout", color=(0.55,0.49,0.42))
