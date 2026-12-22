@@ -19,6 +19,8 @@ var _change_in: float
 var _far_in: float
 var _flicker_in: float
 var _flicker_left: float = 0.0
+var _flickering: OmniLight3D
+var _unsteady: ShaderMaterial
 
 @onready var _tone: AudioStreamPlayer = $Tone
 @onready var _far: AudioStreamPlayer3D = $Far
@@ -32,6 +34,7 @@ func _ready() -> void:
 
 func begin(residence: Node3D) -> void:
 	_glow = _surface(config.lamp_color, 13)
+	_unsteady = _surface(config.lamp_color, 13)
 	var sun: DirectionalLight3D = residence.get_node("Grounds/EveningSun")
 	sun.light_color = config.moon_color
 	sun.light_energy = config.moon_energy
@@ -90,21 +93,37 @@ func _process(delta: float) -> void:
 	var nearest: OmniLight3D = _nearest_lit(camera.global_position)
 	if nearest:
 		_buzz.global_position = nearest.global_position
-		_flicker(nearest, delta)
+	_flicker(nearest, delta)
 
 
-func _flicker(lamp: OmniLight3D, delta: float) -> void:
+func _flicker(nearest: OmniLight3D, delta: float) -> void:
 	_flicker_in -= delta
 	if _flicker_in <= 0.0:
 		_flicker_in = _between(config.flicker_seconds)
-		_flicker_left = randf_range(0.15, 0.6)
+		_steady()
+		if nearest:
+			_flickering = nearest
+			_flicker_left = randf_range(0.15, 0.6)
+			_paint(nearest, _unsteady)
+	if _flickering == null:
+		return
 	_flicker_left -= delta
-	var level: float = 1.0
-	if _flicker_left > 0.0:
-		level = 0.35 + 0.65 * absf(sin(_flicker_left * 41.0) * cos(_flicker_left * 17.0))
-	lamp.light_energy = config.lamp_energy * level
-	_glow.set_shader_parameter("tint", config.lamp_color * level)
+	if _flicker_left <= 0.0:
+		_steady()
+		return
+	var level: float = 0.35 + 0.65 * absf(sin(_flicker_left * 41.0) * cos(_flicker_left * 17.0))
+	_flickering.light_energy = config.lamp_energy * level
+	_unsteady.set_shader_parameter("tint", config.lamp_color * level)
 	_buzz.volume_db = config.buzz_volume_db - (1.0 - level) * 8.0
+
+
+func _steady() -> void:
+	if _flickering == null:
+		return
+	_flickering.light_energy = config.lamp_energy
+	_paint(_flickering, _glow if is_lit(_flickering) else _dead)
+	_flickering = null
+	_buzz.volume_db = config.buzz_volume_db
 
 
 func _play_far(camera: Camera3D) -> void:
@@ -143,7 +162,12 @@ func _darken_level(level: Node3D, index: int) -> void:
 			corridor.append(lamp)
 		else:
 			# One lamp at the lifts and one on the way up keep the stairs walkable.
-			lit = path.ends_with("t/Lamp9") or path.ends_with("stair_turn/Lamp3")
+			# The far corner of the laundry keeps its own.
+			lit = (
+				path.ends_with("t/Lamp9")
+				or path.ends_with("stair_turn/Lamp3")
+				or path == "Laundry/Lamp10"
+			)
 		lamp.light_color = config.lamp_color
 		lamp.light_energy = config.lamp_energy
 		_set_lit(lamp, lit)
@@ -190,10 +214,16 @@ func _moonbeam(room: Node3D) -> void:
 
 
 func _set_lit(lamp: OmniLight3D, lit: bool) -> void:
+	if lamp == _flickering:
+		_steady()
 	lamp.visible = lit
+	_paint(lamp, _glow if lit else _dead)
+
+
+func _paint(lamp: OmniLight3D, material: ShaderMaterial) -> void:
 	var mesh: MeshInstance3D = _fixtures[lamp]
 	if mesh:
-		mesh.set_surface_override_material(0, _glow if lit else _dead)
+		mesh.set_surface_override_material(0, material)
 
 
 func _near_lamps(from: Vector3) -> Array[OmniLight3D]:
@@ -227,7 +257,7 @@ func _hidden_from(camera: Camera3D, lamp: OmniLight3D) -> bool:
 	away.y = 0.0
 	if away.length() < config.change_distance:
 		return false
-	return away.normalized().dot(-camera.global_basis.z) < -0.3
+	return away.normalized().dot(-camera.global_basis.z) < -0.7
 
 
 func _closest_mesh(lamp: OmniLight3D, meshes: Array[MeshInstance3D]) -> MeshInstance3D:

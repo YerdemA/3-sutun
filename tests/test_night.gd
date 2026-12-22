@@ -42,6 +42,18 @@ func test_lamps_change_only_behind_the_player() -> void:
 	assert_between(changed, 0, 2)
 
 
+func test_a_flicker_ends_with_a_steady_lamp() -> void:
+	var room: Node3D = add_child_autofree(ROOM.instantiate())
+	var night: Node3D = room.get_node("Night")
+	night.set_process(false)
+	var lit: Array = night.corridors[2].filter(night.is_lit)
+	night._flicker(lit[0], 100.0)
+	night._flicker(lit[0], 0.01)
+	night._flicker(null, 0.7)
+	for lamp: OmniLight3D in lit:
+		assert_almost_eq(lamp.light_energy, night.config.lamp_energy, 0.001)
+
+
 func test_the_garden_keeps_its_evening() -> void:
 	var garden: Node3D = add_child_autofree(COURTYARD.instantiate())
 	assert_false(garden.get_node("Night").is_processing())

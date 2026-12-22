@@ -20,7 +20,7 @@ extends Resource
 @export_group("Lamps that move")
 ## Seconds between two changes. A change only happens behind the player.
 @export var change_seconds: Vector2 = Vector2(16, 34)
-@export var change_distance: float = 5.0
+@export var change_distance: float = 7.0
 @export var flicker_seconds: Vector2 = Vector2(3, 9)
 
 @export_group("Sound")
