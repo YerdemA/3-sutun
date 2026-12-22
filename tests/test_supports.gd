@@ -79,3 +79,11 @@ func test_the_scan_finds_a_floating_part_and_a_loose_rail() -> void:
 
 func test_nothing_floats_in_school() -> void:
 	await _check(preload("res://scenes/longing/school.tscn"), "", 100)
+
+
+func test_nothing_floats_in_storage_corridor() -> void:
+	await _check(preload("res://scenes/longing/storage_corridor.tscn"), "", 100)
+
+
+func test_nothing_floats_in_the_linen_store() -> void:
+	await _check(preload("res://scenes/lobby/linen_store.tscn"), "", 100)

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/longing/storage_corridor.tscn" id="longing_storage_corridor"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="rendering_ps1_view"]
+[ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="room_player"]
+
+
+
+[node name="StorageCorridorPreview" type="Node3D" ]
+
+[node name="StorageCorridor" parent="." instance=ExtResource("longing_storage_corridor")]
+
+[node name="PS1View" parent="." instance=ExtResource("rendering_ps1_view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("room_player")]
+position = Vector3(0, 0.01, 2.1)
