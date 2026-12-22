@@ -1,0 +1,2 @@
+# Metres, Z up. Hangs from its origin.
+lamp = box(1.18, 0.33, 0.08, at=(0, 0, -0.04)) | mat("fixture", color=(1,0.97,0.92))

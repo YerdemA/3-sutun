@@ -5,6 +5,7 @@ extends Node3D
 
 const LINES: DialogueResource = preload("res://dialogue/loneliness.dialogue")
 const Night = preload("res://scripts/atmosphere/night.gd")
+const Market = preload("res://scripts/loneliness/market.gd")
 const Mirror = preload("res://scripts/loneliness/mirror.gd")
 
 @export var night: Night
@@ -17,6 +18,8 @@ const Mirror = preload("res://scripts/loneliness/mirror.gd")
 
 var _in_corridor: float = 0.0
 var _cue: int = 0
+
+var _market: Market
 
 @onready var _camera: Camera3D = player.get_node("Camera3D")
 @onready var _mirror: Mirror = $Mirror
@@ -43,11 +46,18 @@ func _ready() -> void:
 ## The night begins after this node is ready.
 func _begin() -> void:
 	_mirror.visible = night.begun
+	if night.begun:
+		_market = get_parent().find_child("MarketCorridor", true, false)
+		_market.whispered.connect(_on_voice_requested)
+		_market.announced.connect(_on_announced)
+		_market.begin()
 	_on_chapter_changed(GameState.chapter)
 
 
 func _process(delta: float) -> void:
 	_mirror.follow(_camera, delta)
+	if _market:
+		_market.follow(_camera.global_position, delta)
 	if not _mirror.haunted or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]:
 		return
 	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
@@ -73,6 +83,8 @@ func _on_player_used(target: PhysicsBody3D) -> void:
 func _on_chapter_changed(chapter: GameState.Chapter) -> void:
 	var active: bool = chapter == GameState.Chapter.LONELINESS and night.begun
 	_mirror.haunted = active
+	if _market:
+		_market.haunted = active
 	_guide.set_process(active)
 	_roll.set_process(active)
 	if not active:
@@ -99,8 +111,14 @@ func _on_voice_requested(id: StringName) -> void:
 	_caption(id, 1.0)
 
 
+func _on_announced(id: StringName) -> void:
+	_caption(id, 1.0, _market.speaker.stream.get_length())
+
+
 func _on_whispered(id: StringName, clarity: float) -> void:
 	if _roll.state in [RollCall.State.READING, RollCall.State.WAITING] or _speaker.playing:
+		return
+	if _market and _market.is_inside():
 		return
 	_play_whisper(id, clarity)
 	_caption(id, clarity)
@@ -115,7 +133,7 @@ func _play_whisper(id: StringName, clarity: float) -> void:
 	_whisper.play()
 
 
-func _caption(id: StringName, clarity: float) -> void:
+func _caption(id: StringName, clarity: float, seconds: float = caption_seconds) -> void:
 	_cue += 1
 	var cue: int = _cue
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
@@ -124,4 +142,4 @@ func _caption(id: StringName, clarity: float) -> void:
 	$Subtitles.caption.text = line.text
 	$Subtitles.caption.modulate.a = lerpf(0.55, 1.0, clarity)
 	$Subtitles.caption.show()
-	$CaptionTimer.start(caption_seconds)
+	$CaptionTimer.start(seconds)

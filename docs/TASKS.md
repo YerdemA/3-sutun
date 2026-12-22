@@ -36,5 +36,6 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-032 | Things that change while the player looks away: chairs turn to bed 4, doors stand ajar | done | claude | `scripts/atmosphere/unseen.gd`. Writing on walls follows with the T-021 models |
 | T-033 | Wear and dirt on walls, floors and ceilings | done | claude | `shaders/wear.gdshaderinc`, taken over while Codex was out of quota |
 | T-034 | Bölüm 2 moments in the building: real mirror without the character, roll call that takes the lights, whispers from the side of Defne | done | claude | `scenes/loneliness/`. Try `loneliness_preview.tscn`. The `Defne` marker moves to the hidden room once it exists |
-| T-035 | Bölüm 2: market corridor with the looping announcement, hidden room and rescue scene | todo | claude, codex | Needs the spaces first |
+| T-035 | Bölüm 2: corridor of the girls' dorm behind the laundry with the market and its announcement (Sahne 12 and 16) | review | claude | `scenes/loneliness/market_corridor.tscn`, opens after 4 traces. T-021 can place traces inside |
+| T-037 | Bölüm 2: hidden room and rescue scene (Sahne 19 and later) | todo | claude, codex | Needs the traces of T-021 |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |
