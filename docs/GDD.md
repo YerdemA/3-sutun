@@ -50,7 +50,7 @@ Her biri bir duyguya yenilmiştir; izleri o duygunun bölümünde bulunur.
 | --- | --- | --- | --- |
 | 1 | 1998 | Özlem | Girişteki solmuş kayıp ilanı; odadaki boş 4 numaralı yatak onun; sonsuz koridorda bırakamadığı hatırasıyla kalıntıları |
 | 2 | 2013 | Yalnızlık | Defne’nin bulduğu kural notları onun el yazısı; Defne’nin kapandığı oda onun eşyalarıyla dolu |
-| 3 | 2025 (geçen sene) | Stres | Girişteki “geçen sene biri kaybolmuş” sohbeti; sınav salonundaki fotoğrafı silinmiş öğrenci kartı |
+| 3 | 2025 (geçen sene) | Stres | Girişteki “geçen sene biri kaybolmuş” sohbeti; etüt salonunda bir sıranın altındaki, fotoğrafı silinmiş öğrenci kartı |
 
 Kemik ve kalıntılar yalnızca ima edilir: kıyafetler, öğrenci kartları, yarım kalmış notlar ve mektuplar. Açık vahşet yoktur.
 
@@ -60,6 +60,7 @@ Kemik ve kalıntılar yalnızca ima edilir: kıyafetler, öğrenci kartları, ya
 
 - Adı yoktur; gündelik bir isim oyunun büyüsünü bozar. Diyaloglarda arkadaşları “kanka”, annesi “oğlum” der.
 - Bölümü, sınıfı ve yaşı önemli değildir; gerekirse ileride belirlenir.
+- Düşünceleri iç sesle verilir. Yüksek sesle söylediği tek kelime, yoklamadaki “Buradayım.” cevabıdır. Defne’yle konuşmaz; atkıyı sarması cevabın kendisidir.
 - Yıllar önce annesini kaybetmiştir ve onun saç telini cüzdanındaki küçük bir kesede taşır.
 - Taşıdığı üç yük: sınavlardan gelen stres, bir partnerin eksikliğinden gelen yalnızlık ve annesine duyduğu özlem.
 
@@ -112,14 +113,27 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 Giriş otomatik oynanır: oyuncu müdahale edemez, yalnızca baktığı yönü değiştirerek etrafı inceleyebilir. Kontrol, karakterin arkadaşlarına ulaşamadığı anda oyuncuya geçer.
 
 1. **Yurda dönüş, akşamüstü.** Karakter okuldan yorgun döner. Öğrenciler girip çıkıyor, güvenlik yerinde, dışarıda sesler var. Giriş cephesindeki üç sütun görünür.
-2. **İlk tohumlar.** Turnikenin yanındaki panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Yanından geçen iki öğrencinin sohbeti: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
+2. **İlk tohumlar.** Bahçe girişindeki panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Yanından geçen iki öğrencinin sohbeti: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
 3. **Oda.** Bir arkadaş yatağında telefonla uğraşıyor, diğeri masada ders çalışıyor. 4 numaralı yatakta çıplak bir şilte var.
 4. **Saç teli.** Karakter cüzdanını komodine bırakırken içindeki keseden annesinin saç teli kısa bir an görünür.
 5. **Uyku.** Duvardaki saat 19:47’yi gösterir. Karakter uzanır, uyuyakalır.
 6. **Uyanış.** Saat 03:33, oda karanlık, karakter yalnız. İki arkadaşını da arar; ikisinde de “Aradığınız kişiye şu an ulaşılamıyor” anonsu çıkar.
-7. **Kontrol oyuncuya geçer.** Karakter arkadaşlarının nerede olduğuna bakmak için kalktığında hiçbir şeyin uyumadan önceki gibi olmadığını fark eder.
+7. **Kontrol oyuncuya geçer.** Karakter telefonunu ve komodindeki cüzdanını yanına alır; saç teli artık onunladır. Arkadaşlarının nerede olduğuna bakmak için kalktığında hiçbir şeyin uyumadan önceki gibi olmadığını fark eder.
 
 **İkinci oynayış ipucu:** Uyanıştaki saat 03:33’te durmuştur, saniye ibresi kıpırdamaz. Arkadaşlar gerçekte hep odadaydı; yani geçiş anı uykuya dalıştır ve karakter zaten öteki katmanda uyanır.
+
+## Bölümler arası geçiş
+
+Karakterin odası bölümler arasındaki duraktır. Her bölümün sonunda açılan kapı bu odaya çıkar, sütunun yıkılışı buradaki pencereden görülür ve sonraki bölüm normal koridordan başlar.
+
+| An | Oda | Sonraki bölüme çağrı |
+| --- | --- | --- |
+| Uyanış | Saat 03:33’te durmuş; 4 numaralı yatağın çarşafları serili | Kapalı kapılar, akan takvim |
+| Bölüm 1 sonu | Birinci sütun çöker; saniye ibresi bir kez atıp durur; 4 numaralı yastıkta bir baş izi | Merdiven boşluğundan gelen çamaşır makinesi sesi |
+| Bölüm 2 sonu | İkinci sütun çöker; ibre bir kez daha atar; 4 numaralı yatağın yorganı kenarından açılmış | Bir kapının altından sızan ekran ışığı ve bir mırıldanma |
+| Bölüm 3 sonu | Odaya dönülmez. Üçüncü sütun koridorun sonundaki camlı kapıdan görülür; kapıdan geçen karakter sabah yatağında uyanır | Saat yeniden işler |
+
+4 numaralı yatağın adım adım hazırlanması, yurdun karakteri dördüncü kayıp yapmak istediğini yazı göstermeden anlatır.
 
 ## Bölüm 1 · Stres
 
@@ -130,8 +144,8 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 1. **Bozulmuş yurt.** Oda neredeyse aynıdır ama 4 numaralı yatağın çarşafları serilmiştir. Koridor biraz fazla uzundur, bütün kapılar kapalıdır.
 2. **Akan takvim.** Kat panosundaki sınav takvimi oyuncu her baktığında bir gün ilerler; telefondaki tarih sürekli atlar. İç ses: “Yarın sınav vardı... Bugün müydü?” Karakter sınav haftasının tamamını içeride kaçırdığını hisseder.
 3. **Bulmacalar.** Kapı şifreleri ders notlarındaki formüllerde saklıdır. Etüt salonunda sıralar her girişte yer değiştirir; doğru oturma düzeni bir sonraki kapıyı açar. Kat panosundaki takvimde doğru gün bulununca takvim bir an durur ve kapalı yol açılır.
-4. **İz.** Bir sıranın altında kayıp 3’ün, fotoğrafı silinmiş öğrenci kartı bulunur.
-5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar.
+4. **İz.** Etüt salonunda bir sıranın altında kayıp 3’ün, fotoğrafı silinmiş öğrenci kartı bulunur.
+5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar. Gözetmen hiç görünmez: kürsü boştur, yalnızca sesi ve sıraların arasında dolaşan ayak sesi vardır.
 
 **Sınav mekaniği**
 
@@ -153,13 +167,13 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 1. Oyuncu hiçbir soruya dokunmadan 2 dakikanın dolmasını bekler. Etrafa bakmak serbesttir, kâğıda dokunmak yoktur.
 2. Süre dolunca gözetmenin anonsu gelir: “30 saniye ek süre verilmiştir.” Asıl sınav budur.
 3. Oyuncu ek sürede de dokunmazsa iç ses gelir: “Bazı şeyler benim elimde değil.” Ek sürede tek bir soru bile çözerse döngü yeniden başlar.
-4. **Birinci sütun yıkılır.** Pencereden bakınca dışarıdaki sütunlardan biri çöker.
+4. **Birinci sütun yıkılır.** Salonun kapısı karakterin kendi odasına açılır; odanın penceresinden bakınca dışarıdaki sütunlardan biri çöker (bkz. Bölümler arası geçiş).
 
 **Takılan oyuncu için ipuçları** (yalnızca gerçekten takılanlara)
 
 - 5\. turdan sonra: Sıraya kazınmış bir yazı, “Bitirmeye çalışma.”
 - 7\. turdan sonra: İç ses, “Belki de mesele çözmek değil.”
-- 10\. turdan sonra: Gözetmen kâğıdı yavaşça karakterin önünden çeker.
+- 10\. turdan sonra: Ayak sesi yanında durur, kâğıt kendiliğinden yavaşça karakterin önünden kayar. Çeken kimse görünmez.
 
 ## Bölüm 2 · Yalnızlık
 
@@ -189,13 +203,24 @@ Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbe
 - Bir koridor kalabalık bir pazar sesiyle dolar; kimse yoktur ama ses vardır. Defne’nin fısıltısı: “Yine kimse aramayacak.”
 - Ses tasarımı belirsizliği destekler: uzaktan gelen adım sesi gibi duyulan bir su borusu.
 
+**Kuralların karşılığı**
+
+Defterdeki her kuralın oyunda kısa bir anı vardır. Bunlar isteğe bağlıdır, iz sayısını ve alanların açılmasını etkilemez.
+
+| Kural | An |
+| --- | --- |
+| “Aynaya uzun bakma” | Lavabo aynasında mekân görünür, karakter görünmez. Uzun bakılırsa yalnızca aynadaki ışıklar birer birer söner; göz çevrilince düzelir. Defne’nin görünmezliği oyuncuya yaşatılır. |
+| “Anonsu takip etme” | Pazar koridorunda bir hoparlör tekrarlar: “Kayıp bir kız çocuğu bulunmuştur. Ailesinin danışmaya gelmesi rica olunur.” Ses hep bir sonraki dönemeçten gelir; takip eden oyuncu başladığı yere döner. |
+| “Yoklamada adın okununca cevap ver” | Dört ad okunur, dördü de cızırtıdır. İlk üçünün ardından sessizlik olur (üç kayıp). Dördüncüde oyuncu etkileşimle cevap verir: “Buradayım.” Defne ilk kez korkmadan fısıldar: “Kim o?” Cevap verilmezse yoklama bir süre sonra tekrarlanır. |
+| “Sütunları ancak kendi yükünü bırakınca yıkabilirsin” | Birinci sütunun neden çöktüğünü açıklar, üçüncü bölümün çözümünü hazırlar. |
+
 **Son ipucu: oda nerede?**
 
-6 defter sayfasının hepsi toplandığında defterin son sayfası tamamlanır: üzerinde numarası çizilmiş bir kapı. Atkının son iplikleri de oraya çıkar. Bu kapı, oyuncunun daha önce geçtiği bir koridorda belirir; oyuncu yeterince iz toplamadan orada değildi.
+6 defter sayfasının hepsi toplandığında defterin son sayfası tamamlanır: üzerinde numarası çizilmiş bir kapı. Atkının son iplikleri de oraya çıkar. Bu kapı, oyuncunun daha önce geçtiği bir koridorda belirir; oyuncu yeterince iz toplamadan orada değildi. Atkının beşinci ve son parçası bu kapının kolundadır. Alınınca atkı tamamlanır; oyuncunun kaçırdığı parça varsa o da burada birleşir, böylece kurtarma sahnesi her durumda oynanabilir.
 
 **Kurtarma**
 
-1. Oda kayıp 2’nin eşyalarıyla doludur. Defne köşede, neredeyse saydamdır; bir sonraki kayıp olmak üzeredir.
+1. Oda kayıp 2’nin eşyalarıyla doludur; masadaki iki bardaktan biri hiç kullanılmamıştır. Defne köşede, neredeyse saydamdır; bir sonraki kayıp olmak üzeredir.
 2. Karakter kırmızı atkıyı onun boynuna sarar ve Defne’nin rengi geri gelir.
 3. Defne kalemle karakterin eline bir kalp çizer: “Beni gördüğün için.” Kalp, onu kurtarmanın ödülüdür.
 4. Defne yalnızlığını yendiği için gülümser ve yavaşça kaybolur.
@@ -220,6 +245,17 @@ Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbe
 6. **Çözüm.** Kurtuluşun tek yolu saç telini bu çıkmaz koridorda, 4 numaralı yatağa bırakmaktır. Karakter en eski kaybın yapamadığını yapar. Annenin silüeti ilk kez yaklaşılabilir olur ama dokunmadan söner; ışık geri gelir ve koridorun sonunda bir kapı belirir.
 7. **Üçüncü sütun yıkılır.** Öteki katman çöker.
 
+**Kesinleşen ayrıntılar**
+
+- **Üç anı:** Akıllı tahtalarda sırayla oynar, annenin yüzü hiçbirinde seçilmez.
+  - *Bebeklik:* Beşiğin içinden yukarı bakış. Anne ışığa ters eğilir, saçları kadraja dökülür. Mırıldandığı ninni, koridorlarda duyulan mırıldanmadır.
+  - *Mutfak masası:* Çocuk ödevine eğilmiştir, annenin yalnızca elleri görünür. Kalemi yavaşça alır: “Bitmese de olur oğlum. Hadi, sofraya.” Bölüm 1’in çözümüyle yankılanır.
+  - *Pencere önü:* Anne sırtı dönük saçını tarar, çocuk taraktaki teli alır: “Ne yapacaksın onu? Al, sende kalsın.” Saç telinin nereden geldiği böylece öğrenilir.
+- **Çağrının yeri:** Üçüncü anının oynadığı son sınıf. Tahta kararır, silüet önünde belirir. Gerçek anne teli vermiştir; yansıma onu geri ister.
+- **Koridorun girişi:** Bodrumda, çamaşırhanenin karşı kanadındaki deponun kapısı.
+- **Kayıp 1’in hatırası:** Bir fotoğraf. Yüz, yıllarca parmakların altında kalmaktan silinmiştir; kim olduğu anlaşılmaz.
+- **Son kapı:** Camlıdır; üçüncü sütunun yıkılışı bu camdan görülür.
+
 **Mekân notu:** Bu koridor ilerledikçe daha az asset gerektirir. Oyunun en uzun hissettiren bölümü, üretimi en ucuz bölümüdür.
 
 ## Final
@@ -229,8 +265,8 @@ Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların
 1. **Sabah.** Saat 07:40, oda aydınlık. İki arkadaş da odadadır ve hiçbir yere gitmediklerini söylerler: “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
 2. **Rahatlama.** Karakter ve oyuncu her şeyin bir rüyadan ibaret olduğunu sanar.
 3. **Kanıtlar.**
-   - Cüzdandaki kese boştur.
-   - Saç teli 4 numaralı yatağın üzerindedir. Karakter onu oraya gerçekte hiç koymamıştır; öteki katmanda bıraktığı hatıra ona ödül olarak geri verilmiştir.
+   - Cüzdan akşam bırakıldığı gibi komodindedir ama içindeki kese boştur.
+   - Saç teli 4 numaralı yatağın çıplak şiltesinin üzerindedir. Karakter onu oraya gerçekte hiç koymamıştır; öteki katmanda bıraktığı hatıra ona ödül olarak geri verilmiştir.
    - Elinde Defne’nin çizdiği mürekkep kalp vardır.
 4. **Son kare.** Pencereden yurdun girişi görünür. Üç sütun ayaktadır ama birinde ince bir çatlak vardır.
 
