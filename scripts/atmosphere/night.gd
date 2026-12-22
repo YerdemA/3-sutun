@@ -89,6 +89,22 @@ func move_light(camera: Camera3D) -> bool:
 	return true
 
 
+## Wakes lamps behind the player until `count` of this floor are lit. False when it has
+## to wait for the player to turn around.
+func prepare_lights(camera: Camera3D, count: int) -> bool:
+	var lamps: Array[OmniLight3D] = _near_lamps(camera.global_position)
+	var missing: int = count - lamps.filter(is_lit).size()
+	for lamp: OmniLight3D in lamps:
+		if missing <= 0:
+			break
+		if is_lit(lamp):
+			continue
+		if Sight.is_behind(camera, lamp.global_position, config.change_distance):
+			_set_lit(lamp, true)
+			missing -= 1
+	return missing <= 0
+
+
 ## Puts out the lit lamp closest to `from`, in plain view. Used by the roll call.
 func take_light(from: Vector3) -> void:
 	var lamp: OmniLight3D = _nearest_lit(from)
@@ -113,7 +129,7 @@ func corridor_spot(from: Vector3, nearest: float) -> Vector3:
 	for lamp: OmniLight3D in _near_lamps(from):
 		var away: Vector3 = lamp.global_position - from
 		away.y = 0.0
-		in_corridor = in_corridor or away.length() < 2.6
+		in_corridor = in_corridor or (absf(away.x) < 2.6 and absf(away.z) < 1.4)
 		if (
 			away.length() >= nearest
 			and (best == Vector3.INF or away.length() < from.distance_to(best))

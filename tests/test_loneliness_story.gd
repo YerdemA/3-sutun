@@ -26,6 +26,8 @@ func _open(chapter: GameState.Chapter) -> void:
 
 
 func _stand_in_corridor() -> void:
+	# Looking along the corridor, as when walking.
+	player.rotation.y = PI / 2
 	player.global_position = night.corridors[2][5].global_position - Vector3(0, 2.75, 0)
 
 
@@ -42,16 +44,22 @@ func test_roll_call_takes_the_lights_and_the_answer_returns_them() -> void:
 	await _open(GameState.Chapter.LONELINESS)
 	story._process(1000.0)
 	assert_eq(story._roll.state, RollCall.State.IDLE, "not from inside the room")
-	_stand_in_corridor()
-	var before: int = night.corridors[2].filter(night.is_lit).size()
+	player.global_position = night.corridors[2][5].global_position + Vector3(0, -2.75, -2.2)
 	story._process(1000.0)
+	assert_eq(story._roll.state, RollCall.State.IDLE, "not from behind the door of the room")
+	_stand_in_corridor()
+	story._process(1000.0)
+	var before: int = night.corridors[2].filter(night.is_lit).size()
+	assert_gt(before, 2)
 	var roll: RollCall = story._roll
 	roll.set_process(false)
 	assert_eq(roll.state, RollCall.State.READING)
 	for i: int in roll.config.name_count - 1:
 		roll.advance(roll.config.silence_after_name)
-	assert_eq(night.corridors[2].filter(night.is_lit).size(), maxi(before - 3, 0))
+	assert_eq(night.corridors[2].filter(night.is_lit).size(), before - 3)
 	assert_false(night.move_light(player.camera), "no swaps during the roll call")
+	story._on_player_used(autofree(StaticBody3D.new()))
+	assert_eq(roll.state, RollCall.State.WAITING, "a door is no answer")
 	# Using nothing at all is the answer.
 	player.camera.rotation = Vector3(PI / 3, 0, 0)
 	player.interact()
@@ -89,3 +97,20 @@ func test_whispers_come_from_the_side_of_defne() -> void:
 	var way: Vector3 = story._guide.source.global_position - from
 	assert_almost_eq(heard.normalized().dot(way.normalized()), 1.0, 0.01)
 	assert_lt(heard.length(), story._guide.config.whisper_reach + 0.01)
+
+
+func test_an_ignored_roll_call_waits_for_the_corridor() -> void:
+	await _open(GameState.Chapter.LONELINESS)
+	_stand_in_corridor()
+	story._process(1000.0)
+	var roll: RollCall = story._roll
+	for i: int in roll.config.name_count - 1:
+		roll.advance(roll.config.silence_after_name)
+	roll.advance(roll.config.answer_seconds)
+	assert_eq(roll.state, RollCall.State.PAUSED)
+	player.position = Vector3(0.4, 0.01, 0)
+	story._process(0.1)
+	assert_false(roll.is_processing())
+	_stand_in_corridor()
+	story._process(0.1)
+	assert_true(roll.is_processing())

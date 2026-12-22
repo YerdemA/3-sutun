@@ -34,7 +34,7 @@ func _ready() -> void:
 	_roll.unanswered.connect(night.give_lights_back)
 	_roll.answered.connect(night.give_lights_back)
 	_roll.voice_requested.connect(_on_voice_requested)
-	player.used.connect(func(_target: PhysicsBody3D) -> void: _roll.answer())
+	player.used.connect(_on_player_used)
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	GameState.chapter_changed.connect(_on_chapter_changed)
 	_begin.call_deferred()
@@ -48,14 +48,26 @@ func _begin() -> void:
 
 func _process(delta: float) -> void:
 	_mirror.follow(_camera, delta)
-	if not _mirror.haunted or _roll.state != RollCall.State.IDLE:
+	if not _mirror.haunted or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]:
 		return
 	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
-	if spot == Vector3.INF:
+	var ready_to_read: bool = (
+		spot != Vector3.INF and night.prepare_lights(_camera, _roll.config.name_count - 1)
+	)
+	if _roll.state == RollCall.State.PAUSED:
+		# The names are only read again where the player can hear them.
+		_roll.set_process(ready_to_read)
 		return
-	_in_corridor += delta
-	if _in_corridor >= _roll.config.corridor_seconds:
+	if spot != Vector3.INF:
+		_in_corridor += delta
+	if ready_to_read and _in_corridor >= _roll.config.corridor_seconds:
 		_roll.begin()
+
+
+## Speaking into the empty corridor is the answer. Opening a door is not.
+func _on_player_used(target: PhysicsBody3D) -> void:
+	if target == null:
+		_roll.answer()
 
 
 func _on_chapter_changed(chapter: GameState.Chapter) -> void:
@@ -69,13 +81,10 @@ func _on_chapter_changed(chapter: GameState.Chapter) -> void:
 
 ## With each of the three lost names a lamp goes out. The fourth is read in the dark.
 func _on_name_read(index: int) -> void:
-	if index == 1:
-		var spot: Vector3 = night.corridor_spot(
-			_camera.global_position, _roll.config.speaker_distance
-		)
-		if spot != Vector3.INF:
-			_speaker.global_position = spot
-	elif index <= _roll.config.name_count:
+	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
+	if spot != Vector3.INF:
+		_speaker.global_position = spot
+	if index > 1:
 		night.take_light(_camera.global_position)
 	_speaker.stream = names[(index - 1) % names.size()]
 	_speaker.play()
@@ -91,7 +100,7 @@ func _on_voice_requested(id: StringName) -> void:
 
 
 func _on_whispered(id: StringName, clarity: float) -> void:
-	if _roll.state not in [RollCall.State.IDLE, RollCall.State.DONE] or _speaker.playing:
+	if _roll.state in [RollCall.State.READING, RollCall.State.WAITING] or _speaker.playing:
 		return
 	_play_whisper(id, clarity)
 	_caption(id, clarity)
