@@ -31,6 +31,10 @@ paid service, paid asset or paid API.
 6. Player-facing strings live **only** in dialogue/data files (see §6), never hardcoded.
 7. Puzzle numbers (exam time, time cuts, trace thresholds) live in data resources, not in
    code, so they can be tuned without code changes.
+8. **Everything happens through the character's eyes.** No input boxes, pop-up panels,
+   notifications or on-screen widgets when the same thing can be done on the object itself:
+   press the button in the lift, mark the paper on the desk. Show the character's arm with
+   an animation where it helps. Subtitles stay.
 
 ## 4. Repository layout
 
