@@ -1,14 +1,22 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/empty_lectern.glb" id="lectern"]
+[ext_resource type="PackedScene" path="res://assets/models/answer_sheet.glb" id="answer"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_pencil.glb" id="pencil"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/calendar.tscn" id="calendar"]
+
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/hall.tscn" id="hall"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/exam_desk.tscn" id="desk"]
 [ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="square"]
-[ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/winter_yard.tscn" id="yard"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_hall.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/models/exam_sheet.glb" id="sheet"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/wall_clock.tscn" id="clock"]
+
+[sub_resource type="BoxShape3D" id="Podium"]
+size = Vector3(1.04, 1.12, 0.7)
 
 [node name="ExamHall" type="Node3D"]
 script = ExtResource("script")
@@ -16,8 +24,8 @@ script = ExtResource("script")
 [node name="Hall" parent="." instance=ExtResource("hall")]
 position = Vector3(0, 0, 0)
 
-[node name="Building" parent="." instance=ExtResource("building")]
-position = Vector3(0, 1.2, -22)
+[node name="Yard" parent="." instance=ExtResource("yard")]
+position = Vector3(0, 0, 19)
 
 [node name="Square" parent="." instance=ExtResource("square")]
 position = Vector3(0, 0, -21)
@@ -136,7 +144,11 @@ position = Vector3(0, 0.759, 0)
 [node name="Desk18" parent="Desks" instance=ExtResource("desk")]
 position = Vector3(0, 0, 2.6)
 
-[node name="Paper" parent="Desks/Desk18" instance=ExtResource("sheet")]
+[node name="AnswerSheet" parent="Desks/Desk18" instance=ExtResource("answer")]
+unique_name_in_owner = true
+position = Vector3(0, 0.759, 0)
+
+[node name="Pencil" parent="Desks/Desk18" instance=ExtResource("pencil")]
 position = Vector3(0, 0.759, 0)
 
 [node name="Desk19" parent="Desks" instance=ExtResource("desk")]
@@ -159,3 +171,36 @@ position = Vector3(4.48, 2.963, -5.91)
 [node name="Player" parent="PS1View/World" instance=ExtResource("player")]
 unique_name_in_owner = true
 position = Vector3(0,0.01,4.3)
+
+[node name="Lectern" type="StaticBody3D" parent="."]
+position = Vector3(4.45, 0, -5.23)
+
+[node name="Model" parent="Lectern" instance=ExtResource("lectern")]
+
+[node name="Bounds" type="CollisionShape3D" parent="Lectern"]
+position = Vector3(0, 0.56, 0)
+shape = SubResource("Podium")
+
+[node name="Calendar" parent="." instance=ExtResource("calendar")]
+position = Vector3(-5.94, 1.75, -2.6)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Footsteps" type="Node3D" parent="."]
+
+[node name="Step1" type="Marker3D" parent="Footsteps"]
+position = Vector3(-3.3, 0.02, -3.4)
+
+[node name="Step2" type="Marker3D" parent="Footsteps"]
+position = Vector3(-3.3, 0.02, 1.8)
+
+[node name="Step3" type="Marker3D" parent="Footsteps"]
+position = Vector3(-1.1, 0.02, 1.8)
+
+[node name="Step4" type="Marker3D" parent="Footsteps"]
+position = Vector3(-1.1, 0.02, -2.5)
+
+[node name="Step5" type="Marker3D" parent="Footsteps"]
+position = Vector3(1.1, 0.02, -2.5)
+
+[node name="Step6" type="Marker3D" parent="Footsteps"]
+position = Vector3(1.1, 0.02, 3.9)

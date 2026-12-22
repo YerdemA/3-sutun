@@ -7,11 +7,16 @@ const CLOCK: PackedScene = preload("res://scenes/exam_hall/wall_clock.tscn")
 
 
 class SampleLoop:
-	extends RefCounted
+	extends Node
 	signal time_changed(remaining: float, rate: float)
 	signal round_started(index: int)
 	signal round_failed
 	signal exam_passed
+	signal overtime_started
+	signal hint_triggered(id: StringName)
+
+	func pressure() -> float:
+		return .75
 
 
 func test_clock_sweeps_through_minute_boundary_and_waits_for_data() -> void:
@@ -34,32 +39,74 @@ func test_clock_sweeps_through_minute_boundary_and_waits_for_data() -> void:
 	assert_almost_eq(hand.basis.y.y, -1.0, .001)
 
 
-func test_sample_events_dim_lights_and_break_only_first_pillar() -> void:
+func test_sample_events_drive_pressure_and_paper_without_collapsing_pillars() -> void:
 	var hall: Node3D = EXAM.instantiate()
 	add_child_autofree(hall)
 	var loop: SampleLoop = SampleLoop.new()
-	loop.time_changed.connect(hall.show_time)
-	loop.round_started.connect(hall.show_round)
-	loop.round_failed.connect(hall.show_failure)
-	loop.exam_passed.connect(hall.show_pass)
+	add_child_autofree(loop)
+	hall.bind_loop(loop)
+	hall.bind_loop(loop)
 	var light: OmniLight3D = hall.get_node("Hall/Lights/Light1")
-	var facade: StaticBody3D = hall.get_node("Building")
+	var timer: Timer = hall.get_node("Calendar/Timer")
+	var paper: Node3D = hall.get_node("%AnswerSheet")
+	var start: Vector3 = paper.position
 	hall.fade_seconds = .01
+	hall.slide_seconds = .05
 	loop.round_started.emit(2)
 	loop.time_changed.emit(15, 1)
 	await wait_seconds(.1)
-	assert_lt(light.light_energy, 1.0)
+	assert_almost_eq(light.light_energy, lerpf(1, hall.minimum_light, loop.pressure()), .001)
+	assert_lt(timer.wait_time, hall.get_node("Calendar").slow_interval)
 	assert_almost_eq(hall.get_node("WallClock/Second").basis.y.x, -1.0, .001)
+	loop.hint_triggered.emit(&"inner_voice")
+	assert_eq(paper.position, start)
+	loop.hint_triggered.emit(&"paper_removal")
+	await wait_seconds(.18)
+	assert_lt(paper.position.z, start.z)
 	loop.round_failed.emit()
 	await wait_seconds(.1)
 	assert_almost_eq(light.light_energy, 0.0, .001)
-	assert_true(facade.get_node("Pillar1").visible)
+	loop.round_started.emit(3)
+	assert_eq(paper.position, start)
+	loop.overtime_started.emit()
 	loop.exam_passed.emit()
-	loop.exam_passed.emit()
-	assert_false(facade.get_node("Pillar1").visible)
-	assert_true(facade.get_node("Pillar2").visible)
-	assert_true(facade.get_node("Pillar3").visible)
-	assert_eq(facade.find_children("Debris*", "", false, false).size(), 1)
+	assert_true(timer.is_stopped())
+	assert_false(hall.has_node("Building"))
+	assert_eq(hall.get_node("Footsteps").get_child_count(), 6)
+
+
+func test_window_chapters_restore_only_previous_pillars() -> void:
+	var packed: PackedScene = load("res://scenes/exam_hall/window_preview.tscn")
+	for index: int in [1, 2]:
+		var preview: Node = packed.instantiate()
+		preview.chapter = index
+		add_child(preview)
+		await get_tree().physics_frame
+		var view: Node3D = preview.get_node("Room/WindowView")
+		var building: StaticBody3D = view.get_node("FacadeView/Building")
+		var target: Node3D = building.get_node("Pillar%d" % index)
+		assert_true(target.visible)
+		assert_eq(building.get_node("Pillar1").visible, index == 1)
+		view.arm(3, preview.get_node("Room").get_node("%Player").camera)
+		view._process(view.hold_seconds + .1)
+		assert_false(target.visible)
+		assert_true(building.get_node("Pillar3").visible)
+		preview.free()
+
+
+func test_third_pillar_waits_for_the_final_glass_door() -> void:
+	var packed: PackedScene = load("res://scenes/exam_hall/final_corridor.tscn")
+	var corridor: Node3D = packed.instantiate()
+	add_child_autofree(corridor)
+	var view: Node3D = corridor.get_node("DoorView")
+	var building: StaticBody3D = view.get_node("FacadeView/Building")
+	var third: Node3D = building.get_node("Pillar3")
+	view._process(3)
+	assert_true(third.visible)
+	assert_false(building.get_node("Pillar2").visible)
+	corridor.get_node("%Player").position.z = 1.1
+	view._process(3)
+	assert_false(third.visible)
 
 
 func test_each_pillar_can_settle_independently() -> void:
@@ -95,4 +142,5 @@ func test_hall_aisles_and_desks() -> void:
 		assert_eq(hall.get_node("Desks").get_child_count(), 20 if scene == EXAM else 12)
 		if scene == STUDY:
 			assert_false(player.test_move(start, Vector3.FORWARD * 9))
+			assert_true(hall.has_node("Desks/Desk11/StudentCard"))
 		hall.free()

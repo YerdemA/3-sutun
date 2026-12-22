@@ -1,11 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://assets/models/erased_student_card.glb" id="card"]
+
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/hall.tscn" id="hall"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/study_carrel.tscn" id="desk"]
 [ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="square"]
-[ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/winter_yard.tscn" id="yard"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/study_shelf.tscn" id="shelf"]
 
 [node name="StudyHall" type="Node3D"]
@@ -13,8 +15,8 @@
 [node name="Hall" parent="." instance=ExtResource("hall")]
 position = Vector3(0, 0, 0)
 
-[node name="Building" parent="." instance=ExtResource("building")]
-position = Vector3(0, 1.2, -22)
+[node name="Yard" parent="." instance=ExtResource("yard")]
+position = Vector3(0, 0, 19)
 
 [node name="Square" parent="." instance=ExtResource("square")]
 position = Vector3(0, 0, -21)
@@ -81,3 +83,7 @@ rotation_degrees = Vector3(0,180,0)
 [node name="Player" parent="PS1View/World" instance=ExtResource("player")]
 unique_name_in_owner = true
 position = Vector3(1.91,0.01,4.92)
+
+[node name="StudentCard" parent="Desks/Desk11" instance=ExtResource("card")]
+position = Vector3(0.79, 0.004, 0.39)
+rotation_degrees = Vector3(0, -31, 0)

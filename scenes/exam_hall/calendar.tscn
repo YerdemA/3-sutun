@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/calendar.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/tearoff_calendar.glb" id="base"]
+[ext_resource type="PackedScene" path="res://assets/models/calendar_leaf.glb" id="sheet"]
+
+[node name="Calendar" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Binding" parent="." instance=ExtResource("base")]
+
+[node name="Page" parent="." instance=ExtResource("sheet")]
+position = Vector3(0,-0.07,0.125)
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Timer" to="." method="_drop"]
