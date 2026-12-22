@@ -22,6 +22,8 @@ var memories_seen: int = 0
 ## The figure in the last classroom has asked for the hair.
 var mother_called: bool = false
 var traces: TraceProgress = TraceProgress.new()
+## Set by a place on its way out, so the next one knows where the player comes in. Not saved.
+var came_from: StringName
 
 
 func _ready() -> void:
@@ -35,6 +37,7 @@ func reset() -> void:
 	student_card_found = false
 	memories_seen = 0
 	mother_called = false
+	came_from = &""
 	traces.from_save([])
 
 

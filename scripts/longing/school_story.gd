@@ -94,6 +94,7 @@ func _on_board_ended(index: int) -> void:
 
 func _on_exit_toggled(opening: bool) -> void:
 	if opening:
+		GameState.came_from = &"school"
 		SceneFade.change_to(get_tree(), GameState.config.room_scene)
 
 

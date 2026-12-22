@@ -33,15 +33,30 @@ extends Resource
 ## The door behind the player closes unseen after this many meters.
 @export var door_closes_at: float = 15.0
 ## How far ahead the figure of the mother stays.
-@export var figure_ahead: float = 19.0
+@export var figure_ahead: float = 13.0
 @export_range(0, 1) var darkest: float = 0.12
 ## How near she lets the player come once the hair is given back.
 @export var figure_goodbye: float = 2.2
 ## The glass door stands this many segments after the bed.
 @export var end_after_bed: int = 3
+## The air of the corridor at its darkest, as a share of the light at the entrance.
+@export_range(0, 1) var darkest_air: float = 0.3
+## The eyes get used to the dark at the bed.
+@export_range(0, 1) var bed_air: float = 0.85
+## Every lamp of the corridor when it is fully lit, and its light on the way back.
+@export var lamp_energy: float = 0.85
 ## The lamps come back one after the other.
 @export var lamp_gap: float = 0.7
 @export var hair_lift_seconds: float = 1.8
 @export var hair_look_seconds: float = 2.4
 @export var hair_lay_seconds: float = 2.6
 @export var hair_fov: float = 48.0
+## The step into the light behind the last door.
+@export var white_seconds: float = 4.0
+
+@export_group("Residence")
+## The door on this floor closest to this spot leads to the school.
+@export var school_floor: int = 2
+@export var school_door: Vector3 = Vector3(7.4, 0, -8)
+@export var haze_energy: float = 0.5
+@export var haze_open: float = 1.6

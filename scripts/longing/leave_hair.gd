@@ -6,9 +6,11 @@ signal finished
 
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
 const LOW: Vector3 = Vector3(0.02, -0.7, -0.28)
+## The left hand sinks out of the picture while the right one lays the hair down.
+const POUCH_AWAY: Vector3 = Vector3(-0.35, -0.3, 0.3)
 const NEAR: Vector3 = Vector3(0.03, -0.12, -0.42)
 ## Where the player stands beside the bed, seen from the hair.
-const STAND: Vector3 = Vector3(0.95, 0, 0.25)
+const STAND: Vector3 = Vector3(0.85, 0, 0.3)
 
 @export var config: LongingConfig = preload("res://data/longing_config.tres")
 @export var hands: Node3D
@@ -20,6 +22,7 @@ var _camera: Camera3D
 var _from: Transform3D
 var _to: Transform3D
 
+@onready var _pouch: MeshInstance3D = hands.get_node("Left")
 @onready var _strand: MeshInstance3D = hands.get_node("Strand")
 
 
@@ -58,9 +61,15 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	await _reach(config.hair_lift_seconds)
 	await get_tree().create_timer(config.hair_look_seconds).timeout
 	# Down to the sheet, where it stays.
+	# The arms come from above, so they stay clear of the bed.
 	_from = _to
-	_to = Transform3D(_from.basis, at + Vector3.UP * 0.05)
+	var down: Vector3 = at - stand - Vector3.UP * _camera.position.y
+	var pitch: float = atan2(down.y, Vector2(down.x, down.z).length())
+	var yaw: Basis = Basis(Vector3.UP, atan2(-down.x, -down.z))
+	_to = Transform3D(yaw * Basis(Vector3.RIGHT, pitch), at + Vector3.UP * 0.05)
 	_look_at(stand, at, config.hair_lay_seconds, config.hair_fov)
+	var pouch: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	pouch.tween_property(_pouch, "position", POUCH_AWAY, config.hair_lay_seconds * 0.7)
 	await _reach(config.hair_lay_seconds)
 	_lay_down(spot)
 	let_go.play()
@@ -77,7 +86,7 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 func _lay_down(spot: Marker3D) -> void:
 	_strand.reparent(spot)
 	var flat: Tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	flat.tween_property(_strand, "position", Vector3(0, 0.004, 0), 0.5)
+	flat.tween_property(_strand, "position", Vector3(0, 0.008, 0.06), 0.5)
 	flat.tween_property(_strand, "rotation", Vector3(PI / 2, 0.5, 0), 0.5)
 
 

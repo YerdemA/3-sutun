@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/longing/corridor_chapter.gd" id="chapter"]
+[ext_resource type="Script" path="res://scripts/longing/endless_corridor.gd" id="endless"]
+[ext_resource type="Script" path="res://scripts/longing/leave_hair.gd" id="leave"]
+[ext_resource type="Script" path="res://scripts/longing/mother_figure.gd" id="figure"]
+[ext_resource type="PackedScene" path="res://scenes/longing/storage_corridor.tscn" id="space"]
+[ext_resource type="PackedScene" path="res://assets/models/mother.glb" id="mother"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_hair.glb" id="hands"]
+[ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/clock_tick.wav" id="tick"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/let_go.ogg" id="let_go"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
+
+[node name="CorridorChapter" type="Node3D" node_paths=PackedStringArray("endless", "player", "entry")]
+script = ExtResource("chapter")
+endless = NodePath("Endless")
+player = NodePath("PS1View/World/Player")
+entry = NodePath("Space/Entry")
+
+[node name="Space" parent="." instance=ExtResource("space")]
+
+[node name="PS1View" parent="." instance=ExtResource("view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("player")]
+unique_name_in_owner = true
+
+[node name="Figure" type="Node3D" parent="."]
+script = ExtResource("figure")
+
+[node name="Model" parent="Figure" instance=ExtResource("mother")]
+
+[node name="Behind" type="OmniLight3D" parent="Figure"]
+position = Vector3(0, 1.7, -2.2)
+light_color = Color(0.55, 0.66, 0.9, 1)
+light_energy = 0.5
+omni_range = 4.5
+
+[node name="LeaveHair" type="Node3D" parent="." node_paths=PackedStringArray("hands", "let_go", "cloth")]
+script = ExtResource("leave")
+hands = NodePath("Hands")
+let_go = NodePath("LetGo")
+cloth = NodePath("Cloth")
+
+[node name="Hands" parent="LeaveHair" instance=ExtResource("hands")]
+
+[node name="LetGo" type="AudioStreamPlayer" parent="LeaveHair"]
+stream = ExtResource("let_go")
+
+[node name="Cloth" type="AudioStreamPlayer" parent="LeaveHair"]
+stream = ExtResource("cloth")
+
+[node name="Endless" type="Node3D" parent="." node_paths=PackedStringArray("templates", "door", "player", "figure", "hair", "surroundings")]
+script = ExtResource("endless")
+templates = NodePath("../Space/Segments")
+door = NodePath("../Space/Entry/Door")
+player = NodePath("../PS1View/World/Player")
+figure = NodePath("../Figure")
+hair = NodePath("../LeaveHair")
+surroundings = NodePath("../Space/Environment")
+
+[node name="Tone" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tone")
+volume_db = -15.0
+
+[node name="Clock" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("tick")
+unit_size = 5.0
+
+[node name="Tick" type="Timer" parent="."]

@@ -9,6 +9,9 @@ var presence: float = 0.0:
 	set = set_presence
 
 var _surfaces: Array[ShaderMaterial] = []
+## Lets the shape stand out against the dark. Fades with it.
+var _behind: Light3D
+var _behind_energy: float
 
 
 func _ready() -> void:
@@ -19,6 +22,9 @@ func _ready() -> void:
 			paint.set_shader_parameter("tint", DARK)
 			part.set_surface_override_material(surface, paint)
 			_surfaces.append(paint)
+	_behind = get_node_or_null("Behind")
+	if _behind:
+		_behind_energy = _behind.light_energy
 	set_presence(presence)
 
 
@@ -27,6 +33,8 @@ func set_presence(value: float) -> void:
 	visible = value > 0.0
 	for paint: ShaderMaterial in _surfaces:
 		paint.set_shader_parameter("presence", value)
+	if _behind:
+		_behind.light_energy = _behind_energy * value
 
 
 func fade_to(value: float, seconds: float) -> void:

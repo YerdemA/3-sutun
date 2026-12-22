@@ -23,6 +23,8 @@ const LeaveHair = preload("res://scripts/longing/leave_hair.gd")
 @export var player: CharacterBody3D
 @export var figure: MotherFigure
 @export var hair: LeaveHair
+## Optional. Its light follows the lamps.
+@export var surroundings: WorldEnvironment
 
 var state: State = State.WALKING
 ## How far the player has ever come, in meters.
@@ -31,6 +33,8 @@ var deepest: float = 0.0
 var _placed: Dictionary[int, Node3D] = {}
 var _end: int = -1
 var _bed: int = -1
+var _air: Environment
+var _entrance_air: float
 
 @onready var _camera: Camera3D = player.get_node("Camera3D")
 
@@ -40,17 +44,22 @@ func _ready() -> void:
 	templates.process_mode = Node.PROCESS_MODE_DISABLED
 	hair.finished.connect(_on_hair_left)
 	figure.presence = 1.0
+	if surroundings:
+		_air = surroundings.environment.duplicate()
+		_entrance_air = _air.ambient_light_energy
+		surroundings.environment = _air
 	_lay(0)
 	_move_figure()
 
 
-func _physics_process(_delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	var walked: float = -to_local(player.global_position).z
 	deepest = maxf(deepest, walked)
 	_lay(floori(walked / config.segment_length))
 	if not door.locked and deepest > config.door_closes_at:
 		if Sight.is_behind(_camera, door.global_position, config.door_closes_at * 0.5):
 			_close_door()
+	_follow_air(walked, delta)
 	match state:
 		State.WALKING:
 			_move_figure()
@@ -105,13 +114,27 @@ func _place(index: int) -> void:
 	var lamps: Node = part.get_node_or_null("Lamps")
 	if lamps:
 		for lamp: Light3D in lamps.find_children("*", "Light3D", true, false):
-			lamp.set_meta("full", lamp.light_energy)
-			lamp.light_energy *= light_at(index)
+			lamp.light_energy = config.lamp_energy * light_at(index)
 	if kind(index) == &"Bed":
 		var spot: Marker3D = part.get_node("HairSpot")
 		var reach: PhysicsBody3D = hair.make_reach()
 		spot.add_child(reach)
 		reach.connect("interacted", _on_bed_used.bind(index, spot))
+
+
+func _follow_air(walked: float, delta: float) -> void:
+	if _air == null:
+		return
+	var share: float = 1.0
+	if state == State.GIVING:
+		share = config.bed_air
+	elif state != State.OPEN:
+		var depth: float = walked / config.segment_length / (config.order.size() - 1)
+		share = lerpf(1.0, config.darkest_air, clampf(depth, 0.0, 1.0))
+	var goal: float = _entrance_air * share
+	_air.ambient_light_energy = move_toward(
+		_air.ambient_light_energy, goal, delta * _entrance_air * 0.3
+	)
 
 
 func _move_figure() -> void:
@@ -171,8 +194,9 @@ func _open_end() -> void:
 			continue
 		back.tween_interval(config.lamp_gap)
 		for lamp: Light3D in lamps.find_children("*", "Light3D", true, false):
-			var full: float = lamp.get_meta("full")
-			back.parallel().tween_property(lamp, "light_energy", full, config.lamp_gap)
+			back.parallel().tween_property(
+				lamp, "light_energy", config.lamp_energy, config.lamp_gap
+			)
 
 
 func _find_view(end: Node3D) -> PillarView:
@@ -185,7 +209,13 @@ func _find_view(end: Node3D) -> PillarView:
 func _on_pillar_fallen(index: int) -> void:
 	GameState.confirm_pillar_fall(index)
 	pillar_fallen.emit()
-	var way_out: Node = _placed[_end].get_node_or_null("Door")
-	if way_out is InteractiveDoor:
-		way_out.locked = false
-		way_out.toggled.connect(func(_opening: bool) -> void: left.emit())
+	var pane: StaticBody3D = StaticBody3D.new()
+	pane.set_script(InteractiveBody)
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(2.0, 2.2, 0.1)
+	shape.shape = box
+	pane.add_child(shape)
+	pane.position = Vector3(0, 1.1, 0.12 - config.segment_length)
+	_placed[_end].add_child(pane)
+	pane.connect("interacted", func(_actor: CharacterBody3D) -> void: left.emit())

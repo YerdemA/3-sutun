@@ -281,7 +281,7 @@ position = Vector3(-0.86, 0.515, -3.993)
 shape = SubResource("Shape3")
 
 [node name="HairSpot" type="Marker3D" parent="Segments/Bed"]
-position = Vector3(-1.06, 0.583, -3.35)
+position = Vector3(-0.68, 0.712, -3.66)
 
 [node name="End" parent="Segments" instance=ExtResource("longing_passage")]
 position = Vector3(0, 0, -48)

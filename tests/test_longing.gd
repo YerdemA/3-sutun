@@ -230,6 +230,65 @@ func test_leaving_the_hair_ends_the_corridor() -> void:
 	assert_eq(corridor.kind(bed + config.end_after_bed), &"End")
 	assert_null(corridor.segment(bed + config.end_after_bed + 1), "nothing behind the glass")
 	var lamp: Light3D = corridor.segment(bed + 1).get_node("Lamps").get_child(0)
-	assert_almost_eq(lamp.light_energy, 1.0, 0.01, "the light is back")
+	assert_almost_eq(lamp.light_energy, config.lamp_energy, 0.01, "the light is back")
 	corridor._on_pillar_fallen(3)
 	assert_eq(GameState.chapter, GameState.Chapter.ENDING)
+
+
+func _dorm() -> Node3D:
+	var dorm: Node3D = load("res://scenes/room/dorm_room.tscn").instantiate()
+	add_child_autofree(dorm)
+	dorm.get_node("%Player").set_physics_process(false)
+	await wait_physics_frames(3)
+	return dorm
+
+
+func test_light_leaks_from_the_school_door_first() -> void:
+	var dorm: Node3D = await _dorm()
+	var story: Node = dorm.get_node("Longing")
+	assert_true(story.get_node("DoorLight").visible)
+	assert_true(story.get_node("DoorLight/Lullaby").playing)
+	assert_eq(
+		story.get_node("DoorLight").global_position,
+		story.school_door.global_position,
+		"at the door"
+	)
+	assert_true(story._storage_door().locked)
+
+
+func test_after_the_call_only_the_storage_is_open() -> void:
+	for index: int in [1, 2, 3]:
+		GameState.see_memory(index)
+	GameState.hear_call()
+	GameState.came_from = &"school"
+	var dorm: Node3D = await _dorm()
+	var story: Node = dorm.get_node("Longing")
+	var player: Node3D = dorm.get_node("%Player")
+	assert_false(story._storage_door().locked)
+	assert_false(story.get_node("DoorLight/Lullaby").playing, "she is silent now")
+	assert_lt(player.global_position.distance_to(story.school_door.global_position), 1.5)
+	assert_eq(GameState.came_from, &"")
+
+
+func test_other_chapters_keep_both_ways_shut() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	GameState.fallen_pillars = 1
+	var dorm: Node3D = await _dorm()
+	var story: Node = dorm.get_node("Longing")
+	assert_false(story.get_node("DoorLight").visible)
+	assert_true(story._storage_door().locked)
+
+
+func test_the_corridor_chapter_starts_with_an_open_door() -> void:
+	var chapter: Node3D = load("res://scenes/longing/corridor_chapter.tscn").instantiate()
+	add_child_autofree(chapter)
+	await wait_physics_frames(3)
+	var endless: Endless = chapter.get_node("Endless")
+	assert_false(endless.door.locked)
+	assert_true(endless.door._opening)
+	for index: int in config.segments_ahead:
+		assert_not_null(endless.segment(index).get_node_or_null("Lamps"), "segment %d" % index)
+	var names: Array[StringName] = config.order.duplicate()
+	names.append(&"End")
+	for part_name: StringName in names:
+		assert_true(endless.templates.has_node(NodePath(part_name)), part_name)
