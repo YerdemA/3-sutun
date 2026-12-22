@@ -97,7 +97,18 @@ Do not create new top-level folders without a decision in `docs/DECISIONS.md`.
 4. Small commits, imperative messages: `T-012: add exam timer resource`.
 5. Finish with a PR (`gh pr create`) that lists: what changed, how you verified it,
    open questions. The other agent or the human reviews before merge.
-6. Record any choice that future work depends on in `docs/DECISIONS.md` (date, decision,
+6. Split by ability. **Codex:** spaces, Sculta and Blender models, light, shaders, animation
+   (`scenes/`, `assets/`, `shaders/`, `scripts/exam_hall/presentation/` and the other area
+   scripts). **Claude:** game logic, dialogue, audio logic, save (`scripts/autoload/`,
+   `scripts/exam_hall/logic/`, `scripts/traces/`, `dialogue/`, `data/exam_config.tres`,
+   `data/trace_config.tres`). Each agent writes tests for its own code and reviews the
+   other's PRs. When a shared choice is needed, Claude decides and records it.
+7. The main folder, the live Godot editor and Blender belong to Codex by default. Claude
+   works in `.claude/worktrees/` with headless Godot. Only Claude edits the rows of
+   `docs/TASKS.md`; report status changes in the PR.
+8. Go beyond the task when it clearly makes the game better, within §3 and the GDD.
+   List each extra in the PR.
+9. Record any choice that future work depends on in `docs/DECISIONS.md` (date, decision,
    reason, owner).
 
 ## 9. Verify before saying "done"

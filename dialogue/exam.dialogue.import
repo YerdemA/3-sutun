@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://ui5vthbakbo6"
+path="res://.godot/imported/exam.dialogue-13389c36b3f59561f3e3fde3958a7c2d.tres"
+
+[deps]
+
+source_file="res://dialogue/exam.dialogue"
+dest_files=["res://.godot/imported/exam.dialogue-13389c36b3f59561f3e3fde3958a7c2d.tres"]
+
+[params]
+
+defaults=true
