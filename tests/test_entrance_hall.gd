@@ -15,91 +15,111 @@ func before_each() -> void:
 	await get_tree().physics_frame
 
 
-func test_walk_from_garden_to_room_and_back() -> void:
-	var entrance: Door = residence.get_node("Interior/Lobby/EastEntry/West")
-	var other_leaf: Door = residence.get_node("Interior/Lobby/EastEntry/East")
-	var room_door: Door = residence.get_node("Interior/HallDoor")
-	_walk_to(0.0, 6.8)
-	_walk_to(3.16, 6.8)
-	await _walk_flight(2.03, 1.2)
-	assert_true(_blocked(Vector3.FORWARD * 3.0))
-	await _use_door(entrance)
-	assert_almost_eq(absf(other_leaf.rotation.y), PI / 2.0, 0.01)
-	_walk_to(3.16, -1.7)
-	_walk_to(0.56, -1.7)
-	_walk_to(0.56, -6.4)
-	await _use_door(residence.get_node("Interior/Stairwell/InnerEntry/West"))
-	_walk_to(0.56, -9.1)
-	await _walk_flight(-17.0, 4.8)
-	_walk_to(0.56, -18.82)
-	assert_true(_blocked(Vector3.FORWARD * 3.0))
-	await _use_door(room_door)
-	_walk_to(0.56, -25.55)
-	_walk_to(0.56, -17.0)
-	await _walk_flight(-9.1, 1.2)
-	_walk_to(0.56, -1.7)
-	_walk_to(3.16, -1.7)
-	_walk_to(3.16, 2.03)
-	await _walk_flight(6.8, 0.0)
-	_walk_to(0.0, 6.8)
-	_walk_to(0.0, 38.0)
-
-
-func test_other_entry_opens_and_closes_from_inside() -> void:
-	var door: Door = residence.get_node("Interior/Lobby/WestEntry/East")
-	_walk_to(0.0, 6.8)
-	_walk_to(-3.16, 6.8)
-	await _walk_flight(2.03, 1.2)
-	await _use_door(door)
-	_walk_to(-3.16, -1.28)
-	await _use_door(door)
-	assert_true(_blocked(Vector3.BACK * 3.0))
-	await _use_door(door)
-	_walk_to(-3.16, 2.0)
-
-
-func test_ride_up_and_call_second_cabin_down() -> void:
-	player.global_position = Vector3(3.1, 1.21, -11.5)
+func test_check_in_and_cross_both_sensor_entries() -> void:
+	_walk_to(0, 39.4)
+	assert_true(_blocked(Vector3.FORWARD * 3))
+	player.camera.look_at(Vector3(.86, 1.3, 38))
+	player.call("_try_door")
 	await get_tree().physics_frame
-	await _call_and_enter(1.2)
-	await _ride_to(4.8)
-	_walk_to(3.1, -11.5)
-	_walk_to(3.1, -17.0)
-	_walk_to(0.56, -17.0)
-	_walk_to(0.56, -18.82)
-	_walk_to(0.56, -17.0)
-	_walk_to(3.1, -17.0)
-	_walk_to(3.1, -14.5)
-	await _call_and_enter(4.8)
-	await _ride_to(1.2)
-	_walk_to(3.1, -14.5)
-	_walk_to(3.1, -9.2)
-	_walk_to(0.56, -9.2)
+	_walk_to(0, 6.8)
+	_walk_to(-10.5, 6.8)
+	await _walk_flight(2.0, 1.2)
+	await wait_seconds(.6)
+	_walk_to(-10.5, -6.2)
+	await wait_seconds(.6)
+	assert_true(_blocked(Vector3.BACK * 8))
+	_walk_to(-10.5, -9.5)
+	_walk_to(10.5, -9.5)
+	await wait_seconds(.6)
+	_walk_to(10.5, -1)
+	await wait_seconds(.6)
+	_walk_to(10.5, 2)
+	await _walk_flight(6.8, 0)
 
 
-func _call_and_enter(height: float) -> void:
-	var z: float = player.global_position.z
-	player.camera.look_at(Vector3(4.35, height + 1.4, z))
-	assert_true(_blocked(Vector3.RIGHT * 2.0))
+func test_stairs_to_room_and_down_to_basement() -> void:
+	player.position = Vector3(-11.5, 1.21, -16)
+	await get_tree().physics_frame
+	await _walk_flight(-21, 3.0)
+	_walk_to(-13.3, -21)
+	await _walk_flight(-16, 4.8)
+	_walk_to(-13.3, -9.5)
+	_walk_to(-1.74, -9.5)
+	await _use_door(residence.get_node("Interior/HallDoor"))
+	_walk_to(-1.74, -14)
+	_walk_to(-1.74, -9.5)
+	_walk_to(13.3, -9.5)
+	_walk_to(13.3, -16)
+	for height: float in [1.2, -2.4]:
+		await _walk_flight(-21, height + 1.8)
+		_walk_to(11.5, -21)
+		await _walk_flight(-16, height)
+		_walk_to(13.3, -16)
+	_walk_to(13.3, -9.5)
+	_walk_to(10.5, -9.5)
+	_walk_to(10.5, -4)
+
+
+func test_lift_panel_and_threshold() -> void:
+	player.position = Vector3(-8.4, 1.21, -12.5)
+	await get_tree().physics_frame
+	player.camera.look_at(Vector3(-7, 2.6, -12.5))
+	assert_true(_blocked(Vector3.RIGHT * 2))
 	player.call("_try_door")
-	await wait_until(func() -> bool: return not _blocked(Vector3.RIGHT * 1.5), 4.0)
-	_walk_to(4.52, z)
+	await wait_seconds(.7)
+	_walk_to(-6.82, -12.5)
 	player.call("_try_door")
-	await wait_seconds(0.6)
-	assert_false(_blocked(Vector3.LEFT * 1.0), "Must stay open across the threshold")
-	_walk_to(5.42, z)
-	await wait_seconds(0.1)
-
-
-func _ride_to(height: float) -> void:
+	await wait_seconds(.1)
+	assert_false(_blocked(Vector3.LEFT))
+	_walk_to(-5.92, -12.5)
+	await wait_seconds(.1)
 	player.call("_try_door")
+	var top: Button = residence.find_child("Floor10", true, false)
+	assert_not_null(top)
+	if not top:
+		return
+	assert_true(residence.find_child("Floor1", true, false).disabled)
+	assert_not_null(residence.find_child("Floor0", true, false))
+	var key: Button = residence.find_child("Floor2", true, false)
+	key.pressed.emit()
 	await wait_seconds(1.55)
-	assert_between(player.global_position.y, 1.4, 4.6)
-	var above_floor: Transform3D = player.global_transform.translated(Vector3.UP * 0.12)
+	assert_between(player.position.y, 1.4, 4.6)
+	var above_floor: Transform3D = player.global_transform.translated(Vector3.UP * .12)
 	assert_true(player.test_move(above_floor, Vector3.LEFT * 1.5))
-	await wait_until(func() -> bool: return absf(player.global_position.y - height) < 0.01, 2.0)
-	await wait_until(func() -> bool: return not _blocked(Vector3.LEFT * 1.5), 1.0)
-	assert_almost_eq(player.global_position.y, height, 0.02)
+	await wait_seconds(2.1)
+	assert_almost_eq(player.position.y, 4.8, .02)
+	_walk_to(-8.4, -12.5)
+	_walk_to(-8.4, -9.5)
+	_walk_to(1.74, -9.5)
+	await _use_door(residence.get_node("Block/Level2/EastRoom/HallDoor"))
+	_walk_to(1.74, -14)
+
+
+func test_fire_door_and_highest_landing() -> void:
+	player.position = Vector3(-8.8, 30.01, -15.5)
+	await get_tree().physics_frame
+	var door: Door = residence.get_node("Block/Level9/West/HingedDoor")
+	await _use_door(door)
+	_walk_to(-8.8, -18)
+	_walk_to(-7.9, -18)
+	await _walk_flight(-23, 31.8)
+	_walk_to(-9.7, -23)
+	await _walk_flight(-18, 33.6)
+	_walk_to(-7.9, -18)
+	assert_true(_blocked(Vector3.FORWARD * 1.6))
+
+
+func test_all_upper_landings_and_basement() -> void:
+	for index: int in 11:
+		var y: float = 1.22 + (index - 1) * 3.6
+		var start: Transform3D = Transform3D(Basis.IDENTITY, Vector3(-13.3, y, -9.5))
+		assert_false(player.test_move(start, Vector3.RIGHT * 26.6))
+		assert_true(player.test_move(start, Vector3.DOWN * .1))
+		for side: float in [-1.0, 1.0]:
+			start.origin = Vector3(side * 8.8, y, -15)
+			assert_true(player.test_move(start, Vector3.FORWARD * 3))
+			start.origin = Vector3(side * 11.5, y, -16)
+			assert_true(player.test_move(start, Vector3.DOWN * .1))
 
 
 func _walk_flight(z: float, height: float) -> void:

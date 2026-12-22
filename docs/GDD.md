@@ -90,7 +90,10 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 **Yurt binası**
 
 - Giriş cephesine gömülü, göze batan üç kalın sütun vardır. Bunlar oyunun adı ve ilerleme göstergesidir.
-- Turnike, güvenlik kulübesi ve kayıp ilanının asılı olduğu pano.
+- Bahçeye girişte mavi halının yanındaki küçük siyah cihaza parmak okutulur. Kayıp ilanı buradaki panodadır. Kart veya turnike yoktur.
+- İki blok girişindeki cam kapılar yaklaşınca iki yana kayar, uzaklaşınca kapanır. Girişlerin bağlandığı koridor dış uçlara doğru kısa, diğer girişe doğru uzundur.
+- Zemin 1. kattır. Bodrum ve 1–10. katlar merdivenle ve asansör panelinden erişilebilir. İki kanat birbirinin aynasıdır. Sol girişte soldaki merdiven bodrumdaki mescit ve lavabolara iner, sağdaki yukarı çıkar. Sağ girişte sağdaki merdiven çamaşırhaneye iner, soldaki yukarı çıkar.
+- Her iki girişin karşısında yukarı çıkan merdivenin iç tarafında yangın merdiveni kapısı, ona dik duvarda asansörler vardır. Yan yana odalar birbirinin ayna görüntüsüdür.
 - Dört kişilik oda. Bir duvar boyunca dört tek kişilik baza, karşılarında bölmeli çalışma masaları vardır. Girişte ahşap dolaplar, odanın sonunda pencere ve petek bulunur. Yataklar kapıdan pencereye doğru 1, 2, 3, 4 olarak numaralanır. Pencere kenarındaki 4 numaralı yatak yıllardır boştur.
 - Oda koridoru giriş holünün üst katındadır. Hole merdivenle veya asansörle bağlanır.
 - Ortak alanlar: koridorlar, etüt salonu, TV salonu, çamaşırhane, yemekhane, merdivenler, asansörler, bodrum.
