@@ -1,87 +1,76 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/linen_store.glb" id="linen_store"]
-[ext_resource type="PackedScene" path="res://assets/models/corridor_trim.glb" id="corridor_trim"]
-[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/longing/store_shell.tscn" id="longing_store_shell"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_jamb.glb" id="longing_jamb"]
+[ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="interactive"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="room_hinged_door"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_passage.glb" id="longing_passage"]
+[ext_resource type="PackedScene" path="res://assets/models/hall_infill.glb" id="hall_infill"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_rack.glb" id="longing_rack"]
+[ext_resource type="PackedScene" path="res://assets/models/school_light.glb" id="school_light"]
 
-[sub_resource type="BoxShape3D" id="Box1"]
-size = Vector3(4.6, 0.14, 7.1)
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(0.6, 2.16, 1.51)
 
-[sub_resource type="BoxShape3D" id="Box2"]
-size = Vector3(4.6, 3.12, 0.13)
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(3.4, 3, 0.12)
 
-[sub_resource type="BoxShape3D" id="Box3"]
-size = Vector3(0.12, 3.14, 7.1)
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(3.4, 0.18, 3.48)
 
-[sub_resource type="BoxShape3D" id="Box5"]
-size = Vector3(0.12, 3.14, 7.1)
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(0.18, 3, 3.48)
 
-[sub_resource type="BoxShape3D" id="Box7"]
-size = Vector3(2.35, 3.15, 0.14)
+[node name="linen_store"  instance=ExtResource("longing_store_shell")]
 
-[sub_resource type="BoxShape3D" id="Box8"]
-size = Vector3(1.23, 3.15, 0.14)
+[node name="HallDoor" parent="." index="12"]
+locked = false
 
-[sub_resource type="BoxShape3D" id="Box9"]
-size = Vector3(0.82, 2.24, 5.25)
+[node name="LongingDoorFrame" parent="." instance=ExtResource("longing_jamb")]
+position = Vector3(-0.5, 0, -2.7)
 
-[sub_resource type="BoxShape3D" id="Box10"]
-size = Vector3(0.82, 2.24, 5.25)
+[node name="LongingDoor" parent="." instance=ExtResource("room_hinged_door")]
+position = Vector3(-0.5, 0, -2.7)
+script = ExtResource("interactive")
+locked = true
 
-[node name="linen_store" type="StaticBody3D"]
+[node name="Approach" parent="." instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -6.18)
+scale = Vector3(1, 1, 0.58)
 
-[node name="Architecture" parent="." instance=ExtResource("linen_store")]
-position = Vector3(0, 0, 0)
+[node name="Back" parent="." instance=ExtResource("hall_infill")]
+position = Vector3(0, 1.5, -6.17)
+scale = Vector3(3.4, 0.944, 1)
 
-[node name="Box1" type="CollisionShape3D" parent="."]
-position = Vector3(0, -0.07, 0.84)
-shape = SubResource("Box1")
+[node name="Rack" parent="." instance=ExtResource("longing_rack")]
+position = Vector3(-1.156, 0, -4.25)
 
-[node name="Box2" type="CollisionShape3D" parent="."]
-position = Vector3(0, 1.56, -2.7)
-shape = SubResource("Box2")
+[node name="Tube" parent="." instance=ExtResource("school_light")]
+position = Vector3(0, 3, -5.66)
 
-[node name="Box3" type="CollisionShape3D" parent="."]
-position = Vector3(-2.26, 1.57, 0.84)
-shape = SubResource("Box3")
-
-[node name="Lamp4" type="OmniLight3D" parent="."]
-position = Vector3(0, 2.59, -0.88)
-light_color = Color(0.97, 0.94, 0.86, 1)
-light_energy = 1.28
-omni_range = 4.3
+[node name="PassageLight" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.62, -5.66)
+light_color = Color(0.85,0.91,0.77,1)
+light_energy = 0.63
+omni_range = 3.7
 shadow_enabled = true
 
-[node name="Box5" type="CollisionShape3D" parent="."]
-position = Vector3(2.26, 1.57, 0.84)
-shape = SubResource("Box5")
+[node name="RackBounds" type="CollisionShape3D" parent="."]
+position = Vector3(-1.156, 1.08, -4.25)
+shape = SubResource("Shape0")
 
-[node name="Lamp6" type="OmniLight3D" parent="."]
-position = Vector3(0, 2.59, 2.56)
-light_color = Color(0.97, 0.94, 0.86, 1)
-light_energy = 1.28
-omni_range = 4.3
-shadow_enabled = true
+[node name="EndWall" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.5, -6.17)
+shape = SubResource("Shape1")
 
-[node name="Box7" type="CollisionShape3D" parent="."]
-position = Vector3(-1.125, 1.575, 4.32)
-shape = SubResource("Box7")
+[node name="PassageFloor" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.09, -4.44)
+shape = SubResource("Shape2")
 
-[node name="Box8" type="CollisionShape3D" parent="."]
-position = Vector3(1.685, 1.575, 4.32)
-shape = SubResource("Box8")
+[node name="West" type="CollisionShape3D" parent="."]
+position = Vector3(-1.61, 1.5, -4.44)
+shape = SubResource("Shape3")
 
-[node name="Trim" parent="." instance=ExtResource("corridor_trim")]
-position = Vector3(0, 0, 0)
-
-[node name="HallDoor" parent="." instance=ExtResource("door")]
-position = Vector3(1.064, 0, 4.34)
-rotation_degrees = Vector3(0, 180, 0)
-
-[node name="Box9" type="CollisionShape3D" parent="."]
-position = Vector3(-1.79, 1.12, 0.41)
-shape = SubResource("Box9")
-
-[node name="Box10" type="CollisionShape3D" parent="."]
-position = Vector3(1.79, 1.12, 0.41)
-shape = SubResource("Box10")
+[node name="East" type="CollisionShape3D" parent="."]
+position = Vector3(1.61, 1.5, -4.44)
+shape = SubResource("Shape3")

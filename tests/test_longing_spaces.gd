@@ -45,3 +45,28 @@ func test_segments_share_a_floor_and_local_origin() -> void:
 	assert_true(segments.get_node("Remains/Photo") is Node3D)
 	assert_true(segments.get_node("Bed/HairSpot") is Marker3D)
 	assert_true(segments.get_node("End/DoorView").final_door)
+
+
+func test_the_store_opens_into_a_walkable_passage() -> void:
+	var store: Node3D = add_child_autofree(
+		preload("res://scenes/lobby/linen_store.tscn").instantiate()
+	)
+	var player: CharacterBody3D = add_child_autofree(
+		preload("res://scenes/room/player.tscn").instantiate()
+	)
+	player.set_physics_process(false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	var door: InteractiveDoor = store.get_node("LongingDoor")
+	assert_false(store.get_node("HallDoor").locked)
+	assert_true(door.locked)
+	var start: Transform3D = Transform3D(Basis.IDENTITY, Vector3(0, .02, -1.6))
+	await wait_physics_frames(2)
+	door.interact(player)
+	assert_true(player.test_move(start, Vector3.FORWARD * 2.6))
+	door.locked = false
+	door.interact(player)
+	await wait_seconds(.8)
+	assert_false(player.test_move(start, Vector3.FORWARD * 2.6))
+	assert_true(player.test_move(start, Vector3.FORWARD * 5))
+	start.origin.z = -3.9
+	assert_true(player.test_move(start, Vector3.DOWN * .1))
