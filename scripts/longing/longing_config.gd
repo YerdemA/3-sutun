@@ -37,6 +37,11 @@ extends Resource
 @export_range(0, 1) var darkest: float = 0.12
 ## How near she lets the player come once the hair is given back.
 @export var figure_goodbye: float = 2.2
+## She waits this many segments after the start of the one with the bed.
+@export var figure_waits: float = 1.4
+## The hum of the building dies away once the hair is given back.
+@export var tone_fade_seconds: float = 6.0
+@export var clock_distance: float = 9.0
 ## The glass door stands this many segments after the bed.
 @export var end_after_bed: int = 3
 ## The air of the corridor at its darkest, as a share of the light at the entrance.
@@ -47,6 +52,8 @@ extends Resource
 @export var lamp_energy: float = 0.85
 ## The lamps come back one after the other.
 @export var lamp_gap: float = 0.7
+@export var hair_step_seconds: float = 1.4
+@export var hair_rise_seconds: float = 2.2
 @export var hair_lift_seconds: float = 1.8
 @export var hair_look_seconds: float = 2.4
 @export var hair_lay_seconds: float = 2.6

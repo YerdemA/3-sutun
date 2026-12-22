@@ -33,6 +33,7 @@ func _ready() -> void:
 ## The night begins after this node is ready.
 func _begin() -> void:
 	school_door = _find_door()
+	night.keep_shut(school_door)
 	school_door.toggled.connect(_on_school_door_toggled)
 	_storage_door().toggled.connect(_on_storage_door_toggled)
 	_update(GameState.chapter)
@@ -48,11 +49,12 @@ func _update(chapter: GameState.Chapter) -> void:
 	var leaks: bool = active and not GameState.mother_called
 	_light.visible = active
 	if leaks:
-		_light.global_transform = school_door.global_transform
+		school_door.set_open(false)
+		_light.global_transform = school_door.closed_transform()
 	else:
 		# Light under the storage door now. The other side of that leaf faces the player.
 		var storage: InteractiveDoor = _storage_door()
-		_light.global_transform = storage.global_transform.rotated_local(Vector3.UP, PI)
+		_light.global_transform = storage.closed_transform().rotated_local(Vector3.UP, PI)
 		_light.translate_object_local(Vector3.LEFT * storage.width)
 	_haze.set_shader_parameter("energy", 0.0)
 	_spill.set_shader_parameter("energy", config.haze_energy)
@@ -84,7 +86,7 @@ func _on_storage_door_toggled(opening: bool) -> void:
 
 ## Out of the same door, with the corridor in front.
 func _arrive() -> void:
-	var middle: Vector3 = school_door.to_global(Vector3(school_door.width / 2.0, 0, 0))
+	var middle: Vector3 = school_door.closed_transform() * Vector3(school_door.width / 2.0, 0, 0)
 	var out: Vector3 = _outwards()
 	player.global_position = middle + out * 0.8 + Vector3.UP * 0.01
 	player.global_rotation.y = atan2(-out.x, -out.z)

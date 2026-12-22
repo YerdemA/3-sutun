@@ -29,12 +29,12 @@ func _ready() -> void:
 
 
 func _on_hair_given() -> void:
-	create_tween().tween_property(_tone, "volume_db", -60.0, 6.0)
+	create_tween().tween_property(_tone, "volume_db", -60.0, config.tone_fade_seconds)
 
 
 ## Far away a clock begins to run.
 func _on_pillar_fallen() -> void:
-	_clock.global_position = player.global_position + Vector3(0, 1.0, -9.0)
+	_clock.global_position = player.global_position + Vector3(0, 1.0, -config.clock_distance)
 	$Tick.start()
 
 

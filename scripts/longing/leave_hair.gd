@@ -2,6 +2,8 @@ extends Node3D
 
 ## The hands take the hair of the mother out of its pouch and lay it on bed four.
 
+## The hair lies on the bed, and the eyes are still on it.
+signal laid
 signal finished
 
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
@@ -48,10 +50,9 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	var wide: float = _camera.fov
 	player.call("set_held", true)
 	var at: Vector3 = spot.global_position
-	var side: float = signf(player.global_position.x - at.x)
-	var stand: Vector3 = at + Vector3(STAND.x * (side if side else 1.0), 0, STAND.z)
+	var stand: Vector3 = at + STAND
 	stand.y = player.global_position.y
-	await _look_at(stand, at + Vector3.UP * 0.25, 1.4, wide)
+	await _look_at(stand, at + Vector3.UP * 0.25, config.hair_step_seconds, wide)
 	# Out of the pocket, up to the eyes.
 	_from = _seen(LOW)
 	_to = _seen(NEAR)
@@ -73,12 +74,13 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	await _reach(config.hair_lay_seconds)
 	_lay_down(spot)
 	let_go.play()
+	laid.emit()
 	await get_tree().create_timer(config.hair_look_seconds).timeout
 	_from = _to
 	_to = Transform3D(_from.basis, _from.origin - _camera.global_basis.y * 0.8)
 	await _reach(config.hair_lift_seconds)
 	hands.hide()
-	await _look_at(stand, stand + Vector3(0, 1.5, -6.0), 2.2, wide)
+	await _look_at(stand, stand + Vector3(0, 1.5, -6.0), config.hair_rise_seconds, wide)
 	player.call("set_held", false)
 	finished.emit()
 

@@ -24,6 +24,8 @@ func before_each() -> void:
 		"figure_delay",
 		"figure_seconds",
 		"figure_stays",
+		"hair_step_seconds",
+		"hair_rise_seconds",
 		"hair_lift_seconds",
 		"hair_look_seconds",
 		"hair_lay_seconds",
@@ -90,7 +92,8 @@ func test_boards_play_in_order_until_she_calls() -> void:
 			assert_true(school.get_node("Classroom%d/Door" % (index + 1)).locked)
 		assert_false(story.boards[index - 1].running)
 		player.global_position = room.global_position + Vector3(0, 0.02, 0.5)
-		await wait_physics_frames(4)
+		await wait_physics_frames(2)
+		await wait_process_frames(3)
 		assert_true(story.boards[index - 1].running or GameState.memories_seen == index)
 		await wait_seconds(0.7)
 		assert_eq(GameState.memories_seen, index)
@@ -224,14 +227,20 @@ func test_leaving_the_hair_ends_the_corridor() -> void:
 	corridor.player.global_position = corridor.figure.global_position + Vector3(0, 0, 1.5)
 	await wait_physics_frames(3)
 	assert_eq(corridor.state, Endless.State.OPEN)
-	assert_eq(GameState.pending_pillar, 3)
+	assert_eq(GameState.pending_pillar, 0, "a save here still leads back to the storage")
 	await wait_seconds(0.8)
 	assert_eq(corridor.figure.presence, 0.0)
 	assert_eq(corridor.kind(bed + config.end_after_bed), &"End")
 	assert_null(corridor.segment(bed + config.end_after_bed + 1), "nothing behind the glass")
 	var lamp: Light3D = corridor.segment(bed + 1).get_node("Lamps").get_child(0)
 	assert_almost_eq(lamp.light_energy, config.lamp_energy, 0.01, "the light is back")
+	var way_out: Node3D = corridor.segment(bed + config.end_after_bed)
+	await _walk(corridor, 6)
+	await _walk(corridor, bed * config.segment_length)
+	assert_same(corridor.segment(bed + config.end_after_bed), way_out, "the way out stays")
+	assert_eq(spot.get_child_count(), 2, "and so does the hair")
 	corridor._on_pillar_fallen(3)
+	assert_true(way_out.get_child(-1) is InteractiveBody)
 	assert_eq(GameState.chapter, GameState.Chapter.ENDING)
 
 
@@ -254,6 +263,20 @@ func test_light_leaks_from_the_school_door_first() -> void:
 		"at the door"
 	)
 	assert_true(story._storage_door().locked)
+
+
+func test_an_open_school_door_closes_before_the_light_comes() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	GameState.fallen_pillars = 1
+	var dorm: Node3D = await _dorm()
+	var story: Node = dorm.get_node("Longing")
+	var shut: Transform3D = story.school_door.global_transform
+	story.school_door.set_ajar(30.0)
+	GameState.finish_chapter(GameState.Chapter.LONELINESS)
+	GameState.confirm_pillar_fall(2)
+	assert_true(story.get_node("DoorLight").global_transform.is_equal_approx(shut))
+	await wait_seconds(0.8)
+	assert_true(story.school_door.global_transform.is_equal_approx(shut))
 
 
 func test_after_the_call_only_the_storage_is_open() -> void:

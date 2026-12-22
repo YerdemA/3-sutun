@@ -42,6 +42,7 @@ var _entrance_air: float
 func _ready() -> void:
 	templates.hide()
 	templates.process_mode = Node.PROCESS_MODE_DISABLED
+	hair.laid.connect(_on_hair_laid)
 	hair.finished.connect(_on_hair_left)
 	figure.presence = 1.0
 	if surroundings:
@@ -91,12 +92,14 @@ func segment(index: int) -> Node3D:
 
 
 func _lay(here: int) -> void:
-	var first: int = maxi(0, here - config.segments_behind)
+	# The way in stays until its door has closed.
+	var first: int = maxi(0, here - config.segments_behind) if door.locked else 0
 	var last: int = maxi(here, 0) + config.segments_ahead
 	if _end >= 0:
 		last = mini(last, _end)
 	for index: int in _placed.keys():
-		if index < first or index > last:
+		# The bed keeps the hair, and the last door keeps the way out.
+		if (index < first or index > last) and index not in [_bed, _end]:
 			_placed[index].queue_free()
 			_placed.erase(index)
 	for index: int in range(first, last + 1):
@@ -156,17 +159,19 @@ func _on_bed_used(_actor: CharacterBody3D, index: int, spot: Marker3D) -> void:
 	hair.play(player, spot)
 
 
-## For the first time she waits.
+## For the first time she waits. She takes her place while the eyes are on the bed.
+func _on_hair_laid() -> void:
+	figure.position = Vector3(0, 0, -(_bed + config.figure_waits) * config.segment_length)
+	figure.face(player.global_position)
+
+
 func _on_hair_left() -> void:
 	state = State.GIVEN
-	figure.position = Vector3(0, 0, -(_bed + 1.4) * config.segment_length)
-	figure.face(player.global_position)
 	hair_given.emit()
 
 
 func _say_goodbye() -> void:
 	state = State.OPEN
-	GameState.finish_chapter(GameState.Chapter.LONGING)
 	await figure.fade_to(0.0, config.figure_seconds)
 	_open_end()
 
@@ -207,6 +212,8 @@ func _find_view(end: Node3D) -> PillarView:
 
 
 func _on_pillar_fallen(index: int) -> void:
+	# Both at once: a save in between would have no place that shows this pillar.
+	GameState.finish_chapter(GameState.Chapter.LONGING)
 	GameState.confirm_pillar_fall(index)
 	pillar_fallen.emit()
 	var pane: StaticBody3D = StaticBody3D.new()
