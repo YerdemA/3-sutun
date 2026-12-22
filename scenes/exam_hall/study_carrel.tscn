@@ -3,7 +3,13 @@
 [ext_resource type="PackedScene" path="res://assets/models/study_carrel.glb" id="model"]
 
 [sub_resource type="BoxShape3D" id="Bounds"]
-size = Vector3(2.12, 1.08, 1.36)
+size = Vector3(2.12, 0.37, 0.96)
+
+[sub_resource type="BoxShape3D" id="Chair"]
+size = Vector3(0.52, 0.86, 0.48)
+
+[sub_resource type="BoxShape3D" id="Leg"]
+size = Vector3(0.07, 0.71, 0.79)
 
 [node name="Furniture" type="StaticBody3D"]
 
@@ -11,5 +17,21 @@ size = Vector3(2.12, 1.08, 1.36)
 position = Vector3(0, 0, 0)
 
 [node name="Bounds" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.54, 0.205)
+position = Vector3(0, 0.895, 0)
 shape = SubResource("Bounds")
+
+[node name="Leg0" type="CollisionShape3D" parent="."]
+position = Vector3(-0.96, 0.355, 0)
+shape = SubResource("Leg")
+
+[node name="Leg1" type="CollisionShape3D" parent="."]
+position = Vector3(0.96, 0.355, 0)
+shape = SubResource("Leg")
+
+[node name="Chair2" type="CollisionShape3D" parent="."]
+position = Vector3(-0.48, 0.43, 0.65)
+shape = SubResource("Chair")
+
+[node name="Chair3" type="CollisionShape3D" parent="."]
+position = Vector3(0.48, 0.43, 0.65)
+shape = SubResource("Chair")

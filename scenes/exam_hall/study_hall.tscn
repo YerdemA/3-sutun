@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
+
 [ext_resource type="PackedScene" path="res://assets/models/erased_student_card.glb" id="card"]
 
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/hall.tscn" id="hall"]
@@ -9,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="square"]
 [ext_resource type="PackedScene" path="res://scenes/lobby/winter_yard.tscn" id="yard"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/study_shelf.tscn" id="shelf"]
+
+[sub_resource type="BoxShape3D" id="CardBounds"]
+size = Vector3(0.16, 0.018, 0.11)
 
 [node name="StudyHall" type="Node3D"]
 
@@ -84,6 +89,14 @@ rotation_degrees = Vector3(0,180,0)
 unique_name_in_owner = true
 position = Vector3(1.91,0.01,4.92)
 
-[node name="StudentCard" parent="Desks/Desk11" instance=ExtResource("card")]
+[node name="StudentCard" type="StaticBody3D" parent="Desks/Desk11"]
+script = ExtResource("interact")
+collision_layer = 1
 position = Vector3(0.79, 0.004, 0.39)
 rotation_degrees = Vector3(0, -31, 0)
+
+[node name="Model" parent="Desks/Desk11/StudentCard" instance=ExtResource("card")]
+
+[node name="Bounds" type="CollisionShape3D" parent="Desks/Desk11/StudentCard"]
+position = Vector3(0, 0.009, 0)
+shape = SubResource("CardBounds")
