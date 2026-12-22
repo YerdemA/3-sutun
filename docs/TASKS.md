@@ -22,8 +22,11 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-014 | Exam hall and study hall graybox, distant analog clock, shared pillar collapse animation | review | codex | Pillars 1 and 2 are seen from the window of the player's room. No visible proctor |
 | T-015 | Exam loop logic: time cuts, rounds, extra time, hints, question generator + GUT tests | done | claude | `ExamLoop` in `scripts/exam_hall/logic/`, no scenes |
 | T-016 | Trace counter for Bölüm 2: 15 traces, area thresholds, hidden room, scarf + GUT tests | done | claude | `TraceProgress` in `scripts/traces/`, no scenes |
-| T-017 | Connect `ExamLoop` to the exam hall | doing | codex | After T-014 and T-015 |
+| T-017 | Connect `ExamLoop` to the exam hall | doing | codex | After T-014 and T-015. No answer window: see T-023 and AGENTS.md §3.8 |
 | T-018 | General interaction: `player.gd` calls `interact(actor)` on whatever the player looks at, instead of naming doors, lifts and the reader one by one | review | claude | Attach `InteractiveBody` or define `interact(actor)`. A small dot shows when something is usable; not yet checked on screen |
 | T-019 | Lower draw calls and frame time in corridors and stairs | todo | codex | T-013 measured a 22 ms median on a GTX 1650 Ti; 60 FPS needs under 16.7 ms |
 | T-020 | `GameState` autoload: chapter, fallen pillars, exam result, found traces, and the chapter controller that calls `WindowView.arm` | todo | claude | Next after T-018. Autoload change goes in its own small PR |
 | T-021 | Pick up traces and the student card in the world, using `TraceProgress` and `InteractiveBody` | todo | claude | After T-020 |
+| T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | todo | codex | AGENTS.md §3.8 |
+| T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | todo | codex | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
+| T-024 | First-person arm model with press and write animations for T-022 and T-023 | todo | codex | Blender, low poly |
