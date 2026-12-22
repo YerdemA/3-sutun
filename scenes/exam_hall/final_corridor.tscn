@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/final_corridor.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/final_glass_door.glb" id="frame"]
+[ext_resource type="PackedScene" path="res://assets/models/final_panes.glb" id="glass"]
+[ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_view.gd" id="observer"]
+[ext_resource type="Environment" path="res://data/hall_environment.tres" id="env"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="ground"]
+
+[sub_resource type="BoxShape3D" id="floor"]
+size = Vector3(3.4, 0.18, 6)
+
+[sub_resource type="BoxShape3D" id="wall"]
+size = Vector3(0.18, 3, 6)
+
+[sub_resource type="BoxShape3D" id="end"]
+size = Vector3(3.4, 3, 0.16)
+
+[node name="FinalCorridor" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Corridor" type="StaticBody3D" parent="."]
+
+[node name="Frame" parent="Corridor" instance=ExtResource("frame")]
+
+[node name="Floor" type="CollisionShape3D" parent="Corridor"]
+position = Vector3(0, -0.09, 3)
+shape = SubResource("floor")
+
+[node name="West" type="CollisionShape3D" parent="Corridor"]
+position = Vector3(-1.61, 1.5, 3)
+shape = SubResource("wall")
+
+[node name="East" type="CollisionShape3D" parent="Corridor"]
+position = Vector3(1.61, 1.5, 3)
+shape = SubResource("wall")
+
+[node name="Door" type="CollisionShape3D" parent="Corridor"]
+position = Vector3(0, 1.5, 0)
+shape = SubResource("end")
+
+[node name="Back" type="CollisionShape3D" parent="Corridor"]
+position = Vector3(0, 1.5, 6)
+shape = SubResource("end")
+
+[node name="Glass" parent="." instance=ExtResource("glass")]
+
+[node name="Ground" parent="." instance=ExtResource("ground")]
+position = Vector3(0,-0.02,-19)
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(0, 2.7, 3.6)
+light_energy = 0.7
+omni_range = 5.0
+
+[node name="DoorView" type="Node3D" parent="."]
+script = ExtResource("observer")
+final_door = true
+facade_offset = Vector3(-3.12, 0, -14)
+hold_seconds = 2.0
+
+[node name="PS1View" parent="." instance=ExtResource("view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("player")]
+unique_name_in_owner = true
+position = Vector3(0.22, 0.01, 4.8)

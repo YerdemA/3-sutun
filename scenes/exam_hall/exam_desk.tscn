@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/exam_desk.glb" id="model"]
+
+[sub_resource type="BoxShape3D" id="Bounds"]
+size = Vector3(1.12, 0.755, 0.61)
+
+[sub_resource type="BoxShape3D" id="Chair"]
+size = Vector3(0.46, 0.85, 0.46)
+
+[node name="Furniture" type="StaticBody3D"]
+
+[node name="Model" parent="." instance=ExtResource("model")]
+position = Vector3(0, 0, 0)
+
+[node name="Bounds" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.3775, 0)
+shape = SubResource("Bounds")
+
+[node name="Chair" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.425, 0.55)
+shape = SubResource("Chair")

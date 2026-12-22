@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/preview.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/exam_hall.tscn" id="hall"]
+
+[node name="Preview" type="Node"]
+script = ExtResource("script")
+sample_seconds = 0.62
+samples = PackedFloat32Array(113, 102, 92, 80, 65, 55, 37, 22, 10, 0)
+
+[node name="ExamHall" parent="." instance=ExtResource("hall")]
+auto_start = false

@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/answer_form.gd" id="script"]
+
+[sub_resource type="StyleBoxFlat" id="Sheet"]
+bg_color = Color(0.94, 0.90, 0.78, 1)
+content_margin_left = 30.0
+content_margin_right = 24.0
+content_margin_top = 22.0
+content_margin_bottom = 18.0
+border_width_top = 6
+border_color = Color(0.24,0.34,0.34,1)
+shadow_size = 8
+shadow_color = Color(0,0,0,0.27)
+
+[node name="AnswerForm" type="CanvasLayer"]
+visible = false
+script = ExtResource("script")
+
+[node name="Sheet" type="PanelContainer" parent="."]
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = -198.0
+offset_right = 660.0
+offset_bottom = 198.0
+theme_override_styles/panel = SubResource("Sheet")
+
+[node name="Column" type="VBoxContainer" parent="Sheet"]
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Sheet/Column"]
+unique_name_in_owner = true
+theme_override_font_sizes/font_size = 26
+theme_override_colors/font_color = Color(0.13,0.22,0.23,1)
+
+[node name="Prompt" type="Label" parent="Sheet/Column"]
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.26,0.27,0.25,1)
+
+[node name="Rows" type="VBoxContainer" parent="Sheet/Column"]
+unique_name_in_owner = true
+theme_override_constants/separation = 11
+
+[node name="Close" type="Button" parent="Sheet/Column"]
+unique_name_in_owner = true
+flat = true
+theme_override_colors/font_color = Color(0.18,0.26,0.27,1)
+theme_override_colors/font_hover_color = Color(0.5,0.22,0.12,1)

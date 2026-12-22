@@ -1,0 +1,44 @@
+extends Node3D
+
+@export var lens: ShaderMaterial
+@export var sweep_seconds: float = .18
+var _shown: float = 0
+var _target: float = 0
+var _speed: float = 0
+var _snap_next: bool = true
+
+
+func _ready() -> void:
+	for part: MeshInstance3D in $Glass.find_children("*", "MeshInstance3D", true, false):
+		part.material_override = lens
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	reset_face()
+
+
+func reset_face() -> void:
+	_snap_next = true
+	set_process(false)
+
+
+# Interpolate only as far as the last sample. This clock never owns exam time.
+func show_time(remaining: float, rate: float) -> void:
+	_target = maxf(remaining, 0)
+	if _snap_next:
+		_snap_next = false
+		_draw_hands(_target)
+		return
+	_speed = maxf(absf(rate), absf(_shown - _target) / sweep_seconds)
+	set_process(true)
+
+
+func _process(delta: float) -> void:
+	_draw_hands(move_toward(_shown, _target, delta * _speed))
+	if is_equal_approx(_shown, _target):
+		set_process(false)
+
+
+func _draw_hands(seconds: float) -> void:
+	_shown = seconds
+	$Second.rotation.z = TAU * seconds / 60.0
+	$Minute.rotation.z = TAU * seconds / 3600.0
+	$Hour.rotation.z = TAU * seconds / 43200.0

@@ -1,0 +1,47 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_fall.gd" id="fall"]
+[ext_resource type="PackedScene" path="res://assets/models/pillar_section.glb" id="block"]
+[ext_resource type="PackedScene" path="res://assets/models/pillar_cap.glb" id="cap"]
+[ext_resource type="PackedScene" path="res://assets/models/pillar_foot.glb" id="foot"]
+
+[node name="PillarFall" type="Node3D"]
+script = ExtResource("fall")
+
+[node name="Foot" parent="." instance=ExtResource("foot")]
+position = Vector3(0,0,1.21)
+
+[node name="Piece0" parent="." instance=ExtResource("block")]
+position = Vector3(0,1.29,1.15)
+scale = Vector3(1,1.05357,1)
+[node name="Landing0" type="Marker3D" parent="."]
+position = Vector3(-1.35,0.67,1.32)
+rotation_degrees = Vector3(0,0,68)
+
+[node name="Piece1" parent="." instance=ExtResource("block")]
+position = Vector3(0,2.4699999999999998,1.15)
+scale = Vector3(1,1.05357,1)
+[node name="Landing1" type="Marker3D" parent="."]
+position = Vector3(1.37,0.68,1.4)
+rotation_degrees = Vector3(0,0,-66)
+
+[node name="Piece2" parent="." instance=ExtResource("block")]
+position = Vector3(0,3.65,1.15)
+scale = Vector3(1,1.05357,1)
+[node name="Landing2" type="Marker3D" parent="."]
+position = Vector3(-0.83,0.64,3.88)
+rotation_degrees = Vector3(0,0,77)
+
+[node name="Piece3" parent="." instance=ExtResource("block")]
+position = Vector3(0,4.83,1.15)
+scale = Vector3(1,1.05357,1)
+[node name="Landing3" type="Marker3D" parent="."]
+position = Vector3(0.64,0.71,4.06)
+rotation_degrees = Vector3(0,0,-56)
+
+[node name="Piece4" parent="." instance=ExtResource("cap")]
+position = Vector3(0,5.43,1.15)
+
+[node name="Landing4" type="Marker3D" parent="."]
+position = Vector3(0.12,1.39,1.7)
+rotation_degrees = Vector3(0,0,-13)
