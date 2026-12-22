@@ -3,6 +3,7 @@ render_mode diffuse_lambert, specular_disabled;
 
 uniform vec4 tint : source_color = vec4(1.0);
 uniform int finish = 0;
+uniform vec4 linen = vec4(1.0);
 varying vec3 world;
 varying vec3 local;
 varying vec3 axis;
@@ -17,13 +18,6 @@ void vertex() {
 	local = VERTEX;
 	axis = abs(mat3(MODEL_MATRIX) * NORMAL);
 	world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
-	vec4 clip = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX, 1.0);
-	// Keep depth intact and avoid dividing at the camera plane.
-	if (clip.w > 0.0) {
-		vec2 pixels = (clip.xy / clip.w * 0.5 + 0.5) * VIEWPORT_SIZE;
-		clip.xy = (round(pixels) / VIEWPORT_SIZE * 2.0 - 1.0) * clip.w;
-	}
-	POSITION = clip;
 }
 
 void fragment() {
@@ -50,6 +44,7 @@ void fragment() {
 		vec3 ink = dye < 0.16 ? vec3(0.18,0.54,0.75) :
 			(dye < 0.52 ? vec3(0.32,0.17,0.11) : vec3(0.84,0.77,0.62));
 		ALBEDO = mix(ink, vec3(0.52,0.41,0.34), smoothstep(-0.026,0.026,max(d,length(p)-0.415)));
+		ALBEDO *= linen.rgb;
 		ALBEDO *= 0.93 + 0.07 * sin(world.z * 38.0 + sin(world.x * 9.0));
 	} else if (finish == 5) {
 		EMISSION = vec3(1.3, 1.24, 1.08);
@@ -59,6 +54,7 @@ void fragment() {
 		float stripe = fract(world.z * 9.0);
 		ALBEDO = stripe < 0.17 ? vec3(0.28,0.45,0.55) :
 			(stripe < 0.55 ? vec3(0.84,0.68,0.57) : vec3(0.64,0.39,0.34));
+		ALBEDO *= linen.rgb;
 	} else if (finish == 9) {
 		ALBEDO += vec3(0.19) * smoothstep(0.1, 0.9, VIEW.y + 0.55);
 	} else if (finish == 11) {
@@ -71,6 +67,6 @@ void fragment() {
 	} else if (finish == 13) {
 		EMISSION = tint.rgb;
 	} else if (finish == 14) {
-		ALBEDO = vec3(0.33,0.026,0.018) * (0.87 + 0.22 * hash(floor(world.xz * 48.0)));
+		ALBEDO = vec3(0.33,0.026,0.018) * (0.87 + 0.22 * mix(hash(floor(world.xz * 48.0)), 0.5, smoothstep(0.008, 0.025, length(fwidth(world.xz)))));
 	}
 }
