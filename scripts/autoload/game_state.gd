@@ -8,6 +8,7 @@ signal checkpoint_reached
 
 enum Chapter { INTRO, STRESS, LONELINESS, LONGING, ENDING }
 
+const MEMORIES: int = 3
 const StoryConfig = preload("res://scripts/story/story_config.gd")
 
 var config: StoryConfig = preload("res://data/story_config.tres")
@@ -16,6 +17,10 @@ var fallen_pillars: int = 0
 ## Pillar the player still has to see falling. 0 when there is none.
 var pending_pillar: int = 0
 var student_card_found: bool = false
+## Home videos of the mother the player has watched to the end, 0 to 3.
+var memories_seen: int = 0
+## The figure in the last classroom has asked for the hair.
+var mother_called: bool = false
 var traces: TraceProgress = TraceProgress.new()
 
 
@@ -28,6 +33,8 @@ func reset() -> void:
 	fallen_pillars = 0
 	pending_pillar = 0
 	student_card_found = false
+	memories_seen = 0
+	mother_called = false
 	traces.from_save([])
 
 
@@ -58,12 +65,27 @@ func find_student_card() -> void:
 		checkpoint_reached.emit()
 
 
+## The videos only count in their order.
+func see_memory(index: int) -> void:
+	if chapter == Chapter.LONGING and index == memories_seen + 1 and index <= MEMORIES:
+		memories_seen = index
+		checkpoint_reached.emit()
+
+
+func hear_call() -> void:
+	if memories_seen == MEMORIES and not mother_called:
+		mother_called = true
+		checkpoint_reached.emit()
+
+
 func to_save() -> Dictionary:
 	return {
 		"chapter": chapter,
 		"fallen_pillars": fallen_pillars,
 		"pending_pillar": pending_pillar,
 		"student_card_found": student_card_found,
+		"memories_seen": memories_seen,
+		"mother_called": mother_called,
 		"traces": traces.to_save(),
 	}
 
@@ -81,6 +103,8 @@ func from_save(data: Dictionary) -> bool:
 	fallen_pillars = fallen
 	pending_pillar = pending
 	student_card_found = bool(data.get("student_card_found", false))
+	memories_seen = clampi(int(data.get("memories_seen", 0)), 0, MEMORIES)
+	mother_called = memories_seen == MEMORIES and bool(data.get("mother_called", false))
 	var found: Variant = data.get("traces", [])
 	traces.from_save(found if found is Array else [])
 	return true

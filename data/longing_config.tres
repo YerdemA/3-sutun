@@ -1,0 +1,24 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/longing/longing_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+film_seconds = Array[float]([16.0, 15.0, 19.0])
+frozen_seconds = 2.2
+line_at = Array[float]([0.0, 8.5, 13.5])
+board_seconds = 0.9
+board_energy = 1.6
+board_reach = 5.0
+figure_delay = 3.0
+figure_seconds = 2.5
+figure_stays = 6.5
+segment_length = 6.0
+segments_ahead = 4
+segments_behind = 2
+order = Array[StringName]([&"Full", &"Full", &"Full", &"Sparse", &"Traces1", &"Sparse", &"Traces2", &"Sparse", &"Bare", &"Traces3", &"Bare", &"Remains", &"Bare", &"Bare", &"Bed"])
+bed_every = 4
+door_closes_at = 15.0
+figure_ahead = 19.0
+darkest = 0.12
+figure_goodbye = 2.2
