@@ -47,8 +47,8 @@ func _ready() -> void:
 	else:
 		$Grounds/Approach/Access.grant_entry()
 	$Grounds/Sky.environment = lighting
-	_update_lighting()
 	_apply_finishes()
+	_update_lighting()
 	for label: Label3D in find_children("*", "Label3D", true, false):
 		var key: String = String(label.name).replace("locker_", "bed_")
 		if NUMBERS.has_meta(key):
@@ -60,7 +60,8 @@ func _physics_process(_delta: float) -> void:
 
 
 func _update_lighting() -> void:
-	$Block.update_visibility(player.global_position.y - $Block.global_position.y)
+	$Block.update_visibility($Block.to_local(player.global_position))
+	$Interior.visible = $Block.levels[2].visible
 	var weight: float = smoothstep(0.0, 8.0, $Grounds.global_position.z - player.global_position.z)
 	if is_equal_approx(weight, _last_weight):
 		return
@@ -86,10 +87,15 @@ func _apply_finishes() -> void:
 			if key == "tinted" or key == "night":
 				part.set_surface_override_material(surface, GLASS)
 				continue
-			if not finishes.has(key):
+			var linen: Color = (
+				part.get_meta("linen", Color.WHITE) if key in ["quilt", "stripe"] else Color.WHITE
+			)
+			var cache_key: String = key if linen == Color.WHITE else key + linen.to_html()
+			if not finishes.has(cache_key):
 				var finish: ShaderMaterial = ShaderMaterial.new()
 				finish.shader = SURFACE
 				finish.set_shader_parameter("tint", original.albedo_color)
 				finish.set_shader_parameter("finish", FINISHES.get(key, 0))
-				finishes[key] = finish
-			part.set_surface_override_material(surface, finishes[key])
+				finish.set_shader_parameter("linen", linen)
+				finishes[cache_key] = finish
+			part.set_surface_override_material(surface, finishes[cache_key])

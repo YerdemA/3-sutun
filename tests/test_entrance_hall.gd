@@ -127,6 +127,43 @@ func test_all_upper_landings_and_basement() -> void:
 			assert_true(player.test_move(start, Vector3.DOWN * .1))
 
 
+func test_room_directory_and_only_one_bare_fourth_bed() -> void:
+	var block: Node3D = residence.get_node("Block")
+	var labels: Array[Node] = block.find_children("Number", "Label3D", true, false)
+	assert_eq(labels.size(), 136)
+	var seen: Dictionary[String,bool] = {}
+	for plate: Label3D in labels:
+		assert_false(seen.has(plate.text))
+		seen[plate.text] = true
+	for index: int in 11:
+		var prefix: String = "B" if index == 0 else str(index)
+		var count: int = 2 if index == 0 else (8 if index == 1 else 14)
+		for number: int in range(1, count + 1):
+			assert_true(seen.has(prefix + "%02d" % number))
+	var basement: Node3D = block.get_node("Level0")
+	assert_true(basement.has_node("staff_office"))
+	assert_true(basement.has_node("linen_store"))
+	assert_eq(basement.find_children("Bed*", "", true, false).size(), 0)
+	assert_false(residence.get_node("Interior").has_node("Bedding4"))
+	assert_eq(block.find_children("Bedding4", "MeshInstance3D", true, false).size(), 133)
+	var other: Node3D = block.get_node("Level2/EastRoom")
+	player.global_position = other.to_global(Vector3(.45, .01, .68))
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_true(other.get_node("Contents/Bedding4").is_visible_in_tree())
+	assert_eq(block.get_node("Level2/Plate6/Number").text, "206")
+	var door: Door = other.get_node("HallDoor")
+	var contents: Node3D = other.get_node("Contents")
+	player.global_position = other.to_global(Vector3(5.5, .01, 5.5))
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_false(contents.visible)
+	door.set_open(true)
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	assert_true(contents.is_visible_in_tree())
+
+
 func test_all_room_thresholds_can_be_crossed() -> void:
 	var doors: Array[Node] = residence.find_children("HallDoor", "AnimatableBody3D", true, false)
 	assert_eq(doors.size(), 136)
