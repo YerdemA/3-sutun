@@ -6,6 +6,8 @@ extends StaticBody3D
 ## Something Defne whispers. The story plays it from her direction.
 signal whispered(line_id: StringName)
 signal announced(line_id: StringName)
+## The announcement was cut off.
+signal hushed
 
 const LoneConfig = preload("res://scripts/loneliness/loneliness_config.gd")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
@@ -55,13 +57,14 @@ func is_inside() -> bool:
 	return _inside
 
 
-## Called every frame with the position of the player's eyes.
-func follow(eyes: Vector3, delta: float) -> void:
+## Called every frame with the position of the player's eyes. `muted` while something
+## else is speaking.
+func follow(eyes: Vector3, delta: float, muted: bool = false) -> void:
 	var from: Vector3 = to_local(eyes)
 	_inside = GameState.traces.is_area_open(&"girls_corridor") and _is_in_ring(from)
 	if _inside:
 		_track(from)
-	if not haunted or not _inside:
+	if not haunted or not _inside or muted:
 		_hush()
 		return
 	if _whisper_in > 0.0:
@@ -131,7 +134,9 @@ func _fall_silent() -> void:
 
 func _hush() -> void:
 	crowd.stop()
-	speaker.stop()
+	if speaker.playing:
+		speaker.stop()
+		hushed.emit()
 
 
 func _move_voice() -> void:

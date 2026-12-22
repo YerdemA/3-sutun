@@ -18,6 +18,8 @@ const Mirror = preload("res://scripts/loneliness/mirror.gd")
 
 var _in_corridor: float = 0.0
 var _cue: int = 0
+## The line on screen, or about to be.
+var _line: StringName
 
 var _market: Market
 
@@ -50,6 +52,7 @@ func _begin() -> void:
 		_market = get_parent().find_child("MarketCorridor", true, false)
 		_market.whispered.connect(_on_voice_requested)
 		_market.announced.connect(_on_announced)
+		_market.hushed.connect(_on_market_hushed)
 		_market.begin()
 	_on_chapter_changed(GameState.chapter)
 
@@ -57,7 +60,7 @@ func _begin() -> void:
 func _process(delta: float) -> void:
 	_mirror.follow(_camera, delta)
 	if _market:
-		_market.follow(_camera.global_position, delta)
+		_market.follow(_camera.global_position, delta, _is_roll_heard())
 	if not _mirror.haunted or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]:
 		return
 	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
@@ -115,8 +118,25 @@ func _on_announced(id: StringName) -> void:
 	_caption(id, 1.0, _market.speaker.stream.get_length())
 
 
+func _on_market_hushed() -> void:
+	if _line != &"market_announcement":
+		return
+	_cue += 1
+	$CaptionTimer.stop()
+	$Subtitles.caption.hide()
+
+
+func _is_roll_heard() -> bool:
+	return (
+		_speaker.playing
+		or (
+			_roll.state in [RollCall.State.READING, RollCall.State.WAITING, RollCall.State.REPLYING]
+		)
+	)
+
+
 func _on_whispered(id: StringName, clarity: float) -> void:
-	if _roll.state in [RollCall.State.READING, RollCall.State.WAITING] or _speaker.playing:
+	if _is_roll_heard():
 		return
 	if _market and _market.is_inside():
 		return
@@ -135,6 +155,7 @@ func _play_whisper(id: StringName, clarity: float) -> void:
 
 func _caption(id: StringName, clarity: float, seconds: float = caption_seconds) -> void:
 	_cue += 1
+	_line = id
 	var cue: int = _cue
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
 	if line == null or cue != _cue:

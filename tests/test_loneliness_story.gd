@@ -114,3 +114,21 @@ func test_an_ignored_roll_call_waits_for_the_corridor() -> void:
 	_stand_in_corridor()
 	story._process(0.1)
 	assert_true(roll.is_processing())
+
+
+func test_the_market_yields_to_the_roll_call_and_takes_its_caption_along() -> void:
+	await _open(GameState.Chapter.LONELINESS)
+	for id: StringName in GameState.traces.config.all_ids().slice(0, 4):
+		GameState.traces.collect(id)
+	var market: Node3D = story._market
+	var eyes: Vector3 = market.bends[0].global_position - Vector3(0, 1.2, 0)
+	var caption: CanvasItem = story.get_node("Subtitles").caption
+	story.set_process(false)
+	market.follow(eyes, 0.1)
+	await wait_process_frames(2)
+	assert_true(caption.visible)
+	story._roll.begin()
+	assert_true(story._is_roll_heard())
+	market.follow(eyes, 0.1, story._is_roll_heard())
+	assert_false(market.speaker.playing)
+	assert_false(caption.visible)
