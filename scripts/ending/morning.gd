@@ -15,7 +15,7 @@ const LINES: DialogueResource = preload("res://dialogue/ending.dialogue")
 const LAMP_FINISH: int = 5
 const LAMP_OFF: Color = Color(0.62, 0.63, 0.62)
 const LOW: Vector3 = Vector3(0.0, -0.75, -0.25)
-const WALLET_NEAR: Vector3 = Vector3(0.04, -0.06, -0.38)
+const WALLET_NEAR: Vector3 = Vector3(0.05, 0.05, -0.46)
 const HAIR_NEAR: Vector3 = Vector3(0.02, -0.03, -0.36)
 const PALM_NEAR: Vector3 = Vector3(0.02, -0.07, -0.42)
 const PALM_TILT: float = 0.95
@@ -25,6 +25,7 @@ const PALM_TILT: float = 0.95
 @export var sky: Environment
 @export var sun_color: Color = Color(1.0, 0.86, 0.68)
 @export var sun_energy: float = 2.2
+@export var facade_energy: float = 7.0
 @export var player: CharacterBody3D
 @export var signs: RoomSigns
 @export var window: Node3D
@@ -100,7 +101,9 @@ func _build_outside() -> void:
 	_outside.position = facade_offset
 	window.add_child(_outside)
 	for lamp: Node in _outside.find_children("Wash*", "SpotLight3D", true, false):
-		lamp.hide()
+		# The morning sun lights the front of the building.
+		lamp.light_color = sun_color
+		lamp.light_energy = facade_energy
 	_outside.get_node("Building/Pillar2").get_parent().add_child(crack.instantiate())
 
 
@@ -148,22 +151,21 @@ func wake() -> void:
 	_set_free()
 
 
+## He looks up from his book. The face of the model points along +X.
 func _turn_head(head: Node3D) -> void:
 	_head_home = head.basis
-	var way: Vector3 = eyes.camera.global_position - head.global_position
+	var way: Vector3 = head.get_parent_node_3d().to_local(eyes.camera.global_position)
+	way -= head.position
 	# Not all the way round, a neck only turns so far.
-	var forward: Vector3 = head.global_basis.z
-	var turn: float = clampf(
-		Vector2(forward.z, forward.x).angle_to(Vector2(way.z, way.x)), -1.25, 1.25
-	)
+	var turn: float = clampf(atan2(-way.z, way.x), -config.neck_turn, config.neck_turn)
 	var move: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	move.tween_property(head, "basis", _head_home.rotated(Vector3.UP, turn), 0.9)
+	move.tween_property(head, "basis", Basis(Vector3.UP, turn), config.neck_seconds)
 	await move.finished
 
 
 func _turn_back(head: Node3D) -> void:
 	var move: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	move.tween_property(head, "basis", _head_home, 1.1)
+	move.tween_property(head, "basis", _head_home, config.neck_seconds)
 
 
 func _say(id: StringName) -> void:
@@ -202,7 +204,7 @@ func open_wallet() -> void:
 	await eyes.pause(config.look_seconds * 0.5)
 	var turned: float = deg_to_rad(config.turn_degrees)
 	var tip: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	tip.tween_property(_right, "position", Vector3(0.03, 0.07, 0.0), config.turn_seconds * 0.5)
+	tip.tween_property(_right, "position", Vector3(-0.03, 0.03, 0.0), config.turn_seconds * 0.5)
 	tip.tween_property(_right, "rotation:z", turned, config.turn_seconds)
 	# Nothing falls out.
 	tip.tween_interval(config.look_seconds)

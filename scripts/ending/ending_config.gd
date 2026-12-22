@@ -12,6 +12,9 @@ extends Resource
 @export var stand_spot: Vector3 = Vector3(0.12, 0.01, -0.35)
 @export var line_pause: float = 0.7
 @export var line_seconds: float = 4.2
+## How far and how fast the friend turns his head.
+@export var neck_turn: float = 1.5
+@export var neck_seconds: float = 0.9
 ## The lamps of the room are off. Only this share of their light is left as daylight.
 @export_range(0, 1) var lamp_share: float = 0.0
 
@@ -20,7 +23,7 @@ extends Resource
 @export var look_seconds: float = 2.2
 @export var turn_seconds: float = 1.6
 ## How far the empty pouch is turned over.
-@export var turn_degrees: float = 140.0
+@export var turn_degrees: float = 125.0
 @export var reach_seconds: float = 1.6
 @export var hair_seconds: float = 3.0
 @export var heart_seconds: float = 4.0
