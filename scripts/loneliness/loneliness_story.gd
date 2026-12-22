@@ -36,6 +36,7 @@ var _hidden: HiddenRoom
 
 func _ready() -> void:
 	_guide.listener = player
+	$HeldPage.camera = _camera
 	_guide.whispered.connect(_on_whispered)
 	_roll.name_read.connect(_on_name_read)
 	_roll.unanswered.connect(night.give_lights_back)

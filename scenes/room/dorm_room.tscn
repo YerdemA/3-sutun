@@ -15,6 +15,8 @@
 [ext_resource type="PackedScene" path="res://scenes/loneliness/loneliness.tscn" id="loneliness"]
 [ext_resource type="PackedScene" path="res://scenes/room/room_signs.tscn" id="signs"]
 
+[ext_resource type="Script" path="res://scripts/loneliness/trace_places.gd" id="places"]
+
 [node name="DormRoom" type="Node3D"]
 script = ExtResource("room")
 
@@ -51,3 +53,9 @@ player = NodePath("../PS1View/World/Player")
 [node name="Loneliness" parent="." node_paths=PackedStringArray("night", "player") instance=ExtResource("loneliness")]
 night = NodePath("../Night")
 player = NodePath("../PS1View/World/Player")
+
+[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior")]
+script = ExtResource("places")
+block = NodePath("../Block")
+night = NodePath("../Night")
+interior = NodePath("../Interior")

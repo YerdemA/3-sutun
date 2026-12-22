@@ -234,9 +234,32 @@ def offer():
     tube(band, [(0.03, 0.013), (0.04, 0.012), (0.047, 0.01), (0.048, 0.01), (0.047, 0.01), (0.04, 0.012), (0.03, 0.013)], "scarf")
 
 
+def page():
+    """The left hand holding a sheet by its lower edge. The origin is the grip."""
+    tube(
+        [(-0.03, -0.022, -0.075), (-0.016, -0.024, -0.036), (0.0, -0.0145, -0.004), (0.013, -0.0095, 0.024)],
+        [0.0165, 0.0135, 0.0115, 0.0075],
+        "skin",
+    )
+    tube([(0.003, -0.0265, 0.003), (0.0105, -0.0195, 0.018)], [(0.0062, 0.0014), (0.0055, 0.0014)], "nail", 4)
+    for x, top in ((0.026, 0.03), (0.008, 0.042), (-0.011, 0.04), (-0.029, 0.026)):
+        tube(
+            [(x * 0.8 - 0.012, 0.012, -0.075), (x - 0.004, 0.026, -0.036), (x, 0.021, 0.004), (x + 0.003, 0.0105, top)],
+            [0.0115, 0.0105, 0.0095, 0.0068],
+            "skin",
+        )
+    tube(
+        [(-0.01, 0.008, -0.058), (-0.017, 0.0, -0.1), (-0.028, -0.014, -0.145), (-0.036, -0.026, -0.175)],
+        [(0.036, 0.0155), (0.037, 0.02), (0.029, 0.021), (0.026, 0.021)],
+        "skin",
+        8,
+    )
+    sleeve((-0.032, -0.02, -0.16), (-0.17, -0.3, -0.7))
+
+
 # With a name after the folder, only that pose is written.
 wanted = sys.argv[sys.argv.index("--") + 2 :]
-for pose in (press, write, palm, offer):
+for pose in (press, write, palm, offer, page):
     if wanted and pose.__name__ not in wanted:
         continue
     bpy.ops.wm.read_factory_settings(use_empty=True)

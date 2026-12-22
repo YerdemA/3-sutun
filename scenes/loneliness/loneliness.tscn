@@ -19,6 +19,9 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_4.ogg" id="name4"]
 
 [ext_resource type="AudioStream" path="res://assets/audio/vo/rescue_heart.ogg" id="rescue_heart"]
+[ext_resource type="Script" path="res://scripts/loneliness/held_page.gd" id="held"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="paper"]
 
 [sub_resource type="ShaderMaterial" id="Glass"]
 resource_local_to_scene = true
@@ -75,6 +78,17 @@ unit_size = 5.0
 
 [node name="Own" type="AudioStreamPlayer" parent="."]
 volume_db = -14.0
+
+[node name="HeldPage" type="Node3D" parent="."]
+script = ExtResource("held")
+
+[node name="Hand" parent="HeldPage" instance=ExtResource("hand")]
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Paper" type="AudioStreamPlayer" parent="HeldPage"]
+stream = ExtResource("paper")
+volume_db = -14.0
+pitch_scale = 1.7
 
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3

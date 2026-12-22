@@ -8,11 +8,11 @@ const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
 const HALL: PackedScene = preload("res://scenes/exam_hall/exam_hall.tscn")
 const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
 const CORRIDOR: PackedScene = preload("res://scenes/exam_hall/final_corridor.tscn")
-## Floors 3 to 9 repeat floor 2, and most rooms repeat the first ones.
 ## Only seen once Defne holds it in her outstretched hand.
 const IN_HAND: String = "Figure/Pencil"
-const FLOORS: String = "Level[3-9]/|Stop[3-9]/|Mullions"
-const ROOMS: String = "Level(2|10)/(Interior[2-9]|Interior1\\d|Plate)"
+## Floors 4 to 9 repeat floor 3, and most rooms repeat the first ones.
+const FLOORS: String = "Level[4-9]/|Stop[4-9]/|Mullions"
+const ROOMS: String = "Level(2|3|10)/(Interior[2-9]|Interior1\\d|Plate)"
 ## The frame of the roof sign reaches past its supports, and the far fence ends out of sight.
 const FREE_ENDS: String = "sign_rail|Access/Architecture"
 
@@ -39,6 +39,7 @@ func _check(scene: PackedScene, skip: String, least: int) -> void:
 
 
 func test_nothing_floats_in_the_dorm() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
 	await _check(DORM, "|".join([FLOORS, ROOMS, IN_HAND]), 1000)
 
 
