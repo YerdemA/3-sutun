@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | T-018: the player calls `interact(actor)` on the physics body they look at. `InteractiveBody` turns that into a signal. | New usable objects no longer need changes in `player.gd`. | claude |
 | 2026-12-22 | Split work by ability (AGENTS.md §8) and let Claude settle shared choices. Replaces the 2026-12-21 rule that both agents take any task. | Erdem asked for parallel work without collisions. | erdem |
 | 2026-12-22 | The 10 open story points are settled with the proposals in `docs/SENARYO.md` (PR #14) | Erdem accepted all of them. | erdem |
 | 2026-12-22 | T-015: a time cut is paid off by a faster clock, never by a jump. In round one the first correct answer only adds time. A wrong answer costs nothing and can be retried. | The GDD wants cuts to be felt as faster ticking and does not define wrong answers. | claude |

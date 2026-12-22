@@ -22,7 +22,7 @@ func test_check_in_and_cross_both_sensor_entries() -> void:
 	_walk_to(0, 39.4)
 	assert_true(_blocked(Vector3.FORWARD * 3))
 	player.camera.look_at(Vector3(.86, 1.3, 38))
-	player.call("_try_door")
+	player.interact()
 	await get_tree().physics_frame
 	_walk_to(0, 6.8)
 	_walk_to(-10.5, 6.8)
@@ -70,15 +70,15 @@ func test_lift_panel_and_threshold() -> void:
 	await get_tree().physics_frame
 	player.camera.look_at(Vector3(-7, 2.6, block_z - 12.5))
 	assert_true(_blocked(Vector3.RIGHT * 2))
-	player.call("_try_door")
+	player.interact()
 	await wait_seconds(.7)
 	_walk_to(-6.82, -12.5)
-	player.call("_try_door")
+	player.interact()
 	await wait_seconds(.1)
 	assert_false(_blocked(Vector3.LEFT))
 	_walk_to(-5.92, -12.5)
 	await wait_seconds(.1)
-	player.call("_try_door")
+	player.interact()
 	var top: Button = residence.find_child("Floor10", true, false)
 	assert_not_null(top)
 	if not top:
@@ -230,7 +230,7 @@ func _use_door(door: Door) -> void:
 	var panel: CollisionShape3D = door.get_node("Panel")
 	player.camera.look_at(panel.global_position)
 	if DisplayServer.get_name() == "headless":
-		player.call("_try_door")
+		player.interact()
 	else:
 		var event: InputEventKey = InputEventKey.new()
 		event.physical_keycode = KEY_E

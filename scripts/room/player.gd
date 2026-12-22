@@ -1,16 +1,19 @@
 extends CharacterBody3D
 
-const Lift = preload("res://scripts/lobby/lift.gd")
-const Reader = preload("res://scripts/lobby/access_point.gd")
+## Emitted when the player starts or stops looking at something usable.
+signal focus_changed(target: PhysicsBody3D)
 
+const GROUND_LAYER: int = 1
 const MovementSettings = preload("res://scripts/room/movement_settings.gd")
-const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 
 @export var settings: MovementSettings
+
+var focus: PhysicsBody3D
 
 var _interact: bool = false
 
 @onready var camera: Camera3D = $Camera3D
+@onready var _dot: Control = $Focus/Dot
 
 
 func _ready() -> void:
@@ -45,7 +48,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if _interact:
 		_interact = false
-		_try_door()
+		interact()
 	var direction: Vector3 = Vector3.ZERO
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		direction.x = (
@@ -60,29 +63,43 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 	move_and_slide()
+	_update_focus()
 
 
-func _try_door() -> void:
-	var space: PhysicsDirectSpaceState3D = get_world_3d().direct_space_state
-	var down: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
-		global_position + Vector3.UP * 0.2, global_position + Vector3.DOWN * 0.15, 1
-	)
-	var floor_body: PhysicsBody3D = space.intersect_ray(down).get("collider")
-	if floor_body and floor_body.get_parent() is Lift:
-		var lift: Lift = floor_body.get_parent()
-		lift.request(floor_body, self)
+func interact() -> void:
+	var target: PhysicsBody3D = _underfoot()
+	if target == null:
+		target = _looked_at()
+	if target:
+		target.call("interact", self)
+
+
+func _update_focus() -> void:
+	var target: PhysicsBody3D = null
+	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		target = _looked_at()
+	if target == focus:
 		return
+	focus = target
+	_dot.visible = focus != null
+	focus_changed.emit(focus)
+
+
+func _looked_at() -> PhysicsBody3D:
 	var eye: Vector3 = camera.global_position
-	var end: Vector3 = eye - camera.global_basis.z * settings.door_reach
-	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eye, end, 1)
-	var hit: Dictionary = space.intersect_ray(ray)
-	var door: HingedDoor = hit.get("collider") as HingedDoor
-	if door:
-		door.toggle()
-	elif hit:
-		var body: PhysicsBody3D = hit.collider
-		if body is Reader:
-			body.scan(self)
-		elif body.get_parent() is Lift:
-			var lift: Lift = body.get_parent()
-			lift.request(body, self)
+	return _usable(eye, eye - camera.global_basis.z * settings.door_reach)
+
+
+func _underfoot() -> PhysicsBody3D:
+	var feet: Vector3 = global_position
+	var body: PhysicsBody3D = _usable(feet + Vector3.UP * 0.2, feet + Vector3.DOWN * 0.15)
+	return body if body and body.get("works_underfoot") == true else null
+
+
+func _usable(from: Vector3, to: Vector3) -> PhysicsBody3D:
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(
+		from, to, GROUND_LAYER
+	)
+	var hit: Dictionary = get_world_3d().direct_space_state.intersect_ray(ray)
+	var body: PhysicsBody3D = hit.get("collider") as PhysicsBody3D
+	return body if body and body.has_method("interact") else null
