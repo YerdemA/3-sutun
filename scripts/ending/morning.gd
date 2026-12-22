@@ -14,6 +14,8 @@ const LINES: DialogueResource = preload("res://dialogue/ending.dialogue")
 ## See FINISHES in `dorm_room.gd`.
 const LAMP_FINISH: int = 5
 const LAMP_OFF: Color = Color(0.62, 0.63, 0.62)
+## The middle of the crack, seen from the foot of the pillar.
+const CRACK: Vector3 = Vector3(0.2, 3.6, 2.4)
 const LOW: Vector3 = Vector3(0.0, -0.75, -0.25)
 const WALLET_NEAR: Vector3 = Vector3(0.05, 0.05, -0.46)
 const HAIR_NEAR: Vector3 = Vector3(0.02, -0.03, -0.36)
@@ -40,7 +42,6 @@ var hair_taken: bool = false
 
 var _looked: float = 0.0
 var _outside: Node3D
-var _head_home: Basis
 
 @onready var eyes: Eyes = $Eyes
 @onready var room: Node3D = $Room
@@ -68,14 +69,14 @@ func begin(residence: Node3D) -> void:
 	var sun: DirectionalLight3D = residence.get_node("Grounds/EveningSun")
 	sun.light_color = sun_color
 	sun.light_energy = sun_energy
-	for lamp: Node in residence.get_node("Interior").get_children():
-		if lamp is OmniLight3D:
-			lamp.light_energy *= config.lamp_share
+	for lamp: Node in residence.get_node("Interior").find_children("*", "OmniLight3D", true, false):
+		lamp.light_energy *= config.lamp_share
 	_switch_off(residence.get_node("Interior"))
 	_build_outside()
 	signs.run_from.call_deferred(config.clock_starts_at)
 	_lay_hair()
-	_add_reach(wallet, Vector3(0.24, 0.16, 0.24), open_wallet)
+	# Reaches out between the beds, so that nobody has to squeeze in.
+	_add_reach(wallet, Vector3(0.8, 0.2, 0.4), open_wallet, Vector3(0.28, 0.02, 0))
 	($Birds.stream as AudioStreamOggVorbis).loop = true
 	$Birds.play()
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
@@ -104,7 +105,7 @@ func _build_outside() -> void:
 		# The morning sun lights the front of the building.
 		lamp.light_color = sun_color
 		lamp.light_energy = facade_energy
-	_outside.get_node("Building/Pillar2").get_parent().add_child(crack.instantiate())
+	_outside.get_node("Building/Pillar2").add_child(crack.instantiate())
 
 
 func _lay_hair() -> void:
@@ -115,7 +116,9 @@ func _lay_hair() -> void:
 	_add_reach(spot, Vector3(0.5, 0.12, 0.5), take_hair)
 
 
-func _add_reach(parent: Node3D, size: Vector3, action: Callable) -> void:
+func _add_reach(
+	parent: Node3D, size: Vector3, action: Callable, ahead: Vector3 = Vector3.ZERO
+) -> void:
 	var body: StaticBody3D = StaticBody3D.new()
 	body.name = "Reach"
 	body.set_script(InteractiveBody)
@@ -124,7 +127,9 @@ func _add_reach(parent: Node3D, size: Vector3, action: Callable) -> void:
 	box.size = size
 	shape.shape = box
 	body.add_child(shape)
+	body.position = ahead
 	parent.add_child(body)
+	player.add_collision_exception_with(body)
 	body.connect("interacted", func(_actor: CharacterBody3D) -> void: action.call())
 
 
@@ -144,28 +149,12 @@ func wake() -> void:
 	edge.y = lerpf(low.y, stand.y, 0.55)
 	await eyes.look(edge, friend.global_position + Vector3.UP * 0.1, config.sit_seconds)
 	await eyes.look(stand, friend.global_position, config.stand_seconds)
-	await _turn_head(friend)
+	var before: Basis = friend.basis
+	await eyes.meet(friend, config.neck_turn, config.neck_seconds)
 	await _say(&"roommate_what")
 	await _say(&"roommate_slept")
-	_turn_back(friend)
+	create_tween().tween_property(friend, "basis", before, config.neck_seconds)
 	_set_free()
-
-
-## He looks up from his book. The face of the model points along +X.
-func _turn_head(head: Node3D) -> void:
-	_head_home = head.basis
-	var way: Vector3 = head.get_parent_node_3d().to_local(eyes.camera.global_position)
-	way -= head.position
-	# Not all the way round, a neck only turns so far.
-	var turn: float = clampf(atan2(-way.z, way.x), -config.neck_turn, config.neck_turn)
-	var move: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	move.tween_property(head, "basis", Basis(Vector3.UP, turn), config.neck_seconds)
-	await move.finished
-
-
-func _turn_back(head: Node3D) -> void:
-	var move: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	move.tween_property(head, "basis", _head_home, config.neck_seconds)
 
 
 func _say(id: StringName) -> void:
@@ -244,6 +233,7 @@ func take_hair() -> void:
 	await _show_heart()
 	await eyes.look(player.global_position, _ahead(), 0.8)
 	hair_taken = true
+	room.get_node("HairSpot/Reach").queue_free()
 	_set_free()
 
 
@@ -269,7 +259,9 @@ func _process(delta: float) -> void:
 		return
 	var local: Vector3 = window.to_local(eyes.camera.global_position)
 	var ahead: float = (-eyes.camera.global_basis.z).dot(-window.global_basis.z)
-	var there: bool = local.z > 0.0 and local.z < config.window_distance and ahead > 0.8
+	var near: bool = local.z > 0.0 and local.z < config.window_distance
+	near = near and absf(local.x) < config.window_side and absf(local.y - 1.6) < 0.8
+	var there: bool = near and ahead > 0.8
 	_looked = _looked + delta if there else 0.0
 	if _looked >= config.window_hold:
 		_show_crack()
@@ -280,7 +272,7 @@ func _show_crack() -> void:
 	set_process(false)
 	player.call("set_held", true)
 	var pillar: Node3D = _outside.get_node("Building/Pillar2")
-	var target: Vector3 = pillar.to_global(Vector3(0, 2.6, 2.4))
+	var target: Vector3 = pillar.to_global(CRACK)
 	var spot: Vector3 = to_global(config.window_spot)
 	await eyes.look(spot, target, config.glide_seconds)
 	await eyes.look(spot, target, config.crack_seconds, config.crack_fov)

@@ -50,3 +50,13 @@ func bring(part: Node3D, goal: Transform3D, seconds: float) -> void:
 
 func pause(seconds: float) -> void:
 	await get_tree().create_timer(seconds).timeout
+
+
+## Someone else looks up into these eyes. The face of the model points along +X.
+func meet(head: Node3D, farthest: float, seconds: float) -> void:
+	var way: Vector3 = head.get_parent_node_3d().to_local(camera.global_position) - head.position
+	# Not all the way round, a neck only turns so far.
+	var turn: float = clampf(atan2(-way.z, way.x), -farthest, farthest)
+	var move: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	move.tween_property(head, "basis", Basis(Vector3.UP, turn), seconds)
+	await move.finished

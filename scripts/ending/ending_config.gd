@@ -9,7 +9,7 @@ extends Resource
 @export var sit_seconds: float = 2.6
 @export var stand_seconds: float = 1.8
 ## Beside bed one, on the floor.
-@export var stand_spot: Vector3 = Vector3(0.12, 0.01, -0.35)
+@export var stand_spot: Vector3 = Vector3(0.3, 0.01, -0.35)
 @export var line_pause: float = 0.7
 @export var line_seconds: float = 4.2
 ## How far and how fast the friend turns his head.
@@ -32,10 +32,12 @@ extends Resource
 @export_group("Last picture")
 ## The window has to be this close, and looked at.
 @export var window_distance: float = 1.7
+## To the left and right of the middle of the window.
+@export var window_side: float = 1.2
 @export var window_hold: float = 0.8
 @export var window_spot: Vector3 = Vector3(0.12, 0.01, -5.72)
 @export var glide_seconds: float = 5.0
 @export var crack_seconds: float = 7.0
-@export var crack_fov: float = 16.0
+@export var crack_fov: float = 18.0
 @export var dark_seconds: float = 4.0
 @export var end_seconds: float = 6.0
