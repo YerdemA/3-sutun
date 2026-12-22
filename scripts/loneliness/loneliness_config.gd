@@ -8,7 +8,13 @@ extends Resource
 @export var repeat_delay: float
 @export var reply_delay: float
 
+## Seconds spent in a corridor before the loudspeaker starts.
+@export var corridor_seconds: float = 40.0
+@export var speaker_distance: float = 6.0
+
 @export_group("Whispers")
+## Whispers come from this close at most, always from the direction of Defne.
+@export var whisper_reach: float = 7.0
 @export var whisper_ids: Array[StringName]
 @export var whisper_gap_min: float
 @export var whisper_gap_max: float
@@ -20,5 +26,6 @@ extends Resource
 @export_range(0, 1) var clarity_near: float
 
 @export_group("Mirror")
+@export var mirror_reach: float = 2.3
 @export var look_grace: float
 @export var seconds_per_light: float

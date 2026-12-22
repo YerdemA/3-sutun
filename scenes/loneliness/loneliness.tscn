@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/loneliness_story.gd" id="story"]
+[ext_resource type="Script" path="res://scripts/loneliness/mirror.gd" id="mirror"]
+[ext_resource type="Script" path="res://scripts/loneliness/mirror_gaze.gd" id="gaze"]
+[ext_resource type="Script" path="res://scripts/loneliness/roll_call.gd" id="roll"]
+[ext_resource type="Script" path="res://scripts/loneliness/whisper_guide.gd" id="guide"]
+[ext_resource type="Shader" path="res://shaders/mirror.gdshader" id="glass"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_leave_me.ogg" id="whisper_leave_me"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_is_it_gone.ogg" id="whisper_is_it_gone"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_anyone.ogg" id="whisper_anyone"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/roll_call_answer.ogg" id="roll_call_answer"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/roll_call_reply.ogg" id="roll_call_reply"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_1.ogg" id="name1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_2.ogg" id="name2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_3.ogg" id="name3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_4.ogg" id="name4"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+resource_local_to_scene = true
+shader = ExtResource("glass")
+
+[sub_resource type="QuadMesh" id="Pane"]
+material = SubResource("Glass")
+size = Vector2(0.782, 0.816)
+
+[node name="Loneliness" type="Node3D"]
+script = ExtResource("story")
+voices = Dictionary[StringName, AudioStream]({
+&"whisper_leave_me": ExtResource("whisper_leave_me"),
+&"whisper_is_it_gone": ExtResource("whisper_is_it_gone"),
+&"whisper_anyone": ExtResource("whisper_anyone"),
+&"roll_call_answer": ExtResource("roll_call_answer"),
+&"roll_call_reply": ExtResource("roll_call_reply")
+})
+names = Array[AudioStream]([ExtResource("name1"), ExtResource("name2"), ExtResource("name3"), ExtResource("name4")])
+
+[node name="Mirror" type="MeshInstance3D" parent="." node_paths=PackedStringArray("gaze", "view", "eye")]
+position = Vector3(-1.32, 1.578, 0.948)
+mesh = SubResource("Pane")
+script = ExtResource("mirror")
+gaze = NodePath("Gaze")
+view = NodePath("View")
+eye = NodePath("View/Eye")
+
+[node name="Gaze" type="Node" parent="Mirror"]
+script = ExtResource("gaze")
+
+[node name="View" type="SubViewport" parent="Mirror"]
+size = Vector2i(100, 106)
+render_target_update_mode = 0
+
+[node name="Eye" type="Camera3D" parent="Mirror/View"]
+current = true
+
+[node name="RollCall" type="Node" parent="."]
+script = ExtResource("roll")
+
+[node name="Defne" type="Marker3D" parent="."]
+position = Vector3(-18.6, 1.4, 5.85)
+
+[node name="WhisperGuide" type="Node" parent="." node_paths=PackedStringArray("source")]
+script = ExtResource("guide")
+source = NodePath("../Defne")
+
+[node name="Speaker" type="AudioStreamPlayer3D" parent="."]
+volume_db = -7.0
+unit_size = 8.0
+
+[node name="Whisper" type="AudioStreamPlayer3D" parent="."]
+volume_db = -10.0
+unit_size = 5.0
+
+[node name="Own" type="AudioStreamPlayer" parent="."]
+volume_db = -14.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3
+
+[node name="CaptionTimer" type="Timer" parent="."]
+one_shot = true

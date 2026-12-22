@@ -2,6 +2,8 @@ extends CharacterBody3D
 
 ## Emitted when the player starts or stops looking at something usable.
 signal focus_changed(target: PhysicsBody3D)
+## Emitted on every use, also with nothing in reach. `target` is then null.
+signal used(target: PhysicsBody3D)
 signal sat_down(seat: Seat)
 signal stood_up
 
@@ -99,6 +101,7 @@ func interact() -> void:
 	var target: PhysicsBody3D = _looked_at()
 	if target == null:
 		target = _underfoot()
+	used.emit(target)
 	if target == null:
 		return
 	target.call("interact", self)

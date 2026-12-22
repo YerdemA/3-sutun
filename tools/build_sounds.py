@@ -13,6 +13,7 @@ import numpy as np
 
 RATE = 22050
 OUT = Path(__file__).resolve().parent.parent / "assets" / "audio" / "night"
+VO = OUT.parent / "vo"
 rng = np.random.default_rng(333)
 
 
@@ -55,12 +56,12 @@ def place(length, events):
     return x
 
 
-def save(name, x, peak, ogg=True):
+def save(name, x, peak, ogg=True, folder=OUT):
     if len(sys.argv) > 1 and name not in sys.argv[1:]:
         return
     x = x - x.mean()
     x = x / np.abs(x).max() * 10 ** (peak / 20)
-    path = OUT / f"{name}.wav"
+    path = folder / f"{name}.wav"
     with wave.open(str(path), "wb") as f:
         f.setnchannels(1)
         f.setsampwidth(2)
@@ -74,6 +75,7 @@ def save(name, x, peak, ogg=True):
 
 
 OUT.mkdir(parents=True, exist_ok=True)
+VO.mkdir(exist_ok=True)
 
 # Whole periods and circular filtering keep both loops free of clicks.
 t = np.arange(16 * RATE) / RATE
@@ -143,3 +145,78 @@ t = np.arange(int(1.1 * RATE)) / RATE
 pitch = 330 + 90 * np.sin(t * 3.3) + 14 * band(rng.standard_normal(len(t)), 0, 30) * 12
 creak = np.sign(np.sin(2 * np.pi * np.cumsum(pitch) / RATE)) * np.sin(np.pi * t / 1.1) ** 1.5
 save("door_creak", hall(band(creak, 250, 1500), 1.6, 0.6), -12)
+
+
+# Voices made of noise and formants, so they are breath and murmur instead of speech.
+VOWELS = {
+    "a": (750, 1250, 2500), "e": (530, 1850, 2500), "ı": (400, 1400, 2400),
+    "i": (300, 2250, 3000), "o": (480, 900, 2400), "ö": (430, 1500, 2300),
+    "u": (330, 850, 2300), "ü": (300, 1750, 2250),
+}
+HISS = {"s": (4300, 8500), "ş": (2300, 5200), "ç": (2500, 5600), "f": (1500, 8000), "h": (600, 3000)}
+STOPS = {"p": 900, "t": 3600, "k": 1900, "b": 500, "d": 2600, "g": 1500}
+
+
+def formants(source, peaks, width=0.09):
+    spectrum = np.fft.rfft(source)
+    f = np.fft.rfftfreq(len(source), 1 / RATE)
+    gain = sum(g * np.exp(-(((f - p) / (p * width + 40)) ** 2)) for p, g in peaks)
+    return np.fft.irfft(spectrum * gain, len(source))
+
+
+def voice(text, pitch=0.0, size=1.0, pace=1.0):
+    """Whispers `text`, or murmurs it when `pitch` is above zero."""
+    parts = []
+    for letter in text:
+        if letter == " ":
+            parts.append((np.zeros(int(0.11 * pace * RATE)), 0.0))
+        elif letter in VOWELS:
+            n = int(rng.uniform(0.12, 0.17) * pace * RATE)
+            source = noise(1)[:n]
+            if pitch:
+                drift = pitch * (1 + 0.04 * np.sin(np.linspace(0, 3, n)))
+                source = 3 * (2 * (np.cumsum(drift) / RATE % 1) - 1) + 0.2 * source
+            f1, f2, f3 = (size * f for f in VOWELS[letter])
+            parts.append((formants(source, [(f1, 1), (f2, 0.8), (f3, 0.4)]), 1.0))
+        elif letter in HISS:
+            x = band(noise(0.13 * pace), *HISS[letter])
+            parts.append((x, 0.5))
+        elif letter in STOPS:
+            n = int(0.04 * pace * RATE)
+            burst = band(noise(0.035), STOPS[letter] * 0.6, STOPS[letter] * 1.7)
+            parts.append((np.concatenate([np.zeros(n), burst]), 0.45))
+        else:
+            x = formants(noise(0.075 * pace), [(280 * size, 1), (1300 * size, 0.3)])
+            parts.append((x, 0.3))
+    fade = int(0.018 * RATE)
+    out = np.zeros(sum(len(x) for x, _ in parts) + fade)
+    at = 0
+    for x, level in parts:
+        x = x / (x.std() + 1e-9) * level if level else x
+        ramp = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / fade)
+        out[at : at + len(x)] += x * ramp
+        at += len(x) - fade // 2
+    return out
+
+
+for name, text in {
+    "whisper_leave_me": "ne olur peşimi bırak",
+    "whisper_is_it_gone": "gitti mi",
+    "whisper_anyone": "kimse yok mu",
+    "roll_call_reply": "kim o",
+}.items():
+    save(name, hall(voice(text, size=1.17, pace=1.15), 1.5, 0.4), -9, folder=VO)
+murmur = band(voice("buradayım", pitch=108, size=0.95), 70, 1100)
+save("roll_call_answer", murmur, -12, folder=VO)
+
+# The names on the loudspeaker: somebody is reading, nobody can say what.
+for i, name in enumerate(("mehağa sıroğlo", "hürıma değen", "ösafe yoldağa", "abuğı ınsaloğ")):
+    spoken = voice(name, pitch=122 + 4 * i, pace=1.05)
+    broken = spoken * (0.35 + 0.65 * (np.interp(
+        np.arange(len(spoken)), np.arange(0, len(spoken) + 900, 900),
+        rng.random(len(np.arange(0, len(spoken) + 900, 900)))) > 0.32))
+    speech = np.concatenate([np.zeros(int(0.35 * RATE)), broken, np.zeros(int(0.3 * RATE))])
+    speech = np.tanh(3.5 * speech / speech.std() * 0.4)
+    static = 0.16 * noise(5)[: len(speech)] * np.minimum(1, np.arange(len(speech)) / 3000)
+    radio = band(speech + static, 420, 2500)
+    save(f"roll_name_{i + 1}", hall(radio, 2.4, 0.45), -9)
