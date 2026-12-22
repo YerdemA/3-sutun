@@ -35,6 +35,11 @@ paid service, paid asset or paid API.
    notifications or on-screen widgets when the same thing can be done on the object itself:
    press the button in the lift, mark the paper on the desk. Show the character's arm with
    an animation where it helps. Subtitles stay.
+9. **Nothing hangs in the air and nothing is illogical**, unless `docs/DECISIONS.md` lists it
+   as a deliberate story anomaly. Every part touches what carries it: doors have a frame and
+   a track or hinges, rails end in a wall or a post, lamps, signs and pipes reach the wall or
+   ceiling. `tests/test_supports.gd` checks this. Add every new area to it, and look at the
+   place from the player's eyes before calling it done.
 
 ## 4. Repository layout
 

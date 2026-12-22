@@ -29,7 +29,7 @@ rotation_degrees = Vector3(0,0,-66)
 position = Vector3(0,3.65,1.15)
 scale = Vector3(1,1.05357,1)
 [node name="Landing2" type="Marker3D" parent="."]
-position = Vector3(-0.83,0.64,3.88)
+position = Vector3(-0.83,0.59,3.88)
 rotation_degrees = Vector3(0,0,77)
 
 [node name="Piece3" parent="." instance=ExtResource("block")]

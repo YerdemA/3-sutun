@@ -1,0 +1,2 @@
+# Metres, Z up. Bare wall behind the back door of the laundry.
+wall = box(0.12, 1.4, 2.4, at=(0, 0, 1.2)) | mat("grout", color=(0.55,0.49,0.42))

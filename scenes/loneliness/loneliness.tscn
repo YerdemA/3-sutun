@@ -10,6 +10,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_leave_me.ogg" id="whisper_leave_me"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_is_it_gone.ogg" id="whisper_is_it_gone"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_anyone.ogg" id="whisper_anyone"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/whisper_market.ogg" id="whisper_market"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/roll_call_answer.ogg" id="roll_call_answer"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/roll_call_reply.ogg" id="roll_call_reply"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_1.ogg" id="name1"]
@@ -31,6 +32,7 @@ voices = Dictionary[StringName, AudioStream]({
 &"whisper_leave_me": ExtResource("whisper_leave_me"),
 &"whisper_is_it_gone": ExtResource("whisper_is_it_gone"),
 &"whisper_anyone": ExtResource("whisper_anyone"),
+&"whisper_market": ExtResource("whisper_market"),
 &"roll_call_answer": ExtResource("roll_call_answer"),
 &"roll_call_reply": ExtResource("roll_call_reply")
 })

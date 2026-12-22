@@ -203,6 +203,7 @@ for name, text in {
     "whisper_leave_me": "ne olur peşimi bırak",
     "whisper_is_it_gone": "gitti mi",
     "whisper_anyone": "kimse yok mu",
+    "whisper_market": "yine kimse aramayacak",
     "roll_call_reply": "kim o",
 }.items():
     save(name, hall(voice(text, size=1.17, pace=1.15), 1.5, 0.4), -9, folder=VO)
@@ -220,3 +221,37 @@ for i, name in enumerate(("mehağa sıroğlo", "hürıma değen", "ösafe yolda�
     static = 0.16 * noise(5)[: len(speech)] * np.minimum(1, np.arange(len(speech)) / 3000)
     radio = band(speech + static, 420, 2500)
     save(f"roll_name_{i + 1}", hall(radio, 2.4, 0.45), -9)
+
+
+def radio(spoken, dropout):
+    """An old loudspeaker: narrow, overdriven, with holes in the words."""
+    steps = np.arange(0, len(spoken) + 900, 900)
+    held = np.interp(np.arange(len(spoken)), steps, rng.random(len(steps))) > dropout
+    x = np.concatenate([np.zeros(int(0.5 * RATE)), spoken * (0.3 + 0.7 * held)])
+    x = np.concatenate([x, np.zeros(int(0.4 * RATE))])
+    x = np.tanh(1.4 * x / x.std())
+    static = 0.12 * rng.standard_normal(len(x)) * np.minimum(1, np.arange(len(x)) / 3000)
+    return band(x + static, 420, 2700)
+
+
+call = "kayıp bir kız çocuğu bulunmuştur  ailesinin danışmaya gelmesi rica olunur"
+save("market_announcement", hall(radio(voice(call, pitch=188, size=1.12), 0.2), 2.6, 0.45), -7, folder=VO)
+
+# A market full of people who are not there: dozens of voices, no word to hold on to.
+length = 24
+size = length * RATE
+crowd = np.zeros(size)
+syllables = ("ba", "ge", "lu", "mı", "do", "re", "ka", "şe", "nu", "ta", "bü", "sı", "yo", "le", "gö", "pa")
+for person in range(46):
+    words = " ".join(
+        "".join(rng.choice(syllables, rng.integers(1, 4))) for _ in range(rng.integers(5, 12))
+    )
+    man = person % 2
+    tone = rng.uniform(95, 150) if man else rng.uniform(170, 260)
+    line = voice(words, pitch=tone, size=rng.uniform(0.88, 1.2), pace=rng.uniform(0.75, 1.15))
+    line = band(line, 90, rng.uniform(900, 2600)) * rng.uniform(0.25, 1)
+    # Wrapped around the end, so the loop has no seam.
+    np.add.at(crowd, (np.arange(len(line)) + rng.integers(size)) % size, line)
+wet = hall(crowd, 2.8, 0.6)
+wet[: len(wet) - size] += wet[size:]
+save("market_crowd", wet[:size], -8)

@@ -25,6 +25,16 @@ extends Resource
 @export_range(0, 1) var clarity_far: float
 @export_range(0, 1) var clarity_near: float
 
+@export_group("Market")
+## Seconds of crowd noise between two announcements.
+@export var call_gap: float = 6.0
+## Metres to a bend at which the voice moves on to the next one.
+@export var bend_reach: float = 2.6
+@export var voice_speed: float = 9.0
+@export var market_volume_db: float = -9.0
+## Silence after the first full round.
+@export var market_quiet: float = 14.0
+
 @export_group("Mirror")
 @export var mirror_reach: float = 2.3
 @export var look_grace: float
