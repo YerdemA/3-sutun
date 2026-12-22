@@ -1,5 +1,12 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/exam_hall/logic/exam_loop.gd" id="loop"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/answer_form.tscn" id="form"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+
+
+
 [ext_resource type="PackedScene" path="res://assets/models/empty_lectern.glb" id="lectern"]
 [ext_resource type="PackedScene" path="res://assets/models/answer_sheet.glb" id="answer"]
 [ext_resource type="PackedScene" path="res://assets/models/exam_pencil.glb" id="pencil"]
@@ -17,6 +24,9 @@
 
 [sub_resource type="BoxShape3D" id="Podium"]
 size = Vector3(1.04, 1.12, 0.7)
+
+[sub_resource type="BoxShape3D" id="PaperBounds"]
+size = Vector3(0.28, 0.016, 0.39)
 
 [node name="ExamHall" type="Node3D"]
 script = ExtResource("script")
@@ -144,9 +154,24 @@ position = Vector3(0, 0.759, 0)
 [node name="Desk18" parent="Desks" instance=ExtResource("desk")]
 position = Vector3(0, 0, 2.6)
 
-[node name="AnswerSheet" parent="Desks/Desk18" instance=ExtResource("answer")]
+[node name="AnswerSheet" type="StaticBody3D" parent="Desks/Desk18"]
+script = ExtResource("interact")
 unique_name_in_owner = true
 position = Vector3(0, 0.759, 0)
+
+[node name="Sheet" parent="Desks/Desk18/AnswerSheet" instance=ExtResource("answer")]
+
+[node name="Hit" type="CollisionShape3D" parent="Desks/Desk18/AnswerSheet"]
+position = Vector3(0, 0.008, 0)
+shape = SubResource("PaperBounds")
+
+[node name="Inscription" type="Label3D" parent="Desks/Desk18"]
+unique_name_in_owner = true
+position = Vector3(-0.33, 0.761, 0.13)
+rotation_degrees = Vector3(-90, 7, 0)
+pixel_size = 0.00095
+modulate = Color(0.2, 0.1, 0.06, 1)
+outline_size = 0
 
 [node name="Pencil" parent="Desks/Desk18" instance=ExtResource("pencil")]
 position = Vector3(0, 0.759, 0)
@@ -204,3 +229,23 @@ position = Vector3(1.1, 0.02, -2.5)
 
 [node name="Step6" type="Marker3D" parent="Footsteps"]
 position = Vector3(1.1, 0.02, 3.9)
+
+[node name="ExamLoop" type="Node" parent="."]
+script = ExtResource("loop")
+
+[node name="AnswerForm" parent="." instance=ExtResource("form")]
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3
+
+[node name="CaptionTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="Bonus" type="Label3D" parent="."]
+position = Vector3(4.48, 2.28, -5.8)
+pixel_size = 0.009
+font_size = 48
+visible = false
+
+[node name="BonusTimer" type="Timer" parent="."]
+one_shot = true
