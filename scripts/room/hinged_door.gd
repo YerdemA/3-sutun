@@ -27,6 +27,10 @@ func _ready() -> void:
 	set_physics_process(false)
 
 
+func interact(_actor: CharacterBody3D) -> void:
+	toggle()
+
+
 func toggle() -> void:
 	set_open(not _opening)
 	toggled.emit(_opening)

@@ -40,7 +40,7 @@ func _check_passage(start: Vector3, path: Vector3, door: Door) -> void:
 	from.origin.y += 0.02
 	assert_true(player.test_move(from, path))
 	if DisplayServer.get_name() == "headless":
-		player.call("_try_door")
+		player.interact()
 	else:
 		var key: InputEventKey = InputEventKey.new()
 		key.physical_keycode = KEY_E

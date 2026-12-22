@@ -5,6 +5,7 @@ extends RefCounted
 
 const QUESTION_COUNT: int = 5
 const TERM_COUNT: int = 5
+const CHOICE_COUNT: int = 4
 const MAX_TRIES: int = 200
 
 var _rng: RandomNumberGenerator
@@ -20,6 +21,7 @@ func create_paper(round_index: int) -> Array[ExamQuestion]:
 	for slot: int in range(QUESTION_COUNT):
 		var question: ExamQuestion = _create_unused(slot, round_index)
 		question.solvable = slot < QUESTION_COUNT - 1
+		question.choices = _create_choices(question)
 		paper.append(question)
 	return paper
 
@@ -32,6 +34,27 @@ func _create_unused(slot: int, round_index: int) -> ExamQuestion:
 			break
 	_used[question.key()] = true
 	return question
+
+
+## Wrong options are near misses, like a slip in the pattern.
+func _create_choices(question: ExamQuestion) -> Array[int]:
+	var last_gap: int = question.answer - question.terms[-1]
+	var choices: Array[int] = [question.answer]
+	var step: int = 1
+	for miss: int in [question.terms[-1] - question.terms[-2] - last_gap, 2, -2, 1, -1]:
+		var value: int = question.answer + miss
+		if choices.size() < CHOICE_COUNT and value > 0 and value not in choices:
+			choices.append(value)
+	while choices.size() < CHOICE_COUNT:
+		step += 1
+		if question.answer + step not in choices:
+			choices.append(question.answer + step)
+	for index: int in range(choices.size() - 1, 0, -1):
+		var other: int = _rng.randi_range(0, index)
+		var held: int = choices[index]
+		choices[index] = choices[other]
+		choices[other] = held
+	return choices
 
 
 func _create(slot: int, round_index: int) -> ExamQuestion:

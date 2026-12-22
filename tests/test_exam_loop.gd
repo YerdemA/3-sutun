@@ -122,3 +122,13 @@ func test_papers_never_repeat_a_question() -> void:
 		for question: ExamQuestion in bank.create_paper(index):
 			assert_false(seen.has(question.key()), question.key())
 			seen[question.key()] = true
+
+
+func test_every_question_offers_four_distinct_choices_with_the_answer() -> void:
+	var bank: QuestionBank = QuestionBank.new(exam.rng)
+	for index: int in range(1, 21):
+		for question: ExamQuestion in bank.create_paper(index):
+			assert_eq(question.choices.size(), 4)
+			assert_eq(question.choices.count(question.answer), 1)
+			for choice: int in question.choices:
+				assert_eq(question.choices.count(choice), 1, str(question.choices))

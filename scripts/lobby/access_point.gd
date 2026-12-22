@@ -7,6 +7,10 @@ func _ready() -> void:
 	$Title.text = SETTINGS.get_meta("missing_title")
 
 
+func interact(actor: CharacterBody3D) -> void:
+	scan(actor)
+
+
 func scan(player: CharacterBody3D) -> void:
 	var feet: Vector3 = to_local(player.global_position)
 	if (

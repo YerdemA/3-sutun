@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/story/study_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
 
 [ext_resource type="PackedScene" path="res://assets/models/erased_student_card.glb" id="card"]
@@ -100,3 +101,7 @@ rotation_degrees = Vector3(0, -31, 0)
 [node name="Bounds" type="CollisionShape3D" parent="Desks/Desk11/StudentCard"]
 position = Vector3(0, 0.009, 0)
 shape = SubResource("CardBounds")
+
+[node name="Story" type="Node" parent="." node_paths=PackedStringArray("card")]
+script = ExtResource("story")
+card = NodePath("../Desks/Desk11/StudentCard")

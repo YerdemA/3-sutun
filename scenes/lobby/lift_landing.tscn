@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interactive"]
 [ext_resource type="PackedScene" path="res://assets/models/lift_landing.glb" id="lift_landing"]
 [ext_resource type="PackedScene" path="res://assets/models/lift_panel.glb" id="lift_panel"]
 
@@ -10,6 +11,7 @@ size = Vector3(0.87, 3.34, 0.17)
 size = Vector3(1.29, 2.22, 0.05)
 
 [node name="Landing" type="StaticBody3D"]
+script = ExtResource("interactive")
 
 [node name="Structure" parent="." instance=ExtResource("lift_landing")]
 

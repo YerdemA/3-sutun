@@ -4,6 +4,10 @@ const HALL: PackedScene = preload("res://scenes/exam_hall/exam_hall.tscn")
 const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
 
 
+func after_each() -> void:
+	GameState.reset()
+
+
 func _hall() -> Node3D:
 	var hall: Node3D = HALL.instantiate()
 	add_child_autofree(hall)
@@ -92,3 +96,4 @@ func test_card_can_be_targeted_under_the_desk() -> void:
 	watch_signals(card)
 	card.interact(player)
 	assert_signal_emitted_with_parameters(card, "interacted", [player])
+	assert_true(GameState.student_card_found)

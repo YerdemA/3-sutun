@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/story/corridor_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/final_corridor.gd" id="script"]
 [ext_resource type="PackedScene" path="res://assets/models/final_glass_door.glb" id="frame"]
 [ext_resource type="PackedScene" path="res://assets/models/final_panes.glb" id="glass"]
@@ -69,3 +70,7 @@ hold_seconds = 2.0
 [node name="Player" parent="PS1View/World" instance=ExtResource("player")]
 unique_name_in_owner = true
 position = Vector3(0.22, 0.01, 4.8)
+
+[node name="Story" type="Node" parent="." node_paths=PackedStringArray("door")]
+script = ExtResource("story")
+door = NodePath("../DoorView")

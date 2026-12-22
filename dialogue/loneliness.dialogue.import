@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://yjvtx1gf1mwc"
+path="res://.godot/imported/loneliness.dialogue-c2225e938b751a6c4dfd77f35fa4d424.tres"
+
+[deps]
+
+source_file="res://dialogue/loneliness.dialogue"
+dest_files=["res://.godot/imported/loneliness.dialogue-c2225e938b751a6c4dfd77f35fa4d424.tres"]
+
+[params]
+
+defaults=true

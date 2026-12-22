@@ -25,7 +25,13 @@ func _ready() -> void:
 		landing.name = "Stop%d" % index
 		add_child(landing)
 		_landings.append(landing)
+		landing.connect("interacted", _on_part_used.bind(landing))
+	cabin.connect("interacted", _on_part_used.bind(cabin))
 	_show_floor(_floor)
+
+
+func _on_part_used(actor: CharacterBody3D, body: PhysicsBody3D) -> void:
+	request(body, actor)
 
 
 func request(body: PhysicsBody3D, actor: CharacterBody3D) -> void:
