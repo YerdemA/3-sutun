@@ -1,14 +1,11 @@
 extends AnimatableBody3D
 
 signal toggled(opening: bool)
-## Somebody tried the handle of a locked door.
-signal refused
 
 @export var swing_seconds: float = 0.55
 @export var width: float = 1.0
 @export var height: float = 2.12
 @export var swing_degrees: float = 90.0
-@export var locked: bool = false
 
 var _opening: bool = false
 var _angle: float = 0.0
@@ -31,26 +28,12 @@ func _ready() -> void:
 
 
 func interact(_actor: CharacterBody3D) -> void:
-	if locked and not _opening:
-		_rattle()
-		return
 	toggle()
 
 
 func toggle() -> void:
 	set_open(not _opening)
 	toggled.emit(_opening)
-
-
-## The leaf moves a little in its frame and falls back.
-func _rattle() -> void:
-	refused.emit()
-	if is_physics_processing() or not is_zero_approx(_angle):
-		return
-	var shake: Tween = create_tween()
-	for degrees: float in [0.7, 0.0, 0.5, 0.0]:
-		var pose: Transform3D = _closed.rotated_local(Vector3.UP, deg_to_rad(degrees))
-		shake.tween_property(self, "transform", pose, 0.06)
 
 
 func set_open(opening: bool) -> void:

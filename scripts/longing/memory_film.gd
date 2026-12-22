@@ -68,6 +68,10 @@ func stop() -> void:
 	freeze()
 	playing = 0
 	if _set:
+		# The surfaces are let go first, the renderer still asks for them otherwise.
+		for part: MeshInstance3D in _set.find_children("*", "MeshInstance3D", true, false):
+			for surface: int in part.mesh.get_surface_count():
+				part.set_surface_override_material(surface, null)
 		_set.free()
 		_set = null
 

@@ -3,7 +3,6 @@ extends Node
 ## Child of the school that has leaked into the dorm. The boards play the three home
 ## videos in order, then the figure in the last classroom asks for the hair.
 
-const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 const MemoryBoard = preload("res://scripts/longing/memory_board.gd")
 const MotherFigure = preload("res://scripts/longing/mother_figure.gd")
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
@@ -19,7 +18,7 @@ const LINES: DialogueResource = preload("res://dialogue/longing.dialogue")
 var boards: Array[MemoryBoard] = []
 var calling: bool = false
 
-@onready var exit: HingedDoor = school.get_node("Exit")
+@onready var exit: InteractiveDoor = school.get_node("Exit")
 @onready var _camera: Camera3D = player.get_node("Camera3D")
 @onready var _far: AudioStreamPlayer3D = $FarLullaby
 @onready var _voice: AudioStreamPlayer3D = $Voice
@@ -54,6 +53,7 @@ func _process(_delta: float) -> void:
 		return
 	if not boards[next - 1].running and _is_near(next):
 		_far.stop()
+		_dim(next, config.film_light)
 		boards[next - 1].start()
 
 
@@ -72,6 +72,7 @@ func _refresh() -> void:
 
 func call_for_hair() -> void:
 	calling = true
+	_dim(GameState.MEMORIES, config.call_light)
 	figure.global_position = _room(GameState.MEMORIES).get_node("Figure").global_position
 	await get_tree().create_timer(config.figure_delay).timeout
 	figure.face(player.global_position)
@@ -110,6 +111,16 @@ func _is_near(index: int) -> bool:
 		eyes, eyes.lerp(screen, 0.9), 1, [player.get_rid()]
 	)
 	return player.get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+## The ceiling lights of a classroom. They never come back fully after its film.
+func _dim(index: int, share: float) -> void:
+	var change: Tween = create_tween().set_parallel()
+	for lamp: Light3D in _room(index).find_children("*Light", "Light3D", false, false):
+		if not lamp.has_meta("full"):
+			lamp.set_meta("full", lamp.light_energy)
+		var energy: float = lamp.get_meta("full") * share
+		change.tween_property(lamp, "light_energy", energy, config.board_seconds)
 
 
 func _caption(id: StringName, seconds: float = 4.5) -> void:

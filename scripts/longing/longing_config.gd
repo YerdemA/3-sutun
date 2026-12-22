@@ -13,6 +13,10 @@ extends Resource
 ## The board starts once the player is this close.
 @export var board_reach: float = 5.0
 
+## Share of the ceiling light while a film runs, and while the figure stands there.
+@export_range(0, 1) var film_light: float = 0.12
+@export_range(0, 1) var call_light: float = 0.4
+
 @export_group("Call")
 @export var figure_delay: float = 3.0
 @export var figure_seconds: float = 2.5
@@ -33,3 +37,11 @@ extends Resource
 @export_range(0, 1) var darkest: float = 0.12
 ## How near she lets the player come once the hair is given back.
 @export var figure_goodbye: float = 2.2
+## The glass door stands this many segments after the bed.
+@export var end_after_bed: int = 3
+## The lamps come back one after the other.
+@export var lamp_gap: float = 0.7
+@export var hair_lift_seconds: float = 1.8
+@export var hair_look_seconds: float = 2.4
+@export var hair_lay_seconds: float = 2.6
+@export var hair_fov: float = 48.0

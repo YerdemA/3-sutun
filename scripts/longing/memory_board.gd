@@ -43,6 +43,7 @@ func set_up(screen: MeshInstance3D, glow: Light3D, room_index: int) -> void:
 	index = room_index
 	_glow = glow
 	_glow.light_energy = 0.0
+	_glow.show()
 	screen.material_override = _picture
 	global_position = screen.global_position
 
