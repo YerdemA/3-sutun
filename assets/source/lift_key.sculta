@@ -1,0 +1,3 @@
+# Metres, Z up, positive Godot Z faces the passenger.
+rim = cyl(0.056,0.022,segs=16,axis=y,at=(0,0,0)) | mat("silver",color=(0.84,0.82,0.75))
+face = cyl(0.049,0.012,segs=16,axis=y,at=(0,-0.014,0)) | mat("ink",color=(0.12,0.13,0.14))

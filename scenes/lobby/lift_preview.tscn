@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exterior/courtyard.tscn" id="yard"]
+[ext_resource type="Script" path="res://scripts/lobby/lift_preview.gd" id="preview"]
+
+[node name="LiftPreview" type="Node"]
+script = ExtResource("preview")
+
+[node name="Yard" parent="." instance=ExtResource("yard")]
+start_in_garden = false
