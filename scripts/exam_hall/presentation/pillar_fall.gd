@@ -53,3 +53,12 @@ func play() -> void:
 			. set_ease(Tween.EASE_IN)
 		)
 	fall.chain().tween_callback(settled.emit)
+
+
+func restore() -> void:
+	var pieces: Array[Node] = find_children("Piece*", "Node3D", false)
+	for i: int in pieces.size():
+		var piece: Node3D = pieces[i]
+		var landing: Marker3D = get_node("Landing%d" % i)
+		piece.position = landing.position
+		piece.rotation = landing.rotation

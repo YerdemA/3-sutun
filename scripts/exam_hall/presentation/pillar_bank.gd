@@ -5,7 +5,7 @@ signal collapse_finished(index: int)
 const FALL: PackedScene = preload("res://scenes/exam_hall/pillar_fall.tscn")
 
 
-func collapse(index: int) -> void:
+func collapse(index: int, already_fallen: bool = false) -> void:
 	var pillar: Node3D = get_node_or_null("Pillar%d" % index)
 	if not pillar or not pillar.visible:
 		return
@@ -20,5 +20,8 @@ func collapse(index: int) -> void:
 	collider.position.y = pillar.position.y + height * .5
 	stump.size.y = height
 	collider.shape = stump
+	if already_fallen:
+		debris.restore()
+		return
 	debris.settled.connect(collapse_finished.emit.bind(index), CONNECT_ONE_SHOT)
 	debris.play()

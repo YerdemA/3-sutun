@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | T-014 follows the approved staging in PR #14. Arm WindowView for pillars 1 and 2 in the player's room, DoorView for pillar 3 in the final corridor. Reuse the facade only during these views. | Room 206 faces the rear yard. The real front pillars are behind the observer. Separate views preserve the floor plan and let earlier rubble be restored without replaying it. | codex |
 | 2026-12-22 | T-014 supersedes the December 21 ownership rule. Codex owns spaces, models, lighting, animation and scenes. Claude owns gameplay, dialogue, audio logic and saves. | Keep parallel work separate. Claude manages the task rows for T-014 and T-015. | codex |
 | 2026-12-22 | T-013 reserves B01 and B02 for storage and staff. Number the 134 student rooms by floor and west-to-east door order. Only the player's room has a bare fourth bed. | Preserve mirrored pairs and keep the story clue unique. | codex |
 | 2026-12-22 | T-013 keeps dithering but removes vertex snapping. Share static Sculta geometry for non-player rooms. Run `godot --headless --path . -s tools/bake_room_geometry.gd` after changing their layout, variants or meshes. | Prevent thin surfaces from crossing and avoid rebuilding meshes from GPU buffers at startup. Doors and collisions remain independent. | codex |
