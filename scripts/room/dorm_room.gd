@@ -90,6 +90,7 @@ func _apply_finishes() -> void:
 	var finishes: Dictionary[String, ShaderMaterial] = {}
 	var parts: Array[Node] = $Interior.find_children("*", "MeshInstance3D", true, false)
 	parts.append_array($Block.find_children("*", "MeshInstance3D", true, false))
+	parts.append_array($Signs/Bed.find_children("*", "MeshInstance3D", true, false))
 	for part: MeshInstance3D in parts:
 		for surface: int in part.mesh.get_surface_count():
 			var original: StandardMaterial3D = part.get_active_material(surface)

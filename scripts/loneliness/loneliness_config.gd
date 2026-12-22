@@ -35,6 +35,29 @@ extends Resource
 ## Silence after the first full round.
 @export var market_quiet: float = 14.0
 
+@export_group("Rescue")
+## The hidden door appears behind the player, at least this far away.
+@export var door_distance: float = 3.5
+## How close the character looks at her face and at the drawing hand.
+@export var face_fov: float = 46.0
+@export var heart_fov: float = 30.0
+@export var approach_seconds: float = 1.6
+@export var wrap_seconds: float = 2.4
+@export var color_seconds: float = 4.5
+@export var reach_seconds: float = 1.8
+@export var draw_seconds: float = 3.6
+## The hand is lifted to the eyes.
+@export var lift_seconds: float = 1.3
+@export var heart_seconds: float = 1.8
+## Back to her face, then her line.
+@export var face_seconds: float = 1.5
+@export var line_seconds: float = 3.2
+@export var farewell_seconds: float = 6.0
+## The red of the scarf stays this much longer than Defne.
+@export var scarf_seconds: float = 3.5
+@export_range(0, 1) var faded_presence: float = 0.36
+@export var warm_energy: float = 2.6
+
 @export_group("Mirror")
 @export var mirror_reach: float = 2.3
 @export var look_grace: float

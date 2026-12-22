@@ -20,6 +20,8 @@ COLORS = {
     "pencil": (0.5, 0.06, 0.035, 1),
     "wood": (0.7, 0.5, 0.3, 1),
     "lead": (0.05, 0.05, 0.06, 1),
+    "scarf": (0.62, 0.02, 0.025, 1),
+    "heart": (0.05, 0.06, 0.2, 1),
 }
 
 
@@ -149,7 +151,94 @@ def write():
     sleeve((0.068, -0.186, 0.032), (0.12, -0.62, 0.06))
 
 
-for pose in (press, write):
+def palm():
+    """The flat hand Defne draws on. The origin is the middle of its back."""
+    tube(
+        [(0, 0.045, -0.013), (0, 0.01, -0.014), (0.002, -0.05, -0.016), (0.004, -0.088, -0.02)],
+        [(0.039, 0.011), (0.043, 0.0135), (0.034, 0.0165), (0.027, 0.02)],
+        "skin",
+        8,
+    )
+    for x, length, spread in ((-0.03, 0.07, -0.05), (-0.01, 0.082, -0.01), (0.011, 0.076, 0.03), (0.03, 0.058, 0.08)):
+        reach = [Vector((x, 0.036, -0.013))]
+        reach += [reach[0] + Vector((spread * d, d, -0.16 * d)) for d in (length * 0.45, length * 0.8, length)]
+        tube(reach, [(0.0102, 0.0095), (0.0095, 0.0088), (0.0085, 0.0078), (0.005, 0.0045)], "skin")
+        nail = reach[2] + Vector((0, 0.002, 0.0072))
+        tube([nail, nail + Vector((0, 0.013, -0.0025))], [(0.0055, 0.0012), (0.005, 0.0012)], "nail", 4)
+    tube(
+        [(-0.026, -0.05, -0.018), (-0.05, -0.02, -0.02), (-0.063, 0.012, -0.022), (-0.066, 0.034, -0.024)],
+        [0.0155, 0.0125, 0.0105, 0.006],
+        "skin",
+    )
+    sleeve((0.005, -0.082, -0.02), (0.1, -0.72, -0.12))
+
+
+def heart():
+    """One pencil line over the back of the hand. U runs along the line."""
+    verts, faces, along = [], [], []
+    steps = 40
+    for i in range(steps + 1):
+        # The line overshoots a little, as drawn by hand.
+        turn = math.tau * (0.02 + 1.02 * i / steps)
+        x = 16 * math.sin(turn) ** 3
+        y = 13 * math.cos(turn) - 5 * math.cos(2 * turn) - 2 * math.cos(3 * turn) - math.cos(4 * turn)
+        shake = 0.35 * math.sin(i * 1.9)
+        point = Vector(((x + shake) * 0.00118, (y + shake + 2) * 0.00142 - 0.002, 0))
+        for width in (-0.0016, 0.0016):
+            spot = point * (1 + width / max(point.length, 0.004))
+            across = min(abs(spot.x) / 0.043, 1)
+            spot.z = -0.0135 + 0.0138 * math.sqrt(1 - 0.55 * across**2) + 0.0006
+            verts.append(spot)
+            along.append(i / steps)
+        if i:
+            faces.append((i * 2 - 2, i * 2, i * 2 + 1, i * 2 - 1))
+    mesh = bpy.data.meshes.new("heart")
+    mesh.from_pydata(verts, [], faces)
+    mesh.materials.append(material("heart"))
+    layer = mesh.uv_layers.new(name="Along")
+    for loop in mesh.loops:
+        layer.data[loop.index].uv = (along[loop.vertex_index], 0.5)
+    part = bpy.data.objects.new("Heart", mesh)
+    bpy.context.collection.objects.link(part)
+
+
+def offer():
+    """Both hands with the scarf between them. The origin is the middle of the scarf."""
+    for side in (-1, 1):
+        for k in range(4):
+            y = -0.012 - k * 0.0195
+            tube(
+                [(side * 0.225, y, -0.022), (side * 0.19, y + 0.002, -0.032), (side * 0.168, y + 0.003, -0.006),
+                 (side * 0.18, y, 0.022), (side * 0.205, y - 0.004, 0.022)],
+                [0.0098, 0.0098, 0.0098, 0.0092, 0.008],
+                "skin",
+            )
+        tube(
+            [(side * 0.215, -0.005, -0.012), (side * 0.217, -0.05, -0.016), (side * 0.226, -0.105, -0.026), (side * 0.232, -0.14, -0.034)],
+            [(0.018, 0.024), (0.02, 0.034), (0.02, 0.029), (0.02, 0.026)],
+            "skin",
+            8,
+        )
+        tube(
+            [(side * 0.206, -0.06, 0.012), (side * 0.19, -0.03, 0.03), (side * 0.18, -0.006, 0.033)],
+            [0.014, 0.0115, 0.008],
+            "skin",
+        )
+        sleeve((side * 0.231, -0.13, -0.032), (side * 0.3, -0.75, -0.22))
+        tube(
+            [(side * 0.185, -0.03, 0.004), (side * 0.2, -0.03, -0.06), (side * 0.196, -0.032, -0.18), (side * 0.2, -0.03, -0.3)],
+            [(0.036, 0.012), (0.044, 0.011), (0.047, 0.009), (0.05, 0.008)],
+            "scarf",
+        )
+    band = [(x, -0.03 + 0.02 * (1 - (x / 0.2) ** 2), 0.006 - 0.075 * (1 - (x / 0.2) ** 2)) for x in (-0.2, -0.14, -0.07, 0, 0.07, 0.14, 0.2)]
+    tube(band, [(0.03, 0.013), (0.04, 0.012), (0.047, 0.01), (0.048, 0.01), (0.047, 0.01), (0.04, 0.012), (0.03, 0.013)], "scarf")
+
+
+# With a name after the folder, only that pose is written.
+wanted = sys.argv[sys.argv.index("--") + 2 :]
+for pose in (press, write, palm, offer):
+    if wanted and pose.__name__ not in wanted:
+        continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
     pose()
     bpy.ops.object.select_all(action="SELECT")
@@ -157,6 +246,8 @@ for pose in (press, write):
     bpy.ops.object.join()
     arm = bpy.context.view_layer.objects.active
     arm.name = arm.data.name = "Arm"
+    if pose is palm:
+        heart()
     name = f"arm_{pose.__name__}"
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "assets/source" / f"{name}.blend"))
     bpy.ops.export_scene.gltf(

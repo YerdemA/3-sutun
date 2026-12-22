@@ -128,6 +128,15 @@ func sit(on: Seat, at_once: bool = false) -> void:
 	sat_down.emit(on)
 
 
+## Takes the controls away while a scene plays through the player's eyes.
+func set_held(held: bool) -> void:
+	velocity = Vector3.ZERO
+	_interact = false
+	set_physics_process(not held)
+	set_process_unhandled_input(not held)
+	$Focus.visible = not held
+
+
 func stand_up() -> void:
 	if seat == null:
 		return

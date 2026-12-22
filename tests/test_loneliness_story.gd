@@ -132,3 +132,20 @@ func test_the_market_yields_to_the_roll_call_and_takes_its_caption_along() -> vo
 	market.follow(eyes, 0.1, story._is_roll_heard())
 	assert_false(market.speaker.playing)
 	assert_false(caption.visible)
+
+
+func test_the_floor_is_quiet_after_the_rescue() -> void:
+	await _open(GameState.Chapter.LONELINESS)
+	_stand_in_corridor()
+	story._roll.begin()
+	story._on_rescue_started()
+	assert_eq(story._roll.state, RollCall.State.DONE)
+	assert_false(story._is_roll_heard(), "not even the rest of a name")
+	room.free()
+	GameState.finish_chapter(GameState.Chapter.LONELINESS)
+	await _open(GameState.Chapter.LONELINESS)
+	_stand_in_corridor()
+	story._process(1000.0)
+	assert_eq(story._roll.state, RollCall.State.IDLE)
+	assert_false(story._mirror.haunted)
+	assert_false(story._guide.is_processing())

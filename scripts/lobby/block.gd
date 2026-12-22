@@ -27,6 +27,10 @@ const LANDING: PackedScene = preload("res://scenes/lobby/basement_landing.tscn")
 const WINDOW: PackedScene = preload("res://scenes/lobby/landing_window.tscn")
 const PLATE: PackedScene = preload("res://assets/models/landing_plate.glb")
 
+## Its corridor wall is blank until all pages are found.
+const HIDDEN_ROOM: PackedScene = preload("res://scenes/loneliness/hidden_room.tscn")
+const HIDDEN_FLOOR: int = 2
+
 var height_step: float = CONFIG.get_meta("storey")
 
 var stops: PackedStringArray = CONFIG.get_meta("stops")
@@ -145,7 +149,10 @@ func _units(level: Node3D, side: int, index: int) -> void:
 		_wall(level, side * 13.6, -8, 1.2)
 		_wall(level, side * 2.3, -11, 4.6)
 		return
-	_wall(level, side * 11.7, -8, 5)
+	if index == HIDDEN_FLOOR and side == -1:
+		_place(level, HIDDEN_ROOM, side * 11.7, -8).name = "HiddenRoom"
+	else:
+		_wall(level, side * 11.7, -8, 5)
 	_unit(level, side * 2.3, -side, false, index == 2 and side == -1)
 	_unit(level, side * 2.3, -side, true)
 	_unit(level, side * 6.9, side, true)

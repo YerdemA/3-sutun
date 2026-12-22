@@ -18,6 +18,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_3.ogg" id="name3"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/roll_name_4.ogg" id="name4"]
 
+[ext_resource type="AudioStream" path="res://assets/audio/vo/rescue_heart.ogg" id="rescue_heart"]
+
 [sub_resource type="ShaderMaterial" id="Glass"]
 resource_local_to_scene = true
 shader = ExtResource("glass")
@@ -34,7 +36,8 @@ voices = Dictionary[StringName, AudioStream]({
 &"whisper_anyone": ExtResource("whisper_anyone"),
 &"whisper_market": ExtResource("whisper_market"),
 &"roll_call_answer": ExtResource("roll_call_answer"),
-&"roll_call_reply": ExtResource("roll_call_reply")
+&"roll_call_reply": ExtResource("roll_call_reply"),
+&"rescue_heart": ExtResource("rescue_heart")
 })
 names = Array[AudioStream]([ExtResource("name1"), ExtResource("name2"), ExtResource("name3"), ExtResource("name4")])
 
@@ -59,12 +62,8 @@ current = true
 [node name="RollCall" type="Node" parent="."]
 script = ExtResource("roll")
 
-[node name="Defne" type="Marker3D" parent="."]
-position = Vector3(-18.6, 1.4, 5.85)
-
-[node name="WhisperGuide" type="Node" parent="." node_paths=PackedStringArray("source")]
+[node name="WhisperGuide" type="Node" parent="."]
 script = ExtResource("guide")
-source = NodePath("../Defne")
 
 [node name="Speaker" type="AudioStreamPlayer3D" parent="."]
 volume_db = -7.0

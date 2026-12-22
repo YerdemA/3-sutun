@@ -156,14 +156,22 @@ func _is_enclosed(members: PackedInt32Array) -> bool:
 func _is_inside(points: PackedVector3Array, own: int) -> bool:
 	var center: Vector3 = _bounds(points).get_center()
 	for index: int in _boxes.size():
-		if index != own and _boxes[index].has_point(center) and _is_block(index):
+		if index != own and _boxes[index].has_point(center) and _is_in_block(center, index):
 			return true
 	return false
 
 
-## Only a plain box fills the space of its bounds.
-func _is_block(index: int) -> bool:
-	return _hulls[index].size() == 36
+## Only a plain box is solid. A turned one is smaller than its bounds.
+func _is_in_block(point: Vector3, index: int) -> bool:
+	var corners: PackedVector3Array = _hulls[index]
+	if corners.size() != 36:
+		return false
+	var middle: Vector3 = _boxes[index].get_center()
+	for i: int in range(0, 36, 3):
+		var side: Plane = Plane(corners[i], corners[i + 1], corners[i + 2])
+		if side.distance_to(point) * side.distance_to(middle) < 0.0:
+			return false
+	return true
 
 
 func _bounds(points: PackedVector3Array) -> AABB:

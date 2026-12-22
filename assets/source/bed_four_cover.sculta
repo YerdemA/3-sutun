@@ -1,0 +1,6 @@
+# Metres, Z up. The origin is the origin of storage_bed. One corner is turned back.
+cover = box(1.05, 1.03, 0.07, at=(0.44, 0, 0.612)) | bevel(all,0.03,segs=2) | mat("cover", color=(0.36,0.4,0.44))
+cover_far = box(0.42, 0.5, 0.07, at=(-0.25, 0.265, 0.612)) | bevel(all,0.03,segs=2) | mat("cover", color=(0.36,0.4,0.44))
+turned = box(0.56, 0.4, 0.05) | bevel(all,0.022,segs=2) | rot(0,0,38) | move(0.1,-0.17,0.668) | mat("lining", color=(0.74,0.72,0.66))
+fall_a = box(1.0, 0.03, 0.24, at=(0.44, -0.51, 0.49)) | mat("cover", color=(0.36,0.4,0.44))
+fall_b = box(1.42, 0.03, 0.24, at=(0.23, 0.51, 0.49)) | mat("cover", color=(0.36,0.4,0.44))

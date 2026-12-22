@@ -10,3 +10,4 @@ fade_out_seconds = 1.6
 fade_in_seconds = 2.2
 room_scene = "res://scenes/room/dorm_room.tscn"
 room_arrival = Vector3(0.56, 0.01, 2.1)
+bed_distance = 1.6
