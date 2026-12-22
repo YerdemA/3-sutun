@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/hall.tscn" id="hall"]
+[ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
+[ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/exam_desk.tscn" id="desk"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="square"]
+[ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_hall.gd" id="script"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_sheet.glb" id="sheet"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/wall_clock.tscn" id="clock"]
+
+[node name="ExamHall" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+position = Vector3(0, 0, 0)
+
+[node name="Building" parent="." instance=ExtResource("building")]
+position = Vector3(0, 1.2, -22)
+
+[node name="Square" parent="." instance=ExtResource("square")]
+position = Vector3(0, 0, -21)
+
+[node name="Daylight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-39, -27, 0)
+light_energy = 0.67
+light_color = Color(0.66,0.8,1,1)
+shadow_enabled = true
+directional_shadow_max_distance = 45.0
+
+[node name="Desks" type="Node3D" parent="."]
+
+[node name="Desk1" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-4.4, 0, -3.85)
+
+[node name="Paper" parent="Desks/Desk1" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk2" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-2.2, 0, -3.85)
+
+[node name="Paper" parent="Desks/Desk2" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk3" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(0, 0, -3.85)
+
+[node name="Paper" parent="Desks/Desk3" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk4" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(2.2, 0, -3.85)
+
+[node name="Paper" parent="Desks/Desk4" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk5" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(4.4, 0, -3.85)
+
+[node name="Paper" parent="Desks/Desk5" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk6" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-4.4, 0, -1.7)
+
+[node name="Paper" parent="Desks/Desk6" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk7" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-2.2, 0, -1.7)
+
+[node name="Paper" parent="Desks/Desk7" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk8" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(0, 0, -1.7)
+
+[node name="Paper" parent="Desks/Desk8" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk9" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(2.2, 0, -1.7)
+
+[node name="Paper" parent="Desks/Desk9" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk10" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(4.4, 0, -1.7)
+
+[node name="Paper" parent="Desks/Desk10" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk11" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-4.4, 0, 0.45)
+
+[node name="Paper" parent="Desks/Desk11" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk12" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-2.2, 0, 0.45)
+
+[node name="Paper" parent="Desks/Desk12" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk13" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(0, 0, 0.45)
+
+[node name="Paper" parent="Desks/Desk13" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk14" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(2.2, 0, 0.45)
+
+[node name="Paper" parent="Desks/Desk14" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk15" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(4.4, 0, 0.45)
+
+[node name="Paper" parent="Desks/Desk15" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk16" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-4.4, 0, 2.6)
+
+[node name="Paper" parent="Desks/Desk16" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk17" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(-2.2, 0, 2.6)
+
+[node name="Paper" parent="Desks/Desk17" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk18" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(0, 0, 2.6)
+
+[node name="Paper" parent="Desks/Desk18" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk19" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(2.2, 0, 2.6)
+
+[node name="Paper" parent="Desks/Desk19" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="Desk20" parent="Desks" instance=ExtResource("desk")]
+position = Vector3(4.4, 0, 2.6)
+
+[node name="Paper" parent="Desks/Desk20" instance=ExtResource("sheet")]
+position = Vector3(0, 0.759, 0)
+
+[node name="WallClock" parent="." instance=ExtResource("clock")]
+position = Vector3(4.48, 2.963, -5.91)
+
+[node name="PS1View" parent="." instance=ExtResource("view")]
+
+[node name="Player" parent="PS1View/World" instance=ExtResource("player")]
+unique_name_in_owner = true
+position = Vector3(0,0.01,4.3)
