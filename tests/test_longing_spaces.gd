@@ -24,3 +24,24 @@ func test_school_screen_and_door_contract() -> void:
 		assert_false(room.get_node("Board/Glow").visible)
 	var figure: Marker3D = school.get_node("Classroom3/Figure")
 	assert_true(figure.basis.z.z < 0)
+
+
+func test_segments_share_a_floor_and_local_origin() -> void:
+	var space: Node3D = add_child_autofree(
+		preload("res://scenes/longing/storage_corridor.tscn").instantiate()
+	)
+	assert_true(space.get_node("Entry/Door") is InteractiveDoor)
+	var segments: Node3D = space.get_node("Segments")
+	assert_eq(segments.get_child_count(), 9)
+	var z: float = 0
+	for segment: StaticBody3D in segments.get_children():
+		var floor_shape: CollisionShape3D = segment.get_node("Floor")
+		var box: BoxShape3D = floor_shape.shape
+		assert_eq(segment.position, Vector3(0, 0, z))
+		assert_eq(box.size.z, 6.0)
+		assert_eq(floor_shape.position, Vector3(0, -box.size.y * .5, -3))
+		assert_true(segment.get_node("Lamps").get_child(0) is Light3D)
+		z -= box.size.z
+	assert_true(segments.get_node("Remains/Photo") is Node3D)
+	assert_true(segments.get_node("Bed/HairSpot") is Marker3D)
+	assert_true(segments.get_node("End/DoorView").final_door)
