@@ -19,3 +19,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-011 | Connect mirrored wings, floor selection and garden access | review | codex | B and 1–10, twin wings and automatic entrances |
 | T-012 | Open all room doors, rebuild basement and restore exterior views | review | codex | 136 rooms, 40 landing windows and separate basement wings |
 | T-013 | Stabilize rendering, seal gaps and differentiate numbered rooms | review | codex | 134 student rooms, two service rooms and shared furniture meshes |
+| T-014 | Exam hall and study hall graybox, distant analog clock, shared pillar collapse animation | doing | codex | Pillars 1 and 2 are seen from the window of the player's room. No visible proctor |
+| T-015 | Exam loop logic: time cuts, rounds, extra time, hints, question generator + GUT tests | review | claude | `ExamLoop` in `scripts/exam_hall/logic/`, no scenes |
+| T-016 | Trace counter for Bölüm 2: 15 traces, area thresholds, hidden room, scarf + GUT tests | review | claude | `TraceProgress` in `scripts/traces/`, no scenes |
+| T-017 | Connect `ExamLoop` to the exam hall | todo | codex | After T-014 and T-015 |

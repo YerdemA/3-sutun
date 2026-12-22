@@ -290,7 +290,7 @@ Oyun Godot ile, sıfır bütçeyle ve kodun büyük kısmını Claude Code ile C
 
 **Ajanlarla geliştirme**
 
-- Claude Code ve Codex her işe girer; iş bölümü alana göre yapılmaz.
+- İş bölümü yeteneğe göredir: Codex mekân, model, ışık ve animasyonu; Claude Code oyun mantığı, diyalog, ses mantığı ve kaydı üstlenir. Ortak kararları Claude Code verir.
 - Çakışmayı önlemek için:
   - Tüm proje Git ile yönetilir; her ajan ayrı dalda, ayrı görevde çalışır.
   - Ortak bir kural dosyası (AGENTS.md / CLAUDE.md) iki ajanın da uyduğu kod ve klasör kurallarını tutar.
