@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/school_room.glb" id="school_room"]
+[ext_resource type="PackedScene" path="res://assets/models/school_light.glb" id="school_light"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_jamb.glb" id="longing_jamb"]
+[ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="interactive"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="room_hinged_door"]
+[ext_resource type="PackedScene" path="res://assets/models/school_board.glb" id="school_board"]
+[ext_resource type="PackedScene" path="res://assets/models/school_teacher.glb" id="school_teacher"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/exam_desk.tscn" id="exam_hall_exam_desk"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(6, 0.14, 6)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(6, 3.2, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(0.16, 3.2, 5.84)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(0.16, 3.2, 3.82)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(0.16, 3.2, 0.98)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(0.16, 1.04, 1.04)
+
+[sub_resource type="StandardMaterial3D" id="Black"]
+albedo_color = Color(0.025, 0.038, 0.049, 1)
+roughness = 1.0
+
+[sub_resource type="QuadMesh" id="Display"]
+material = SubResource("Black")
+size = Vector2(2.16, 1.215)
+
+[sub_resource type="BoxShape3D" id="Shape6"]
+size = Vector3(1.55, 0.8, 0.71)
+
+[node name="Classroom" type="StaticBody3D" ]
+
+[node name="Shell" parent="." instance=ExtResource("school_room")]
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.07, 0)
+shape = SubResource("Shape0")
+
+[node name="Ceiling" type="CollisionShape3D" parent="."]
+position = Vector3(0, 3.27, 0)
+shape = SubResource("Shape0")
+
+[node name="Front" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.6, -2.92)
+shape = SubResource("Shape1")
+
+[node name="Side" type="CollisionShape3D" parent="."]
+position = Vector3(2.92, 1.6, 0.08)
+shape = SubResource("Shape2")
+
+[node name="Long" type="CollisionShape3D" parent="."]
+position = Vector3(-2.92, 1.6, -0.93)
+shape = SubResource("Shape3")
+
+[node name="Short" type="CollisionShape3D" parent="."]
+position = Vector3(-2.92, 1.6, 2.51)
+shape = SubResource("Shape4")
+
+[node name="Lintel" type="CollisionShape3D" parent="."]
+position = Vector3(-2.92, 2.68, 1.5)
+shape = SubResource("Shape5")
+
+[node name="Fixture1" parent="." instance=ExtResource("school_light")]
+position = Vector3(0, 3.2, -1.22)
+
+[node name="Fixture2" parent="." instance=ExtResource("school_light")]
+position = Vector3(0, 3.2, 1.32)
+
+[node name="DoorFrame" parent="." instance=ExtResource("longing_jamb")]
+position = Vector3(-2.92, 0, 1)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Door" parent="." instance=ExtResource("room_hinged_door")]
+position = Vector3(-2.92, 0, 1)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("interactive")
+
+[node name="Board" type="Node3D" parent="."]
+position = Vector3(0, 1.69, -2.804)
+
+[node name="Housing" parent="Board" instance=ExtResource("school_board")]
+
+[node name="Screen" type="MeshInstance3D" parent="Board"]
+position = Vector3(0, 0, 0.091)
+mesh = SubResource("Display")
+
+[node name="Glow" type="OmniLight3D" parent="Board"]
+position = Vector3(0, 0.1, 0.55)
+visible = false
+light_color = Color(0.7, 0.84, 1, 1)
+omni_range = 4.6
+
+[node name="Teacher" parent="." instance=ExtResource("school_teacher")]
+position = Vector3(1.87, 0, -1.58)
+
+[node name="TeacherBounds" type="CollisionShape3D" parent="."]
+position = Vector3(1.87, 0.4, -1.58)
+shape = SubResource("Shape6")
+
+[node name="Desk1" parent="." instance=ExtResource("exam_hall_exam_desk")]
+position = Vector3(-0.98, 0, -0.4)
+
+[node name="Desk2" parent="." instance=ExtResource("exam_hall_exam_desk")]
+position = Vector3(1.04, 0, -0.19)
+rotation_degrees = Vector3(0, -4, 0)
+
+[node name="Desk3" parent="." instance=ExtResource("exam_hall_exam_desk")]
+position = Vector3(1.13, 0, 1.41)
