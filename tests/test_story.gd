@@ -80,6 +80,28 @@ func test_room_arms_the_window_and_records_the_fall() -> void:
 	assert_true(room.get_node("Grounds/Building/Pillar2").visible)
 
 
+func test_passing_the_exam_finishes_the_chapter() -> void:
+	var hall: Node3D = load("res://scenes/exam_hall/exam_hall.tscn").instantiate()
+	add_child_autofree(hall)
+	hall.get_node("ExamLoop").exam_passed.emit()
+	assert_eq(GameState.pending_pillar, 1)
+
+
+func test_third_pillar_falls_in_the_final_corridor_only() -> void:
+	for index: int in [1, 2]:
+		GameState.finish_chapter(index as GameState.Chapter)
+		GameState.confirm_pillar_fall(index)
+	GameState.finish_chapter(GameState.Chapter.LONGING)
+	var room: Node3D = ROOM.instantiate()
+	add_child_autofree(room)
+	await get_tree().process_frame
+	assert_false(room.get_node("WindowView").is_processing())
+	var corridor: Node3D = load("res://scenes/exam_hall/final_corridor.tscn").instantiate()
+	add_child_autofree(corridor)
+	corridor.get_node("DoorView").emit_signal("collapse_finished", 3)
+	assert_eq(GameState.chapter, GameState.Chapter.ENDING)
+
+
 func test_pickup_disappears_and_last_scarf_waits_for_its_door() -> void:
 	var page: TracePickup = TracePickup.new()
 	page.trace_id = &"page_1"

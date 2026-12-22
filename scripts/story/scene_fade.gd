@@ -22,6 +22,7 @@ func _init() -> void:
 	layer = 100
 	_shade.color = Color(0, 0, 0, 0)
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_shade)
 
 

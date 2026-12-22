@@ -18,7 +18,8 @@ func _ready() -> void:
 func _begin() -> void:
 	for index: int in range(1, GameState.fallen_pillars + 1):
 		facade.collapse(index, true)
-	if GameState.pending_pillar == 0:
+	# The third pillar is seen from the final corridor instead.
+	if GameState.pending_pillar not in [1, 2]:
 		return
 	var player: CharacterBody3D = %Player
 	player.position = GameState.config.room_arrival

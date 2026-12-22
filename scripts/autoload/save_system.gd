@@ -9,6 +9,11 @@ var path: String = "user://save.json"
 
 func _ready() -> void:
 	GameState.checkpoint_reached.connect(save_game)
+	# Runs from the editor start fresh and never touch the save of the real game.
+	if OS.has_feature("editor"):
+		path = "user://save_dev.json"
+	else:
+		load_game()
 
 
 func has_save() -> bool:
