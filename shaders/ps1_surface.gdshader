@@ -51,11 +51,6 @@ void fragment() {
 			(dye < 0.52 ? vec3(0.32,0.17,0.11) : vec3(0.84,0.77,0.62));
 		ALBEDO = mix(ink, vec3(0.52,0.41,0.34), smoothstep(-0.026,0.026,max(d,length(p)-0.415)));
 		ALBEDO *= 0.93 + 0.07 * sin(world.z * 38.0 + sin(world.x * 9.0));
-	} else if (finish == 4) {
-		vec2 grid = (axis.x > 0.6 ? world.zy : world.xy) * vec2(14.0, 11.0);
-		bool lit = hash(floor(grid)) > 0.86 && world.y < 1.48;
-		bool pane = all(lessThan(abs(fract(grid) - 0.5), vec2(0.21, 0.24)));
-		EMISSION = lit && pane ? vec3(0.8, 0.46, 0.18) : vec3(0.016, 0.042, 0.09) * world.y;
 	} else if (finish == 5) {
 		EMISSION = vec3(1.3, 1.24, 1.08);
 	} else if (finish == 6) {

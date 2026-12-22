@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/lobby/winter_yard.tscn" id="rear"]
+
 [ext_resource type="PackedScene" path="res://scenes/exterior/approach.tscn" id="approach"]
 
 [ext_resource type="PackedScene" path="res://scenes/exterior/building.tscn" id="building"]
@@ -29,3 +31,5 @@ directional_shadow_max_distance = 85.0
 
 [node name="Arrival" type="Marker3D" parent="."]
 position = Vector3(0, 0.008, 41.15)
+
+[node name="Rear" parent="." instance=ExtResource("rear")]

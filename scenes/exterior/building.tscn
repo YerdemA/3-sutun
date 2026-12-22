@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/wing_facade.glb" id="residence_facade"]
+[ext_resource type="PackedScene" path="res://assets/models/front_mullions.glb" id="mullions"]
+
+[ext_resource type="PackedScene" path="res://assets/models/courtyard_front.glb" id="residence_facade"]
 [ext_resource type="PackedScene" path="res://assets/models/entrance_pillar.glb" id="entrance_pillar"]
 
 [sub_resource type="BoxShape3D" id="Front"]
@@ -13,11 +15,13 @@ size = Vector3(18.8, 2.45, 0.48)
 size = Vector3(6.8, 34, 1.41)
 
 [sub_resource type="BoxShape3D" id="Pillar1"]
-size = Vector3(1.17, 5.6, 2.56)
+size = Vector3(1.23, 6.8, 2.56)
 
 [node name="Building" type="StaticBody3D"]
 
 [node name="Facade" parent="." instance=ExtResource("residence_facade")]
+
+[node name="Mullions" parent="." instance=ExtResource("mullions")]
 
 [node name="WestWall" type="CollisionShape3D" parent="."]
 position = Vector3(-22.3, 1.6, -0.05)
@@ -40,23 +44,27 @@ position = Vector3(16.5, 17, 0.72)
 shape = SubResource("West")
 
 [node name="Pillar1" parent="." instance=ExtResource("entrance_pillar")]
-position = Vector3(-6.24, 0, 0)
+position = Vector3(-6.24, -1.2, 0)
+scale = Vector3(1, 1.214286, 1)
 
 [node name="Pillar1Collision" type="CollisionShape3D" parent="."]
-position = Vector3(-6.24, 2.8, 1.2)
+position = Vector3(-6.24, 2.2, 1.2)
 shape = SubResource("Pillar1")
 
 [node name="Pillar2" parent="." instance=ExtResource("entrance_pillar")]
+position = Vector3(0, -1.2, 0)
+scale = Vector3(1, 1.214286, 1)
 
 [node name="Pillar2Collision" type="CollisionShape3D" parent="."]
-position = Vector3(0, 2.8, 1.2)
+position = Vector3(0, 2.2, 1.2)
 shape = SubResource("Pillar1")
 
 [node name="Pillar3" parent="." instance=ExtResource("entrance_pillar")]
-position = Vector3(6.24, 0, 0)
+position = Vector3(6.24, -1.2, 0)
+scale = Vector3(1, 1.214286, 1)
 
 [node name="Pillar3Collision" type="CollisionShape3D" parent="."]
-position = Vector3(6.24, 2.8, 1.2)
+position = Vector3(6.24, 2.2, 1.2)
 shape = SubResource("Pillar1")
 
 [node name="Sign" type="Label3D" parent="."]

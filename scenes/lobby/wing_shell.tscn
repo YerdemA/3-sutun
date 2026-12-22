@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://assets/models/wing_shell.glb" id="wing_shell"]
+[ext_resource type="PackedScene" path="res://assets/models/open_wing.glb" id="wing_shell"]
 
 [sub_resource type="BoxShape3D" id="Box1"]
 size = Vector3(7.2, 0.14, 6)

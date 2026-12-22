@@ -20,6 +20,7 @@ func test_arrival_faces_three_distinct_pillars() -> void:
 	assert_eq(building.find_children("Pillar?", "Node3D", false).size(), 3)
 	for index: int in range(1, 4):
 		var pillar: Node3D = building.get_node("Pillar%d" % index)
+		assert_almost_eq(pillar.global_position.y, 0.0, .001)
 		var center: Vector3 = pillar.global_position + Vector3(0, 2.5, 2.4)
 		camera.look_at(Vector3(0, 3, 0))
 		assert_true(camera.is_position_in_frustum(center))

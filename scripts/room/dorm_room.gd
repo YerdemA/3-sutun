@@ -18,7 +18,6 @@ const FINISHES: Dictionary[String, int] = {
 	"birch": 2,
 	"honey": 2,
 	"quilt": 3,
-	"night": 4,
 	"fixture": 5,
 	"shade": 6,
 	"tile": 7,
@@ -72,7 +71,7 @@ func _update_lighting() -> void:
 	lighting.ambient_light_color = outside.ambient_light_color.lerp(
 		INTERIOR.ambient_light_color, weight
 	)
-	lighting.fog_density = lerpf(outside.fog_density, INTERIOR.fog_density, weight)
+	lighting.fog_density = lerpf(outside.fog_density, INTERIOR.fog_density * .44, weight)
 	lighting.fog_light_color = outside.fog_light_color.lerp(INTERIOR.fog_light_color, weight)
 
 
@@ -84,7 +83,7 @@ func _apply_finishes() -> void:
 		for surface: int in part.mesh.get_surface_count():
 			var original: StandardMaterial3D = part.get_active_material(surface)
 			var key: String = original.resource_name
-			if key == "tinted":
+			if key == "tinted" or key == "night":
 				part.set_surface_override_material(surface, GLASS)
 				continue
 			if not finishes.has(key):
