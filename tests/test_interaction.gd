@@ -57,6 +57,16 @@ func test_standing_on_a_body_counts_only_when_it_allows_it() -> void:
 	assert_signal_emitted(ground, "interacted")
 
 
+func test_a_button_in_view_wins_over_the_floor() -> void:
+	var ground: StaticBody3D = _body(Vector3(0, -0.1, 0), true)
+	ground.set("works_underfoot", true)
+	var button: StaticBody3D = _body(Vector3(0, 1.62, -1), true)
+	await wait_physics_frames(2)
+	player.interact()
+	assert_signal_emitted(button, "interacted")
+	assert_signal_not_emitted(ground, "interacted")
+
+
 func test_dot_follows_focus_and_clears_when_the_target_is_removed() -> void:
 	var dot: Control = player.get_node("Focus/Dot")
 	var trace: StaticBody3D = StaticBody3D.new()

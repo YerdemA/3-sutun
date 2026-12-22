@@ -37,7 +37,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif (
 		event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT
 	):
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			_interact = true
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var look: Vector2 = event.screen_relative * settings.radians_per_pixel
 		var limit: float = deg_to_rad(settings.pitch_limit_degrees)
@@ -67,9 +70,9 @@ func _physics_process(delta: float) -> void:
 
 
 func interact() -> void:
-	var target: PhysicsBody3D = _underfoot()
+	var target: PhysicsBody3D = _looked_at()
 	if target == null:
-		target = _looked_at()
+		target = _underfoot()
 	if target:
 		target.call("interact", self)
 
