@@ -1,0 +1,2 @@
+# Metres, Z up. Export with --scene --pivot origin.
+part_0 = box(0.28,0.39,0.008, at=(0,0,0.004)) | mat("paper", color=(0.97647,0.93333,0.84706))
