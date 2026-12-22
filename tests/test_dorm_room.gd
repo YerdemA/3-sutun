@@ -57,6 +57,16 @@ func test_window_scaling_and_mouse_look() -> void:
 	var viewport: SubViewport = player.get_viewport()
 	assert_eq(viewport.size, Vector2i(384, 216))
 	if DisplayServer.get_name() != "headless":
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
+		var click: InputEventMouseButton = InputEventMouseButton.new()
+		click.position = Vector2(window.size) / 2.0
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = true
+		window.push_input(click, true)
+		click.pressed = false
+		window.push_input(click, true)
+		assert_eq(Input.mouse_mode, Input.MOUSE_MODE_CAPTURED)
 		var start_yaw: float = player.rotation.y
 		var motion: InputEventMouseMotion = InputEventMouseMotion.new()
 		motion.position = Vector2(window.size) / 2.0
