@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/wall_clock.gd" id="clock"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_dial.glb" id="dial"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_hour.glb" id="hour"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_minute.glb" id="minute"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_second.glb" id="second"]
+
+[ext_resource type="PackedScene" path="res://assets/models/exam_lens.glb" id="lens"]
+[ext_resource type="Shader" path="res://shaders/clock_glass.gdshader" id="blur"]
+
+[sub_resource type="ShaderMaterial" id="glass"]
+shader = ExtResource("blur")
+
+[node name="WallClock" type="Node3D"]
+script = ExtResource("clock")
+lens = SubResource("glass")
+
+[node name="Dial" parent="." instance=ExtResource("dial")]
+position = Vector3(0,0,0)
+
+[node name="Hour" parent="." instance=ExtResource("hour")]
+position = Vector3(0,0,0.08)
+
+[node name="Minute" parent="." instance=ExtResource("minute")]
+scale = Vector3(1.55, 1, 1)
+position = Vector3(0,0,0.092)
+
+[node name="Second" parent="." instance=ExtResource("second")]
+scale = Vector3(2.6, 1, 1)
+position = Vector3(0,0,0.104)
+
+[node name="Glass" parent="." instance=ExtResource("lens")]
