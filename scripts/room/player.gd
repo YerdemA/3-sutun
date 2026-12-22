@@ -18,6 +18,9 @@ var _interact: bool = false
 var _lean: float = 0.0
 var _glide: float = 1.0
 var _glide_from: Vector3
+var _turn: Tween
+## Keys held while sitting down must be let go before they stand the player up.
+var _may_stand: bool = false
 
 @onready var camera: Camera3D = $Camera3D
 @onready var _dot: Control = $Focus/Dot
@@ -54,7 +57,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		var look: Vector2 = event.screen_relative * settings.radians_per_pixel * camera.fov / _fov
 		var limit: float = deg_to_rad(settings.pitch_limit_degrees)
-		rotate_y(-look.x)
+		if _turn == null or not _turn.is_running():
+			rotate_y(-look.x)
 		_limit_seated_turn()
 		camera.rotation.x = clampf(camera.rotation.x - look.y, -limit, limit)
 
@@ -76,7 +80,9 @@ func _physics_process(delta: float) -> void:
 			int(Input.is_physical_key_pressed(KEY_S)) - int(Input.is_physical_key_pressed(KEY_W))
 		)
 	if seat:
-		if direction != Vector3.ZERO:
+		if direction == Vector3.ZERO:
+			_may_stand = true
+		elif _may_stand:
 			stand_up()
 		_update_focus()
 		return
@@ -108,12 +114,13 @@ func sit(on: Seat, at_once: bool = false) -> void:
 	_start_glide(at_once)
 	seat = on
 	seat.set_taken(true)
+	_may_stand = false
 	velocity = Vector3.ZERO
 	$CollisionShape3D.set_deferred("disabled", true)
 	global_position = Vector3(
 		on.eyes.global_position.x, global_position.y, on.eyes.global_position.z
 	)
-	_limit_seated_turn()
+	_face_front(at_once)
 	_move_eyes(0.0)
 	sat_down.emit(on)
 
@@ -121,6 +128,8 @@ func sit(on: Seat, at_once: bool = false) -> void:
 func stand_up() -> void:
 	if seat == null:
 		return
+	if _turn:
+		_turn.kill()
 	_start_glide(false)
 	global_position = seat.exit.global_position
 	seat.set_taken(false)
@@ -130,13 +139,22 @@ func stand_up() -> void:
 	stood_up.emit()
 
 
+func _face_front(at_once: bool) -> void:
+	var away: float = angle_difference(global_rotation.y, seat.eyes.global_rotation.y)
+	if at_once:
+		rotation.y += away
+	elif absf(away) > PI / 4:
+		_turn = create_tween().set_trans(Tween.TRANS_SINE)
+		_turn.tween_property(self, "rotation:y", rotation.y + away, settings.sit_seconds)
+
+
 func _start_glide(at_once: bool) -> void:
 	_glide = 1.0 if at_once else 0.0
 	_glide_from = camera.global_position
 
 
 func _limit_seated_turn() -> void:
-	if seat == null:
+	if seat == null or (_turn and _turn.is_running()):
 		return
 	var limit: float = deg_to_rad(settings.seated_yaw_limit_degrees)
 	var front: float = seat.eyes.global_rotation.y

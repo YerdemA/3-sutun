@@ -80,7 +80,7 @@ func test_cabin_keys_and_threshold() -> void:
 	await wait_seconds(.1)
 	player.interact()
 	var cabin: AnimatableBody3D = residence.get_node("Block/WestNear/Cabin")
-	assert_false(cabin.get("works_underfoot"))
+	assert_false(cabin.has_method("interact"))
 	var mode: Input.MouseMode = Input.mouse_mode
 	for i: int in 11:
 		var button: StaticBody3D = cabin.get_node("Floor%d" % i)

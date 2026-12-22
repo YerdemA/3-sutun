@@ -26,6 +26,8 @@ var _marks: Dictionary[int, PencilLoop] = {}
 func attach(exam: ExamLoop) -> void:
 	_exam = exam
 	_exam.round_started.connect(_fill)
+	_exam.round_failed.connect(_refresh)
+	_exam.exam_passed.connect(_refresh)
 
 
 ## True while the player sits in front of the paper. Otherwise using it means sitting down.
@@ -41,7 +43,11 @@ func slide_away() -> void:
 func _refresh() -> void:
 	var available: bool = _exam == null or _exam.paper_available
 	$Hit.set_deferred("disabled", _writing or not available)
-	_set_choices(_writing and available)
+	_set_choices(_writing and available and _exam_is_on())
+
+
+func _exam_is_on() -> bool:
+	return _exam and _exam.state in [ExamLoop.State.RUNNING, ExamLoop.State.OVERTIME]
 
 
 func _set_choices(enabled: bool) -> void:
@@ -100,9 +106,7 @@ func _write(text: String, at: Vector2, size: int, side: HorizontalAlignment) -> 
 
 
 func _on_choice_used(_actor: Node3D, index: int, slot: int, choice: Node3D) -> void:
-	if not _exam.paper_available:
-		return
-	if _exam.state not in [ExamLoop.State.RUNNING, ExamLoop.State.OVERTIME]:
+	if not _exam.paper_available or not _exam_is_on():
 		return
 	var old: PencilLoop = _marks.get(index)
 	if old and old.get_parent() == choice:

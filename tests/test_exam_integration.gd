@@ -63,6 +63,29 @@ func test_player_can_leave_the_chair_and_sit_down_again() -> void:
 	assert_eq(player.seat, hall.get_node("%Seat"))
 
 
+func test_sitting_from_the_far_side_turns_to_the_front() -> void:
+	var hall: Node3D = _hall()
+	var player: CharacterBody3D = hall.get_node("%Player")
+	player.stand_up()
+	await wait_seconds(.7)
+	player.rotation.y = PI
+	player.sit(hall.get_node("%Seat"))
+	await wait_seconds(.8)
+	assert_almost_eq(absf(angle_difference(player.rotation.y, 0)), 0.0, .02)
+
+
+func test_choices_rest_during_the_break() -> void:
+	var hall: Node3D = _hall()
+	var exam: ExamLoop = hall.get_node("ExamLoop")
+	await wait_physics_frames(2)
+	var hit: CollisionShape3D = _choice(hall, 0, exam.questions[0].answer).get_node("Hit")
+	assert_false(hit.disabled)
+	exam.touch_paper()
+	exam.advance(exam.remaining)
+	await wait_physics_frames(2)
+	assert_true(hit.disabled)
+
+
 func test_looking_at_the_paper_does_not_count_as_writing() -> void:
 	var hall: Node3D = _hall()
 	var exam: ExamLoop = hall.get_node("ExamLoop")
