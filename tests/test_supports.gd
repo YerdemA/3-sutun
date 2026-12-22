@@ -87,3 +87,7 @@ func test_nothing_floats_in_storage_corridor() -> void:
 
 func test_nothing_floats_in_the_linen_store() -> void:
 	await _check(preload("res://scenes/lobby/linen_store.tscn"), "", 100)
+
+
+func test_the_morning_layer_rests_on_room_furniture() -> void:
+	await _check(preload("res://scenes/ending/morning_preview.tscn"), "", 100)
