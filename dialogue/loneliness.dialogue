@@ -1,0 +1,31 @@
+~ whisper_leave_me
+Defne: Ne olur peşimi bırak. [ID:whisper_leave_me]
+=> END
+
+~ whisper_is_it_gone
+Defne: Gitti mi? [ID:whisper_is_it_gone]
+=> END
+
+~ whisper_anyone
+Defne: Kimse yok mu? [ID:whisper_anyone]
+=> END
+
+~ whisper_market
+Defne: Yine kimse aramayacak. [ID:whisper_market]
+=> END
+
+~ roll_call_answer
+Buradayım. [ID:roll_call_answer]
+=> END
+
+~ roll_call_reply
+Defne: Kim o? [ID:roll_call_reply]
+=> END
+
+~ market_announcement
+Anons: Kayıp bir kız çocuğu bulunmuştur. Ailesinin danışmaya gelmesi rica olunur. [ID:market_announcement]
+=> END
+
+~ rescue_heart
+Defne: Beni gördüğün için. [ID:rescue_heart]
+=> END

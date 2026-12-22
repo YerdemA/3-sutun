@@ -30,3 +30,4 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | todo | codex | AGENTS.md §3.8 |
 | T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | todo | codex | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
 | T-024 | First-person arm model with press and write animations for T-022 and T-023 | todo | codex | Blender, low poly |
+| T-025 | Bölüm 2 moments, logic only: roll call, Defne's whispers, long look into the mirror, all spoken lines | review | claude | `RollCall`, `WhisperGuide`, `MirrorGaze` in `scripts/loneliness/`. No scenes or sounds yet |

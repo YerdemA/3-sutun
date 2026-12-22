@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/loneliness_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+name_count = 4
+silence_after_name = 3.5
+answer_seconds = 9.0
+repeat_delay = 45.0
+reply_delay = 2.5
+whisper_ids = Array[StringName]([&"whisper_leave_me", &"whisper_is_it_gone", &"whisper_anyone"])
+whisper_gap_min = 25.0
+whisper_gap_max = 55.0
+clear_distance = 6.0
+blurred_distance = 45.0
+clarity_far = 0.35
+clarity_near = 0.7
+look_grace = 4.0
+seconds_per_light = 1.2
