@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interactive"]
+
+[sub_resource type="BoxShape3D" id="Hit"]
+size = Vector3(0.058, 0.012, 0.026)
+
+[node name="Choice" type="StaticBody3D" groups=["exam_choice"]]
+script = ExtResource("interactive")
+hand = "write"
+
+[node name="Hit" type="CollisionShape3D" parent="."]
+shape = SubResource("Hit")
+disabled = true
+
+[node name="Text" type="Label3D" parent="."]
+rotation_degrees = Vector3(-90, 0, 0)
+pixel_size = 0.0005
+modulate = Color(0.13, 0.14, 0.17, 1)
+font_size = 34
+outline_size = 0

@@ -28,6 +28,6 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-020 | `GameState`, `SaveSystem`, and the way from the exam back to the room with the falling pillar | done | claude | Exported builds continue the save at start, editor runs start fresh. A new game option comes with the start menu |
 | T-021 | Pick up traces and the student card in the world | doing | claude | `TracePickup`, `AreaGate` and the card are ready. Traces still need models and places in the building |
 | T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | review | codex, claude | AGENTS.md §3.8 |
-| T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | doing | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
-| T-024 | First-person arm model with press and write animations for T-022 and T-023 | doing | claude | Blender, low poly |
+| T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | review | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
+| T-024 | First-person arm model with press and write animations for T-022 and T-023 | review | claude | Blender, low poly |
 | T-025 | Bölüm 2 moments, logic only: roll call, Defne's whispers, long look into the mirror, all spoken lines | done | claude | `RollCall`, `WhisperGuide`, `MirrorGaze` in `scripts/loneliness/`. No scenes or sounds yet |

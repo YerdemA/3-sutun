@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/story/exam_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/logic/exam_loop.gd" id="loop"]
-[ext_resource type="Script" path="res://scripts/exam_hall/presentation/interactable.gd" id="interact"]
-[ext_resource type="PackedScene" path="res://scenes/exam_hall/answer_form.tscn" id="form"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/answer_sheet.gd" id="interact"]
+[ext_resource type="Script" path="res://scripts/room/seat.gd" id="seat"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
 
 
@@ -25,6 +25,21 @@
 
 [sub_resource type="BoxShape3D" id="Podium"]
 size = Vector3(1.04, 1.12, 0.7)
+
+[sub_resource type="BoxShape3D" id="ChairBounds"]
+size = Vector3(0.52, 0.9, 0.52)
+
+[sub_resource type="StandardMaterial3D" id="Ink"]
+albedo_color = Color(0.045, 0.05, 0.085, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="Drop"]
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.001
+radial_segments = 9
+rings = 0
+material = SubResource("Ink")
 
 [sub_resource type="BoxShape3D" id="PaperBounds"]
 size = Vector3(0.28, 0.016, 0.39)
@@ -166,6 +181,48 @@ position = Vector3(0, 0.759, 0)
 position = Vector3(0, 0.008, 0)
 shape = SubResource("PaperBounds")
 
+[node name="Print" type="Node3D" parent="Desks/Desk18/AnswerSheet"]
+
+[node name="Blot" type="Node3D" parent="Desks/Desk18/AnswerSheet"]
+visible = false
+
+[node name="Pool" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
+transform = Transform3D(0.17, 0, 0.012, 0, 1, 0, -0.02, 0, 0.046, 0.005, 0, 0.004)
+mesh = SubResource("Drop")
+
+[node name="Run" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
+transform = Transform3D(0.09, 0, 0, 0, 1, 0, 0.01, 0, 0.038, -0.075, 0, 0.012)
+mesh = SubResource("Drop")
+
+[node name="Tail" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
+transform = Transform3D(0.06, 0, 0, 0, 1, 0, 0, 0, 0.05, 0.075, 0, -0.008)
+mesh = SubResource("Drop")
+
+[node name="Spot" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
+transform = Transform3D(0.011, 0, 0, 0, 1, 0, 0, 0, 0.009, 0.103, 0, 0.024)
+mesh = SubResource("Drop")
+
+[node name="Seat" type="StaticBody3D" parent="Desks/Desk18" node_paths=PackedStringArray("eyes", "lean", "exit")]
+unique_name_in_owner = true
+position = Vector3(0, 0, 0.55)
+script = ExtResource("seat")
+eyes = NodePath("Eyes")
+lean = NodePath("Lean")
+exit = NodePath("Exit")
+
+[node name="Hit" type="CollisionShape3D" parent="Desks/Desk18/Seat"]
+position = Vector3(0, 0.45, 0)
+shape = SubResource("ChairBounds")
+
+[node name="Eyes" type="Marker3D" parent="Desks/Desk18/Seat"]
+position = Vector3(0, 1.22, -0.12)
+
+[node name="Lean" type="Marker3D" parent="Desks/Desk18/Seat"]
+position = Vector3(0, 1.08, -0.34)
+
+[node name="Exit" type="Marker3D" parent="Desks/Desk18/Seat"]
+position = Vector3(0, 0.01, 0.68)
+
 [node name="Inscription" type="Label3D" parent="Desks/Desk18"]
 unique_name_in_owner = true
 position = Vector3(-0.33, 0.761, 0.13)
@@ -234,21 +291,10 @@ position = Vector3(1.1, 0.02, 3.9)
 [node name="ExamLoop" type="Node" parent="."]
 script = ExtResource("loop")
 
-[node name="AnswerForm" parent="." instance=ExtResource("form")]
-
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
 
 [node name="CaptionTimer" type="Timer" parent="."]
-one_shot = true
-
-[node name="Bonus" type="Label3D" parent="."]
-position = Vector3(4.48, 2.28, -5.8)
-pixel_size = 0.009
-font_size = 48
-visible = false
-
-[node name="BonusTimer" type="Timer" parent="."]
 one_shot = true
 
 [node name="Story" type="Node" parent="." node_paths=PackedStringArray("exam")]

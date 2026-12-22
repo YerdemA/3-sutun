@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/room/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://data/room_movement.tres" id="2_settings"]
+[ext_resource type="PackedScene" path="res://scenes/room/arm.tscn" id="arm"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.32
@@ -23,6 +24,8 @@ shape = SubResource("Capsule")
 position = Vector3(0, 1.62, 0)
 rotation_degrees = Vector3(-7, 0, 0)
 current = true
+
+[node name="Arm" parent="Camera3D" instance=ExtResource("arm")]
 
 [node name="Focus" type="CanvasLayer" parent="."]
 

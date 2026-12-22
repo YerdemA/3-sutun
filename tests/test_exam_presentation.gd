@@ -135,6 +135,8 @@ func test_hall_aisles_and_desks() -> void:
 		add_child(hall)
 		await get_tree().physics_frame
 		var player: CharacterBody3D = hall.get_node("%Player")
+		player.stand_up()
+		await wait_physics_frames(2)
 		var start: Transform3D = player.global_transform
 		start.origin.y += .02
 		assert_true(player.test_move(start, Vector3.DOWN * .2))

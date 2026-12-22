@@ -9,6 +9,7 @@ size = Vector3(0.122, 0.12, 0.032)
 [node name="Key" type="StaticBody3D"]
 script = ExtResource("interactive")
 collision_layer = 1
+hand = "press"
 
 [node name="Hit" type="CollisionShape3D" parent="."]
 shape = SubResource("hit")

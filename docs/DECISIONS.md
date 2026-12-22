@@ -4,6 +4,9 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-22 | Claude takes over Codex's tasks whenever Codex's quota runs out. | Erdem asked for it. | erdem |
+| 2026-12-22 | T-023: the exam begins with the player seated. The paper never tells whether an answer was right; only the clock reacts. `Seat` and `Arm` are shared parts for every chair and button. | Script scene 8 and AGENTS.md §3.8. | claude |
+| 2026-12-22 | `assets/source/` has a `.gdignore`, so Godot never imports source files. | Importing `.blend` needs Blender on every machine and failed in headless runs. | claude |
 | 2026-12-22 | T-020: a chapter ends only when the player has seen its pillar fall. `GameState` stores the chapter, fallen pillars, the pending pillar, traces and the card. It is saved at every checkpoint. | Quitting between the exam and the window must not skip the collapse. | claude |
 | 2026-12-22 | T-021: `AreaGate` opens a new area only while the player is not looking at it. Wall writing stays on the wall after it was found. | The GDD says places change unseen. | claude |
 | 2026-12-22 | T-014 follows the approved staging in PR #14. Arm WindowView for pillars 1 and 2 in the player's room, DoorView for pillar 3 in the final corridor. Reuse the facade only during these views. | Room 206 faces the rear yard. The real front pillars are behind the observer. Separate views preserve the floor plan and let earlier rubble be restored without replaying it. | codex |

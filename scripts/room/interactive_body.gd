@@ -8,6 +8,8 @@ signal interacted(actor: CharacterBody3D)
 
 ## Also answers when the player stands on it, whatever they look at.
 @export var works_underfoot: bool = false
+## How the arm is shown when the player uses this. "none" shows no arm.
+@export_enum("none", "press", "write") var hand: String = "none"
 
 
 func interact(actor: CharacterBody3D) -> void:
