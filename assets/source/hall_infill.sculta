@@ -1,0 +1,4 @@
+# Metres, Z up. Export the full scene with origin pivot.
+part_1 = box(1, 0.12, 3.18, at=(0, 0, 0)) | mat("paint", color=(0.86,0.83,0.77))
+part_2 = box(1, 0.15, 0.11, at=(0, 0, -1.535)) | mat("teal", color=(0.18,0.32,0.33))
+part_3 = box(1, 0.15, 0.056, at=(0, 0, -0.472)) | mat("oak", color=(0.76,0.59,0.42))

@@ -1,0 +1,10 @@
+# Metres, Z up. Export the full scene with origin pivot.
+part_1 = box(0.76, 0.6, 0.16, at=(-0.84, 0, 0.77)) | mat("paper", color=(0.95,0.95,0.91))
+part_2 = box(0.06, 0.1, 0.22, at=(-0.84, -0.18, 0.96)) | mat("silver", color=(0.75,0.78,0.79))
+part_3 = box(0.66, 0.06, 0.87, at=(-0.84, -0.3, 1.605)) | mat("glass", color=(0.22,0.33,0.38))
+part_4 = box(0.76, 0.6, 0.16, at=(0, 0, 0.77)) | mat("paper", color=(0.95,0.95,0.91))
+part_5 = box(0.06, 0.1, 0.22, at=(0, -0.18, 0.96)) | mat("silver", color=(0.75,0.78,0.79))
+part_6 = box(0.66, 0.06, 0.87, at=(0, -0.3, 1.605)) | mat("glass", color=(0.22,0.33,0.38))
+part_7 = box(0.76, 0.6, 0.16, at=(0.84, 0, 0.77)) | mat("paper", color=(0.95,0.95,0.91))
+part_8 = box(0.06, 0.1, 0.22, at=(0.84, -0.18, 0.96)) | mat("silver", color=(0.75,0.78,0.79))
+part_9 = box(0.66, 0.06, 0.87, at=(0.84, -0.3, 1.605)) | mat("glass", color=(0.22,0.33,0.38))
