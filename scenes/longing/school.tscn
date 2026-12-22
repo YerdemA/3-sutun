@@ -1,0 +1,203 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://data/hall_environment.tres" id="env"]
+[ext_resource type="PackedScene" path="res://assets/models/school_hall.glb" id="school_hall"]
+[ext_resource type="PackedScene" path="res://scenes/longing/classroom.tscn" id="longing_classroom"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/exam_desk.tscn" id="exam_hall_exam_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/school_light.glb" id="school_light"]
+[ext_resource type="PackedScene" path="res://assets/models/school_rug.glb" id="school_rug"]
+[ext_resource type="PackedScene" path="res://assets/models/school_kitchen.glb" id="school_kitchen"]
+[ext_resource type="PackedScene" path="res://assets/models/school_pendant.glb" id="school_pendant"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_jamb.glb" id="longing_jamb"]
+[ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="interactive"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="room_hinged_door"]
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(3.2, 0.14, 18)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.16, 3.2, 18)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(9.2, 3.2, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(1.08, 3.2, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(1.04, 1.04, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape5"]
+size = Vector3(3.2, 3.2, 0.16)
+
+[sub_resource type="BoxShape3D" id="Shape6"]
+size = Vector3(3.2, 0.14, 2)
+
+[sub_resource type="BoxShape3D" id="Shape7"]
+size = Vector3(0.16, 3.2, 2)
+
+[sub_resource type="BoxShape3D" id="Shape8"]
+size = Vector3(0.69, 2.4, 2.78)
+
+[node name="School" type="Node3D" ]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Spawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.01, -0.66)
+
+[node name="Hall" type="StaticBody3D" parent="."]
+
+[node name="Shell" parent="Hall" instance=ExtResource("school_hall")]
+
+[node name="Floor" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, -0.07, -9)
+shape = SubResource("Shape0")
+
+[node name="Ceiling" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, 3.27, -9)
+shape = SubResource("Shape0")
+
+[node name="Wall" type="CollisionShape3D" parent="Hall"]
+position = Vector3(-1.52, 1.6, -9)
+shape = SubResource("Shape1")
+
+[node name="Back" type="CollisionShape3D" parent="Hall"]
+position = Vector3(3, 1.6, 0.08)
+shape = SubResource("Shape2")
+
+[node name="Left" type="CollisionShape3D" parent="Hall"]
+position = Vector3(-1.06, 1.6, -17.92)
+shape = SubResource("Shape3")
+
+[node name="Right" type="CollisionShape3D" parent="Hall"]
+position = Vector3(1.06, 1.6, -17.92)
+shape = SubResource("Shape3")
+
+[node name="Lintel" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, 2.68, -17.92)
+shape = SubResource("Shape4")
+
+[node name="Beyond" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, 1.6, -20)
+shape = SubResource("Shape5")
+
+[node name="BeyondFloor" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, -0.07, -19)
+shape = SubResource("Shape6")
+
+[node name="BeyondCeiling" type="CollisionShape3D" parent="Hall"]
+position = Vector3(0, 3.27, -19)
+shape = SubResource("Shape6")
+
+[node name="BeyondLeft" type="CollisionShape3D" parent="Hall"]
+position = Vector3(-1.52, 1.6, -19)
+shape = SubResource("Shape7")
+
+[node name="BeyondRight" type="CollisionShape3D" parent="Hall"]
+position = Vector3(1.52, 1.6, -19)
+shape = SubResource("Shape7")
+
+[node name="Classroom1" parent="." instance=ExtResource("longing_classroom")]
+position = Vector3(4.6, 0, -3)
+
+[node name="Desk4" parent="Classroom1" instance=ExtResource("exam_hall_exam_desk")]
+position = Vector3(-0.46, 0, 1.32)
+rotation_degrees = Vector3(0, 5, 0)
+
+[node name="CeilingLight" type="OmniLight3D" parent="Classroom1"]
+position = Vector3(0.12, 2.87, -1.22)
+light_color = Color(0.84,0.93,0.86,1)
+light_energy = 1.42
+omni_range = 5.6
+shadow_enabled = true
+
+[node name="RearLight" type="OmniLight3D" parent="Classroom1"]
+position = Vector3(0, 2.85, 1.32)
+light_color = Color(0.88,0.91,1,1)
+light_energy = 0.91
+omni_range = 4.1
+
+[node name="Tube1" parent="Hall" instance=ExtResource("school_light")]
+position = Vector3(0, 3.2, -2.1)
+
+[node name="Light1" type="OmniLight3D" parent="Hall"]
+position = Vector3(0, 2.84, -2.1)
+light_color = Color(0.68,0.82,0.88,1)
+light_energy = 1.04
+omni_range = 5.7
+shadow_enabled = true
+
+[node name="Classroom2" parent="." instance=ExtResource("longing_classroom")]
+position = Vector3(4.6, 0, -9)
+
+[node name="Desk4" parent="Classroom2" instance=ExtResource("exam_hall_exam_desk")]
+position = Vector3(-0.46, 0, 1.32)
+rotation_degrees = Vector3(0, 10, 0)
+
+[node name="CeilingLight" type="OmniLight3D" parent="Classroom2"]
+position = Vector3(0.12, 2.87, -1.22)
+light_color = Color(0.84,0.93,0.86,1)
+light_energy = 1
+omni_range = 5.6
+shadow_enabled = true
+
+[node name="RearLight" type="OmniLight3D" parent="Classroom2"]
+position = Vector3(0, 2.85, 1.32)
+light_color = Color(0.88,0.91,1,1)
+light_energy = 0.59
+omni_range = 4.1
+
+[node name="Classroom3" parent="." instance=ExtResource("longing_classroom")]
+position = Vector3(4.6, 0, -15)
+
+[node name="Figure" type="Marker3D" parent="Classroom3"]
+position = Vector3(0, 0, -1.86)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CeilingLight" type="OmniLight3D" parent="Classroom3"]
+position = Vector3(0.12, 2.87, -1.22)
+light_color = Color(0.84,0.93,0.86,1)
+light_energy = 0.18
+omni_range = 5.6
+shadow_enabled = true
+
+[node name="Tube3" parent="Hall" instance=ExtResource("school_light")]
+position = Vector3(0, 3.2, -14.1)
+
+[node name="Light3" type="OmniLight3D" parent="Hall"]
+position = Vector3(0, 2.84, -14.1)
+light_color = Color(0.68,0.82,0.88,1)
+light_energy = 0.56
+omni_range = 5.7
+shadow_enabled = true
+
+[node name="Rug" parent="Hall" instance=ExtResource("school_rug")]
+position = Vector3(0.02, 0, -4.33)
+rotation_degrees = Vector3(0, -6, 0)
+
+[node name="Kitchen" parent="Hall" instance=ExtResource("school_kitchen")]
+position = Vector3(-1.115, 0, -8.63)
+
+[node name="Cabinet" type="CollisionShape3D" parent="Hall"]
+position = Vector3(-1.095, 1.2, -8.63)
+shape = SubResource("Shape8")
+
+[node name="Pendant" parent="Hall" instance=ExtResource("school_pendant")]
+position = Vector3(0, 3.2, -8.35)
+
+[node name="HomeLight" type="OmniLight3D" parent="Hall"]
+position = Vector3(0, 2.17, -8.35)
+light_color = Color(1,0.57,0.24,1)
+light_energy = 1.9
+omni_range = 5.2
+shadow_enabled = true
+
+[node name="ExitFrame" parent="." instance=ExtResource("longing_jamb")]
+position = Vector3(-0.5, 0, -17.92)
+
+[node name="Exit" parent="." instance=ExtResource("room_hinged_door")]
+position = Vector3(-0.5, 0, -17.92)
+script = ExtResource("interactive")
+locked = true

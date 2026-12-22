@@ -1,0 +1,4 @@
+# Z up, origin pivot.
+piece_0 = box(1.34,0.32,0.075, at=(0,0,-0.037)) | mat("metal", color=(.24,.29,.3))
+piece_1 = box(1.26,0.053,0.048, at=(0,0.085,-0.098)) | mat("white", color=(.99,.98,.91))
+piece_2 = box(1.26,0.053,0.048, at=(0,-0.085,-0.098)) | mat("white", color=(.99,.98,.91))
