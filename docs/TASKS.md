@@ -23,3 +23,5 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-015 | Exam loop logic: time cuts, rounds, extra time, hints, question generator + GUT tests | review | claude | `ExamLoop` in `scripts/exam_hall/logic/`, no scenes |
 | T-016 | Trace counter for Bölüm 2: 15 traces, area thresholds, hidden room, scarf + GUT tests | review | claude | `TraceProgress` in `scripts/traces/`, no scenes |
 | T-017 | Connect `ExamLoop` to the exam hall | todo | codex | After T-014 and T-015 |
+| T-018 | General interaction: `player.gd` calls `interact(actor)` on whatever the player looks at, instead of naming doors, lifts and the reader one by one | todo | claude | Needed by the exam paper, traces and notes. Start after T-014, which may touch the player |
+| T-019 | Lower draw calls and frame time in corridors and stairs | todo | codex | T-013 measured a 22 ms median on a GTX 1650 Ti; 60 FPS needs under 16.7 ms |
