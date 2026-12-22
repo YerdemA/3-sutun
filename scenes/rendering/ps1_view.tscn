@@ -17,4 +17,5 @@ script = ExtResource("1_view")
 
 [node name="World" type="SubViewport" parent="."]
 size = Vector2i(384, 216)
+audio_listener_enable_3d = true
 render_target_update_mode = 4

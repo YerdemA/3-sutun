@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" path="res://scenes/room/unit.tscn" id="unit"]
 [ext_resource type="Script" path="res://scripts/lobby/block.gd" id="block"]
 
+[ext_resource type="PackedScene" path="res://scenes/atmosphere/night.tscn" id="night"]
+
 [node name="DormRoom" type="Node3D"]
 script = ExtResource("room")
 
@@ -32,6 +34,8 @@ position = Vector3(0.45, 0, 0.68)
 [node name="WindowView" type="Node3D" parent="."]
 position = Vector3(0, 0, -6.57)
 script = ExtResource("window_view")
+
+[node name="Night" parent="." instance=ExtResource("night")]
 
 [node name="Story" type="Node" parent="." node_paths=PackedStringArray("window", "facade")]
 script = ExtResource("story")

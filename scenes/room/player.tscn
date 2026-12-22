@@ -3,6 +3,11 @@
 [ext_resource type="Script" path="res://scripts/room/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://data/room_movement.tres" id="2_settings"]
 [ext_resource type="PackedScene" path="res://scenes/room/arm.tscn" id="arm"]
+[ext_resource type="Script" path="res://scripts/room/footsteps.gd" id="footsteps"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_1.wav" id="step1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_2.wav" id="step2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_3.wav" id="step3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_4.wav" id="step4"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.32
@@ -26,6 +31,11 @@ rotation_degrees = Vector3(-7, 0, 0)
 current = true
 
 [node name="Arm" parent="Camera3D" instance=ExtResource("arm")]
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="."]
+volume_db = -17.0
+script = ExtResource("footsteps")
+steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
 
 [node name="Focus" type="CanvasLayer" parent="."]
 
