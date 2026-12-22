@@ -20,7 +20,9 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = tint.rgb;
-	vec2 wall = vec2(axis.x > 0.7 ? world.z : world.x, world.y);
+	// Relative to the building, so its pattern is the same in every scene.
+	vec3 site = world - garden_origin;
+	vec2 wall = vec2(axis.x > 0.7 ? site.z : site.x, site.y);
 	if (finish == 1 && axis.y < 0.5) {
 		// Keep each bay on a single plane, including distant curtains and mullions.
 		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,3.6);
@@ -28,7 +30,7 @@ void fragment() {
 		vec2 p = (fract(grid) - vec2(0.5,0.55)) * vec2(3.3,3.6);
 		vec2 edge = abs(p);
 		float seed = hash(id);
-		bool blank_return = axis.x > 0.7 && world.z > -2.5;
+		bool blank_return = axis.x > 0.7 && site.z > -2.5;
 		ALBEDO *= 0.96 + 0.04 * hash(floor(wall*4.0));
 		if (!blank_return && edge.x < 0.846 && edge.y < 0.766) {
 			ALBEDO = vec3(0.095,0.071,0.068);
@@ -78,7 +80,6 @@ void fragment() {
 		ALBEDO *= mix(0.21,0.42+stone*1.01,smoothstep(0.045,0.095,d.y-d.x));
 	} else if (finish == 4) {
 		// Cut the building footprint out of the distant ground, including its shadow.
-		vec3 site = world - garden_origin;
 		if (site.z < 0.0 && site.z > -33.0 && abs(site.x) < 33.0) {
 			discard;
 		}
@@ -94,6 +95,16 @@ void fragment() {
 	} else if (finish == 6) {
 		ALBEDO *= 0.72 + 0.27*world.y/5.6;
 		EMISSION = vec3(0.47,0.259,0.105) * step(2.08,world.y) * step(world.y,2.26);
+	} else if (finish == 10) {
+		// Dark ground floor glass: the night sky above, the pale yard below, thin joints.
+		float height = clamp((site.y - 1.2) / 3.3,0.0,1.0);
+		ALBEDO = mix(vec3(0.03,0.046,0.06),vec3(0.125,0.175,0.225),height*height);
+		float streak = fract((site.x + site.y*0.55) * 0.21);
+		ALBEDO *= 1.0 + 0.45*smoothstep(0.55,0.62,streak)*smoothstep(0.86,0.8,streak);
+		ALBEDO += vec3(0.05,0.06,0.075) * smoothstep(0.1,0.0,height);
+		// The joints continue the spacing of the iron bars between the pillars.
+		float joint = abs(fract((abs(site.x) - 0.882)/1.139 + 0.5) - 0.5);
+		ALBEDO *= 1.0 - 0.6*step(joint,0.012);
 	} else if (finish == 7) {
 		ALBEDO *= 0.84 + 0.16*step(0.18,fract(atan(world.z-15.0,world.x-12.0)*17.825));
 	}

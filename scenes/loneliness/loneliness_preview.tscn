@@ -1,0 +1,9 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/preview.gd" id="preview"]
+[ext_resource type="PackedScene" path="res://scenes/room/dorm_room.tscn" id="dorm"]
+
+[node name="LonelinessPreview" type="Node3D"]
+script = ExtResource("preview")
+
+[node name="DormRoom" parent="." instance=ExtResource("dorm")]

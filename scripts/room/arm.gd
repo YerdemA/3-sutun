@@ -3,6 +3,8 @@ extends Node3D
 ## The player's right arm. Reaches for the used object and goes back out of view.
 ## Only for show: the object has already reacted when the hand arrives.
 
+## Only the eyes of the player see the arm, mirrors leave this layer out.
+const LAYER: int = 1 << 9
 const REST: Vector3 = Vector3(0.3, -0.5, -0.05)
 const SHOULDER: Vector3 = Vector3(0.24, -0.34, 0.2)
 
@@ -20,6 +22,8 @@ var _motion: Tween
 func _ready() -> void:
 	top_level = true
 	hide()
+	for part: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		part.layers = LAYER
 
 
 ## `hand` is "press" or "write".

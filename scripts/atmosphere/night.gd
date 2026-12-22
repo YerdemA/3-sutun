@@ -10,9 +10,13 @@ const TEXT: Resource = preload("res://data/lobby_text.tres")
 const DEAD_TINT: Color = Color(0.3, 0.31, 0.3)
 
 @export var config: NightConfig
+## False while the building still has its ordinary evening.
+var begun: bool = false
 ## Corridor lamps, one list for each floor.
 var corridors: Array[Array] = []
 
+## Lamps that went out during the roll call and come back after it.
+var _taken: Array[OmniLight3D] = []
 var _fixtures: Dictionary[OmniLight3D, MeshInstance3D] = {}
 var _dead: ShaderMaterial = _surface(DEAD_TINT, 0)
 var _glow: ShaderMaterial
@@ -57,6 +61,7 @@ func begin(residence: Node3D) -> void:
 	_change_in = _between(config.change_seconds)
 	_far_in = _between(config.far_seconds)
 	_flicker_in = _between(config.flicker_seconds)
+	begun = true
 	set_process(true)
 
 
@@ -67,6 +72,8 @@ func is_lit(lamp: OmniLight3D) -> bool:
 ## Puts out one lamp behind the camera and wakes another. Returns false when every
 ## candidate could be seen.
 func move_light(camera: Camera3D) -> bool:
+	if not _taken.is_empty():
+		return false
 	var lit: Array[OmniLight3D] = []
 	var dead: Array[OmniLight3D] = []
 	for lamp: OmniLight3D in _near_lamps(camera.global_position):
@@ -82,6 +89,55 @@ func move_light(camera: Camera3D) -> bool:
 	return true
 
 
+## Wakes lamps behind the player until `count` of this floor are lit. False when it has
+## to wait for the player to turn around.
+func prepare_lights(camera: Camera3D, count: int) -> bool:
+	var lamps: Array[OmniLight3D] = _near_lamps(camera.global_position)
+	var missing: int = count - lamps.filter(is_lit).size()
+	for lamp: OmniLight3D in lamps:
+		if missing <= 0:
+			break
+		if is_lit(lamp):
+			continue
+		if Sight.is_behind(camera, lamp.global_position, config.change_distance):
+			_set_lit(lamp, true)
+			missing -= 1
+	return missing <= 0
+
+
+## Puts out the lit lamp closest to `from`, in plain view. Used by the roll call.
+func take_light(from: Vector3) -> void:
+	var lamp: OmniLight3D = _nearest_lit(from)
+	if lamp == null:
+		return
+	_set_lit(lamp, false)
+	_taken.append(lamp)
+	_click.global_position = lamp.global_position
+	_click.play()
+
+
+func give_lights_back() -> void:
+	for lamp: OmniLight3D in _taken:
+		_set_lit(lamp, true)
+	_taken.clear()
+
+
+## The ceiling spot of a corridor lamp on this floor, or Vector3.INF outside a corridor.
+func corridor_spot(from: Vector3, nearest: float) -> Vector3:
+	var best: Vector3 = Vector3.INF
+	var in_corridor: bool = false
+	for lamp: OmniLight3D in _near_lamps(from):
+		var away: Vector3 = lamp.global_position - from
+		away.y = 0.0
+		in_corridor = in_corridor or (absf(away.x) < 2.6 and absf(away.z) < 1.4)
+		if (
+			away.length() >= nearest
+			and (best == Vector3.INF or away.length() < from.distance_to(best))
+		):
+			best = lamp.global_position
+	return best if in_corridor else Vector3.INF
+
+
 func _process(delta: float) -> void:
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
@@ -95,6 +151,7 @@ func _process(delta: float) -> void:
 		_far_in = _between(config.far_seconds)
 		_play_far(camera)
 	var nearest: OmniLight3D = _nearest_lit(camera.global_position)
+	_buzz.stream_paused = nearest == null
 	if nearest:
 		_buzz.global_position = nearest.global_position
 	_flicker(nearest, delta)

@@ -16,6 +16,7 @@ const FINISHES: Dictionary[String, int] = {
 	"glow": 5,
 	"fixture": 5,
 	"lobby": 6,
+	"glass": 10,
 	"roof": 7
 }
 
