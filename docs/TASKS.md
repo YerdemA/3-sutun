@@ -27,7 +27,11 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-019 | Lower draw calls and frame time in corridors and stairs | done | codex | T-013 measured a 22 ms median on a GTX 1650 Ti; 60 FPS needs under 16.7 ms. Checkpoint 4afcdb1 on `codex/T-019-corridor-performance` |
 | T-020 | `GameState`, `SaveSystem`, and the way from the exam back to the room with the falling pillar | done | claude | Exported builds continue the save at start, editor runs start fresh. A new game option comes with the start menu |
 | T-021 | Pick up traces and the student card in the world | doing | claude | `TracePickup`, `AreaGate` and the card are ready. Traces still need models and places in the building |
-| T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | review | codex, claude | AGENTS.md §3.8 |
-| T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | review | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
-| T-024 | First-person arm model with press and write animations for T-022 and T-023 | review | claude | Blender, low poly |
+| T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | done | codex, claude | AGENTS.md §3.8 |
+| T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | done | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
+| T-024 | First-person arm model with press and write animations for T-022 and T-023 | done | claude | Blender, low poly |
 | T-025 | Bölüm 2 moments, logic only: roll call, Defne's whispers, long look into the mirror, all spoken lines | done | claude | `RollCall`, `WhisperGuide`, `MirrorGaze` in `scripts/loneliness/`. No scenes or sounds yet |
+| T-030 | Night in the dorm: dead and moving lamps, moonlight, hum, far sounds, footsteps | review | claude | First atmosphere pass. Numbers in `data/night.tres`, sounds from `tools/build_sounds.py` |
+| T-031 | Exam hall and final corridor: same dread in light and sound (clock tick, empty chairs, breathing room tone) | todo | claude | After Erdem has heard T-030 |
+| T-032 | Things that change while the player looks away: doors, chairs, writing (GDD "Gerilim araçları") | todo | claude | Reuses the "behind the player" test in `night.gd` |
+| T-033 | Wear and dirt on walls, floors and doors, so the building stops looking new | todo | codex | Shader or small textures, low poly style |

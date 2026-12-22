@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atmosphere/night.gd" id="night"]
+[ext_resource type="Resource" path="res://data/night.tres" id="config"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lamp_buzz.ogg" id="buzz"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lamp_click.wav" id="click"]
+
+[node name="Night" type="Node3D"]
+script = ExtResource("night")
+config = ExtResource("config")
+
+[node name="Tone" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("tone")
+
+[node name="Buzz" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("buzz")
+unit_size = 2.0
+max_distance = 11.0
+
+[node name="Click" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("click")
+unit_size = 6.0
+
+[node name="Far" type="AudioStreamPlayer3D" parent="."]
+unit_size = 9.0
+attenuation_filter_cutoff_hz = 2400.0

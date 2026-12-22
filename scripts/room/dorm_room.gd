@@ -31,6 +31,7 @@ const FINISHES: Dictionary[String, int] = {
 @export var start_in_garden: bool = false
 
 var _last_weight: float = -1.0
+var _interior: Environment = INTERIOR
 
 @onready var player: CharacterBody3D = %Player
 @onready var outside: Environment = $Grounds/Sky.environment
@@ -46,8 +47,14 @@ func _ready() -> void:
 		camera.fov = 64.0
 	else:
 		$Grounds/Approach/Access.grant_entry()
-	$Grounds/Sky.environment = lighting
 	_apply_finishes()
+	# The garden is seen at dusk. Everyone who starts inside wakes up at 03:33.
+	if not start_in_garden:
+		_interior = $Night.config.interior
+		outside = $Night.config.sky
+		lighting = outside.duplicate()
+		$Night.begin(self)
+	$Grounds/Sky.environment = lighting
 	_update_lighting()
 	for label: Label3D in find_children("*", "Label3D", true, false):
 		var key: String = String(label.name).replace("locker_", "bed_")
@@ -67,13 +74,13 @@ func _update_lighting() -> void:
 		return
 	_last_weight = weight
 	lighting.ambient_light_energy = lerpf(
-		outside.ambient_light_energy, INTERIOR.ambient_light_energy, weight
+		outside.ambient_light_energy, _interior.ambient_light_energy, weight
 	)
 	lighting.ambient_light_color = outside.ambient_light_color.lerp(
-		INTERIOR.ambient_light_color, weight
+		_interior.ambient_light_color, weight
 	)
-	lighting.fog_density = lerpf(outside.fog_density, INTERIOR.fog_density * .44, weight)
-	lighting.fog_light_color = outside.fog_light_color.lerp(INTERIOR.fog_light_color, weight)
+	lighting.fog_density = lerpf(outside.fog_density, _interior.fog_density * .44, weight)
+	lighting.fog_light_color = outside.fog_light_color.lerp(_interior.fog_light_color, weight)
 
 
 func _apply_finishes() -> void:
