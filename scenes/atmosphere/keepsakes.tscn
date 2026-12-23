@@ -5,9 +5,9 @@
 [ext_resource type="Script" path="res://scripts/atmosphere/returning_ball.gd" id="ball"]
 [ext_resource type="PackedScene" path="res://assets/models/keep_radio.glb" id="m2"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_2.wav" id="s2"]
-[ext_resource type="PackedScene" path="res://assets/models/keep_tea.glb" id="m3"]
+[ext_resource type="PackedScene" path="res://assets/models/keep_tea_worn.glb" id="m3"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_3.wav" id="s3"]
-[ext_resource type="PackedScene" path="res://assets/models/keep_saz.glb" id="m4"]
+[ext_resource type="PackedScene" path="res://assets/models/keep_saz_worn.glb" id="m4"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_4.wav" id="s4"]
 [ext_resource type="PackedScene" path="res://assets/models/keep_slippers.glb" id="m5"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_5.wav" id="s5"]
@@ -15,18 +15,18 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_6.wav" id="s6"]
 [ext_resource type="PackedScene" path="res://assets/models/keep_okey.glb" id="m7"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_7.wav" id="s7"]
-[ext_resource type="PackedScene" path="res://assets/models/keep_bed.glb" id="m8"]
+[ext_resource type="PackedScene" path="res://assets/models/keep_bed_worn.glb" id="m8"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_8.wav" id="s8"]
 [ext_resource type="PackedScene" path="res://assets/models/keep_suitcase.glb" id="m9"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_9.wav" id="s9"]
-[ext_resource type="PackedScene" path="res://assets/models/keep_feathers.glb" id="m10"]
+[ext_resource type="PackedScene" path="res://assets/models/keep_feathers_worn.glb" id="m10"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/keep_10.wav" id="s10"]
 
 [sub_resource type="BoxShape3D" id="b2"]
 size = Vector3(0.36, 0.62, 0.36)
 
 [sub_resource type="BoxShape3D" id="b3"]
-size = Vector3(0.4, 0.16, 0.4)
+size = Vector3(0.43, 0.16, 0.43)
 
 [sub_resource type="BoxShape3D" id="b4"]
 size = Vector3(0.3, 1.2, 0.3)
@@ -73,9 +73,10 @@ storey = 3
 sound = ExtResource("s3")
 
 [node name="Model" parent="Tea" instance=ExtResource("m3")]
+scale = Vector3(1.18, 1.18, 1.18)
 
 [node name="Bounds" type="CollisionShape3D" parent="Tea"]
-position = Vector3(0, 0.08, 0.32)
+position = Vector3(0, 0.08, 0.354)
 shape = SubResource("b3")
 
 [node name="Saz" type="StaticBody3D" parent="."]
@@ -170,3 +171,39 @@ sound = ExtResource("s10")
 [node name="Bounds" type="CollisionShape3D" parent="Feathers"]
 position = Vector3(0, 0.05, 0.3)
 shape = SubResource("b10")
+
+[node name="ReflectedLight" type="OmniLight3D" parent="Tea"]
+position = Vector3(0.4, 1.52, 0.93)
+light_color = Color(1, 0.78, 0.49, 1)
+light_energy = 0.58
+omni_range = 2.15
+distance_fade_enabled = true
+distance_fade_begin = 5.0
+distance_fade_length = 2.0
+
+[node name="ReflectedLight" type="OmniLight3D" parent="Feathers"]
+position = Vector3(0.4, 1.52, 0.93)
+light_color = Color(0.65, 0.78, 1, 1)
+light_energy = 0.58
+omni_range = 2.15
+distance_fade_enabled = true
+distance_fade_begin = 5.0
+distance_fade_length = 2.0
+
+[node name="ReflectedLight" type="OmniLight3D" parent="Saz"]
+position = Vector3(0.4, 1.52, 0.93)
+light_color = Color(1, 0.82, 0.6, 1)
+light_energy = 0.58
+omni_range = 2.15
+distance_fade_enabled = true
+distance_fade_begin = 5.0
+distance_fade_length = 2.0
+
+[node name="ReflectedLight" type="OmniLight3D" parent="Bed"]
+position = Vector3(0.4, 1.52, 0.93)
+light_color = Color(0.69, 0.79, 1, 1)
+light_energy = 0.58
+omni_range = 2.15
+distance_fade_enabled = true
+distance_fade_begin = 5.0
+distance_fade_length = 2.0
