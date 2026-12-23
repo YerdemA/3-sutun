@@ -305,7 +305,7 @@ Akıllı tahtalarda anıları oynar. Titrek, cızırtılı ev videolarıdır bun
 
 **Üçüncü anı · Pencere önü.** ANNE sırtı dönük, pencerenin önünde saçını tarar. Tarakta bir tel kalır. Çocuğun eli uzanır ve teli alır.
 
-> **ANNE (anıda):** “Ne yapacaksın onu? Al, sende kalsın.”
+> **ANNE (anıda):** “Ne yapacaksın onu? Al bunu, sende kalsın.”
 
 Görüntü donar. Tahta kararır. Mırıldanma kesilir.
 
