@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exterior/grounds.tscn" id="grounds"]
+[ext_resource type="PackedScene" path="res://scenes/opening/garden_life.tscn" id="life"]
+[ext_resource type="PackedScene" path="res://scenes/opening/menu_board.tscn" id="board"]
+
+[node name="GardenPreview" type="Node3D"]
+
+[node name="Grounds" parent="." instance=ExtResource("grounds")]
+
+[node name="GardenLife" parent="." instance=ExtResource("life")]
+
+[node name="MenuBoard" parent="." instance=ExtResource("board")]
+position = Vector3(0, 0, 38)
+
+[node name="Eye" type="Camera3D" parent="."]
+position = Vector3(0.1, 1.6, 42.1)
+fov = 69.0
