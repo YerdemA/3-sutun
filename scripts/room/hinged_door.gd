@@ -41,6 +41,11 @@ func set_open(opening: bool) -> void:
 	set_physics_process(true)
 
 
+## Where the leaf stands when it is shut, whatever it does now.
+func closed_transform() -> Transform3D:
+	return (get_parent() as Node3D).global_transform * _closed
+
+
 ## Leaves the door standing partly open at once. The next use opens it fully.
 func set_ajar(degrees: float) -> void:
 	_opening = false

@@ -9,13 +9,17 @@ const CONFIG: StoryConfig = preload("res://data/story_config.tres")
 var _shade: ColorRect = ColorRect.new()
 
 
-static func change_to(tree: SceneTree, scene_path: String) -> void:
+## `seconds` below 0 takes the usual time.
+static func change_to(
+	tree: SceneTree, scene_path: String, color: Color = Color.BLACK, seconds: float = -1.0
+) -> void:
 	if tree.root.has_node("SceneFade"):
 		return
 	var fade: SceneFade = SceneFade.new()
 	fade.name = "SceneFade"
 	tree.root.add_child(fade)
-	fade._run(scene_path)
+	fade._shade.color = Color(color, 0.0)
+	fade._run(scene_path, seconds if seconds >= 0.0 else CONFIG.fade_out_seconds)
 
 
 func _init() -> void:
@@ -26,8 +30,8 @@ func _init() -> void:
 	add_child(_shade)
 
 
-func _run(scene_path: String) -> void:
-	await _tween_to(1.0, CONFIG.fade_out_seconds)
+func _run(scene_path: String, seconds: float) -> void:
+	await _tween_to(1.0, seconds)
 	if get_tree().change_scene_to_file(scene_path) == OK:
 		await get_tree().scene_changed
 	await _tween_to(0.0, CONFIG.fade_in_seconds)

@@ -1,0 +1,30 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/longing/memory_board.gd" id="board"]
+[ext_resource type="PackedScene" path="res://scenes/longing/memory_film.tscn" id="film"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/film_hiss.ogg" id="hiss"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/board_off.ogg" id="off"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lullaby_near.ogg" id="lullaby"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/memory_table.ogg" id="table"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/memory_window.ogg" id="window"]
+
+[node name="MemoryBoard" type="Node3D"]
+script = ExtResource("board")
+voices = Dictionary[StringName, AudioStream]({
+&"lullaby": ExtResource("lullaby"),
+&"memory_table": ExtResource("table"),
+&"memory_window": ExtResource("window")
+})
+
+[node name="Film" parent="." instance=ExtResource("film")]
+
+[node name="Hiss" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("hiss")
+unit_size = 3.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+unit_size = 5.0
+
+[node name="Off" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("off")
+unit_size = 4.0

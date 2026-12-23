@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dxwfsta65nk5l"
+path="res://.godot/imported/longing.dialogue-d71359472ceb3783f96644524b52d5e2.tres"
+
+[deps]
+
+source_file="res://dialogue/longing.dialogue"
+dest_files=["res://.godot/imported/longing.dialogue-d71359472ceb3783f96644524b52d5e2.tres"]
+
+[params]
+
+defaults=true

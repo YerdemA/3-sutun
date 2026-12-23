@@ -276,3 +276,88 @@ for i, f in enumerate((130.8, 196.0, 261.6, 329.6, 392.0, 493.9)):
     for detune in (-0.4, 0.0, 0.5):
         chord += swell * np.sin(2 * np.pi * (f + detune) * t + i) / (1 + 0.5 * i)
 save("warm_light", hall(chord, 2.5, 0.4), -13)
+
+# Bölüm 3. The lullaby has no words: she hums it, and the corridors hum it after her.
+TUNE = (
+    (0, 1.5), (3, 0.5), (5, 1.5), (3, 0.5), (2, 1), (0, 1), (-2, 2),
+    (0, 1.5), (3, 0.5), (7, 1.5), (5, 0.5), (3, 1), (2, 1), (0, 2),
+)
+
+
+def hum(pitch, beat):
+    out, phase, before = [], 0.0, pitch
+    for step, beats in TUNE:
+        n = int(beats * beat * RATE)
+        goal = pitch * 2 ** (step / 12)
+        glide = before + (goal - before) * np.minimum(1, np.arange(n) / (0.09 * RATE))
+        before = goal
+        depth = 0.006 * np.minimum(1, np.arange(n) / (0.4 * RATE))
+        turn = phase + np.cumsum(glide * (1 + depth * np.sin(2 * np.pi * 4.6 * np.arange(n) / RATE))) / RATE
+        phase = turn[-1]
+        tone = sum(np.sin(2 * np.pi * k * turn) / k**1.7 for k in range(1, 9))
+        out.append(tone * np.interp(np.arange(n) / n, (0, 0.12, 0.8, 1), (0.35, 1, 0.8, 0.35)))
+    x = np.concatenate(out)
+    ends = np.minimum(1, np.minimum(np.arange(len(x)), np.arange(len(x))[::-1]) / (0.25 * RATE))
+    x = formants(x, [(280, 1), (1050, 0.18), (2300, 0.08)], 0.3) * ends
+    return x + 0.012 * x.std() * band(rng.standard_normal(len(x)), 500, 3500)
+
+
+lullaby = hum(207, 0.86)
+save("lullaby_near", hall(lullaby, 0.6, 0.15), -12)
+save("lullaby_far", hall(np.concatenate([lullaby, np.zeros(3 * RATE)]), 3.4, 0.75), -14)
+
+
+def tape(x):
+    """The narrow, warm sound of an old home video."""
+    slow = 1 + 0.004 * np.sin(np.arange(len(x)) / RATE * 5.1)
+    at = np.clip(np.cumsum(slow), 0, len(x) - 1)
+    return band(np.tanh(1.2 * np.interp(at, np.arange(len(x)), x) / (x.std() * 3)), 220, 3300)
+
+
+def mother(text, breath):
+    """Voice with breath in it. Both are cut to the same length."""
+    air = voice(text, size=1.13, pace=1.28)
+    tone = voice(text, pitch=206.0, size=1.13, pace=1.28)
+    at = np.linspace(0, len(air) - 1, len(tone))
+    air = np.interp(at, np.arange(len(air)), air)
+    return breath * air / air.std() + (1 - breath) * band(tone / tone.std(), 110, 2700)
+
+
+save("memory_table", tape(mother("bitmese de olur oğlum  hadi sofraya", 0.25)), -8, folder=VO)
+save("memory_window", tape(mother("ne yapacaksın onu  al sende kalsın", 0.25)), -8, folder=VO)
+call = "saçımı hala taşıyor musun oğlum   bodrumda bekliyorum"
+save("mother_call", hall(mother(call, 0.5), 2.2, 0.35), -8, folder=VO)
+
+# Tape hiss with crackle, as a loop. A board that dies. A kitchen behind some wall.
+size = 8 * RATE
+hiss = band(rng.standard_normal(size), 700, 6000) * 0.35
+for spot in rng.integers(0, size - 400, 60):
+    crack = band(rng.standard_normal(400), 900, 7000) * np.exp(-np.arange(400) / 50)
+    hiss[spot : spot + 400] += rng.uniform(0.5, 3) * crack
+t = np.arange(size) / RATE
+save("film_hiss", hiss + 0.25 * np.sin(2 * np.pi * 50 * t) + 0.12 * np.sin(2 * np.pi * 150 * t), -26)
+t = np.arange(int(1.4 * RATE)) / RATE
+fall = np.sin(2 * np.pi * np.cumsum(900 * np.exp(-t * 5) + 45) / RATE) * np.exp(-t * 4)
+save("board_off", fall + 0.3 * band(rng.standard_normal(len(t)), 400, 4000) * np.exp(-t * 9), -17)
+
+
+def clink(pitch, decay):
+    t = np.arange(int(0.6 * RATE)) / RATE
+    parts = ((1, 1), (2.76, 0.6), (5.4, 0.3))
+    return sum(a * np.sin(2 * np.pi * pitch * k * t) * np.exp(-t * decay * k) for k, a in parts)
+
+
+events = [
+    (at, rng.uniform(0.3, 1) * clink(rng.uniform(1300, 2900), rng.uniform(7, 16)))
+    for at in np.sort(rng.uniform(0.3, 13, 15))
+]
+kitchen = place(14, events)
+flow = np.interp(np.arange(len(kitchen)) / RATE, (0, 4, 4.4, 8.5, 9, 14), (0, 0, 0.12, 0.12, 0, 0))
+kitchen += band(rng.standard_normal(len(kitchen)), 500, 3200) * flow
+save("far_kitchen", hall(band(kitchen, 150, 1900), 1.8, 0.55), -15)
+
+# Something lets go when the hair lies on the pillow.
+t = np.arange(int(6 * RATE)) / RATE
+breath = band(rng.standard_normal(len(t)), 120, 900) * np.sin(np.pi * t / 6) ** 2
+low = np.sin(2 * np.pi * np.cumsum(55 + 2 * t) / RATE) * np.sin(np.pi * t / 6)
+save("let_go", hall(breath / breath.std() * 0.5 + low, 3, 0.5), -13)

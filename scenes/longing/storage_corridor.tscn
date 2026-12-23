@@ -1,0 +1,317 @@
+[gd_scene format=3]
+
+[ext_resource type="Environment" path="res://data/hall_environment.tres" id="env"]
+[ext_resource type="PackedScene" path="res://scenes/longing/store_shell.tscn" id="longing_store_shell"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_jamb.glb" id="longing_jamb"]
+[ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="interactive"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="room_hinged_door"]
+[ext_resource type="PackedScene" path="res://scenes/longing/passage.tscn" id="longing_passage"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_rack.glb" id="longing_rack"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_shirt.glb" id="longing_shirt"]
+[ext_resource type="PackedScene" path="res://assets/models/erased_student_card.glb" id="erased_student_card"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_letter.glb" id="longing_letter"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_jeans.glb" id="longing_jeans"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_shroud.glb" id="longing_shroud"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_photo.glb" id="longing_photo"]
+[ext_resource type="PackedScene" path="res://assets/models/storage_bed.glb" id="storage_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/bed_four_sheet.glb" id="bed_four_sheet"]
+[ext_resource type="PackedScene" path="res://assets/models/bed_four_pillow.glb" id="bed_four_pillow"]
+[ext_resource type="PackedScene" path="res://assets/models/bed_four_cover.glb" id="bed_four_cover"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_four.glb" id="longing_four"]
+[ext_resource type="PackedScene" path="res://assets/models/longing_glass_frame.glb" id="longing_glass_frame"]
+[ext_resource type="Material" path="res://data/lobby_glass.tres" id="glass"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_square.glb" id="exam_square"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_view.gd" id="view"]
+
+[sub_resource type="StandardMaterial3D" id="Enamel"]
+albedo_color = Color(0.96, 0.89, 0.72, 1)
+emission_enabled = true
+emission = Color(0.34, 0.31, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="Plate"]
+material = SubResource("Enamel")
+size = Vector3(0.008, 0.186, 0.164)
+
+[sub_resource type="BoxMesh" id="Pane"]
+material = ExtResource("glass")
+size = Vector3(1.94, 2, 0.018)
+
+[sub_resource type="BoxShape3D" id="Shape0"]
+size = Vector3(0.6, 2.16, 1.51)
+
+[sub_resource type="BoxShape3D" id="Shape1"]
+size = Vector3(0.58, 0.22, 1.72)
+
+[sub_resource type="BoxShape3D" id="Shape2"]
+size = Vector3(1.03, 0.63, 2.01)
+
+[sub_resource type="BoxShape3D" id="Shape3"]
+size = Vector3(1.035, 1.03, 0.14)
+
+[sub_resource type="BoxShape3D" id="Shape4"]
+size = Vector3(3.4, 3, 0.16)
+
+[node name="StorageCorridor" type="Node3D" ]
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("env")
+
+[node name="Entry" type="Node3D" parent="."]
+
+[node name="Store" parent="Entry" instance=ExtResource("longing_store_shell")]
+position = Vector3(0, 0, 2.7)
+
+[node name="DoorFrame" parent="Entry" instance=ExtResource("longing_jamb")]
+position = Vector3(-0.5, 0, 0)
+
+[node name="Door" parent="Entry" instance=ExtResource("room_hinged_door")]
+position = Vector3(-0.5, 0, 0)
+script = ExtResource("interactive")
+
+[node name="Spawn" type="Marker3D" parent="Entry"]
+position = Vector3(0, 0.01, 2.1)
+
+[node name="Segments" type="Node3D" parent="."]
+
+[node name="Full" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, 0)
+
+[node name="Lamps" type="Node3D" parent="Segments/Full"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Full/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.85,0.91,0.77,1)
+light_energy = 1.52
+omni_range = 5.4
+
+[node name="Rack0" parent="Segments/Full" instance=ExtResource("longing_rack")]
+position = Vector3(-1.156, 0, -1.55)
+
+[node name="Bounds0" type="CollisionShape3D" parent="Segments/Full"]
+position = Vector3(-1.156, 1.08, -1.55)
+shape = SubResource("Shape0")
+
+[node name="Rack1" parent="Segments/Full" instance=ExtResource("longing_rack")]
+position = Vector3(1.156, 0, -3)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Bounds1" type="CollisionShape3D" parent="Segments/Full"]
+position = Vector3(1.156, 1.08, -3)
+shape = SubResource("Shape0")
+
+[node name="Rack2" parent="Segments/Full" instance=ExtResource("longing_rack")]
+position = Vector3(-1.156, 0, -4.51)
+
+[node name="Bounds2" type="CollisionShape3D" parent="Segments/Full"]
+position = Vector3(-1.156, 1.08, -4.51)
+shape = SubResource("Shape0")
+
+[node name="Sparse" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -6)
+
+[node name="Lamps" type="Node3D" parent="Segments/Sparse"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Sparse/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.85,0.91,0.77,1)
+light_energy = 0.99
+omni_range = 5.4
+
+[node name="Rack0" parent="Segments/Sparse" instance=ExtResource("longing_rack")]
+position = Vector3(-1.156, 0, -1.55)
+
+[node name="Bounds0" type="CollisionShape3D" parent="Segments/Sparse"]
+position = Vector3(-1.156, 1.08, -1.55)
+shape = SubResource("Shape0")
+
+[node name="Bare" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -12)
+
+[node name="Lamps" type="Node3D" parent="Segments/Bare"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Bare/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.85,0.91,0.77,1)
+light_energy = 0.69
+omni_range = 5.4
+
+[node name="Traces1" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -18)
+
+[node name="Lamps" type="Node3D" parent="Segments/Traces1"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Traces1/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.59
+omni_range = 5.4
+
+[node name="Clothes" parent="Segments/Traces1" instance=ExtResource("longing_shirt")]
+position = Vector3(-0.91, 0, -2.93)
+rotation_degrees = Vector3(0, 156, 0)
+
+[node name="Card" parent="Segments/Traces1" instance=ExtResource("erased_student_card")]
+position = Vector3(-0.45, 0, -2.67)
+rotation_degrees = Vector3(0, 51, 0)
+
+[node name="Letter" parent="Segments/Traces1" instance=ExtResource("longing_letter")]
+position = Vector3(-0.51, 0, -3.12)
+rotation_degrees = Vector3(0, -57, 0)
+
+[node name="Traces2" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -24)
+
+[node name="Lamps" type="Node3D" parent="Segments/Traces2"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Traces2/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.52
+omni_range = 5.4
+
+[node name="Clothes" parent="Segments/Traces2" instance=ExtResource("longing_jeans")]
+position = Vector3(0.91, 0, -2.93)
+rotation_degrees = Vector3(0, 208, 0)
+
+[node name="Card" parent="Segments/Traces2" instance=ExtResource("erased_student_card")]
+position = Vector3(0.45, 0, -2.67)
+rotation_degrees = Vector3(0, 68, 0)
+
+[node name="Letter" parent="Segments/Traces2" instance=ExtResource("longing_letter")]
+position = Vector3(0.51, 0, -3.12)
+rotation_degrees = Vector3(0, -76, 0)
+
+[node name="Trousers" parent="Segments/Traces2" instance=ExtResource("longing_jeans")]
+position = Vector3(-0.98, 0, -4.29)
+rotation_degrees = Vector3(0, -22, 0)
+
+[node name="Traces3" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -30)
+
+[node name="Lamps" type="Node3D" parent="Segments/Traces3"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Traces3/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.41
+omni_range = 5.4
+
+[node name="Clothes" parent="Segments/Traces3" instance=ExtResource("longing_shirt")]
+position = Vector3(-0.91, 0, -2.93)
+rotation_degrees = Vector3(0, 260, 0)
+
+[node name="Card" parent="Segments/Traces3" instance=ExtResource("erased_student_card")]
+position = Vector3(-0.45, 0, -2.67)
+rotation_degrees = Vector3(0, 85, 0)
+
+[node name="Letter" parent="Segments/Traces3" instance=ExtResource("longing_letter")]
+position = Vector3(-0.51, 0, -3.12)
+rotation_degrees = Vector3(0, -95, 0)
+
+[node name="Trousers" parent="Segments/Traces3" instance=ExtResource("longing_jeans")]
+position = Vector3(0.98, 0, -4.29)
+rotation_degrees = Vector3(0, -22, 0)
+
+[node name="Note" parent="Segments/Traces3" instance=ExtResource("longing_letter")]
+position = Vector3(0.46, 0, -3.88)
+rotation_degrees = Vector3(0, 32, 0)
+
+[node name="LostCard" parent="Segments/Traces3" instance=ExtResource("erased_student_card")]
+position = Vector3(0.61, 0, -4.43)
+rotation_degrees = Vector3(0, -21, 0)
+
+[node name="Remains" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -36)
+
+[node name="Lamps" type="Node3D" parent="Segments/Remains"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Remains/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.39
+omni_range = 5.4
+
+[node name="Shroud" parent="Segments/Remains" instance=ExtResource("longing_shroud")]
+position = Vector3(-0.75, 0, -3)
+
+[node name="Photo" parent="Segments/Remains" instance=ExtResource("longing_photo")]
+position = Vector3(-0.337, 0, -2.796)
+rotation_degrees = Vector3(0, -8, 0)
+
+[node name="ClothBounds" type="CollisionShape3D" parent="Segments/Remains"]
+position = Vector3(-0.75, 0.11, -3)
+shape = SubResource("Shape1")
+
+[node name="Bed" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -42)
+
+[node name="Lamps" type="Node3D" parent="Segments/Bed"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/Bed/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.24
+omni_range = 5.4
+
+[node name="Base" type="Node3D" parent="Segments/Bed"]
+position = Vector3(-0.86, 0, -3)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Frame" parent="Segments/Bed/Base" instance=ExtResource("storage_bed")]
+
+[node name="Sheet" parent="Segments/Bed/Base" instance=ExtResource("bed_four_sheet")]
+
+[node name="Pillow" parent="Segments/Bed/Base" instance=ExtResource("bed_four_pillow")]
+
+[node name="Cover" parent="Segments/Bed/Base" instance=ExtResource("bed_four_cover")]
+
+[node name="Enamel" type="MeshInstance3D" parent="Segments/Bed/Base"]
+position = Vector3(-0.92, 0.94, 0.376)
+mesh = SubResource("Plate")
+
+[node name="Four" parent="Segments/Bed/Base" instance=ExtResource("longing_four")]
+position = Vector3(0.008, 0, 0)
+
+[node name="BedBounds" type="CollisionShape3D" parent="Segments/Bed"]
+position = Vector3(-0.86, 0.315, -3)
+shape = SubResource("Shape2")
+
+[node name="Headboard" type="CollisionShape3D" parent="Segments/Bed"]
+position = Vector3(-0.86, 0.515, -3.993)
+shape = SubResource("Shape3")
+
+[node name="HairSpot" type="Marker3D" parent="Segments/Bed"]
+position = Vector3(-0.68, 0.712, -3.66)
+
+[node name="End" parent="Segments" instance=ExtResource("longing_passage")]
+position = Vector3(0, 0, -48)
+
+[node name="Lamps" type="Node3D" parent="Segments/End"]
+
+[node name="Tube" type="OmniLight3D" parent="Segments/End/Lamps"]
+position = Vector3(0, 2.7, -3)
+light_color = Color(0.71,0.77,0.89,1)
+light_energy = 0.08
+omni_range = 5.4
+
+[node name="Frame" parent="Segments/End" instance=ExtResource("longing_glass_frame")]
+position = Vector3(0, 0, -6)
+
+[node name="Door" type="CollisionShape3D" parent="Segments/End"]
+position = Vector3(0, 1.5, -6)
+shape = SubResource("Shape4")
+
+[node name="Glass" type="MeshInstance3D" parent="Segments/End"]
+position = Vector3(0, 1.4, -6)
+mesh = SubResource("Pane")
+cast_shadow = 0
+
+[node name="Ground" parent="Segments/End" instance=ExtResource("exam_square")]
+position = Vector3(0, -0.02, -25)
+
+[node name="DoorView" type="Node3D" parent="Segments/End"]
+position = Vector3(0, 0, -6)
+script = ExtResource("view")
+final_door = true
+facade_offset = Vector3(-3.12, 0, -14)
+hold_seconds = 2.0

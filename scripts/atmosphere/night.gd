@@ -65,6 +65,10 @@ func begin(residence: Node3D) -> void:
 	set_process(true)
 
 
+func keep_shut(door: Node3D) -> void:
+	_unseen.keep_shut(door)
+
+
 func is_lit(lamp: OmniLight3D) -> bool:
 	return lamp.visible
 

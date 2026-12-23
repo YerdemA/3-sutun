@@ -4,6 +4,10 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Bölüm 3 is played in two scenes of its own, reached through doors of the dorm: `school_chapter.tscn` and `corridor_chapter.tscn` | The school and the endless corridor do not fit into the building, and they load faster alone | claude |
+| 2026-12-23 | The home videos are small 3D scenes shown on the boards, not video files. The models of the mother have no face at all | No face can ever be seen by accident (AGENTS.md §3.4), and the timing stays in data | claude |
+| 2026-12-23 | Deliberate anomaly: the storage corridor has no end until the hair is given back. Segments are laid ahead of the player and removed far behind | Sahne 23 to 25 | claude |
+| 2026-12-23 | The third pillar counts only when it has fallen. A save before that starts again at the storage door | No other place shows this pillar | claude |
 | 2026-12-23 | The hidden door replaces one blank wall panel in the west corridor of floor 2. It appears only behind the player, after all six pages, and is gone once the second pillar falls | Deliberate story anomaly (Sahne 18): the player has passed this wall many times | claude |
 | 2026-12-23 | Defne is a visible person: faded and see-through at first, in full colour after the scarf | She is not a creature and never a threat (Sahne 19) | claude |
 | 2026-12-23 | A found page is held up in the left hand and read there. After the sixth, the last page shows the door | No page viewer on the screen (AGENTS.md §3.8), and the player learns where to go | claude |

@@ -22,6 +22,9 @@ COLORS = {
     "lead": (0.05, 0.05, 0.06, 1),
     "scarf": (0.62, 0.02, 0.025, 1),
     "heart": (0.05, 0.06, 0.2, 1),
+    "pouch": (0.3, 0.07, 0.1, 1),
+    "cord": (0.7, 0.55, 0.25, 1),
+    "strand": (0.05, 0.03, 0.02, 1),
 }
 
 
@@ -257,9 +260,48 @@ def page():
     sleeve((-0.032, -0.02, -0.16), (-0.17, -0.3, -0.7))
 
 
+def hair():
+    """The right hand has taken the hair out of the pouch.
+    The origin is where the fingers of the right hand hold the hair."""
+    tube([(0.002, 0.0, 0.002), (0.02, 0.012, 0.014), (0.045, 0.012, 0.012), (0.075, -0.004, 0.0)],
+         [0.0062, 0.0082, 0.0092, 0.011], "skin")
+    tube([(0.001, -0.004, -0.004), (0.018, -0.02, -0.004), (0.044, -0.034, -0.008), (0.078, -0.035, -0.016)],
+         [0.0068, 0.0098, 0.012, 0.015], "skin")
+    for i, (y, z) in enumerate(((0.028, 0.008), (0.04, -0.004), (0.046, -0.018))):
+        tube([(0.026 + i * 0.006, y * 0.7, z - 0.018), (0.024 + i * 0.006, y, z), (0.05, y, z + 0.006), (0.082, y * 0.5, z)],
+             [0.0072, 0.0088, 0.0095, 0.0108], "skin")
+    tube([(0.068, 0.004, -0.004), (0.1, -0.004, -0.012), (0.14, -0.018, -0.026), (0.165, -0.026, -0.036)],
+         [(0.016, 0.034), (0.02, 0.036), (0.021, 0.029), (0.02, 0.026)], "skin", 8)
+    sleeve((0.155, -0.023, -0.032), (0.58, -0.8, -0.46))
+
+
+def pouch():
+    """The left hand below, palm up, with the open pouch on it. A part of its own."""
+    x, y, z = -0.05, 0.0, -0.17
+    tube([(x + 0.03, y + 0.02, z), (x, y - 0.005, z - 0.004), (x - 0.045, y - 0.03, z - 0.01), (x - 0.08, y - 0.05, z - 0.018)],
+         [(0.038, 0.011), (0.043, 0.0135), (0.034, 0.0165), (0.027, 0.02)], "skin", 8)
+    for k, side in enumerate((-0.028, -0.009, 0.01, 0.028)):
+        base = Vector((x + 0.026 - side * 0.5, y + 0.018 + side, z))
+        tube([base, base + Vector((0.03, 0.018, 0.004)), base + Vector((0.05, 0.03, 0.018)), base + Vector((0.058, 0.034, 0.034))],
+             [0.0102, 0.0095, 0.0085, 0.006], "skin")
+    tube([(x - 0.03, y - 0.05, z), (x + 0.005, y - 0.058, z + 0.014), (x + 0.032, y - 0.048, z + 0.024)], [0.015, 0.0115, 0.0075], "skin")
+    sleeve((x - 0.072, y - 0.046, z - 0.017), (-0.6, -0.72, -0.64))
+    tube([(x + 0.004, y, z + 0.012), (x + 0.004, y, z + 0.03), (x + 0.004, y, z + 0.055), (x + 0.004, y, z + 0.066), (x + 0.004, y, z + 0.08)],
+         [0.026, 0.034, 0.026, 0.017, 0.024], "pouch", 9)
+    tube([(x + 0.004, y, z + 0.063), (x + 0.004, y, z + 0.069)], [0.0195, 0.0195], "cord", 9)
+    tube([(x + 0.004, y, z + 0.079), (x + 0.004, y, z + 0.0815)], [0.019, 0.019], "lead", 9)
+
+
+def strand():
+    """The hair of the mother. It hangs from the fingers and lies flat later."""
+    points = [(0.0035 * math.sin(i * 1.3), 0.002 * math.cos(i * 0.9), 0.006 - i * 0.0125) for i in range(12)]
+    part = tube(points, [0.0009] + [0.0015] * 10 + [0.0007], "strand", 4)
+    part.name = "Strand"
+
+
 # With a name after the folder, only that pose is written.
 wanted = sys.argv[sys.argv.index("--") + 2 :]
-for pose in (press, write, palm, offer, page):
+for pose in (press, write, palm, offer, page, hair):
     if wanted and pose.__name__ not in wanted:
         continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -271,6 +313,16 @@ for pose in (press, write, palm, offer, page):
     arm.name = arm.data.name = "Arm"
     if pose is palm:
         heart()
+    if pose is hair:
+        before = set(bpy.data.objects)
+        pouch()
+        bpy.ops.object.select_all(action="DESELECT")
+        for part in set(bpy.data.objects) - before:
+            part.select_set(True)
+            bpy.context.view_layer.objects.active = part
+        bpy.ops.object.join()
+        bpy.context.view_layer.objects.active.name = "Left"
+        strand()
     name = f"arm_{pose.__name__}"
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "assets/source" / f"{name}.blend"))
     bpy.ops.export_scene.gltf(

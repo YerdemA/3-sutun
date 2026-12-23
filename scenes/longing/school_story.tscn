@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/longing/school_story.gd" id="story"]
+[ext_resource type="Script" path="res://scripts/longing/mother_figure.gd" id="figure"]
+[ext_resource type="PackedScene" path="res://assets/models/mother.glb" id="mother"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lullaby_far.ogg" id="lullaby"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/far_kitchen.ogg" id="kitchen"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/mother_call.ogg" id="call"]
+
+[node name="SchoolStory" type="Node" node_paths=PackedStringArray("figure")]
+script = ExtResource("story")
+figure = NodePath("Figure")
+
+[node name="Figure" type="Node3D" parent="."]
+script = ExtResource("figure")
+
+[node name="Model" parent="Figure" instance=ExtResource("mother")]
+
+[node name="FarLullaby" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("lullaby")
+volume_db = -6.0
+unit_size = 6.0
+
+[node name="Kitchen" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("kitchen")
+volume_db = -10.0
+unit_size = 7.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("call")
+unit_size = 6.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3
+
+[node name="CaptionTimer" type="Timer" parent="."]
+one_shot = true

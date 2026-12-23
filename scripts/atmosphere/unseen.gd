@@ -84,3 +84,8 @@ func open_door(camera: Camera3D) -> bool:
 		_creak.play()
 		return true
 	return false
+
+
+## The story needs this door. It never stands ajar.
+func keep_shut(door: Node3D) -> void:
+	_doors.erase(door)
