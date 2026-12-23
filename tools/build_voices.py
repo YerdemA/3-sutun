@@ -43,6 +43,10 @@ def load_model():
     stub = types.ModuleType("freyatts.vae")
     stub.load_audio_vae = load_audio_vae
     sys.modules["freyatts.vae"] = stub
+    # Only needed to download, and everything is here already.
+    hub = types.ModuleType("huggingface_hub")
+    hub.hf_hub_download = None
+    sys.modules.setdefault("huggingface_hub", hub)
     from freyatts import FreyaTTS
 
     return FreyaTTS.from_pretrained(str(FREYA / "model"), device="cpu")
@@ -88,6 +92,15 @@ def pitch(x, steps):
     return resample_poly(x, 1000, round(1000 * 2 ** (steps / 12)))
 
 
+def deepen(x, cords, body):
+    """A man out of a woman's voice: lower vocal cords, then a slightly larger body. Good from afar."""
+    chain = f"rubberband=pitch={cords}:formant=preserved,rubberband=pitch={body}:formant=shifted"
+    raw = ["-f", "f32le", "-ar", str(RATE), "-ac", "1"]
+    command = ["ffmpeg", "-v", "error", *raw, "-i", "-", "-af", chain, *raw, "-"]
+    done = subprocess.run(command, input=x.astype("<f4").tobytes(), capture_output=True, check=True)
+    return np.frombuffer(done.stdout, "<f4").astype(float)
+
+
 def whisper(x):
     """Keeps the mouth and takes the vocal cords away: the outline of every moment, made of breath."""
     size, hop = 1536, 384
@@ -119,7 +132,7 @@ def spoken(x):
 
 
 def whispered(x):
-    return room(whisper(x) + 0.12 * band(x, 200, 5000), 1.6, 0.3, 2600)
+    return room(whisper(x) + 0.12 * band(x, 200, 5000), 0.9, 0.16, 2600)
 
 
 def phone(x):
@@ -140,7 +153,7 @@ def tape(x):
 
 
 def corridor(x):
-    return room(band(x, 100, 5200), 2.0, 0.28, 2200)
+    return room(band(x, 100, 6000), 1.1, 0.15, 2600)
 
 
 def save(path, x, peak):
@@ -185,9 +198,12 @@ def main():
     for name in wanted:
         line = CAST["lines"].get(name, {"who": "self", "how": "thought"})
         who = CAST["people"][line["who"]]
+        if who.get("waiting"):
+            continue  # Nobody has been found for this role yet.
         text = line.get("say", texts[name])
         x = trim(tts.synthesize(text, seed=line.get("seed", who["seed"])))
-        x = globals()[line["how"]](pitch(x, who.get("pitch", 0)))
+        x = deepen(x, *who["deep"]) if "deep" in who else pitch(x, who.get("pitch", 0))
+        x = globals()[line["how"]](x)
         save(OUT / f"{name}.ogg", x, line.get("peak", -9))
         print(f"{name} {len(x) / RATE:.1f} s", flush=True)
 

@@ -1,16 +1,20 @@
 {
   "audition": "Bu saatte koridorda kim yürüyor? Neyse, ben yatıyorum, çok yorgunum.",
   "people": {
-    "self": {"seed": 0},
-    "friend": {"seed": 0},
-    "other": {"seed": 0},
-    "passer_a": {"seed": 0},
-    "passer_b": {"seed": 0},
+    "self": {"waiting": true},
+    "friend": {"waiting": true},
+    "other": {"waiting": true},
+    "passer_a": {"seed": 107, "deep": [ 0.6, 0.9 ]},
+    "passer_b": {"seed": 103, "deep": [ 0.58, 0.86 ]},
     "girl": {"seed": 9, "pitch": 3},
-    "mother": {"seed": 0},
-    "announcer": {"seed": 9}
+    "mother": {"seed": 103, "pitch": -3},
+    "announcer": {"seed": 112}
   },
-  "thoughts": ["find_", "think_", "exam_"],
+  "thoughts": [
+    "find_",
+    "think_",
+    "exam_"
+  ],
   "lines": {
     "exam_overtime": {"who": "announcer", "how": "tannoy", "say": "Otuz saniye ek süre verilmiştir."},
     "roommate_what": {"who": "friend", "how": "spoken"},
@@ -25,7 +29,7 @@
     "roll_call_answer": {"who": "self", "how": "spoken"},
     "roll_call_reply": {"who": "girl", "how": "whispered"},
     "whisper_leave_me": {"who": "girl", "how": "whispered"},
-    "whisper_is_it_gone": {"who": "girl", "how": "whispered"},
+    "whisper_is_it_gone": {"who": "girl", "how": "whispered", "seed": 107},
     "whisper_anyone": {"who": "girl", "how": "whispered"},
     "whisper_market": {"who": "girl", "how": "whispered"},
     "rescue_heart": {"who": "girl", "how": "spoken"},
@@ -34,8 +38,8 @@
     "phone_home_3": {"who": "girl", "how": "corridor"},
     "phone_home_4": {"who": "girl", "how": "corridor"},
     "market_announcement": {"who": "announcer", "how": "tannoy", "peak": -7},
-    "memory_table": {"who": "mother", "how": "tape", "peak": -8},
-    "memory_window": {"who": "mother", "how": "tape", "peak": -8},
-    "mother_call": {"who": "mother", "how": "phone", "peak": -8}
+    "memory_table": {"who": "mother", "how": "tape", "peak": -8, "say": "Bitmese de olur oğlum. Hadi, sofraya."},
+    "memory_window": {"who": "mother", "how": "tape", "peak": -8, "say": "Ne yapacaksın onu? Al bunu, sende kalsın."},
+    "mother_call": {"who": "mother", "how": "phone", "peak": -8, "say": "Saçımı, hâlâ taşıyor musun oğlum? Bodrumda bekliyorum.", "seed": 112}
   }
 }

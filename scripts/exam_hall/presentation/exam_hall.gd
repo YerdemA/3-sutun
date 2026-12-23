@@ -1,5 +1,6 @@
 extends Node3D
 
+const VOICE: String = "res://assets/audio/vo/%s.ogg"
 const STYLE: Resource = preload("res://data/exam_presentation.tres")
 const WEAR: Material = preload("res://data/wear_overlay.tres")
 const LINES: DialogueResource = preload("res://dialogue/exam.dialogue")
@@ -80,7 +81,13 @@ func _caption(id: StringName) -> void:
 	while line and intro and line.static_id != String(id):
 		line = await source.get_next_dialogue_line(line.next_id)
 	if line and cue == _cue:
-		$Subtitles.say(line, STYLE.get_meta("caption_seconds"))
+		var seconds: float = STYLE.get_meta("caption_seconds")
+		var file: String = VOICE % line.static_id
+		if ResourceLoader.exists(file):
+			$Sounds/Speaker.stream = load(file)
+			$Sounds/Speaker.play()
+			seconds = maxf(seconds, $Sounds/Speaker.stream.get_length())
+		$Subtitles.say(line, seconds)
 
 
 func bind_loop(source: Node) -> void:
