@@ -492,3 +492,12 @@ rotation_degrees = Vector3(0, -90, 0)
 [node name="Seat7" parent="." instance=ExtResource("bench")]
 position = Vector3(-15, 0, 14.23)
 rotation_degrees = Vector3(0, 180, 0)
+
+[node name="BenchBounce" type="OmniLight3D" parent="Seat6"]
+position = Vector3(0.3, 1.84, 0.75)
+light_color = Color(0.84, 0.85, 1, 1)
+light_energy = 0.66
+omni_range = 3.0
+distance_fade_enabled = true
+distance_fade_begin = 9.0
+distance_fade_length = 3.0

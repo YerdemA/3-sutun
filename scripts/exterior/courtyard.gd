@@ -6,6 +6,7 @@ const FINISHES: Dictionary[String, int] = {
 	"facade": 1,
 	"campus": 11,
 	"valley": 12,
+	"kiosk_wall": 13,
 	"tower": 1,
 	"asphalt": 2,
 	"pave": 2,
