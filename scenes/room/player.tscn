@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/room/follower.gd" id="follower"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_1.wav" id="snow1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_2.wav" id="snow2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_3.wav" id="snow3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_4.wav" id="snow4"]
 [ext_resource type="Script" path="res://scripts/room/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://data/room_movement.tres" id="2_settings"]
 [ext_resource type="PackedScene" path="res://scenes/room/arm.tscn" id="arm"]
@@ -74,6 +79,14 @@ layer = 3
 [node name="Footsteps" type="AudioStreamPlayer" parent="."]
 volume_db = -17.0
 script = ExtResource("footsteps")
+steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
+snow_steps = Array[AudioStream]([ExtResource("snow1"), ExtResource("snow2"), ExtResource("snow3"), ExtResource("snow4")])
+
+[node name="Follower" type="AudioStreamPlayer3D" parent="."]
+top_level = true
+volume_db = -7.0
+unit_size = 5.0
+script = ExtResource("follower")
 steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
 
 [node name="Focus" type="CanvasLayer" parent="."]

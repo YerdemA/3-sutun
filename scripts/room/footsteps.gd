@@ -3,6 +3,8 @@ extends AudioStreamPlayer
 ## Child of the player. Plays one step for every stride walked on the floor.
 
 @export var steps: Array[AudioStream] = []
+## For ground that belongs to the group "snowy".
+@export var snow_steps: Array[AudioStream] = []
 @export var stride: float = 1.35
 
 var _walked: float = 0.0
@@ -24,12 +26,23 @@ func _physics_process(delta: float) -> void:
 
 
 func _step() -> void:
-	if steps.is_empty():
+	var choice: Array[AudioStream] = snow_steps if _is_on_snow() else steps
+	if choice.is_empty():
 		return
-	var next: int = randi() % steps.size()
+	var next: int = randi() % choice.size()
 	if next == _last:
-		next = (next + 1) % steps.size()
+		next = (next + 1) % choice.size()
 	_last = next
-	stream = steps[next]
+	stream = choice[next]
 	pitch_scale = randf_range(0.94, 1.05)
 	play()
+
+
+func _is_on_snow() -> bool:
+	var contact: KinematicCollision3D = _body.get_last_slide_collision()
+	var ground: Node = contact.get_collider() as Node if contact else null
+	while ground:
+		if ground.is_in_group(&"snowy"):
+			return true
+		ground = ground.get_parent()
+	return false

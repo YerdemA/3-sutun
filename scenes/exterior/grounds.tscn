@@ -20,11 +20,11 @@ script = ExtResource("script")
 [node name="Building" parent="." instance=ExtResource("building")]
 position = Vector3(0, 1.2, 0)
 
-[node name="Approach" parent="." instance=ExtResource("approach")]
+[node name="Approach" parent="." groups=["snowy"] instance=ExtResource("approach")]
 
-[node name="HillRoad" parent="." instance=ExtResource("hill")]
+[node name="HillRoad" parent="." groups=["snowy"] instance=ExtResource("hill")]
 
-[node name="Garden" parent="." instance=ExtResource("garden")]
+[node name="Garden" parent="." groups=["snowy"] instance=ExtResource("garden")]
 
 [node name="Sky" type="WorldEnvironment" parent="."]
 environment = ExtResource("dusk")
@@ -38,10 +38,10 @@ directional_shadow_max_distance = 85.0
 light_cull_mask = 2
 shadow_caster_mask = 2
 
-[node name="Arrival" type="Marker3D" parent="."]
+[node name="Arrival" type="Marker3D" parent="." groups=["snowy"]]
 position = Vector3(0, 0.008, 41.15)
 
-[node name="Rear" parent="." instance=ExtResource("rear")]
+[node name="Rear" parent="." groups=["snowy"] instance=ExtResource("rear")]
 
 [node name="Foundation" parent="." instance=ExtResource("base")]
 position = Vector3(0, 0, -2.1)
