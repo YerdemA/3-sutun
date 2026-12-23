@@ -453,3 +453,8 @@ def scribble():
 
 
 save("pencil_paper", scribble(), -16)
+
+# Somebody large who stands close and does not breathe. Felt more than heard.
+t = np.arange(int(5 * RATE)) / RATE
+weight = np.sin(2 * np.pi * (41 * t + 0.4 * np.sin(2 * np.pi * 0.7 * t))) + 0.35 * np.sin(2 * np.pi * 62.5 * t)
+save("mirror_presence", hall((weight + 0.6 * band(noise(5), 60, 260)) * np.sin(np.pi * t / 5) ** 1.5, 1.6, 0.4), -14)

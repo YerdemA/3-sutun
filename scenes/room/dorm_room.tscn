@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/mirror/mirrors.tscn" id="mirrors"]
 [ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/gate_open.ogg" id="gate_open"]
 [ext_resource type="Script" path="res://scripts/story/room_story.gd" id="story"]
@@ -79,6 +80,12 @@ max_distance = 90.0
 night = NodePath("../Night")
 block = NodePath("../Block")
 player = NodePath("../PS1View/World/Player")
+
+[node name="Mirrors" parent="." node_paths=PackedStringArray("night", "block", "player", "own_mirror") instance=ExtResource("mirrors")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+own_mirror = NodePath("../Loneliness/Mirror")
 
 [node name="WasherCall" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("night", "block", "player")]
 stream = ExtResource("washer_run")

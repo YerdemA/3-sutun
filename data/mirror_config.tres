@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/mirror/mirror_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+haunted_looks = Array[int]([2, 5, 9, 14, 20])

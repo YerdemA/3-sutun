@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="Steel"]
+albedo_color = Color(0.38, 0.4, 0.41, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Dull"]
+albedo_color = Color(0.17, 0.2, 0.21, 1)
+roughness = 0.3
+
+[sub_resource type="BoxMesh" id="Back"]
+material = SubResource("Dull")
+size = Vector3(1.36, 1.08, 0.014)
+
+[sub_resource type="BoxMesh" id="Rail"]
+material = SubResource("Steel")
+size = Vector3(1.42, 0.03, 0.03)
+
+[sub_resource type="BoxMesh" id="Post"]
+material = SubResource("Steel")
+size = Vector3(0.03, 1.14, 0.03)
+
+[node name="Glass" type="Node3D"]
+position = Vector3(-0.95, 1.6, -1.12)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Back" type="MeshInstance3D" parent="."]
+mesh = SubResource("Back")
+
+[node name="Top" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.555, 0.002)
+mesh = SubResource("Rail")
+
+[node name="Low" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.555, 0.002)
+mesh = SubResource("Rail")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.695, 0, 0.002)
+mesh = SubResource("Post")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.695, 0, 0.002)
+mesh = SubResource("Post")

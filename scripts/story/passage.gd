@@ -16,7 +16,7 @@ const SHADER: Shader = preload("res://shaders/passage.gdshader")
 const DEPTH: float = 0.1
 ## The pane reaches into the wall around the opening.
 const MARGIN: float = 0.1
-const VIEW_LAYERS: int = ~(1 << 9)
+const VIEW_LAYERS: int = ~(3 << 9)
 
 @export var pixels_per_metre: float = 220.0
 @export var view_distance: float = 14.0
