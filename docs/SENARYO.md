@@ -7,7 +7,7 @@ Oyunun hikâyesi, baştan sona, sahne sahne. Oynanış sayıları, teknik ve ür
 
 ## Kişiler
 
-- **KARAKTER:** Adı yoktur. Arkadaşları “kanka”, annesi “oğlum” der. Oyunu onun gözünden görürüz. Üç yük taşır: sınavların stresi, bir partnerin eksikliğinden gelen yalnızlık, yıllar önce kaybettiği annesine duyduğu özlem. Düşüncelerini iç sesinden duyarız. Bütün oyun boyunca yüksek sesle tek bir kelime söyler (Sahne 17).
+- **KARAKTER:** Adı yoktur. Arkadaşları “kanka”, annesi “oğlum” der. Oyunu onun gözünden görürüz. Üç yük taşır: sınavların stresi, bir partnerin eksikliğinden gelen yalnızlık, yıllar önce kaybettiği annesine duyduğu özlem. Düşüncelerini iç sesinden duyarız. Öteki katmanda yüksek sesle tek bir kelime söyler (Sahne 17).
 - **DEFNE:** Karşıdaki Yüksektepe Kız Öğrenci Yurdu’nda kalır. Memleketinden uzakta, kimseyle bağ kuramamış, eve telefonda hep “iyiyim” diyen biri. Çocukken pazarda kaybolmuş, ailesi saatlerce fark etmemiştir. O günden beri kimsenin onu aramayacağına inanır.
 - **ANNE:** Yüzü hiçbir zaman net görünmez. Öteki katmandaki anne gerçek değildir, yurdun kurduğu tuzaktır. Gerçek anneyi yalnızca anılarda görürüz.
 - **GÖZETMEN:** Yalnızca bir sestir. Kürsü hep boştur.
@@ -24,27 +24,39 @@ Yüksektepe Erkek Öğrenci Yurdu, içinde yaşayanların stresiyle, yalnızlı�
 
 ## GİRİŞ
 
-### Sahne 1 · Dış. Yurdun önü. Akşamüstü.
+Giriş, yokuşun başından uykuya kadar tek parça akar. Görüntü hiç kesilmez.
 
-KARAKTER okuldan yorgun döner. Öğrenciler girip çıkar, güvenlik yerindedir, dışarıdan sesler gelir. Yurdun cephesine gömülü üç kalın sütun göze batar.
+### Sahne 1 · Dış. Yurda çıkan yokuş. Akşamüstü.
 
-### Sahne 2 · Dış. Bahçe girişi. Akşamüstü.
-
-Girişteki panoda güneşten solmuş bir kayıp ilanı asılıdır. 1998’de kaybolan öğrencinin ilanıdır.
-
-Yanından iki öğrenci geçer.
+KARAKTER okuldan yorgun döner. Karlı bir yokuşu ağır ağır çıkar. Aşağıda kasabanın ışıkları, çevresinde yurdun yerleşkesi vardır. Yokuş aşağı inen iki öğrenci yanından geçer.
 
 > **ÖĞRENCİ 1:** “Geçen sene biri kaybolmuş.”
 >
 > **ÖĞRENCİ 2:** “Yurttan kaçmıştır.”
 
+Yokuşun sonunda yurt belirir. Cephesine gömülü üç kalın sütun göze batar.
+
+### Sahne 2 · Dış. Bahçe girişi ve bahçe. Akşamüstü.
+
+Girişteki panoda güneşten solmuş bir kayıp ilanı asılıdır. 1998’de kaybolan öğrencinin ilanıdır. KARAKTER parmağını okutur, kapıdan geçer.
+
+Bahçe cıvıl cıvıldır. Bir köşede iki arkadaş sigara içer, bankların başında beş kişi vampir-köylü oynar, ileride birileri top sektirir. Güvenlik yerindedir. KARAKTER aralarından geçip merdivenleri çıkar. Giriş holü de kalabalıktır. Asansörle ikinci kata çıkar.
+
 ### Sahne 3 · İç. Oda. Akşam, 19:47.
 
 Dört kişilik oda. Arkadaşlardan biri yatağında telefonla uğraşır, diğeri masada ders çalışır. 4 numaralı yatakta yalnızca çıplak bir şilte vardır. Yıllardır boştur.
 
-KARAKTER cüzdanını komodine bırakır. İçindeki küçük keseden annesinin saç teli kısa bir an görünür.
+> **KARAKTER:** “Selam.”
+>
+> **ODA ARKADAŞI 1:** “Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin?”
+>
+> **ODA ARKADAŞI 2:** “Yemeğe de inmedin yine.”
+>
+> **KARAKTER:** “İyiyim. Çok yorgunum sadece, biraz uzanacağım.”
 
-Duvardaki saat 19:47’yi gösterir. KARAKTER uzanır ve uyuyakalır.
+KARAKTER cüzdanını komodine bırakır. Şeffaf gözünde annesinin saç teli kısa bir an görünür.
+
+Masasındaki dijital saat 19:47’yi gösterir. KARAKTER uzanır. Göz kapakları ağır ağır kapanır, açılır, yine kapanır. Uykuya yenilir.
 
 ### Sahne 4 · İç. Oda. Gece, 03:33.
 
@@ -52,9 +64,9 @@ KARAKTER uyanır. Oda karanlıktır, yalnızdır. İki arkadaşını da arar. İ
 
 > **ANONS:** “Aradığınız kişiye şu an ulaşılamıyor.”
 
-Duvardaki saat 03:33’te durmuştur, saniye ibresi kıpırdamaz. KARAKTER bunu henüz anlamaz: geçiş, uykuya daldığı anda olmuştur. Arkadaşları hâlâ gerçek odadadır. Odada olmayan odur.
+Masadaki saat 03:33’te durmuştur, iki noktası yanıp sönmez. KARAKTER bunu henüz anlamaz: geçiş, uykuya daldığı anda olmuştur. Arkadaşları hâlâ gerçek odadadır. Odada olmayan odur.
 
-Telefonunu cebine koyar, komodinden cüzdanını alır. Annesinin saç teli kesenin içinde, yanındadır.
+Telefonunu cebine koyar, komodinden cüzdanını alır. Annesinin saç teli cüzdanın içinde, yanındadır.
 
 Arkadaşlarının nerede olduğuna bakmak için kalkar. Hiçbir şey uyumadan önceki gibi değildir.
 
@@ -64,7 +76,21 @@ Arkadaşlarının nerede olduğuna bakmak için kalkar. Hiçbir şey uyumadan ö
 
 ### Sahne 5 · İç. Oda ve koridor.
 
-Oda neredeyse aynıdır ama 4 numaralı yatağın çarşafları serilmiştir, birini bekler gibi. Koridor biraz fazla uzundur. Bütün kapılar kapalıdır. Kimse yoktur ama sesler vardır.
+Oda neredeyse aynıdır ama 4 numaralı yatağın çarşafları serilmiştir, birini bekler gibi. Koridor biraz fazla uzundur. Kapıların çoğu kilitlidir. Kimse yoktur ama sesler vardır. Her kat, bir kapının ardında sıradan bir akşamı hatırlar: çay karıştıran bir kaşık, son notadan önce duran bir saz, kapatılmamış bir duş. KARAKTER kapıya varınca ses kesilir ve bir daha gelmez.
+
+Kilitli kapıların kolunu çok zorlarsa içeriden biri cevap verir. Bir kez vurur. Ya da kolu öteki taraftan indirir.
+
+Masasında kendisine ait olmayan bir ders notu bulur. Üzerinde bir formül vardır ama n’nin yazdığı köşe yırtılmıştır. Yırtığın yanında daire içine alınmış bir oda numarası durur: 306.
+
+> **KARAKTER (iç ses):** “Bu formül de ne? Benim yazım değil. n kaçmış, orası yırtılmış.”
+
+### Sahne 5B · İç. Üçüncü kat, 306 numaralı oda.
+
+Kapının altından ışık sızar, içeride bir kurşun kalem durmadan yazar. KARAKTER kapıyı açınca kalem susar. Oda boştur. Masalar, yer ve duvar aynı formülün yüzlerce denemesiyle kaplıdır, hiçbiri doğru çıkmamıştır. Duvarda çentikler vardır, altında “uyku yok” yazar.
+
+> **KARAKTER (iç ses):** “Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu?”
+
+Lamba söner. Kalem KARAKTER’in arkasında yeniden yazmaya başlar. Işık döndüğünde yerde yeni bir kâğıt vardır. Çentiklerin sayısı n’dir.
 
 ### Sahne 6 · İç. Kat koridoru, pano.
 
@@ -74,17 +100,17 @@ Panoda sınav takvimi asılıdır. KARAKTER her baktığında takvim bir gün il
 
 Bütün sınav haftasını burada, içeride kaçırdığını hisseder.
 
-Kapalı kapıların şifreleri ders notlarındaki formüllerde saklıdır. Takvimde doğru günü bulduğunda takvim bir an durur ve kapalı yol açılır.
+Doğru gün, 306 numaralı odadaki çentiklerle yırtık nottaki formülden çıkar. Takvimi o günde durdurduğunda iki kat yukarıda bir zil çalar ve kapalı yol açılır.
 
-### Sahne 7 · İç. Etüt salonu.
+### Sahne 7 · İç. Dördüncü kat, etüt salonu.
 
-Sıralar her girişte yer değiştirir. KARAKTER doğru oturma düzenini bulunca bir sonraki kapı açılır.
+Daha önce kilitli olan bir kapının ardında etüt salonu vardır. Sıralar her girişte yer değiştirir. KARAKTER doğru oturma düzenini bulunca bir sonraki kapı açılır.
 
 Bir sıranın altında, fotoğrafı silinmiş bir öğrenci kartı bulur. 2025’te kaybolan öğrencinin kartıdır. Girişte duyduğu sohbet bir söylenti değildir.
 
 ### Sahne 8 · İç. Sınav salonu.
 
-Okulun sınav salonu yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan bir ayak sesi duyulur.
+Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan bir ayak sesi duyulur.
 
 Sorular çözülebilir görünür. İlk doğru cevap ona zaman bile kazandırır. Sonra saat hızlanır. Her cevapta biraz daha hızlı tıklar, sorular zorlaşır, süre yetmez. Son sorunun olduğu yer yırtıktır ya da mürekkebi akmıştır, yani sınav zaten bitirilemez. KARAKTER ise suçu kendinde arar: biraz daha hızlı olsa yetişecektir.
 
@@ -120,7 +146,7 @@ Kapının ardı okul değil, kendi odasıdır. KARAKTER pencereye yürür. Dış
 
 **Birinci sütun yıkılır.**
 
-Duvardaki saatin saniye ibresi bir kez atar ve yine durur. 4 numaralı yatağın yastığında bir baş izi vardır. Biri orada yatmış gibidir.
+Masadaki saatin iki noktası bir kez yanar ve yine söner. 4 numaralı yatağın yastığında bir baş izi vardır. Biri orada yatmış gibidir.
 
 Koridora çıkar. Koridor normal uzunluğuna dönmüştür. Merdiven boşluğundan, aşağıdan, çalışan bir çamaşır makinesinin sesi gelir.
 
@@ -128,7 +154,7 @@ Koridora çıkar. Koridor normal uzunluğuna dönmüştür. Merdiven boşluğund
 
 ## BÖLÜM 2 · YALNIZLIK
 
-Bu bölümde sabit bir sıra yoktur. KARAKTER yurdu serbestçe dolaşır, izleri herhangi bir sırayla bulur, buldukça yurdun yeni yerleri açılır. Sahne 12–17 hikâyenin parçalarıdır ve karışık sırayla yaşanabilir. Bölümün sonu (Sahne 18–20) sabittir.
+Bu bölümde sabit bir sıra yoktur. KARAKTER yurdu serbestçe dolaşır, izleri herhangi bir sırayla bulur, buldukça yurdun yeni katları açılır: önce ilk iki kat ve bahçe, sonra altıncı kata kadar olan yer, en son bütün bina. Asansörde gidilemeyen katların düğmeleri sönüktür. Yeni bir kat açıldığında yukarıdan demir bir kapının sesi gelir. Sahne 12–17 hikâyenin parçalarıdır ve karışık sırayla yaşanabilir. Bölümün sonu (Sahne 18–20) sabittir.
 
 ### Sahne 12 · İç. Bodrum, çamaşırhane.
 
@@ -160,6 +186,17 @@ Koridorlarda çok kısık bir ses duyulur:
 
 Neyden kaçtığı hiçbir zaman görünmez. Uzaktan adım sesi sanılan şey bir su borusudur. DEFNE’nin gördüğü şeyler hiç var olmamıştır.
 
+Her katta DEFNE’nin yükünü anlatan bir an vardır:
+
+- **Bahçe.** Karların içinde bir bank, üzerinde defterden bir sayfa.
+- **Dördüncü kat.** Koridorun lambası söner. Duvarda, yalnızca karanlıkta görünen bir yazı parlar: “12. gün”.
+- **Beşinci kat.** Boş bir odada telefon çalar. KARAKTER yaklaşınca susar, DEFNE’nin annesiyle konuşması duyulur. DEFNE hep iyi olduğunu söyler. Banyonun kapısı açılır, atkının bir parçası lavabonun kenarındadır.
+
+> **KARAKTER (iç ses):** “İyiyim diyor. Ben de hep öyle diyorum.”
+
+- **Altıncı kat.** Sıcak su kendiliğinden akar. Ayna buğulanır, üzerinde parmakla yazılmış bir yazı belirir.
+- **Yedinci ve sekizinci kat.** Yukarıda biri koşar ve hep aynı yerde durur. KARAKTER oraya çıkınca adımlar aşağıdan gelir.
+
 ### Sahne 14 · DEFNE’nin defteri. Yurdun çeşitli yerlerinde.
 
 KARAKTER, DEFNE’nin not defterinden kopmuş sayfaları bulur.
@@ -182,7 +219,9 @@ Birinde pazarda kaybolmuş küçük bir kız çizilidir. Altında şu yazar: “
 
 ### Sahne 15 · İç. Lavabolar. Ayna.
 
-Aynada lavabolar, kapılar, titreyen lamba görünür. KARAKTER görünmez. Baktığı yerde kimse yoktur.
+Yurdun bütün aynaları çalışır, asansörlerde de ayna vardır. Bazen KARAKTER’in arkasında kocaman, karanlık biri durur. Döndüğünde kimse yoktur. O yalnızca aynada vardır.
+
+Bir aynada ise tersi olur. Lavabolar, kapılar, titreyen lamba görünür. KARAKTER görünmez. Baktığı yerde kimse yoktur.
 
 Bakmayı sürdürürse aynadaki ışıklar birer birer söner. Kendi tarafındakiler yanmaya devam eder. Gözünü çevirince ayna düzelir ama içinde yine kimse yoktur.
 
@@ -204,7 +243,7 @@ Hoparlörden gece yoklaması okunur. Adların hepsi cızırtıdır, hiçbiri anl
 
 İlk ad. Sessizlik. İkinci ad. Sessizlik. Üçüncü ad. Sessizlik. 1998, 2013, 2025.
 
-Dördüncü ad okunur ve hoparlör bekler. Bu kez KARAKTER cevap verir. Oyun boyunca yüksek sesle söylediği tek kelimedir:
+Dördüncü ad okunur ve hoparlör bekler. Bu kez KARAKTER cevap verir. Öteki katmanda yüksek sesle söylediği tek kelimedir:
 
 > **KARAKTER:** “Buradayım.”
 
@@ -240,7 +279,7 @@ Kapı yine KARAKTER’in kendi odasına açılır. Pencereden bakar. İkinci sü
 
 **İkinci sütun yıkılır.**
 
-Saniye ibresi bir kez daha atar ve durur. 4 numaralı yatağın yorganı kenarından açılmıştır. Yatak artık birini beklemez, onu çağırır.
+Saatin iki noktası bir kez daha yanar ve söner. 4 numaralı yatağın yorganı kenarından açılmıştır. Yatak artık birini beklemez, onu çağırır.
 
 Koridorda bir kapının altından mavimsi bir ekran ışığı sızar. İçeriden bir kadının mırıldanması duyulur.
 
@@ -248,7 +287,7 @@ Koridorda bir kapının altından mavimsi bir ekran ışığı sızar. İçeride
 
 ## BÖLÜM 3 · ÖZLEM
 
-### Sahne 21 · İç. Yurda sızan sınıflar ve salonlar.
+### Sahne 21 · İç. Beşinci, yedinci ve dokuzuncu kat. Yurda sızan sınıflar.
 
 Kapının ardı bir sınıftır. Okul bir kez daha yurda sızmıştır. KARAKTER’in girdiği her salonda ve sınıfta annesinden izler vardır. Koridorlara evin parçaları karışır: mutfak sesi, çocukluk odasının halısı, uzaktan bir mırıldanma.
 
@@ -292,7 +331,7 @@ Daha ileride 1998’de kaybolan öğrencinin kalıntıları vardır. Bir fotoğr
 
 Tek başına bir yatak belirir. Üzerinde belirgin bir “4” vardır. Odadaki boş yatağın aynısıdır, 1998’de kaybolan öğrencinin yatağıdır. Yorganı açıktır.
 
-KARAKTER yatağa yatmaz. Annesinin saç telini keseden çıkarır ve oraya bırakır. En eski kaybın yapamadığını yapar.
+KARAKTER yatağa yatmaz. Annesinin saç telini cüzdanından çıkarır ve oraya bırakır. En eski kaybın yapamadığını yapar.
 
 ANNE’nin silüeti ilk kez yaklaşılabilir olur. Ama dokunamadan söner. Işık geri gelir. Koridorun sonunda camlı bir kapı belirir.
 
@@ -310,7 +349,7 @@ Uzakta bir saat işlemeye başlar. KARAKTER kapıyı açar. Her yer ışıktır.
 
 ### Sahne 27 · İç. Oda. Sabah, 07:40.
 
-KARAKTER yatağında uyanır. Oda aydınlıktır, duvardaki saat işler. İki arkadaş da oradadır. Hiçbir yere gitmediklerini söylerler.
+KARAKTER yatağında uyanır. Oda aydınlıktır, masadaki saat işler. İki arkadaş da oradadır. Hiçbir yere gitmediklerini söylerler.
 
 > **ODA ARKADAŞI:** “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
 
@@ -318,7 +357,7 @@ KARAKTER rahatlar. Hepsi bir rüyadır.
 
 ### Sahne 28 · İç. Oda. Sabah, devamı.
 
-Cüzdanı komodindedir, akşam bıraktığı yerde. Hiç yerinden oynamamış gibidir. Açar. Kese boştur.
+Cüzdanı komodindedir, akşam bıraktığı yerde. Hiç yerinden oynamamış gibidir. Açar. Şeffaf gözü boştur.
 
 4 numaralı yatak yine çıplak bir şiltedir. Saç teli üzerindedir. Onu oraya gerçekte hiç koymamıştır. Öteki katmanda bıraktığı hatıra ona geri verilmiştir. Annesi teli ona ikinci kez vermiş gibidir: sende kalsın. Kaybını kabullenmiştir ama annesini taşımaya devam edecektir.
 

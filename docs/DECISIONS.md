@@ -4,6 +4,12 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Mirrors may show a dark figure that is not in the room. It exists only in the glass and does nothing. | Erdem, revision item 17. The rule "no visible beings" stays for everything else. | erdem, claude |
+| 2026-12-23 | The pouch is gone. The hair lies behind the clear window of the wallet. | Revision item 13, Erdem left the choice open. | claude |
+| 2026-12-23 | The whole game is one scene. Doors to other places are passages that show the other side. No black screens. | Revision items 6 and 7. | claude |
+| 2026-12-23 | Room doors are locked unless `data/rooms_config.tres` opens them for the chapter. Floors open with the number of traces (`floor_steps` in `data/trace_config.tres`). | Revision items 4, 5 and 8. | claude |
+| 2026-12-23 | No random corridor sounds that repeat. Each floor has one memory behind one locked door (`scenes/atmosphere/echoes.tscn`). It ends for good when the player reaches the door. | Revision items 14 and 20. | claude |
+| 2026-12-23 | The character speaks aloud in the evening of the opening. In the other layer he says one word only, "Buradayım". | The greeting in item 6 needs a voice, the roll call keeps its weight. | claude |
 | 2026-12-23 | Big revision after the first full playthrough by Erdem: 21 items, tasks T-045 to T-060, plan in docs/REVISION.md | Too short, too passive, cut into pieces | erdem |
 | 2026-12-23 | Something dark or huge may be seen, but only as a reflection in a mirror. Outside of mirrors the rule "no visible creatures" stays | Erdem asked for it (item 17) | erdem |
 | 2026-12-23 | The pouch is gone, the hair lies in the wallet | One thing less to explain. Erdem left the choice open (item 13) | claude |

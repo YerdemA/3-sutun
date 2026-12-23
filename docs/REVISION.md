@@ -50,7 +50,7 @@ Every floor has a reason to go there, one room that opens, and one sound of its 
 | 1 | 2 | The exam hall opens into the own room. First pillar |
 | 2 | B | Washing machine, first piece of the scarf, later the corridor of the girls' dorm |
 | 2 | 1 | Entrance hall, cafeteria with one laid place, and the garden: a page on a bench in the snow |
-| 2 | 3 to 7 | One trace on each floor, each in or near a room that tells something about Defne |
+| 2 | 3 to 8 | Door handle with scarf on 3, writing seen only in the dark on 4, ringing phone on 5, steamed mirror on 6, running steps on 7 and 8 |
 | 2 | 10 | The last page, at the window from which the girls' dorm can be seen |
 | 2 | 2 | The door with the drawn number, the rescue. Second pillar |
 | 3 | 5, 7, 9 | One classroom and one memory on each of these floors, found by the lullaby. On the way more and more pieces of home |
