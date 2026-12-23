@@ -5,6 +5,7 @@
 [ext_resource type="Resource" path="res://data/opening_config.tres" id="config"]
 [ext_resource type="PackedScene" path="res://assets/models/wallet.glb" id="wallet"]
 [ext_resource type="PackedScene" path="res://assets/models/morning_phone.glb" id="phone"]
+[ext_resource type="PackedScene" path="res://assets/models/evening_phone.glb" id="handset"]
 [ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
@@ -13,7 +14,7 @@
 
 [sub_resource type="StandardMaterial3D" id="Glass"]
 shading_mode = 0
-albedo_color = Color(0.32, 0.45, 0.6, 1)
+albedo_color = Color(0.09, 0.16, 0.27, 1)
 
 [sub_resource type="QuadMesh" id="Face"]
 material = SubResource("Glass")
@@ -51,7 +52,7 @@ mesh = SubResource("Face")
 
 [node name="Words" type="Label3D" parent="Phone/Screen"]
 position = Vector3(0, 0.022, 0.002)
-pixel_size = 0.00017
+pixel_size = 0.00021
 font_size = 56
 outline_size = 0
 
@@ -60,6 +61,17 @@ position = Vector3(0, 0.02, 0.12)
 light_color = Color(0.62, 0.78, 1, 1)
 light_energy = 0.0
 omni_range = 1.6
+light_cull_mask = 4294966783
+
+[node name="HandGlow" type="OmniLight3D" parent="Phone"]
+position = Vector3(0, 0.03, 0.14)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.05
+omni_range = 0.5
+light_cull_mask = 512
+
+[node name="OnTable" parent="." instance=ExtResource("handset")]
+position = Vector3(-1.748, 0.556, -0.684)
 
 [node name="Ring" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("ring")

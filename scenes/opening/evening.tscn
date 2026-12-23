@@ -29,6 +29,9 @@ scale = Vector3(0.8, 0.8, 0.8)
 [node name="WalletHands" parent="." instance=ExtResource("hands")]
 
 [node name="Hair" parent="WalletHands" instance=ExtResource("strand")]
+position = Vector3(-0.018, -0.012, 0.022)
+rotation_degrees = Vector3(0, 0, -55)
+scale = Vector3(1.8, 0.5, 1.8)
 
 [node name="Cloth" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("cloth")

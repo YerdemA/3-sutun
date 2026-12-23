@@ -12,8 +12,8 @@ const LINES: DialogueResource = preload("res://dialogue/opening.dialogue")
 const STAND: Vector3 = Vector3(0.3, 0.01, -0.35)
 ## The beds and desks of the friends, empty now.
 const EMPTY: Array[Vector3] = [Vector3(-1.6, 0.8, -3.4), Vector3(1.3, 1.1, -2.1)]
-const PHONE_NEAR: Vector3 = Vector3(0.02, -0.02, -0.3)
-const PHONE_LOW: Vector3 = Vector3(0.05, -0.4, -0.2)
+const PHONE_NEAR: Vector3 = Vector3(0.01, -0.015, -0.21)
+const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
 @export var config: OpeningConfig
 @export var player: CharacterBody3D
@@ -61,7 +61,7 @@ func _play() -> void:
 	await eyes.look(edge, to_global(EMPTY[1]), config.glance_seconds)
 	await eyes.pause(config.hold_seconds * 0.5)
 	await _call(edge, EMPTY[1])
-	await eyes.look(edge, signs.clock.global_position, config.glance_seconds)
+	await eyes.look(edge, signs.clock.global_position, config.glance_seconds, config.clock_fov)
 	await eyes.pause(config.hold_seconds)
 	await eyes.look(stand, $Wallet.global_position, config.rise_seconds)
 	player.get_node("Camera3D/Arm").call("use", $Wallet, "press")
@@ -76,6 +76,7 @@ func _play() -> void:
 
 ## The same announcement for each of them.
 func _call(from: Vector3, empty: Vector3) -> void:
+	$OnTable.hide()
 	_phone.global_transform = eyes.before(PHONE_LOW)
 	_phone.show()
 	$Phone/Glow.light_energy = config.phone_energy

@@ -49,9 +49,11 @@ func _play() -> void:
 	await eyes.pause(config.room_seconds)
 	player.call("set_held", true)
 	var other: Vector3 = room.get_node("MateBed").global_position + Vector3.UP
-	for target: Vector3 in [other, bare_bed.global_position, signs.clock.global_position]:
+	for target: Vector3 in [other, bare_bed.global_position]:
 		await eyes.look(stand, target, config.glance_seconds)
 		await eyes.pause(config.hold_seconds)
+	await eyes.look(stand, signs.clock.global_position, config.glance_seconds, config.clock_fov)
+	await eyes.pause(config.hold_seconds)
 	await _put_down_wallet(stand)
 	await _lie_down()
 
