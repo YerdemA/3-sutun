@@ -170,7 +170,7 @@ seated = false
 rotation_degrees = Vector3(0,0,90)
 
 [node name="DownA" type="Node3D" parent="."]
-position = Vector3(-1.54, -0.055, 43.5)
+position = Vector3(0.2, -0.055, 43.5)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
@@ -183,7 +183,7 @@ seated = false
 [node name="Model" parent="DownA" instance=ExtResource("student")]
 
 [node name="DownB" type="Node3D" parent="."]
-position = Vector3(-0.69, -0.055, 43.5)
+position = Vector3(1.05, -0.055, 43.5)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
@@ -196,7 +196,7 @@ seated = false
 [node name="Model" parent="DownB" instance=ExtResource("student")]
 
 [node name="DownC" type="Node3D" parent="."]
-position = Vector3(0.23, -0.055, 43.5)
+position = Vector3(1.9, -0.055, 43.5)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
