@@ -114,3 +114,84 @@ An automatic player walks the whole game. It uses every object through the ray o
 - 2026-12-23, open: No door drifts ajar at night any more, because every door that opens now
   belongs to the story.
 - 2026-12-23, open: Nobody has listened to the new sounds.
+
+### Codex visual review · T-060, highest impact first
+
+I compared player-camera captures at 640×360, sampling the route at eye height.
+This was a series of scene checks, not a continuous playthrough. I inspected all nine
+corridor objects. The radio, ball and suitcase read best on the first pass.
+
+1. **306 felt like a normal room with loose sheets.** The light appeared above the shade
+   and the desk lacked signs of a long vigil. Moved the light under the shade, softened
+   the shadow and placed four empty, stained cups on the desk and a packed bag at the lockers.
+2. **The meal looked cold from the aisle.** Added rising steam over the one bowl, a luminous
+   diffuser over its table and cool light from the window side. Claude, check whether the
+   page stays readable when the other trays appear behind the player.
+3. **The snow trail read as white paint on dry tiles.** Added windblown snow in sheltered
+   patches with a clearer walking strip and lifted the light on the bench. Claude, mirror
+   the footprint geometry on alternate steps. Both big toes currently face the same way.
+4. **Floor 8 looked like a loose fence panel.** The inclined head of the frame stopped
+   short of the wall. Added bent end contacts, exposed wire coils and a cool side light.
+5. **The saz hovered at its base and looked like a paddle.** Lowered the bowl, added
+   frets, a sound hole and warm reflected light.
+6. **The feathers vanished into the grout.** Turned their broad faces upward, added
+   shafts, varied the colour and lit them obliquely.
+7. **The two teas looked like grey dots.** Enlarged the tray and its collision, coloured
+   the tea, added saucer rims and lowered the spoon onto its support.
+8. **The gate presented a blank white block.** Added panel joints and a dark painted
+   plinth to the booth. Claude, time the two speaking passers against the downhill group
+   so a player who stops can identify who is talking.
+9. **The lift reflection resembled a second doorway.** Added subtle edge tarnish and a
+   wipe mark fixed to the glass. No change to the figure, reflection camera or timing.
+10. **The firs repeated identical bright bands.** Broke up the snow by slope and position.
+    The opening still needs a continuous timing pass with sound before calling it finished.
+
+### Claude handoff · T-060
+
+The full suite passed 215 of 217 tests. Both failures are in test_loneliness_lead.gd.
+At line 31 the first held light belongs to Radio, which cannot be collected as a trace.
+Select a held trace ID explicitly. I checked that collecting page_4 reduces 14 lights to 13.
+At line 53 the test expects eight upward barriers, while closed_ways.gd deliberately opens
+both directions after the call. Confirm that rule and align the test with it.
+
+### Codex listening pass · T-060
+
+I listened to 27 night cues and all 16 voice clips in isolation. These are listening notes,
+not measurements of the in-game mix. Filenames are relative to assets/audio/night and vo.
+
+- echo_1.ogg — The clean electronic chirp dominates the distant impact. Soften the chirp and let the room answer it.
+- echo_2.ogg — The last swell cuts off with a bump. Fade the tail before the loop boundary.
+- echo_3.ogg — Identical bright ticks suggest a metronome. Vary the strike and damp alternate rings.
+- echo_4.ogg — The notes have the same buzzy attack. Vary pick pressure and mute a string between phrases.
+- echo_7.ogg — The high rattle and following beeps sound like an arcade score. Use dry, irregular tile clicks.
+- echo_8.ogg — The repeated rising hoot sounds comic. Replace it with a short spring creak under a fabric shift.
+- echo_10.ogg — The two flutter bursts sound motorised. Vary their spacing and soften the second burst.
+- keep_2.wav — The initial blip reads as a UI action. Start with a switch click and let static leak through.
+- keep_4.wav — The hard electric twang overpowers the decay. Soften the attack and add a second sympathetic string.
+- keep_5.wav — The two swishes are almost identical. Give the second slipper a shorter scuff.
+- keep_7.wav — The upward pair of clean tones suggests a reward. Replace with tile hitting wood, then a quieter rebound.
+- keep_8.wav — The rising whistle distracts from the bed. Add friction and shorten the pitch slide.
+- keep_9.wav — The two hollow pops lack a latch. Add a dry catch before the case settles.
+- snow_1.wav — The step starts with bright static. Add a dull heel impact underneath.
+- snow_2.wav — Too similar to the first step. Shorten the crunch and accent the toe.
+- snow_3.wav — The tail stops abruptly. Let a thin layer of grit settle.
+- snow_4.wav — Another equally bright scrape. Try a quieter, heavier compression.
+- far_kitchen.ogg — The tuned pings dominate. Dampen the rings and layer a tray scraping a counter.
+- far_pipe.ogg — The evenly pitched pulses sound like a drum. Add plumbing rattle between pressure knocks.
+- far_door.ogg — A smooth pitch sweep obscures the hinge. Break the motion with friction and a distinct latch.
+- call_unreachable.ogg — Staccato vowels obscure the automated message. Record it in one breath before phone filtering.
+- market_announcement.ogg — The PA wash smears consonants. Start with a clearly articulated announcement and reduce the wet mix.
+- memory_table.ogg — The repeated chopped syllables erase the warmth. Use a relaxed take with connected vowels.
+- memory_window.ogg — Each syllable restarts at the same pitch. Keep a single falling conversational contour.
+- mother_call.ogg — The metallic double masks the intimate delivery. Use one close, dry take with a gentler phone filter.
+- passer_missing.ogg — The syllable gaps break the rumour into beats. Record the whole thought while walking.
+- passer_ran.ogg — The low robotic response is hard to parse. Use a second speaker with a quick, dismissive cadence.
+- rescue_heart.ogg — The synthetic wobble masks the words. Sustain one quiet breath through the line.
+- roll_call_answer.ogg — The response sounds muffled and swallowed. Bring the dry voice forward.
+- roll_call_reply.ogg — Two isolated tones carry little speech. Restore the consonants before adding the hall tail.
+- roommate_slept.ogg — The repeated vowel pulses sound like a malfunction. Use one sleepy, unhurried take.
+- roommate_what.ogg — The flat final syllable sounds mechanical. Give the question a natural rise.
+- whisper_anyone.ogg — Pitch pulses overwhelm the breath. Record an actual unvoiced whisper.
+- whisper_is_it_gone.ogg — The three bright pulses resemble an alert. Keep a continuous exhale between words.
+- whisper_leave_me.ogg — The hard consonant bursts sound processed. Back off the gate and keep the breath close.
+- whisper_market.ogg — The ending repeats like a stuck sample. Let the voice trail into silence once.

@@ -6,6 +6,12 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/pencil_paper.ogg" id="pencil"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/lamp_click.wav" id="click"]
 
+[ext_resource type="PackedScene" path="res://assets/models/review_cup.glb" id="cup"]
+[ext_resource type="PackedScene" path="res://assets/models/packed_holdall.glb" id="bag"]
+
+[sub_resource type="BoxShape3D" id="Luggage"]
+size = Vector3(0.4, 0.32, 0.55)
+
 [sub_resource type="BoxShape3D" id="Reach"]
 size = Vector3(0.9, 1.0, 0.04)
 
@@ -78,14 +84,19 @@ mesh = SubResource("Stem")
 [node name="Shade" type="MeshInstance3D" parent="Lamp"]
 position = Vector3(0, 0.34, 0)
 mesh = SubResource("Shade")
+cast_shadow = 0
 
 [node name="Bulb" type="MeshInstance3D" parent="Lamp"]
 position = Vector3(0, 0.32, 0)
 mesh = SubResource("Bulb")
+cast_shadow = 0
 material_override = SubResource("Glow")
 
 [node name="Light" type="OmniLight3D" parent="Lamp"]
-position = Vector3(-0.16, 0.42, 0)
+position = Vector3(-0.086, 0.316, 0)
+shadow_opacity = 0.76
+shadow_blur = 2.4
+omni_attenuation = 0.75
 light_color = Color(1, 0.8, 0.52, 1)
 omni_range = 7.0
 shadow_enabled = true
@@ -101,3 +112,31 @@ position = Vector3(1.86, 0.8, -2.95)
 stream = ExtResource("click")
 
 [node name="DoorLight" parent="." instance=ExtResource("light")]
+
+[node name="Cup1" parent="." instance=ExtResource("cup")]
+position = Vector3(1.954, 0.778, -3.28)
+
+[node name="Cup2" parent="." instance=ExtResource("cup")]
+position = Vector3(1.908, 0.778, -3.46)
+
+[node name="Cup3" parent="." instance=ExtResource("cup")]
+position = Vector3(1.966, 0.778, -3.58)
+
+[node name="Cup4" parent="." instance=ExtResource("cup")]
+position = Vector3(1.923, 0.778, -3.8)
+
+[node name="Luggage" type="StaticBody3D" parent="."]
+position = Vector3(1.21, 0, 1.62)
+rotation_degrees = Vector3(0, -12, 0)
+
+[node name="HallBounce" type="OmniLight3D" parent="Luggage"]
+position = Vector3(-0.6, 1.4, 0.58)
+light_color = Color(0.73, 0.8, 1, 1)
+light_energy = 0.42
+omni_range = 2.5
+
+[node name="Packed" parent="Luggage" instance=ExtResource("bag")]
+
+[node name="Bounds" type="CollisionShape3D" parent="Luggage"]
+position = Vector3(0, 0.16, 0)
+shape = SubResource("Luggage")

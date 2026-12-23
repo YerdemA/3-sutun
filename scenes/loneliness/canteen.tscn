@@ -5,6 +5,23 @@
 [ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/far_kitchen.ogg" id="kitchen"]
 
+[ext_resource type="Shader" path="res://shaders/soup_steam.gdshader" id="steam"]
+
+[sub_resource type="ShaderMaterial" id="vapour"]
+shader = ExtResource("steam")
+
+[sub_resource type="QuadMesh" id="wisp"]
+size = Vector2(0.235, 0.36)
+material = SubResource("vapour")
+
+[sub_resource type="StandardMaterial3D" id="opal"]
+shading_mode = 0
+albedo_color = Color(1, 0.87, 0.64, 1)
+
+[sub_resource type="BoxMesh" id="diffuser"]
+size = Vector3(1.17, 0.013, 0.128)
+material = SubResource("opal")
+
 [sub_resource type="BoxShape3D" id="S0"]
 size = Vector3(12.4, 0.2, 9.4)
 
@@ -83,9 +100,25 @@ rotation_degrees = Vector3(0, -9, 0)
 [node name="LaidLamp" type="OmniLight3D" parent="."]
 position = Vector3(-4.0, 2.75, -1.2)
 light_color = Color(1, 0.83, 0.58, 1)
-light_energy = 1.5
+light_energy = 2.1
+shadow_blur = 2.0
 omni_range = 4.4
 shadow_enabled = true
+
+[node name="Diffuser" type="MeshInstance3D" parent="LaidLamp"]
+position = Vector3(0, 0.174, 0)
+mesh = SubResource("diffuser")
+
+[node name="Steam" type="MeshInstance3D" parent="."]
+position = Vector3(-4.06, 0.969, -0.975)
+cast_shadow = 0
+mesh = SubResource("wisp")
+
+[node name="WindowSpill" type="OmniLight3D" parent="."]
+position = Vector3(-5.69, 2.24, 0)
+light_color = Color(0.46, 0.61, 0.93, 1)
+light_energy = 0.55
+omni_range = 4.5
 
 [node name="Lamps" type="Node3D" parent="."]
 
