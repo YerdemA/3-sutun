@@ -99,16 +99,56 @@ for i in range(4):
     step = place(0.3, [(0, heel), (0.045 + 0.008 * i, 0.09 * sole)])
     save(f"step_{i + 1}", hall(step, 0.6, 0.22), -9, False)
 
-# A water pipe that almost sounds like somebody walking, then does not.
-beats = [0.0, 0.62, 1.22, 1.86, 2.44, 3.4]
-knocks = [(b, (0.5 + 0.1 * i) * thump(168 - 5 * i, 20)) for i, b in enumerate(beats)]
-save("far_pipe", hall(band(place(4.2, knocks), 60, 650), 2.6, 0.75), -6)
 
-groan_t = np.arange(int(1.3 * RATE)) / RATE
-sweep = np.cumsum(190 + 60 * np.sin(groan_t * 2.1) + 6 * rng.standard_normal(len(groan_t)))
-groan = np.sign(np.sin(2 * np.pi * sweep / RATE)) * np.sin(np.pi * groan_t / 1.3) ** 2
-door = place(2.2, [(0, 0.12 * band(groan, 150, 1100)), (1.35, thump(62, 12, 0.8))])
-save("far_door", hall(band(door, 40, 800), 3.2, 0.7), -6)
+def struck(modes, decay, seconds=0.5):
+    """Something small that is struck: a few uneven tones that die quickly, and the blow itself."""
+    t = np.arange(int(seconds * RATE)) / RATE
+    x = sum(rng.uniform(0.4, 1) * np.sin(2 * np.pi * f * rng.uniform(0.98, 1.02) * t + rng.uniform(0, 6)) * np.exp(-t * decay * (f / modes[0]) ** 0.7) for f in modes)
+    blow = band(noise(seconds), modes[0] * 0.6, modes[-1] * 1.5) * np.exp(-t * decay * 4)
+    return x / len(modes) + 0.5 * blow / blow.std() * 0.12
+
+
+def friction(seconds, rate, modes, grain=0.35):
+    """Stick and slip: single jerks at an uneven pace that make wood or iron answer."""
+    m = int(seconds * RATE)
+    pace = np.interp(np.arange(m) / m, np.linspace(0, 1, len(rate)), rate)
+    x, at = np.zeros(m), 0.0
+    while at < m:
+        x[int(at)] = rng.uniform(0.3, 1) * np.sin(np.pi * at / m) ** 0.6
+        at += RATE / pace[int(at)] * rng.uniform(1 - grain, 1 + grain)
+    x = formants(x, [(f, 1 / (1 + k * 0.6)) for k, f in enumerate(modes)], 0.07)
+    return x / np.abs(x).max()
+
+
+def fade_out(x, seconds):
+    n = int(seconds * RATE)
+    x = x.copy()
+    x[-n:] *= np.cos(np.linspace(0, np.pi / 2, n)) ** 2
+    return x
+
+
+def formants(source, peaks, width=0.09):
+    spectrum = np.fft.rfft(source)
+    f = np.fft.rfftfreq(len(source), 1 / RATE)
+    gain = sum(g * np.exp(-(((f - p) / (p * width + 40)) ** 2)) for p, g in peaks)
+    return np.fft.irfft(spectrum * gain, len(source))
+
+
+# A water pipe that almost sounds like somebody walking, then does not. The clamps rattle after
+# each blow of the water.
+beats = [0.0, 0.62, 1.22, 1.86, 2.44, 3.4]
+knocks = []
+for i, b in enumerate(beats):
+    knocks.append((b, (0.5 + 0.1 * i) * thump(rng.uniform(120, 185), rng.uniform(16, 30))))
+    for k in range(rng.integers(3, 7)):
+        knocks.append((b + 0.05 + 0.045 * k * rng.uniform(0.7, 1.3), 0.32 * 0.72**k * struck((410, 690, 1130), 40, 0.2)))
+save("far_pipe", hall(band(place(4.4, knocks), 60, 1300), 2.6, 0.7), -6)
+
+# A heavy door: the hinge sticks, gives, sticks again. Then the leaf, then the latch.
+hinge = friction(1.5, (26, 70, 38, 95, 55, 30), (240, 610, 980), 0.45)
+latch = struck((520, 1240, 2100), 45, 0.25)
+door = place(2.6, [(0, 0.5 * hinge), (1.55, thump(62, 12, 0.8)), (1.63, 0.5 * latch), (1.74, 0.25 * latch)])
+save("far_door", fade_out(hall(band(door, 40, 1500), 3.2, 0.65), 0.6), -6)
 
 
 def drop(pitch):
@@ -155,13 +195,6 @@ VOWELS = {
 }
 HISS = {"s": (4300, 8500), "ş": (2300, 5200), "ç": (2500, 5600), "f": (1500, 8000), "h": (600, 3000)}
 STOPS = {"p": 900, "t": 3600, "k": 1900, "b": 500, "d": 2600, "g": 1500}
-
-
-def formants(source, peaks, width=0.09):
-    spectrum = np.fft.rfft(source)
-    f = np.fft.rfftfreq(len(source), 1 / RATE)
-    gain = sum(g * np.exp(-(((f - p) / (p * width + 40)) ** 2)) for p, g in peaks)
-    return np.fft.irfft(spectrum * gain, len(source))
 
 
 def voice(text, pitch=0.0, size=1.0, pace=1.0):
@@ -347,10 +380,15 @@ def clink(pitch, decay):
     return sum(a * np.sin(2 * np.pi * pitch * k * t) * np.exp(-t * decay * k) for k, a in parts)
 
 
-events = [
-    (at, rng.uniform(0.3, 1) * clink(rng.uniform(1300, 2900), rng.uniform(7, 16)))
-    for at in np.sort(rng.uniform(0.3, 13, 15))
-]
+events = []
+for at in np.sort(rng.uniform(0.3, 13, 11)):
+    # Tin and china, held in a hand, so nothing rings for long.
+    events.append((at, rng.uniform(0.3, 0.8) * struck((rng.uniform(700, 1500), 2600, 3900), rng.uniform(28, 60))))
+for at in (2.2, 7.6, 11.3):
+    m = int(0.8 * RATE)
+    scrape = band(noise(0.8), 350, 2400) * np.sin(np.pi * np.arange(m) / m) ** 1.4 * (0.6 + 0.4 * rng.random(m))
+    events.append((at, 0.2 * scrape + 0.25 * friction(0.8, (60, 140, 90), (480, 1300))))
+    events.append((at + 0.82, 0.8 * thump(130, 30)))
 kitchen = place(14, events)
 flow = np.interp(np.arange(len(kitchen)) / RATE, (0, 4, 4.4, 8.5, 9, 14), (0, 0, 0.12, 0.12, 0, 0))
 kitchen += band(rng.standard_normal(len(kitchen)), 500, 3200) * flow
@@ -487,30 +525,54 @@ def beep(pitch):
     return np.sign(np.sin(2 * np.pi * pitch * t)) * np.minimum(1, np.minimum(t, 0.16 - t) / 0.005)
 
 
-arm = place(0.7, [(0, thump(120, 30)), (0.14, 0.7 * clink(620, 22)), (0.3, 0.6 * thump(95, 26))])
-save("echo_1", hall(band(place(5.0, [(0.2, 0.25 * band(beep(1180), 400, 4000)), (0.7, arm)]), 80, 2600), 2.2, 0.5), -12)
+arm = place(0.9, [(0, thump(120, 30)), (0.12, 0.8 * struck((330, 760, 1490), 24)), (0.3, 0.7 * thump(95, 26)), (0.36, 0.4 * struck((280, 640), 30))])
+quiet = band(beep(1180), 300, 1500) * 0.1
+save("echo_1", fade_out(hall(band(place(5.0, [(0.2, quiet), (0.7, arm)]), 80, 1900), 2.4, 0.62), 0.8), -12)
 
 # 2: a football match on somebody's radio. The crowd rises and never gets its goal.
 t = np.arange(9 * RATE) / RATE
 crowd = band(noise(9), 250, 1500) * (0.35 + 0.65 * np.exp(-(((t - 5.6) / 1.5) ** 2)))
 talk = band(noise(9), 300, 900) * (np.sin(2 * np.pi * 3.1 * t) * np.sin(2 * np.pi * 0.83 * t + 1) > 0) * 0.8
 talk = band(talk + 0.6 * np.sign(np.sin(2 * np.pi * np.cumsum(150 + 40 * np.sin(2.6 * t)) / RATE)) * (np.sin(2 * np.pi * 2.6 * t) > -0.2), 250, 1700)
-save("echo_2", behind(crowd / crowd.std() + 0.5 * talk / talk.std(), 1100), -13)
+match = crowd / crowd.std() + 0.5 * talk / talk.std()
+save("echo_2", fade_out(behind(match * np.interp(t, (0, 0.5, 7.2, 9), (0, 1, 1, 0)), 1100), 1.0), -13)
 
 # 3: a spoon in a tea glass. Round and round, and laid on the saucer.
-stirs = [(0.2 + 0.23 * k + rng.uniform(-0.02, 0.02), rng.uniform(0.4, 0.8) * clink(rng.uniform(2350, 2600), 18)) for k in range(14)]
-stirs += [(4.1, clink(1850, 13)), (4.32, 0.5 * clink(2100, 16))]
-save("echo_3", behind(place(6.0, stirs), 3200, 1.1, 0.3), -15)
+stirs, at = [], 0.2
+for k in range(15):
+    # Every other touch is the far side of the glass, and the tea swallows some of them.
+    damp = rng.uniform(18, 26) if k % 2 else rng.uniform(45, 80)
+    stirs.append((at, rng.uniform(0.25, 0.9) * struck((rng.uniform(1900, 2500), 3700, 5200), damp, 0.4)))
+    at += rng.uniform(0.17, 0.3) * (1 + 0.05 * k)
+stirs += [(at + 0.35, 0.9 * struck((1550, 2700, 4100), 22)), (at + 0.52, 0.4 * struck((1700, 3100), 38))]
+save("echo_3", fade_out(behind(place(at + 2.0, stirs), 3000, 1.1, 0.32), 0.5), -15)
 
 # 4: somebody practises on a saz and stops before the last note, every time.
 scale = {"d": 146.8, "e": 160.2, "f": 174.6, "g": 196.0, "a": 220.0, "b": 233.1, "c": 261.6}
+
+
+def pluck(pitch, seconds, force):
+    """Two strings of a pair, met one after the other. A soft touch leaves out the wire."""
+    soft = band(string(pitch, seconds, 0.05 + 0.5 * force), 0, 900 + 2600 * force)
+    late = int(rng.uniform(0.006, 0.02) * RATE)
+    pair = np.concatenate([np.zeros(late), string(pitch * 1.004, seconds, 0.3 * force)[: len(soft) - late]])
+    ramp = np.minimum(1, np.arange(len(soft)) / (0.004 * RATE))
+    return fade_out(force * ramp * band(soft + 0.6 * pair, 60, 6000), 0.5)
+
+
 notes, at = [], 0.2
-for name, beats in (("a", 1), ("a", 0.5), ("b", 0.5), ("c", 1), ("b", 0.5), ("a", 0.5), ("g", 1), ("a", 0.5), ("g", 0.5), ("f", 0.75), ("e", 1.6)):
-    for shift, gain in ((1, 1), (1.004, 0.7), (0.5, 0.22)):
-        notes.append((at, gain * string(scale[name] * shift, 2.2)))
-    notes.append((at, 0.35 * string(146.8, 1.6, 0.2)))
-    at += 0.46 * beats
-save("echo_4", behind(place(at + 2.6, notes), 2100, 1.3, 0.35), -12)
+phrases = ((("a", 1), ("a", 0.5), ("b", 0.5), ("c", 1.6)), (("b", 0.5), ("a", 0.5), ("g", 1), ("a", 0.5), ("g", 0.5), ("f", 0.75), ("e", 1.6)))
+for phrase in phrases:
+    for index, (name, beats) in enumerate(phrase):
+        force = rng.uniform(0.35, 0.65) + (0.35 if index == 0 else 0)
+        notes.append((at, pluck(scale[name], 1.9, force)))
+        if index % 3 == 0:
+            notes.append((at + 0.02, 0.45 * pluck(146.8, 1.4, 0.5)))
+        at += 0.46 * beats * rng.uniform(0.94, 1.1)
+    # The hand lies down on the strings.
+    notes.append((at, 0.25 * thump(210, 45, 0.2)))
+    at += 0.5
+save("echo_4", fade_out(behind(place(at + 2.4, notes), 1900, 1.3, 0.35), 0.8), -12)
 
 # 5: a shower that nobody turns off.
 t = np.arange(8 * RATE) / RATE
@@ -526,9 +588,16 @@ while gap > 0.05:
 save("echo_6", behind(place(7.4, bounces), 1200, 1.6, 0.45), -11)
 
 # 7: game tiles are mixed on a table and set up one by one.
-tiles = [(x, rng.uniform(0.2, 0.7) * clink(rng.uniform(1500, 2300), 60)) for x in np.sort(rng.uniform(0.2, 2.6, 90))]
-tiles += [(3.2 + 0.31 * k, 0.9 * clink(rng.uniform(1300, 1600), 55) + 0.0) for k in range(9)]
-save("echo_7", behind(place(6.8, tiles), 2400, 1.1, 0.3), -13)
+tile = lambda force: force * (struck((rng.uniform(1100, 1500), 2350, 3300), rng.uniform(150, 230), 0.12) + 0.5 * thump(rng.uniform(220, 300), 90, 0.12))
+tiles, at = [], 0.2
+while at < 2.7:
+    tiles.append((at, tile(rng.uniform(0.15, 0.6))))
+    at += rng.exponential(0.035) + 0.008
+at = 3.3
+for k in range(10):
+    tiles.append((at, tile(rng.uniform(0.6, 1))))
+    at += rng.uniform(0.16, 0.5)
+save("echo_7", fade_out(behind(place(at + 1.2, tiles), 1900, 1.1, 0.3), 0.5), -13)
 
 # 8: an iron bed. Somebody turns over and cannot sleep.
 def spring(seconds, low, high):
@@ -538,8 +607,17 @@ def spring(seconds, low, high):
 
 
 sigh = band(noise(1.7), 300, 1500) * np.sin(np.pi * np.arange(int(1.7 * RATE)) / int(1.7 * RATE)) ** 2
-bed = [(0.2, 0.3 * band(spring(0.7, 300, 420), 200, 2200)), (1.0, 0.2 * band(spring(0.4, 420, 350), 200, 2200)), (2.6, 0.55 * sigh / sigh.std() * 0.2), (5.0, 0.3 * band(spring(0.9, 260, 380), 200, 2200))]
-save("echo_8", behind(place(6.6, bed), 1500, 1.2, 0.35), -14)
+
+def turn_over(seconds):
+    """Cloth moves first, and the iron under it gives a little."""
+    m = int(seconds * RATE)
+    cloth = band(noise(seconds), 200, 1300) * np.sin(np.pi * np.arange(m) / m) ** 1.5
+    iron = friction(0.35, (45, 90, 40), (520, 1150, 1900), 0.5)
+    return place(seconds, [(0, 0.35 * cloth / np.abs(cloth).max()), (seconds * 0.45, 0.5 * iron)])
+
+
+bed = [(0.2, turn_over(1.1)), (2.6, 0.12 * sigh / sigh.std() * 0.4), (4.9, 0.7 * turn_over(1.4))]
+save("echo_8", fade_out(behind(place(7.0, bed), 1500, 1.2, 0.35), 0.5), -14)
 
 # 9: a suitcase is pulled over the joints of the tiles, away from here.
 t = np.arange(7 * RATE) / RATE
@@ -553,24 +631,36 @@ save("echo_9", behind(wheels * np.interp(t, (0, 0.4, 6, 7), (0, 1, 0.12, 0)), 13
 # 10: wings against a window, and the wind that is looking for a way in.
 t = np.arange(8 * RATE) / RATE
 gust = band(noise(8), 250, 620) * (0.5 + 0.5 * np.sin(2 * np.pi * t / 8 - 1.3)) ** 2 + 0.25 * band(noise(8), 40, 200)
-beats = [(at + 0.075 * k, 0.5 * band(noise(0.1), 200, 1600) * np.hanning(int(0.1 * RATE))) for at in (1.4, 4.9) for k in range(9)]
-save("echo_10", hall(gust / gust.std() + 1.8 * place(8, beats) / 0.5, 1.6, 0.35), -13)
+beats = []
+for start, force, many in ((1.4, 0.55, 8), (4.9, 0.28, 6)):
+    at = start
+    for k in range(many):
+        length = rng.uniform(0.07, 0.13)
+        flap = band(noise(length), 180, 1100 + 700 * force)
+        beats.append((at, force * rng.uniform(0.5, 1) * flap * np.hanning(len(flap))))
+        at += rng.uniform(0.05, 0.1) * (1 + 0.09 * k)
+save("echo_10", fade_out(hall(fade_out(gust / gust.std() + 3.6 * place(8, beats), 1.2), 1.6, 0.35), 1.0), -13)
 
-# Snow under a shoe: the crust gives way, then it is pressed together.
-for i in range(4):
-    m = int(0.34 * RATE)
-    grains = band(rng.standard_normal(m), 700, 5200) * (rng.random(m) < 0.25)
-    shape = np.interp(np.arange(m) / m, (0, 0.06, 0.35, 0.5, 1), (0, 1, 0.35, 0.7, 0))
-    save(f"snow_{i + 1}", band(grains, 500, 6000) * shape + 0.05 * band(rng.standard_normal(m), 90, 260) * shape, -13, False)
+# Snow under a shoe: the heel lands, the crust gives way, then it is pressed together.
+for i, (length, heel, toe, top) in enumerate(((0.42, 1.0, 0.45, 2600), (0.3, 0.7, 0.9, 3000), (0.52, 0.8, 0.5, 2300), (0.46, 1.3, 0.35, 1700))):
+    m = int(length * RATE)
+    grains = band(rng.standard_normal(m) * (rng.random(m) < 0.2), 350, top)
+    shape = np.interp(np.arange(m) / m, (0, 0.05, 0.3, 0.45, 0.7, 1), (0, 0.8, 0.3, toe, 0.12, 0))
+    step = place(length, [(0, heel * 0.5 * thump(82 + 6 * i, 38, 0.2)), (0.02, 0.2 * grains / grains.std() * shape)])
+    save(f"snow_{i + 1}", fade_out(step, 0.12), -13, False)
 
 # What was left beside the doors answers when it is touched.
-save("keep_2", hall(place(0.9, [(0, 0.5 * clink(900, 60)), (0.12, 0.22 * band(noise(0.5), 500, 2800) * np.linspace(1, 0, int(0.5 * RATE)) ** 2)]), 0.8, 0.25), -16, False)
+switch = place(0.2, [(0, struck((900, 2100, 3300), 170, 0.1)), (0.03, 0.5 * struck((700, 1800), 150, 0.1))])
+static = band(noise(0.9), 500, 2600) * np.interp(np.arange(int(0.9 * RATE)) / RATE, (0, 0.05, 0.5, 0.9), (0, 1, 0.5, 0)) * (0.5 + rng.random(int(0.9 * RATE)))
+save("keep_2", hall(place(1.1, [(0, switch), (0.09, 0.09 * static / static.std())]), 0.8, 0.22), -16, False)
 save("keep_3", hall(place(0.9, [(0, clink(2450, 12)), (0.13, 0.4 * clink(2050, 15))]), 0.9, 0.3), -17, False)
-save("keep_4", hall(place(3.0, [(0, string(146.8, 2.6)), (0.05, 0.8 * string(220.0, 2.6)), (0.1, 0.7 * string(293.7, 2.6))]), 1.4, 0.35), -14, False)
-wet_step = band(noise(0.22), 250, 2200) * np.hanning(int(0.22 * RATE))
-save("keep_5", hall(place(0.8, [(0, wet_step), (0.24, 0.6 * wet_step)]), 0.7, 0.3), -17, False)
+strum = [(0, pluck(146.8, 2.8, 0.55)), (0.045, 0.8 * pluck(220.0, 2.8, 0.45)), (0.1, 0.6 * pluck(293.7, 2.8, 0.35)), (0.16, 0.35 * pluck(147.6, 2.6, 0.2))]
+save("keep_4", fade_out(hall(place(3.2, strum), 1.4, 0.35), 0.6), -14, False)
+slap = lambda d, top: band(noise(d), 180, top) * np.interp(np.arange(int(d * RATE)) / int(d * RATE), (0, 0.08, 0.4, 1), (0, 1, 0.35, 0))
+save("keep_5", hall(place(0.9, [(0, slap(0.3, 1900)), (0.05, 0.6 * thump(120, 45, 0.2)), (0.33, 0.7 * slap(0.13, 2900))]), 0.7, 0.28), -17, False)
 save("keep_6", hall(place(0.6, [(0, thump(150, 24, 0.4))]), 1.2, 0.4), -13, False)
-save("keep_7", hall(place(0.7, [(0, clink(1450, 50)), (0.1, 0.6 * clink(1320, 55)), (0.17, 0.4 * clink(1600, 60))]), 0.7, 0.25), -15, False)
-save("keep_8", hall(band(spring(0.9, 260, 390), 200, 2600), 1.2, 0.4), -17, False)
-save("keep_9", hall(place(0.6, [(0, clink(1100, 45)), (0.02, thump(210, 40, 0.2)), (0.2, 0.7 * clink(980, 50))]), 0.8, 0.25), -15, False)
+save("keep_7", hall(place(0.7, [(0, tile(1.0)), (0.004, 0.6 * thump(190, 50, 0.2)), (0.13, tile(0.35)), (0.19, tile(0.15))]), 0.6, 0.22), -15, False)
+save("keep_8", hall(place(1.0, [(0, 0.8 * friction(0.6, (40, 75, 50), (430, 1050, 1800), 0.5)), (0.55, 0.3 * struck((310, 820), 25))]), 1.1, 0.35), -17, False)
+catch = [(0, struck((1300, 2500, 3700), 130, 0.12)), (0.09, 0.8 * struck((1150, 2300, 3500), 120, 0.12)), (0.17, thump(115, 30, 0.35)), (0.2, 0.25 * struck((500, 900), 60, 0.2))]
+save("keep_9", hall(place(0.9, catch), 0.7, 0.22), -15, False)
 save("keep_10", hall(0.6 * band(noise(0.7), 1200, 6000) * np.hanning(int(0.7 * RATE)), 0.8, 0.3), -24, False)

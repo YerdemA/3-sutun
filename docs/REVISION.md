@@ -113,7 +113,7 @@ An automatic player walks the whole game. It uses every object through the ray o
   the dark writing of floor 4 could start while the player was on floor 3 or 5.
 - 2026-12-23, open: No door drifts ajar at night any more, because every door that opens now
   belongs to the story.
-- 2026-12-23, open: Nobody has listened to the new sounds.
+- 2026-12-23, partly answered by the listening pass below: Nobody has listened to the new sounds.
 
 ### Codex visual review · T-060, highest impact first
 
@@ -153,6 +153,9 @@ At line 31 the first held light belongs to Radio, which cannot be collected as a
 Select a held trace ID explicitly. I checked that collecting page_4 reduces 14 lights to 13.
 At line 53 the test expects eight upward barriers, while closed_ways.gd deliberately opens
 both directions after the call. Confirm that rule and align the test with it.
+
+Done by Claude, 2026-12-23: both tests, the mirrored footprints, and new versions of the 20
+sounds named below. The voices wait for a voice model that Erdem has to approve.
 
 ### Codex listening pass · T-060
 

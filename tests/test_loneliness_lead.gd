@@ -27,7 +27,8 @@ func test_a_lamp_stays_on_over_what_can_be_found() -> void:
 	for lamp: OmniLight3D in night._kept.values():
 		assert_true(night.is_lit(lamp))
 	var count: int = night._kept.size()
-	GameState.traces.collect(night._kept.keys()[0])
+	assert_true(night._kept.has(&"page_4"))
+	GameState.traces.collect(&"page_4")
 	assert_eq(night._kept.size(), count - 1)
 
 
@@ -45,10 +46,10 @@ func test_the_washer_is_silent_once_the_scarf_was_found() -> void:
 	assert_false((await _open()).get_node("WasherCall").is_processing())
 
 
-func test_only_the_way_down_is_open_after_the_call() -> void:
+func test_every_floor_is_open_after_the_call() -> void:
 	GameState.chapter = GameState.Chapter.LONGING
 	GameState.fallen_pillars = 2
 	GameState.mother_called = true
 	var ways: Node = (await _open()).get_node("ClosedWays")
-	assert_eq(ways._up.size(), 8)
+	assert_eq(ways._up.size(), 0)
 	assert_eq(ways._down.size(), 0)

@@ -99,6 +99,8 @@ func _measure() -> void:
 				continue
 			var up: Vector3 = hit["normal"]
 			var pose: Basis = Basis.looking_at(heading.slide(up).normalized(), up)
+			# The mesh is a right foot. The big toes face each other.
+			pose.x *= side
 			var ground: Vector3 = to_local(hit["position"]) + up * 0.005
 			if spot.z > carpets.x and spot.z < carpets.y:
 				ground += up * carpet
