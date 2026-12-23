@@ -58,12 +58,6 @@ extends Resource
 @export_range(0, 1) var faded_presence: float = 0.36
 @export var warm_energy: float = 2.6
 
-@export_group("Pages")
-## How long a found page stays before the eyes, and the last page after all six.
-@export var page_seconds: float = 3.2
-@export var last_page_seconds: float = 5.0
-@export var page_lift_seconds: float = 0.55
-
 @export_group("Mirror")
 @export var mirror_reach: float = 2.3
 @export var look_grace: float

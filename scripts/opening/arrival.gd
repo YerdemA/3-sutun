@@ -50,7 +50,6 @@ func _ready() -> void:
 		notice.add_child(text)
 	for passer: Node3D in _passers:
 		passer.hide()
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	_stand.call_deferred()
 
 
@@ -156,9 +155,7 @@ func _say(id: StringName, who: Node3D) -> void:
 	_voice.stream = voices.get(id)
 	_voice.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.show()
-	$CaptionTimer.start(config.line_seconds)
+	$Subtitles.say(line, config.line_seconds, 1.0, who)
 	await eyes.pause(config.line_seconds + config.line_pause)
 
 

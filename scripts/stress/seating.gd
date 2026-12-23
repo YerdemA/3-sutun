@@ -7,10 +7,8 @@ extends Node
 signal solved
 
 const StressConfig = preload("res://scripts/stress/stress_config.gd")
-const HeldPage = preload("res://scripts/loneliness/held_page.gd")
+const Belonging = preload("res://scripts/room/belonging.gd")
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
-const TEXT: Resource = preload("res://data/stress_text.tres")
-const INK_SIZE: float = 0.034
 const CHAIR: Vector3 = Vector3(0.52, 0.9, 0.52)
 ## The two chairs of a desk, seen from its middle.
 const CHAIRS: Array[float] = [-0.48, 0.48]
@@ -22,7 +20,6 @@ const TAG: Vector2 = Vector2(0.2, 0.15)
 @export var hall: Node3D
 @export var door: InteractiveDoor
 @export var plan: InteractiveBody
-@export var held: HeldPage
 
 ## The number of each desk, in the order of the nodes.
 var numbers: Array[int] = []
@@ -33,9 +30,11 @@ var _full: Array[float] = []
 
 
 func _ready() -> void:
-	held.camera = player.get_node("Camera3D")
-	Ink.written(plan, _plan_words(), INK_SIZE)
-	plan.interacted.connect(_on_plan_used)
+	if GameState.has_item(&"plan"):
+		plan.queue_free()
+	else:
+		Ink.written(plan, Belonging.words(&"plan"), Belonging.INK_SIZE)
+		plan.interacted.connect(_on_plan_used)
 	numbers.assign(range(1, desks.get_child_count() + 1))
 	numbers.shuffle()
 	for index: int in desks.get_child_count():
@@ -47,19 +46,9 @@ func _ready() -> void:
 	player.connect("sat_down", _on_sat_down)
 
 
-func _plan_words() -> String:
-	var order: String = "  -  ".join(config.seats.map(func(seat: int) -> String: return str(seat)))
-	return TEXT.get_meta("plan") % order
-
-
 func _on_plan_used(_actor: CharacterBody3D) -> void:
-	if held.visible:
-		return
-	plan.hide()
-	var sheet: Node3D = Node3D.new()
-	Ink.written(sheet, _plan_words(), INK_SIZE)
-	await held.read(sheet, config.note_seconds)
-	plan.show()
+	plan.queue_free()
+	GameState.keep(&"plan")
 
 
 func _number(desk: Node3D, number: int) -> void:

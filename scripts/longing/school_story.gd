@@ -41,7 +41,6 @@ func _ready() -> void:
 		board.spoken.connect(_caption)
 		board.ended.connect(_on_board_ended.bind(index))
 		boards.append(board)
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	if not hosted:
 		var spawn: Marker3D = school.get_node("Spawn")
 		player.global_position = spawn.global_position
@@ -127,8 +126,4 @@ func _dim(index: int, share: float) -> void:
 
 func _caption(id: StringName, seconds: float = 4.5) -> void:
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
-	if line == null:
-		return
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.show()
-	$CaptionTimer.start(seconds)
+	$Subtitles.say(line, seconds, 1.0, _voice if calling else null)

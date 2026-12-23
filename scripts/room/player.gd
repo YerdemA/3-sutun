@@ -142,6 +142,11 @@ func set_held(held: bool) -> void:
 	$Focus.visible = not held
 
 
+## Bent over the table.
+func is_leaning() -> bool:
+	return _lean > 0.0
+
+
 func stand_up() -> void:
 	if seat == null:
 		return

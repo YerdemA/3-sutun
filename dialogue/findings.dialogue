@@ -1,0 +1,89 @@
+~ note
+Bu formül de ne? Benim yazım değil. [ID:find_note]
+"Sınav günü" diyor... Bir güne denk geliyor olmalı. Cebimde dursun. [ID:find_note_hint]
+=> END
+
+~ plan
+Oturma düzeni... Masaların üstünde de numaralar var. [ID:find_plan]
+Bu sırayla oturmamı mı istiyor? [ID:find_plan_hint]
+=> END
+
+~ student_card
+Bir öğrenci kartı. Adı da yüzü de silinmiş. [ID:find_card]
+Geçen sene kaybolan... Bu onun muydu? [ID:find_card_hint]
+=> END
+
+~ wallet
+Saçın hâlâ burada anne. [ID:find_wallet]
+=> END
+
+~ page_1
+Çocuk yazısı bu. Erkek yurdunda ne işi var? [ID:find_page_1]
+Aynaya uzun bakma... Hangi aynaya? [ID:find_page_1_hint]
+=> END
+
+~ page_2
+Hangi anons? Bu saatte kim anons yapar? [ID:find_page_2]
+Duyarsam peşinden gitmem. [ID:find_page_2_hint]
+=> END
+
+~ page_3
+Yoklama... Koridorda adım okunursa ne yapacağım? [ID:find_page_3]
+Boşluğa doğru "buradayım" mı diyeceğim? [ID:find_page_3_hint]
+=> END
+
+~ page_4
+Sütunlar... Pencereden gördüğüm sütunlar. [ID:find_page_4]
+Kendi yükünü bırakınca... Benim yüküm ne ki? [ID:find_page_4_hint]
+=> END
+
+~ page_5
+Koca bir pazar yeri. Ortasında tek başına bir kız. [ID:find_page_5]
+Seni kimse aramadı mı? [ID:find_page_5_hint]
+=> END
+
+~ page_6
+Bunlar kim? Bastıra bastıra karalamış yüzlerini. [ID:find_page_6]
+Kâğıtların arkasında da çizgiler var... Birleşiyorlar. [ID:find_page_6_hint]
+=> END
+
+~ page_7
+Bir kapı. Numarası kazınmış, kolunda kırmızı bir ip. [ID:find_page_7]
+Böyle bir kapı görmedim. Demek ki şimdi görünecek. [ID:find_page_7_hint]
+=> END
+
+~ scarf_1
+Bir atkı parçası. Üstüne isim işlenmiş... Defne. [ID:find_scarf_1]
+=> END
+
+~ scarf_2
+Aynı kırmızı. Yırtılmış, devamı başka yerde olmalı. [ID:find_scarf_2]
+=> END
+
+~ scarf_3
+Kapı koluna bağlamış. Yolunu işaretlemiş sanki. [ID:find_scarf_3]
+=> END
+
+~ scarf_4
+Bir parça daha. Uçları birbirine uyuyor. [ID:find_scarf_4]
+=> END
+
+~ scarf_5
+Son parça. Bunu sahibine vermem lazım, üşümüştür. [ID:find_scarf_5]
+=> END
+
+~ writing_1
+Burası neresi... O da bilmiyormuş. [ID:find_writing_1]
+=> END
+
+~ writing_2
+On iki gün. Tek başına, burada. [ID:find_writing_2]
+=> END
+
+~ writing_3
+Okuyorum. Duyuyor musun? Okuyorum. [ID:find_writing_3]
+=> END
+
+~ writing_4
+Bu çizim silinmiş. Sanki kendisi de siliniyor. [ID:find_writing_4]
+=> END

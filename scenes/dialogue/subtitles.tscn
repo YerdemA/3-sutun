@@ -1,31 +1,67 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/dialogue/subtitles.gd" id="1_ui"]
-[ext_resource type="Resource" path="res://dialogue/intro.dialogue" id="2_lines"]
+[ext_resource type="Script" path="res://scripts/dialogue/voice_look.gd" id="look"]
 
-[sub_resource type="StyleBoxFlat" id="Backing"]
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-bg_color = Color(0.025, 0.03, 0.04, 0.86)
+[sub_resource type="Resource" id="Own"]
+script = ExtResource("look")
+color = Color(0.88, 0.85, 0.77, 1)
+size = 32
+letters_per_second = 30.0
+unrest = 0.7
+
+[sub_resource type="Resource" id="Defne"]
+script = ExtResource("look")
+color = Color(0.72, 0.8, 0.9, 1)
+size = 30
+letters_per_second = 15.0
+shiver = 0.9
+unrest = 2.2
+
+[sub_resource type="Resource" id="Speaker"]
+script = ExtResource("look")
+color = Color(0.8, 0.86, 0.74, 1)
+size = 26
+is_loud = true
+letters_per_second = 22.0
+unrest = 0.0
+gaps = 0.06
+
+[sub_resource type="Resource" id="Mother"]
+script = ExtResource("look")
+color = Color(0.95, 0.78, 0.55, 1)
+size = 33
+letters_per_second = 18.0
+unrest = 0.4
+
+[sub_resource type="Resource" id="Other"]
+script = ExtResource("look")
+color = Color(0.76, 0.75, 0.72, 1)
+size = 28
+letters_per_second = 45.0
+unrest = 0.3
 
 [node name="Subtitles" type="CanvasLayer"]
 script = ExtResource("1_ui")
-dialogue = ExtResource("2_lines")
+looks = Dictionary[String, ExtResource("look")]({
+"": SubResource("Own"),
+"Anne": SubResource("Mother"),
+"Anons": SubResource("Speaker"),
+"Defne": SubResource("Defne")
+})
+other_look = SubResource("Other")
 
-[node name="Caption" type="Label" parent="."]
+[node name="Caption" type="RichTextLabel" parent="."]
 visible = false
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_top = -108.0
-offset_bottom = -56.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 24
-theme_override_styles/normal = SubResource("Backing")
-horizontal_alignment = 1
-vertical_alignment = 1
+offset_right = 720.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_colors/font_outline_color = Color(0.01, 0.012, 0.02, 0.8)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/outline_size = 7
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 3
+theme_override_constants/shadow_outline_size = 9
+bbcode_enabled = true
+scroll_active = false
+vertical_alignment = 2

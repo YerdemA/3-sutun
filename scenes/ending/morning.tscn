@@ -58,9 +58,6 @@ volume_db = -10.0
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
 
-[node name="CaptionTimer" type="Timer" parent="."]
-one_shot = true
-
 [node name="End" type="CanvasLayer" parent="."]
 layer = 5
 

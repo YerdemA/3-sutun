@@ -93,5 +93,3 @@ volume_db = -16.0
 [node name="Subtitles" parent="Arrival" instance=ExtResource("subs")]
 layer = 3
 
-[node name="CaptionTimer" type="Timer" parent="Arrival"]
-one_shot = true

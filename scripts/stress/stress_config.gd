@@ -36,7 +36,6 @@ extends Resource
 @export var bell_seconds: float = 9.0
 @export var spill_energy: float = 0.5
 @export var note_lift_seconds: float = 0.7
-@export var note_seconds: float = 3.5
 
 @export_group("Study hall")
 ## Seats to take, in this order.

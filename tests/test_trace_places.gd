@@ -91,33 +91,3 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 	GameState.chapter_changed.emit(GameState.chapter)
 	await wait_physics_frames(2)
 	assert_null(dorm.find_child("page_1", true, false))
-
-
-func test_found_pages_are_read_in_the_hand() -> void:
-	GameState.reset()
-	GameState.chapter = GameState.Chapter.LONELINESS
-	GameState.fallen_pillars = 1
-	var dorm: Node3D = add_child_autofree(DORM.instantiate())
-	await wait_physics_frames(3)
-	var held: Node3D = dorm.get_node("Loneliness/HeldPage")
-	held.config = held.config.duplicate()
-	held.config.page_seconds = 0.2
-	held.config.last_page_seconds = 0.6
-	held.config.page_lift_seconds = 0.05
-	GameState.traces.collect(&"scarf_1")
-	await wait_process_frames(2)
-	assert_false(held.visible)
-	for id: StringName in GameState.traces.config.page_ids.slice(0, 5):
-		GameState.traces.collect(id)
-	await wait_seconds(0.15)
-	assert_eq(held.shown, 5, "the newest page")
-	assert_true(held.visible)
-	await wait_seconds(0.4)
-	assert_false(held.visible)
-	GameState.traces.collect(&"page_6")
-	await wait_seconds(0.15)
-	assert_eq(held.shown, 6)
-	await wait_seconds(0.4)
-	assert_eq(held.shown, 7, "the door they make together")
-	await wait_seconds(0.8)
-	assert_false(held.visible)

@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/morning_phone.glb" id="phone"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+shading_mode = 0
+albedo_color = Color(0.09, 0.16, 0.27, 1)
+
+[sub_resource type="QuadMesh" id="Face"]
+material = SubResource("Glass")
+size = Vector2(0.064, 0.13)
+
+[node name="Phone" type="Node3D"]
+
+[node name="Body" parent="." instance=ExtResource("phone")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hand" parent="." instance=ExtResource("hand")]
+position = Vector3(-0.02, -0.062, 0.002)
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0.0085)
+mesh = SubResource("Face")
+
+[node name="Words" type="Label3D" parent="Screen"]
+position = Vector3(0, 0.022, 0.002)
+pixel_size = 0.00021
+font_size = 56
+outline_size = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.02, 0.12)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.0
+omni_range = 3.2
+light_cull_mask = 4294966783
+
+[node name="HandGlow" type="OmniLight3D" parent="."]
+position = Vector3(0, 0.03, 0.14)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.05
+omni_range = 0.5
+light_cull_mask = 512

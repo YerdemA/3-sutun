@@ -39,7 +39,6 @@ func _ready() -> void:
 	_paper.interacted.connect(%Seat.interact)
 	player.connect("sat_down", _on_sat_down)
 	player.connect("stood_up", _paper.set_writing.bind(false))
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
 	bind_loop(exam)
@@ -81,9 +80,7 @@ func _caption(id: StringName) -> void:
 	while line and intro and line.static_id != String(id):
 		line = await source.get_next_dialogue_line(line.next_id)
 	if line and cue == _cue:
-		$Subtitles.caption.text = line.text
-		$Subtitles.caption.show()
-		$CaptionTimer.start(STYLE.get_meta("caption_seconds"))
+		$Subtitles.say(line, STYLE.get_meta("caption_seconds"))
 
 
 func bind_loop(source: Node) -> void:

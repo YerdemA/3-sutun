@@ -39,14 +39,12 @@ var _hidden: HiddenRoom
 
 func _ready() -> void:
 	_guide.listener = player
-	$HeldPage.camera = _camera
 	_guide.whispered.connect(_on_whispered)
 	_roll.name_read.connect(_on_name_read)
 	_roll.unanswered.connect(night.give_lights_back)
 	_roll.answered.connect(night.give_lights_back)
 	_roll.voice_requested.connect(_on_voice_requested)
 	player.used.connect(_on_player_used)
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	GameState.chapter_changed.connect(_on_chapter_changed)
 	_begin.call_deferred()
 
@@ -141,8 +139,7 @@ func _on_market_hushed() -> void:
 	if _line != &"market_announcement":
 		return
 	_cue += 1
-	$CaptionTimer.stop()
-	$Subtitles.caption.hide()
+	$Subtitles.hush()
 
 
 func _on_rescue_started() -> void:
@@ -154,6 +151,9 @@ func _on_rescue_started() -> void:
 
 ## The way out of the hidden room is the player's own door.
 func _on_rescue_over() -> void:
+	# The scarf is around her neck.
+	for id: StringName in GameState.traces.config.scarf_ids:
+		GameState.give(id)
 	var way: Way = Way.new()
 	way.dorm = get_parent()
 	way.player = player
@@ -196,7 +196,9 @@ func _caption(id: StringName, clarity: float, seconds: float = caption_seconds) 
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
 	if line == null or cue != _cue:
 		return
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.modulate.a = lerpf(0.55, 1.0, clarity)
-	$Subtitles.caption.show()
-	$CaptionTimer.start(seconds)
+	var from: Node3D = _whisper
+	if id == &"roll_call_answer":
+		from = null
+	elif id == &"market_announcement":
+		from = _market.speaker
+	$Subtitles.say(line, seconds, lerpf(0.55, 1.0, clarity), from)

@@ -73,6 +73,8 @@ func _play() -> void:
 	await eyes.pause(0.5)
 	await eyes.look(stand, to_global(NOTE), config.glance_seconds)
 	player.call("set_held", false)
+	GameState.keep(&"phone", false)
+	GameState.keep(&"wallet")
 	GameState.checkpoint_reached.emit()
 
 
@@ -89,9 +91,7 @@ func _call(from: Vector3, empty: Vector3) -> void:
 	$Ring.stop()
 	$Call.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line("call_unreachable")
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.show()
+	$Subtitles.say(line, config.call_seconds)
 	await eyes.pause(config.call_seconds)
-	$Subtitles.caption.hide()
 	await eyes.bring(_phone, eyes.before(PHONE_LOW), config.lift_seconds * 0.7)
 	_phone.hide()

@@ -22,7 +22,6 @@ bell_seconds = 9.0
 study_door = Vector3(1.7, 0, -8)
 spill_energy = 0.5
 note_lift_seconds = 0.7
-note_seconds = 3.5
 seats = Array[int]([2, 6, 12])
 dim_share = 0.3
 lamp_seconds = 0.8
