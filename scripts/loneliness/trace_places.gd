@@ -22,6 +22,7 @@ func _ready() -> void:
 	GameState.chapter_changed.connect(_update)
 	GameState.traces.trace_found.connect(_on_trace_found)
 	_update.call_deferred(GameState.chapter)
+	night.started.connect(func() -> void: _update(GameState.chapter), CONNECT_DEFERRED)
 
 
 func _update(chapter: GameState.Chapter) -> void:

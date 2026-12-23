@@ -112,7 +112,8 @@ func interact() -> void:
 	target.call("interact", self)
 	var hand: Variant = target.get("hand") if is_instance_valid(target) else null
 	if hand is String and hand != "none":
-		_arm.call("use", target, hand)
+		var touch: Variant = target.get("touch")
+		_arm.call("use", touch if touch is Node3D else target, hand)
 
 
 ## `at_once` skips the movement, for scenes that begin on a chair.

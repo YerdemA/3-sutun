@@ -20,6 +20,8 @@ const STOPPED_AT: float = 12780.0
 
 ## Time of day once the clock runs again, in seconds.
 var _time: float = 0.0
+## Runs only while the time is real.
+var _second: Timer
 ## Pillars whose sign is on the bed already.
 var _shown: int = 0
 
@@ -27,18 +29,16 @@ var _shown: int = 0
 
 
 func _ready() -> void:
-	_begin.call_deferred()
-
-
-## The night begins after this node is ready.
-func _begin() -> void:
-	if GameState.chapter == GameState.Chapter.ENDING:
-		set_process(false)
-		return
-	visible = night.begun
+	hide()
 	set_process(false)
-	if not night.begun:
-		return
+	night.started.connect(_begin, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
+
+
+func _begin() -> void:
+	if _second:
+		_second.queue_free()
+	show()
+	bed.show()
 	_set_clock(GameState.fallen_pillars)
 	_dress_bed(GameState.fallen_pillars)
 	GameState.chapter_changed.connect(_on_chapter_changed)
@@ -50,10 +50,10 @@ func run_from(time_of_day: float) -> void:
 	bed.hide()
 	_time = time_of_day
 	clock.show_time(HALF_DAY - fmod(_time, HALF_DAY), 1.0)
-	var second: Timer = Timer.new()
-	second.timeout.connect(_on_second)
-	add_child(second)
-	second.start(1.0)
+	_second = Timer.new()
+	_second.timeout.connect(_on_second)
+	add_child(_second)
+	_second.start(1.0)
 
 
 func _on_second() -> void:

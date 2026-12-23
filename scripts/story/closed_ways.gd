@@ -30,6 +30,7 @@ func _ready() -> void:
 	# The limits also move with every memory.
 	GameState.checkpoint_reached.connect(_update)
 	_update.call_deferred()
+	night.started.connect(_update, CONNECT_DEFERRED)
 
 
 func _update() -> void:

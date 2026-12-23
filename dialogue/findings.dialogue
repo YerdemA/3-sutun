@@ -87,3 +87,15 @@ Okuyorum. Duyuyor musun? Okuyorum. [ID:find_writing_3]
 ~ writing_4
 Bu çizim silinmiş. Sanki kendisi de siliniyor. [ID:find_writing_4]
 => END
+
+~ at_reader
+Şu parmağı okutup gireyim, dondum. [ID:think_reader]
+=> END
+
+~ at_door
+Yatak... Tek istediğim yatak. [ID:think_door]
+=> END
+
+~ at_lifts
+Merdiveni çekemem. Asansörle ikinci kata çıkarım. [ID:think_lifts]
+=> END

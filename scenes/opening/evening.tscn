@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="PackedScene" path="res://scenes/opening/eyelids.tscn" id="lids"]
 [ext_resource type="Script" path="res://scripts/opening/evening.gd" id="evening"]
 [ext_resource type="Script" path="res://scripts/ending/eyes.gd" id="eyes"]
 [ext_resource type="Resource" path="res://data/opening_config.tres" id="config"]
@@ -41,12 +43,10 @@ volume_db = -8.0
 stream = ExtResource("warm")
 volume_db = -14.0
 
-[node name="Lids" type="CanvasLayer" parent="."]
-layer = 2
+[node name="Lids" parent="." instance=ExtResource("lids")]
 
-[node name="Shade" type="ColorRect" parent="Lids"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+unit_size = 5.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3

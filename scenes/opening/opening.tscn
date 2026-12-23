@@ -7,10 +7,6 @@
 [ext_resource type="PackedScene" path="res://scenes/opening/menu_board.tscn" id="board"]
 [ext_resource type="PackedScene" path="res://scenes/opening/garden_life.tscn" id="life"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/step_1.wav" id="step1"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/step_2.wav" id="step2"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/step_3.wav" id="step3"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/step_4.wav" id="step4"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/gate_wind.ogg" id="wind"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/morning_birds.ogg" id="birds"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_missing.ogg" id="missing"]
@@ -26,7 +22,6 @@ script = ExtResource("arrival")
 config = ExtResource("config")
 player = NodePath("../PS1View/World/Player")
 reader = NodePath("../Grounds/Approach/Access")
-steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
 voices = Dictionary[StringName, AudioStream]({
 &"passer_missing": ExtResource("missing"),
 &"passer_ran": ExtResource("ran")
@@ -41,42 +36,16 @@ rotation_degrees = Vector3(0, -90, 0)
 
 [node name="GardenLife" parent="Arrival" instance=ExtResource("life")]
 
-[node name="ReaderTouch" type="Marker3D" parent="Arrival"]
-position = Vector3(0.86, 1.36, 38.12)
-
 [node name="PasserWay" type="Node3D" parent="Arrival"]
 
 [node name="P1" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(9.5, 0.02, 42.3)
+position = Vector3(-1.9, 0.02, 42.9)
 
 [node name="P2" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(1.2, 0.02, 42.3)
+position = Vector3(-1.9, -2.72, 64)
 
 [node name="P3" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(-0.35, 0.02, 40.6)
-
-[node name="P4" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(-1.5, 0.02, 34)
-
-[node name="P4b" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(-1.5, 0.02, 20)
-
-[node name="P5" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(-9, 0.02, 16)
-
-[node name="PlayerWay" type="Node3D" parent="Arrival"]
-
-[node name="P1" type="Marker3D" parent="Arrival/PlayerWay"]
-position = Vector3(0.35, 0.01, 39.05)
-
-[node name="P2" type="Marker3D" parent="Arrival/PlayerWay"]
-position = Vector3(-0.2, 0.01, 35.5)
-
-[node name="P3" type="Marker3D" parent="Arrival/PlayerWay"]
-position = Vector3(0, 0.01, 20)
-
-[node name="P4" type="Marker3D" parent="Arrival/PlayerWay"]
-position = Vector3(0, 0.01, 13)
+position = Vector3(-3, -2.72, 69.6)
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="Arrival"]
 unit_size = 5.0
@@ -89,9 +58,6 @@ stream = ExtResource("birds")
 volume_db = -26.0
 pitch_scale = 0.85
 autoplay = true
-
-[node name="Step" type="AudioStreamPlayer" parent="Arrival"]
-volume_db = -16.0
 
 [node name="Subtitles" parent="Arrival" instance=ExtResource("subs")]
 layer = 3

@@ -39,6 +39,7 @@ func _ready() -> void:
 	calendar.found.connect(_on_day_found)
 	GameState.chapter_changed.connect(_update)
 	_begin.call_deferred()
+	night.started.connect(func() -> void: _update(GameState.chapter), CONNECT_DEFERRED)
 
 
 ## The night begins after this node is ready.

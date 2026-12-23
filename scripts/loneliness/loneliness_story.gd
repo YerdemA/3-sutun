@@ -46,25 +46,25 @@ func _ready() -> void:
 	_roll.voice_requested.connect(_on_voice_requested)
 	player.used.connect(_on_player_used)
 	GameState.chapter_changed.connect(_on_chapter_changed)
-	_begin.call_deferred()
+	_mirror.hide()
+	_on_chapter_changed.call_deferred(GameState.chapter)
+	night.started.connect(_begin, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 
 
-## The night begins after this node is ready.
 func _begin() -> void:
-	_mirror.visible = night.begun
-	if night.begun:
-		_market = get_parent().find_child("MarketCorridor", true, false)
-		_market.whispered.connect(_on_voice_requested)
-		_market.announced.connect(_on_announced)
-		_market.hushed.connect(_on_market_hushed)
-		_market.begin()
-		_hidden = get_parent().find_child("HiddenRoom", true, false)
-		_hidden.spoken.connect(_on_voice_requested)
-		_hidden.rescue_started.connect(_on_rescue_started)
-		_hidden.rescue_over.connect(_on_rescue_over)
-		_hidden.begin()
-		_guide.source = _hidden.defne
-		GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
+	_mirror.show()
+	_market = get_parent().find_child("MarketCorridor", true, false)
+	_market.whispered.connect(_on_voice_requested)
+	_market.announced.connect(_on_announced)
+	_market.hushed.connect(_on_market_hushed)
+	_market.begin()
+	_hidden = get_parent().find_child("HiddenRoom", true, false)
+	_hidden.spoken.connect(_on_voice_requested)
+	_hidden.rescue_started.connect(_on_rescue_started)
+	_hidden.rescue_over.connect(_on_rescue_over)
+	_hidden.begin()
+	_guide.source = _hidden.defne
+	GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
 	_on_chapter_changed(GameState.chapter)
 
 

@@ -25,6 +25,7 @@ func _ready() -> void:
 	(_lullaby.stream as AudioStreamOggVorbis).loop = true
 	GameState.chapter_changed.connect(_update.unbind(1))
 	_begin.call_deferred()
+	night.started.connect(_update, CONNECT_DEFERRED)
 
 
 ## The night begins after this node is ready.

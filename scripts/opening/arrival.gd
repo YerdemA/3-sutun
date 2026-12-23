@@ -1,7 +1,7 @@
 extends Node3D
 
 ## Start of the game. The menu is the board at the garden gate. A new game goes on from
-## there without a cut: the notice, two students in passing, the walk up to the pillars.
+## there without a cut: the notice, the climb, two students in passing, the finger reader.
 
 enum State { MENU, SCENE, GONE }
 
@@ -16,14 +16,13 @@ const FADED: Color = Color(0.36, 0.2, 0.17)
 @export var config: OpeningConfig
 @export var player: CharacterBody3D
 @export var reader: Node3D
-@export var steps: Array[AudioStream] = []
 @export var voices: Dictionary[StringName, AudioStream] = {}
 
 var state: State = State.MENU
 var papers: Dictionary[StringName, MenuPaper] = {}
 
-var _stride: float = 0.0
-var _walkers: Array[Node3D] = []
+## Sentences for the way, each one is thought once.
+var _hints: Array[StringName] = [&"at_reader", &"at_door", &"at_lifts"]
 
 @onready var eyes: Eyes = $Eyes
 @onready var _board: Node3D = $MenuBoard
@@ -50,6 +49,7 @@ func _ready() -> void:
 		notice.add_child(text)
 	for passer: Node3D in _passers:
 		passer.hide()
+	set_process(false)
 	_stand.call_deferred()
 
 
@@ -103,27 +103,30 @@ func _on_new(_actor: CharacterBody3D) -> void:
 	await eyes.pause(config.wind_seconds * 0.8)
 	await _read_notice()
 	await _meet_passers()
-	await _go_in()
 
 
+## A short look, then the feet are free.
 func _read_notice() -> void:
 	player.set_held(true)
 	var notice: Vector3 = _board.get_node("MissingNotice").global_position
 	var here: Vector3 = player.global_position
 	await eyes.look(here, notice, config.turn_seconds, config.notice_fov)
-	_send_walkers()
 	await eyes.pause(config.notice_seconds)
-	await eyes.look(here, notice + Vector3.LEFT * 0.4, 1.0)
+	await eyes.look(here, here + Vector3(-1.2, 1.9, -6.0), config.turn_seconds)
+	player.rooted = false
+	player.settings = player.settings.duplicate()
+	player.settings.walk_speed = config.walk_speed
 	player.set_held(false)
+	set_process(true)
 
 
-## Two students go past behind the player and through the gate.
+## Two students come down the road and go past the player.
 func _send_walkers() -> void:
 	for index: int in _passers.size():
 		var passer: Node3D = _passers[index]
 		passer.show()
 		_play(passer, "walk")
-		_follow(passer, $PasserWay.get_children(), Vector3(0, 0, index * 0.75))
+		_follow(passer, $PasserWay.get_children(), Vector3(index * 0.62, 0, index * 0.3))
 
 
 func _play(who: Node3D, motion: String) -> void:
@@ -145,6 +148,14 @@ func _follow(who: Node3D, way: Array[Node], aside: Vector3) -> void:
 
 
 func _meet_passers() -> void:
+	_send_walkers()
+	while (
+		_passers[0].visible
+		and (
+			_passers[0].global_position.distance_to(player.global_position) > config.passer_distance
+		)
+	):
+		await get_tree().process_frame
 	await _say(&"passer_missing", _passers[0])
 	await _say(&"passer_ran", _passers[1])
 
@@ -159,50 +170,17 @@ func _say(id: StringName, who: Node3D) -> void:
 	await eyes.pause(config.line_seconds + config.line_pause)
 
 
-## Past the reader and up the path. The feet go by themselves, the head is free.
-func _go_in() -> void:
-	var way: Array[Node] = $PlayerWay.get_children()
-	player.set_held(true)
-	var first: Vector3 = way[0].global_position
-	var pace: float = player.global_position.distance_to(first) / config.walk_speed
-	await _walk_and_look(first, reader.global_position + Vector3(0.86, 1.34, 0.1), pace)
-	player.get_node("Camera3D/Arm").use($ReaderTouch, "press")
-	await eyes.pause(config.reader_seconds * 0.3)
-	reader.grant_entry()
-	await eyes.pause(config.reader_seconds)
-	var building: Vector3 = Vector3(0, 3.4, 4)
-	var second: Vector3 = way[1].global_position
-	pace = player.global_position.distance_to(second) / config.walk_speed
-	await _walk_and_look(second, building, pace)
-	player.set_held(false)
-	for mark: Node3D in way.slice(2):
-		await _walk(mark.global_position)
-		if mark == way[-2]:
-			state = State.GONE
-			SceneFade.change_to(get_tree(), ROOM)
-
-
-func _walk_and_look(to: Vector3, target: Vector3, seconds: float) -> void:
-	_walkers = [player]
-	await eyes.look(to, target, seconds)
-	_walkers = []
-
-
-func _walk(to: Vector3) -> void:
-	_walkers = [player]
-	var move: Tween = create_tween()
-	var seconds: float = player.global_position.distance_to(to) / config.walk_speed
-	move.tween_property(player, "global_position", to, seconds)
-	await move.finished
-	_walkers = []
-
-
-## Steps are heard for the way the feet have really gone.
-func _process(delta: float) -> void:
-	if _walkers.is_empty():
-		return
-	_stride += config.walk_speed * delta
-	if _stride >= config.step_length:
-		_stride = 0.0
-		$Step.stream = steps.pick_random()
-		$Step.play()
+## The thoughts that lead home.
+func _process(_delta: float) -> void:
+	var feet: Vector3 = to_local(player.global_position)
+	var spots: Dictionary[StringName, bool] = {
+		&"at_reader": feet.z < reader.position.z + config.reader_distance,
+		&"at_door": feet.z < 14.0,
+		&"at_lifts": feet.z < -4.0,
+	}
+	for hint: StringName in _hints.duplicate():
+		if spots[hint]:
+			_hints.erase(hint)
+			player.get_node("InnerVoice").think(String(hint))
+	if _hints.is_empty():
+		set_process(false)

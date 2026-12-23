@@ -4,6 +4,7 @@ const Places = preload("res://scripts/story/places.gd")
 const NUMBERS: Resource = preload("res://data/dorm_numbers.tres")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
 const INTERIOR: Environment = preload("res://data/ps1_environment.tres")
+const MOVEMENT: Resource = preload("res://data/room_movement.tres")
 const GLASS: Material = preload("res://data/lobby_glass.tres")
 const FINISHES: Dictionary[String, int] = {
 	"ceramic": 1,
@@ -40,6 +41,8 @@ var _last_weight: float = -1.0
 ## The last place inside the dorm the player was at, or looks into from afar.
 var _spot: Vector3
 var _interior: Environment = INTERIOR
+## Everything that does not move, with its age in the shader.
+var _aged: Array[ShaderMaterial] = []
 
 @onready var player: CharacterBody3D = %Player
 @onready var outside: Environment = $Grounds/Sky.environment
@@ -47,7 +50,9 @@ var _interior: Environment = INTERIOR
 
 
 func _ready() -> void:
+	$Evening.asleep.connect(_on_asleep)
 	if start_in_garden:
+		$Evening.prepare()
 		player.global_position = $Grounds/Arrival.global_position
 		var camera: Camera3D = player.get_viewport().get_camera_3d()
 		player.rotation_degrees.y = -18.0
@@ -71,10 +76,7 @@ func _ready() -> void:
 	elif not start_in_garden and GameState.chapter == GameState.Chapter.INTRO:
 		$Evening.begin()
 	elif not start_in_garden:
-		_interior = $Night.config.interior
-		outside = $Night.config.sky
-		lighting = outside.duplicate()
-		$Night.begin(self)
+		_begin_night()
 		if GameState.came_from == &"sleep":
 			$Waking.begin()
 	$Grounds/Sky.environment = lighting
@@ -83,6 +85,30 @@ func _ready() -> void:
 		var key: String = String(label.name).replace("locker_", "bed_")
 		if NUMBERS.has_meta(key):
 			label.text = NUMBERS.get_meta(key)
+
+
+func _begin_night() -> void:
+	_interior = $Night.config.interior
+	outside = $Night.config.sky
+	lighting = outside.duplicate()
+	$Night.begin(self)
+
+
+## Behind the closed lids the dorm grows old, dark and empty.
+func _on_asleep() -> void:
+	if has_node("Arrival"):
+		$Arrival.queue_free()
+	$Interior/HallDoor.shut_at_once()
+	player.settings = MOVEMENT
+	wear = 1.0
+	for finish: ShaderMaterial in _aged:
+		finish.set_shader_parameter("wear", wear)
+	_begin_night()
+	$Grounds/Sky.environment = lighting
+	_last_weight = -1.0
+	_update_lighting()
+	$Waking.begin()
+	$Evening.end()
 
 
 func _physics_process(_delta: float) -> void:
@@ -150,6 +176,8 @@ func _apply_finishes() -> void:
 				finish.set_shader_parameter("floor_height", global_position.y)
 				finish.set_shader_parameter("storey", $Block.height_step)
 				finishes[cache_key] = finish
+				if not moves:
+					_aged.append(finish)
 			part.set_surface_override_material(surface, finishes[cache_key])
 
 

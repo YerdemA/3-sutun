@@ -3,6 +3,9 @@ extends Node3D
 ## Turns the residence into the empty building the player wakes up in: most lamps are
 ## dead, the last ones hum, and the light changes only where nobody is looking.
 
+## The building is empty from now on.
+signal started
+
 const Sight = preload("res://scripts/atmosphere/sight.gd")
 const NightConfig = preload("res://scripts/atmosphere/night_config.gd")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
@@ -65,6 +68,7 @@ func begin(residence: Node3D) -> void:
 	_flicker_in = _between(config.flicker_seconds)
 	begun = true
 	set_process(true)
+	started.emit()
 
 
 func keep_shut(door: Node3D) -> void:

@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/opening/eyelids.gd" id="lids"]
+[ext_resource type="Shader" path="res://shaders/eyelids.gdshader" id="shade"]
+
+[sub_resource type="ShaderMaterial" id="Skin"]
+resource_local_to_scene = true
+shader = ExtResource("shade")
+
+[node name="Lids" type="CanvasLayer"]
+layer = 2
+script = ExtResource("lids")
+
+[node name="Shade" type="ColorRect" parent="."]
+material = SubResource("Skin")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
