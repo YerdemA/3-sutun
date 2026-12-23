@@ -3,8 +3,6 @@
 [ext_resource type="Script" path="res://scripts/lobby/access_point.gd" id="script"]
 
 [ext_resource type="PackedScene" path="res://assets/models/access_point.glb" id="access_point"]
-[ext_resource type="PackedScene" path="res://assets/models/lobby_board.glb" id="lobby_board"]
-
 [sub_resource type="BoxShape3D" id="Box1"]
 size = Vector3(0.13, 1.18, 0.17)
 
@@ -19,9 +17,6 @@ size = Vector3(38.75, 1.7, 0.18)
 
 [sub_resource type="BoxShape3D" id="Box5"]
 size = Vector3(0.61, 1.4, 0.08)
-
-[sub_resource type="BoxShape3D" id="Box6"]
-size = Vector3(2.64, 2.3, 0.16)
 
 [sub_resource type="BoxShape3D" id="Box8"]
 size = Vector3(2.5, 2, 0.08)
@@ -52,28 +47,12 @@ shape = SubResource("Box4")
 position = Vector3(-1.74, 0.7, 0)
 shape = SubResource("Box5")
 
-[node name="Board" parent="." instance=ExtResource("lobby_board")]
-position = Vector3(2.55, 0, 1.92)
-
-[node name="BoardBody" type="StaticBody3D" parent="."]
-
-[node name="Box6" type="CollisionShape3D" parent="BoardBody"]
-position = Vector3(2.55, 1.14, 1.92)
-shape = SubResource("Box6")
-
 [node name="Lamp7" type="OmniLight3D" parent="."]
 position = Vector3(0, 2.66, 0.8)
 light_color = Color(0.97, 0.94, 0.86, 1)
 light_energy = 1.28
 omni_range = 3.6
 shadow_enabled = true
-
-[node name="Title" type="Label3D" parent="."]
-position = Vector3(1.759, 1.987, 2.037)
-modulate = Color(0.43, 0.168, 0.116, 1)
-pixel_size = 0.0025
-font_size = 65
-outline_size = 0
 
 [node name="Status" type="OmniLight3D" parent="."]
 position = Vector3(0.86, 1.33, 0.25)

@@ -12,6 +12,8 @@
 [ext_resource type="Environment" path="res://data/courtyard_dusk.tres" id="dusk"]
 [ext_resource type="Script" path="res://scripts/exterior/courtyard.gd" id="script"]
 
+[ext_resource type="PackedScene" path="res://scenes/exterior/hill_road.tscn" id="hill"]
+
 [node name="Grounds" type="Node3D"]
 script = ExtResource("script")
 
@@ -19,6 +21,8 @@ script = ExtResource("script")
 position = Vector3(0, 1.2, 0)
 
 [node name="Approach" parent="." instance=ExtResource("approach")]
+
+[node name="HillRoad" parent="." instance=ExtResource("hill")]
 
 [node name="Garden" parent="." instance=ExtResource("garden")]
 

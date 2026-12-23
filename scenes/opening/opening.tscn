@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_missing.ogg" id="missing"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_ran.ogg" id="ran"]
 
+[ext_resource type="PackedScene" path="res://scenes/opening/campus_life.tscn" id="campus"]
+
 [node name="Opening" instance=ExtResource("yard")]
 
 [node name="Arrival" type="Node3D" parent="." node_paths=PackedStringArray("player", "reader")]
@@ -34,7 +36,8 @@ voices = Dictionary[StringName, AudioStream]({
 script = ExtResource("eyes")
 
 [node name="MenuBoard" parent="Arrival" instance=ExtResource("board")]
-position = Vector3(0, 0, 38)
+position = Vector3(5.32, -2.72, 63.05)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="GardenLife" parent="Arrival" instance=ExtResource("life")]
 
@@ -93,3 +96,5 @@ volume_db = -16.0
 [node name="Subtitles" parent="Arrival" instance=ExtResource("subs")]
 layer = 3
 
+[node name="CampusLife" parent="Arrival" node_paths=PackedStringArray("viewer") instance=ExtResource("campus")]
+viewer = NodePath("../../PS1View/World/Player/Camera3D")

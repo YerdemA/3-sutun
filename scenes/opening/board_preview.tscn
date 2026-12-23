@@ -8,8 +8,10 @@
 [node name="Grounds" parent="." instance=ExtResource("grounds")]
 
 [node name="MenuBoard" parent="." instance=ExtResource("menu")]
-position = Vector3(0, 0, 38)
+position = Vector3(5.32, -2.72, 63.05)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Eye" type="Camera3D" parent="."]
-position = Vector3(2.55, 1.6, 41.235)
+position = Vector3(2.085, -1.12, 65.6)
+rotation_degrees = Vector3(0, -90, 0)
 fov = 60.0

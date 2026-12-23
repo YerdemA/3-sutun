@@ -1,0 +1,300 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/opening/campus_student.gd" id="actor"]
+[ext_resource type="PackedScene" path="res://assets/models/campus_student.glb" id="student"]
+[ext_resource type="PackedScene" path="res://assets/models/ember.glb" id="ember"]
+[ext_resource type="PackedScene" path="res://assets/models/evening_phone.glb" id="phone"]
+[ext_resource type="PackedScene" path="res://assets/models/campus_ball.glb" id="ball"]
+[ext_resource type="PackedScene" path="res://scenes/exterior/bench.tscn" id="bench"]
+
+[ext_resource type="Script" path="res://scripts/opening/campus_life.gd" id="cast"]
+
+[sub_resource type="StandardMaterial3D" id="haze"]
+transparency = 1
+albedo_color = Color(0.87,0.91,1,0.12)
+billboard_mode = 1
+
+[sub_resource type="SphereMesh" id="puff"]
+material = SubResource("haze")
+radius = 0.022
+height = 0.055
+radial_segments = 6
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="skin"]
+albedo_color = Color(0.755,0.59,0.47,1)
+
+[sub_resource type="CylinderMesh" id="finger"]
+material = SubResource("skin")
+top_radius = 0.009
+bottom_radius = 0.012
+height = 0.085
+radial_segments = 6
+rings = 0
+
+[node name="CampusLife" type="Node3D"]
+script = ExtResource("cast")
+
+[node name="FacingBench" parent="." instance=ExtResource("bench")]
+position = Vector3(4.82,0,28)
+rotation_degrees = Vector3(0,90,0)
+
+[node name="WallLeft" type="Node3D" parent="."]
+position = Vector3(-4, 0.008, 37.35)
+rotation_degrees = Vector3(0, -61, 0)
+script = ExtResource("actor")
+action = &"smoke"
+coat = Color(0.2039,0.2588,0.3176,1)
+period = 11.5
+offset = 0.07
+lane = 0
+seated = false
+
+[node name="Model" parent="WallLeft" instance=ExtResource("student")]
+
+[node name="Ember" parent="WallLeft" instance=ExtResource("ember")]
+
+[node name="WallRight" type="Node3D" parent="."]
+position = Vector3(-2.8, 0.008, 36.52)
+rotation_degrees = Vector3(0, 122, 0)
+script = ExtResource("actor")
+action = &"smoke"
+coat = Color(0.5176,0.2549,0.1961,1)
+period = 13.2
+offset = 0.51
+lane = 0
+seated = false
+
+[node name="Model" parent="WallRight" instance=ExtResource("student")]
+
+[node name="Ember" parent="WallRight" instance=ExtResource("ember")]
+
+[node name="Accuser" type="Node3D" parent="."]
+position = Vector3(6, 0, 29.56)
+rotation_degrees = Vector3(0, 8, 0)
+script = ExtResource("actor")
+action = &"point"
+coat = Color(0.2627,0.3333,0.3176,1)
+period = 10.4
+offset = 0.13
+lane = 0
+seated = false
+
+[node name="Model" parent="Accuser" instance=ExtResource("student")]
+
+[node name="Finger" type="MeshInstance3D" parent="Accuser"]
+mesh = SubResource("finger")
+rotation_degrees = Vector3(90,0,0)
+
+[node name="Joker" type="Node3D" parent="."]
+position = Vector3(7.24, 0, 28.39)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("actor")
+action = &"laugh"
+coat = Color(0.6784,0.4745,0.2627,1)
+period = 8.91
+offset = 0.29
+lane = 0
+seated = true
+
+[node name="Model" parent="Joker" instance=ExtResource("student")]
+
+[node name="Witness" type="Node3D" parent="."]
+position = Vector3(7.24, 0, 27.63)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("actor")
+action = &"hide"
+coat = Color(0.4118,0.2196,0.2588,1)
+period = 13.4
+offset = 0.93
+lane = 0
+seated = true
+
+[node name="Model" parent="Witness" instance=ExtResource("student")]
+
+[node name="Debater" type="Node3D" parent="."]
+position = Vector3(4.84, 0, 27.57)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("actor")
+action = &"argue"
+coat = Color(0.1412,0.2549,0.3294,1)
+period = 9.81
+offset = 0.17
+lane = 0
+seated = true
+
+[node name="Model" parent="Debater" instance=ExtResource("student")]
+
+[node name="Onlooker" type="Node3D" parent="."]
+position = Vector3(4.84, 0, 28.42)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("actor")
+action = &"laugh"
+coat = Color(0.4,0.3765,0.2863,1)
+period = 11.72
+offset = 0.63
+lane = 0
+seated = true
+
+[node name="Model" parent="Onlooker" instance=ExtResource("student")]
+
+[node name="Dribble" type="Node3D" parent="."]
+position = Vector3(-3, 0.008, 24)
+rotation_degrees = Vector3(0, -96, 0)
+script = ExtResource("actor")
+action = &"ball"
+coat = Color(0.5412,0.3412,0.2392,1)
+period = 10.83
+offset = 0.02
+lane = 0
+seated = false
+
+[node name="Model" parent="Dribble" instance=ExtResource("student")]
+
+[node name="Ball" parent="Dribble" instance=ExtResource("ball")]
+
+[node name="Caller" type="Node3D" parent="."]
+position = Vector3(2.34, 0.008, 19.8)
+rotation_degrees = Vector3(0, 0, 0)
+script = ExtResource("actor")
+action = &"phone"
+coat = Color(0.2588,0.3216,0.4588,1)
+period = 10.15
+offset = 0.28
+lane = 1.59155
+seated = false
+
+[node name="Model" parent="Caller" instance=ExtResource("student")]
+
+[node name="Phone" parent="Caller" instance=ExtResource("phone")]
+rotation_degrees = Vector3(0,0,90)
+
+[node name="DownA" type="Node3D" parent="."]
+position = Vector3(-1.54, -0.055, 43.5)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("actor")
+action = &"downhill"
+coat = Color(0.2706,0.3765,0.3451,1)
+period = 45.5
+offset = 0.14
+lane = 0.4
+seated = false
+
+[node name="Model" parent="DownA" instance=ExtResource("student")]
+
+[node name="DownB" type="Node3D" parent="."]
+position = Vector3(-0.69, -0.055, 43.5)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("actor")
+action = &"downhill"
+coat = Color(0.2078,0.1765,0.2118,1)
+period = 46.3
+offset = 0.15
+lane = 0.32
+seated = false
+
+[node name="Model" parent="DownB" instance=ExtResource("student")]
+
+[node name="DownC" type="Node3D" parent="."]
+position = Vector3(0.23, -0.055, 43.5)
+rotation_degrees = Vector3(0, 180, 0)
+script = ExtResource("actor")
+action = &"downhill"
+coat = Color(0.5294,0.4588,0.3882,1)
+period = 45.8
+offset = 0.118
+lane = 0.37
+seated = false
+
+[node name="Model" parent="DownC" instance=ExtResource("student")]
+
+[node name="EntranceA" type="Node3D" parent="."]
+position = Vector3(-11.63, 1.2, -3.4)
+rotation_degrees = Vector3(0, -15, 0)
+script = ExtResource("actor")
+action = &"chat"
+coat = Color(0.2039,0.2588,0.3176,1)
+period = 11.24
+offset = 0.44
+lane = 0
+seated = false
+
+[node name="Model" parent="EntranceA" instance=ExtResource("student")]
+
+[node name="EntranceB" type="Node3D" parent="."]
+position = Vector3(-11.34, 1.2, -4.57)
+rotation_degrees = Vector3(0, 160, 0)
+script = ExtResource("actor")
+action = &"chat"
+coat = Color(0.5176,0.2549,0.1961,1)
+period = 12.58
+offset = 0.73
+lane = 0
+seated = false
+
+[node name="Model" parent="EntranceB" instance=ExtResource("student")]
+
+[node name="Waiting" type="Node3D" parent="."]
+position = Vector3(-8.48, 1.2, -15.88)
+rotation_degrees = Vector3(0, -90, 0)
+script = ExtResource("actor")
+action = &"wait"
+coat = Color(0.2627,0.3333,0.3176,1)
+period = 14.83
+offset = 0.62
+lane = 0
+seated = false
+
+[node name="Model" parent="Waiting" instance=ExtResource("student")]
+
+[node name="EastEntrance" type="Node3D" parent="."]
+position = Vector3(9.3, 1.2, -5.65)
+rotation_degrees = Vector3(0, 181, 0)
+script = ExtResource("actor")
+action = &"wait"
+coat = Color(0.6784,0.4745,0.2627,1)
+period = 12.12
+offset = 0.05
+lane = 0
+seated = false
+
+[node name="Model" parent="EastEntrance" instance=ExtResource("student")]
+
+[node name="EastLift" type="Node3D" parent="."]
+position = Vector3(8.24, 1.2, -18.48)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("actor")
+action = &"chat"
+coat = Color(0.4118,0.2196,0.2588,1)
+period = 9.28
+offset = 0.37
+lane = 0
+seated = false
+
+[node name="Model" parent="EastLift" instance=ExtResource("student")]
+
+[node name="Smoke" type="CPUParticles3D" parent="WallLeft/Ember"]
+position = Vector3(0,0,-0.044)
+amount = 16
+lifetime = 1.52
+preprocess = 0.6
+mesh = SubResource("puff")
+direction = Vector3(0,1,0)
+gravity = Vector3(0.14,0.08,0)
+initial_velocity_min = 0.18
+initial_velocity_max = 0.25
+scale_amount_min = 0.38
+scale_amount_max = 1.65
+
+[node name="Smoke" type="CPUParticles3D" parent="WallRight/Ember"]
+position = Vector3(0,0,-0.044)
+amount = 16
+lifetime = 1.79
+preprocess = 0.6
+mesh = SubResource("puff")
+direction = Vector3(0,1,0)
+gravity = Vector3(0.14,0.08,0)
+initial_velocity_min = 0.18
+initial_velocity_max = 0.25
+scale_amount_min = 0.38
+scale_amount_max = 1.65

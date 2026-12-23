@@ -23,7 +23,17 @@ void fragment() {
 	// Relative to the building, so its pattern is the same in every scene.
 	vec3 site = world - garden_origin;
 	vec2 wall = vec2(axis.x > 0.7 ? site.z : site.x, site.y);
-	if (finish == 1 && axis.y < 0.5) {
+	if (finish >= 11 && axis.y < 0.5) {
+		vec2 grid = wall / vec2(2.45, 2.9);
+		vec2 p = abs(fract(grid) - 0.5);
+		float seed = hash(floor(grid) + floor(site.x * axis.x + site.z * axis.z));
+		if (p.x < 0.285 && p.y < 0.24) {
+			ALBEDO = vec3(0.028,0.039,0.065);
+			if (seed > 0.47 && p.x > 0.018) {
+				EMISSION = mix(vec3(1.0,0.46,0.13),vec3(0.98,0.82,0.54),seed*seed) * (finish == 12 ? 1.6 : 0.85);
+			}
+		}
+	} else if (finish == 1 && axis.y < 0.5) {
 		// Keep each bay on a single plane, including distant curtains and mullions.
 		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,3.6);
 		vec2 id = floor(grid);
