@@ -1,0 +1,4 @@
+cup = cone(.032,.044,.106,segs=12,at=(0,0,.053)) | cut(cone(.030,.042,.107,segs=12,at=(0,0,.058))) | mat("pulp",color=(.79,.715,.61))
+stain = cyl(.030,.0008,segs=12,at=(0,0,.0048)) | mat("dregs",color=(.24,.115,.07))
+sleeve = cone(.035,.041,.043,segs=12,at=(0,0,.046)) | cut(cone(.033,.039,.046,segs=12,at=(0,0,.046))) | mat("kraft",color=(.46,.23,.124))
+lip = torus(.043,.002,segs=12) | move(0,0,.106) | mat("card",color=(.89,.82,.69))
