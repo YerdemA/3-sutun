@@ -27,6 +27,7 @@ var _walkers: Array[Node3D] = []
 
 @onready var eyes: Eyes = $Eyes
 @onready var _board: Node3D = $MenuBoard
+@onready var _voice: AudioStreamPlayer3D = $Voice
 @onready var _life: Node3D = $GardenLife
 @onready var _passers: Array[Node3D] = [_life.get_node("PasserA"), _life.get_node("PasserB")]
 
@@ -150,11 +151,10 @@ func _meet_passers() -> void:
 
 
 func _say(id: StringName, who: Node3D) -> void:
-	var voice: AudioStreamPlayer3D = $Voice
-	voice.reparent(who, false)
-	voice.position = Vector3.UP * 1.6
-	voice.stream = voices.get(id)
-	voice.play()
+	_voice.reparent(who, false)
+	_voice.position = Vector3.UP * 1.6
+	_voice.stream = voices.get(id)
+	_voice.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
 	$Subtitles.caption.text = line.text
 	$Subtitles.caption.show()

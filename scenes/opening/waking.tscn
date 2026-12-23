@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/opening/waking.gd" id="waking"]
+[ext_resource type="Script" path="res://scripts/ending/eyes.gd" id="eyes"]
+[ext_resource type="Resource" path="res://data/opening_config.tres" id="config"]
+[ext_resource type="PackedScene" path="res://assets/models/wallet.glb" id="wallet"]
+[ext_resource type="PackedScene" path="res://assets/models/morning_phone.glb" id="phone"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/phone_ring.ogg" id="ring"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/call_unreachable.ogg" id="call"]
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+shading_mode = 0
+albedo_color = Color(0.32, 0.45, 0.6, 1)
+
+[sub_resource type="QuadMesh" id="Face"]
+material = SubResource("Glass")
+size = Vector2(0.064, 0.13)
+
+[node name="Waking" type="Node3D"]
+script = ExtResource("waking")
+config = ExtResource("config")
+
+[node name="Eyes" type="Node" parent="."]
+script = ExtResource("eyes")
+
+[node name="WakeSpot" type="Marker3D" parent="."]
+position = Vector3(-1.623, 0.911, -0.023)
+rotation_degrees = Vector3(47, -28, 0)
+
+[node name="Wallet" type="Node3D" parent="."]
+position = Vector3(-1.707, 0.556, -0.855)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Leather" parent="Wallet" instance=ExtResource("wallet")]
+
+[node name="Phone" type="Node3D" parent="."]
+
+[node name="Body" parent="Phone" instance=ExtResource("phone")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Hand" parent="Phone" instance=ExtResource("hand")]
+position = Vector3(-0.02, -0.062, 0.002)
+
+[node name="Screen" type="MeshInstance3D" parent="Phone"]
+position = Vector3(0, 0, 0.0085)
+mesh = SubResource("Face")
+
+[node name="Words" type="Label3D" parent="Phone/Screen"]
+position = Vector3(0, 0.022, 0.002)
+pixel_size = 0.00017
+font_size = 56
+outline_size = 0
+
+[node name="Glow" type="OmniLight3D" parent="Phone"]
+position = Vector3(0, 0.02, 0.12)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.0
+omni_range = 1.6
+
+[node name="Ring" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ring")
+
+[node name="Call" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("call")
+
+[node name="Cloth" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("cloth")
+volume_db = -8.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3
+
+[node name="Lids" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Shade" type="ColorRect" parent="Lids"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
