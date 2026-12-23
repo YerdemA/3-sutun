@@ -105,3 +105,5 @@ script = ExtResource("places")
 block = NodePath("../Block")
 night = NodePath("../Night")
 interior = NodePath("../Interior")
+
+[connection signal="returned" from="Stress" to="Story" method="show_pending"]

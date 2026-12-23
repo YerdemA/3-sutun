@@ -13,6 +13,8 @@ const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 @export var minimum_light: float = .28
 @export var fade_seconds: float = .65
 @export var lamp_energy: float = .62
+## Until the player has found the seat, only its corner of the hall is bright.
+@export var waiting_light: float = .5
 ## Lamps further than this from the player's desk fade faster.
 @export var near_light: float = 5.0
 @export var dark_reach: float = .35
@@ -40,11 +42,18 @@ func _ready() -> void:
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
-	$Sounds.attach(exam)
 	bind_loop(exam)
-	if not hosted:
+	if hosted:
+		_fade_lights(waiting_light)
+	else:
+		arrive()
 		_start()
 		player.call("sit", %Seat, true)
+
+
+## The player is in the hall now.
+func arrive() -> void:
+	$Sounds.attach($ExamLoop)
 
 
 func _start() -> void:

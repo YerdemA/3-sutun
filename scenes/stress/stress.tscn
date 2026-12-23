@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="paper"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/clock_tock.wav" id="stop"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+[ext_resource type="Script" path="res://scripts/stress/exam_way.gd" id="way"]
 
 [sub_resource type="StandardMaterial3D" id="Paper"]
 albedo_color = Color(0.72, 0.69, 0.58, 1)
@@ -168,3 +169,6 @@ layer = 3
 
 [node name="CaptionTimer" type="Timer" parent="."]
 one_shot = true
+
+[node name="Way" type="Node3D" parent="."]
+script = ExtResource("way")

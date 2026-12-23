@@ -21,12 +21,19 @@ func _begin() -> void:
 		return
 	for index: int in range(1, GameState.fallen_pillars + 1):
 		facade.collapse(index, true)
-	# The third pillar is seen from the final corridor instead.
 	if GameState.pending_pillar not in [1, 2]:
 		return
 	var player: CharacterBody3D = %Player
 	player.position = GameState.config.room_arrival
 	player.rotation = Vector3.ZERO
+	show_pending()
+
+
+## The third pillar is seen from the final corridor instead.
+func show_pending() -> void:
+	if GameState.pending_pillar not in [1, 2]:
+		return
+	var player: CharacterBody3D = %Player
 	window.arm(GameState.pending_pillar, player.get_node("Camera3D"))
 
 

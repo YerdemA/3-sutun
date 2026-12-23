@@ -1,5 +1,6 @@
 extends Node3D
 
+const Places = preload("res://scripts/story/places.gd")
 const NUMBERS: Resource = preload("res://data/dorm_numbers.tres")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
 const INTERIOR: Environment = preload("res://data/ps1_environment.tres")
@@ -36,6 +37,8 @@ const FINISHES: Dictionary[String, int] = {
 @export_range(0.0, 1.0) var morning_wear: float = 0.12
 
 var _last_weight: float = -1.0
+## The last place inside the dorm the player was at, or looks into from afar.
+var _spot: Vector3
 var _interior: Environment = INTERIOR
 
 @onready var player: CharacterBody3D = %Player
@@ -93,10 +96,18 @@ func _on_story_over() -> void:
 	SceneFade.change_to(get_tree(), ProjectSettings.get_setting("application/run/main_scene"))
 
 
+## Shows the building around `spot`, although the player is far away from it.
+func look_in(spot: Vector3) -> void:
+	_spot = spot
+	_update_lighting()
+
+
 func _update_lighting() -> void:
-	$Block.update_visibility($Block.to_local(player.global_position))
+	if player.global_position.x < Places.SPACING / 2.0:
+		_spot = player.global_position
+	$Block.update_visibility($Block.to_local(_spot))
 	$Interior.visible = $Block.levels[2].visible
-	var weight: float = smoothstep(0.0, 8.0, $Grounds.global_position.z - player.global_position.z)
+	var weight: float = smoothstep(0.0, 8.0, $Grounds.global_position.z - _spot.z)
 	if is_equal_approx(weight, _last_weight):
 		return
 	_last_weight = weight

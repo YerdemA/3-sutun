@@ -11,7 +11,6 @@ const HeldPage = preload("res://scripts/loneliness/held_page.gd")
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
 const TEXT: Resource = preload("res://data/stress_text.tres")
 const INK_SIZE: float = 0.034
-const EXAM: String = "res://scenes/exam_hall/exam_hall.tscn"
 const CHAIR: Vector3 = Vector3(0.52, 0.9, 0.52)
 ## The two chairs of a desk, seen from its middle.
 const CHAIRS: Array[float] = [-0.48, 0.48]
@@ -34,9 +33,6 @@ var _full: Array[float] = []
 
 
 func _ready() -> void:
-	# The door of the shell is only painted on. A real one stands in its frame.
-	for part: String in ["part_35", "part_36"]:
-		hall.get_node("Shell").find_child(part, true, false).hide()
 	held.camera = player.get_node("Camera3D")
 	Ink.written(plan, _plan_words(), INK_SIZE)
 	plan.interacted.connect(_on_plan_used)
@@ -49,7 +45,6 @@ func _ready() -> void:
 		_full.append(lamp.light_energy)
 		lamp.light_energy *= config.dim_share
 	player.connect("sat_down", _on_sat_down)
-	door.toggled.connect(_on_door_toggled)
 
 
 func _plan_words() -> String:
@@ -152,11 +147,3 @@ func _open() -> void:
 	$DoorLight.shine(door, player.global_position, config.spill_energy)
 	$Creak.play()
 	solved.emit()
-
-
-func _on_door_toggled(opening: bool) -> void:
-	if not opening:
-		return
-	player.call("set_held", true)
-	$DoorLight.flood(config.haze_open, door.swing_seconds * 0.4)
-	SceneFade.change_to(get_tree(), EXAM)

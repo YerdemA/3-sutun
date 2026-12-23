@@ -3,6 +3,9 @@ extends Node3D
 ## Child of the dorm. Leads from the room to the study hall: the lecture note on the desk
 ## names the day of the exam, the running calendar has to be stopped on it.
 
+## The exam is over and the player stands in the own room again.
+signal returned
+
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Block = preload("res://scripts/lobby/block.gd")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
@@ -12,7 +15,6 @@ const ExamCalendar = preload("res://scripts/stress/exam_calendar.gd")
 const StressConfig = preload("res://scripts/stress/stress_config.gd")
 const TEXT: Resource = preload("res://data/stress_text.tres")
 const LINES: DialogueResource = preload("res://dialogue/intro.dialogue")
-const STUDY: String = "res://scenes/exam_hall/study_hall.tscn"
 const INK_SIZE: float = 0.034
 
 @export var config: StressConfig
@@ -48,7 +50,7 @@ func _begin() -> void:
 	# The board is a part of the floor and is hidden together with it.
 	$Board.reparent(block.levels[config.study_floor], false)
 	study_door = block.nearest_door(config.study_floor, config.study_door)
-	study_door.toggled.connect(_on_study_door_toggled)
+	$Way.came_home.connect(_on_came_home)
 	$Lead.begin(calendar, player)
 	_update(GameState.chapter)
 
@@ -63,6 +65,7 @@ func _update(chapter: GameState.Chapter) -> void:
 	note.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	set_process(active)
 	if active:
+		$Way.prepare(get_parent(), player)
 		night.keep_shut(study_door)
 		night.hold_light(&"calendar", calendar.global_position)
 	else:
@@ -103,11 +106,10 @@ func _on_day_found() -> void:
 	study_door.set_open(false)
 	_light.shine(study_door, player.global_position, config.spill_energy)
 	$DoorLight/Creak.play()
+	$Way.open_study(study_door, player.global_position)
 
 
-func _on_study_door_toggled(opening: bool) -> void:
-	if not opening or not _light.visible:
-		return
-	player.call("set_held", true)
-	_light.flood(config.haze_open, study_door.swing_seconds * 0.4)
-	SceneFade.change_to(get_tree(), STUDY)
+func _on_came_home() -> void:
+	_light.hide()
+	_update(GameState.chapter)
+	returned.emit()

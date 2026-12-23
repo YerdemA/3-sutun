@@ -1,8 +1,7 @@
 class_name DoorLight
 extends Node3D
 
-## Light behind a door that leads somewhere it should not. The haze fills the doorway, so
-## nobody sees what is really behind the leaf.
+## Light that leaks out under a door that leads somewhere it should not.
 
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 
@@ -30,13 +29,3 @@ func shine(door: HingedDoor, viewer: Vector3, energy: float) -> void:
 	_haze.set_shader_parameter("energy", 0.0)
 	_spill.set_shader_parameter("energy", energy)
 	show()
-
-
-func flood(energy: float, seconds: float) -> void:
-	var grow: Tween = create_tween()
-	grow.tween_method(
-		func(value: float) -> void: _haze.set_shader_parameter("energy", value),
-		0.0,
-		energy,
-		seconds
-	)

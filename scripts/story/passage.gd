@@ -13,7 +13,7 @@ const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 const Sight = preload("res://scripts/atmosphere/sight.gd")
 const SHADER: Shader = preload("res://shaders/passage.gdshader")
 ## The pane hangs a little behind the threshold, so the eyes never touch it.
-const DEPTH: float = 0.12
+const DEPTH: float = 0.1
 ## The pane reaches into the wall around the opening.
 const MARGIN: float = 0.1
 const VIEW_LAYERS: int = ~(1 << 9)
@@ -26,11 +26,12 @@ const VIEW_LAYERS: int = ~(1 << 9)
 var player: CharacterBody3D
 var near_door: HingedDoor
 var far_door: HingedDoor
-## The air on the other side, or null to keep the one of this side.
+## The air on the other side. Null is the air of the dorm.
 var far_air: Environment
 ## False for a door that stays open.
 var shuts: bool = true
 var inside: bool = false
+var finished: bool = false
 
 var _camera: Camera3D
 var _near: Transform3D
@@ -135,7 +136,7 @@ func _physics_process(_delta: float) -> void:
 	if through and from.y > 0.0 and from.y < _size.y + 0.4:
 		_cross()
 	elif inside and shuts and _is_left_behind():
-		_shut()
+		finish()
 
 
 ## The doorway the player stands at, and the one behind the pane. +Z points at the player.
@@ -158,7 +159,7 @@ func _cross() -> void:
 	player.reset_physics_interpolation()
 	inside = not inside
 	_before = _depth()
-	_camera.environment = far_air if inside and far_air else _near_air
+	_camera.environment = far_air if inside else _near_air
 	_eye.environment = _near_air if inside else far_air
 	get_tree().call_group(&"carried", &"snap")
 	(entered if inside else returned).emit()
@@ -169,7 +170,10 @@ func _is_left_behind() -> bool:
 
 
 ## Unseen, both leaves stand in their frames again.
-func _shut() -> void:
+func finish() -> void:
+	if finished:
+		return
+	finished = true
 	near_door.shut_at_once()
 	_set_leaf(far_door, true)
 	far_door.shut_at_once()
