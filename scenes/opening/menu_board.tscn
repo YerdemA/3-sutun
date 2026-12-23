@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/menu_cork.glb" id="cork"]
+[ext_resource type="PackedScene" path="res://assets/models/menu_title.glb" id="menu_title"]
+[ext_resource type="PackedScene" path="res://assets/models/menu_continue.glb" id="menu_continue"]
+[ext_resource type="PackedScene" path="res://assets/models/menu_new.glb" id="menu_new"]
+[ext_resource type="PackedScene" path="res://assets/models/menu_quit.glb" id="menu_quit"]
+[ext_resource type="PackedScene" path="res://assets/models/menu_missing.glb" id="menu_missing"]
+
+[node name="MenuBoard" type="Node3D"]
+
+[node name="Lining" parent="." instance=ExtResource("cork")]
+position = Vector3(2.55, 1.66, 2.046)
+
+[node name="TitlePaper" type="Node3D" parent="."]
+position = Vector3(2.943, 2.035, 2.05)
+rotation_degrees = Vector3(0, 0, 1.1)
+metadata/paper_size = Vector2(1.485, 0.287)
+
+[node name="Sheet" parent="TitlePaper" instance=ExtResource("menu_title")]
+
+[node name="PaperContinue" type="Node3D" parent="."]
+position = Vector3(2.927, 1.749, 2.05)
+rotation_degrees = Vector3(0, 0, -2)
+metadata/paper_size = Vector2(1.04, 0.181)
+
+[node name="Sheet" parent="PaperContinue" instance=ExtResource("menu_continue")]
+
+[node name="PaperNew" type="Node3D" parent="."]
+position = Vector3(2.969, 1.496, 2.05)
+rotation_degrees = Vector3(0, 0, 1.8)
+metadata/paper_size = Vector2(1.09, 0.19)
+
+[node name="Sheet" parent="PaperNew" instance=ExtResource("menu_new")]
+
+[node name="PaperQuit" type="Node3D" parent="."]
+position = Vector3(2.91, 1.248, 2.05)
+rotation_degrees = Vector3(0, 0, -1.4)
+metadata/paper_size = Vector2(0.94, 0.174)
+
+[node name="Sheet" parent="PaperQuit" instance=ExtResource("menu_quit")]
+
+[node name="MissingNotice" type="Node3D" parent="."]
+position = Vector3(1.802, 1.642, 2.05)
+rotation_degrees = Vector3(0, 0, -4)
+metadata/paper_size = Vector2(0.625, 0.908)
+
+[node name="Sheet" parent="MissingNotice" instance=ExtResource("menu_missing")]
+
+[node name="StandSpot" type="Marker3D" parent="."]
+position = Vector3(2.55, 0, 3.235)
+
+[node name="DuskBounce" type="OmniLight3D" parent="."]
+position = Vector3(2.05, 2.21, 3.66)
+light_color = Color(1, 0.865, 0.68, 1)
+light_energy = 0.98
+omni_range = 3.5
+shadow_enabled = true
+shadow_bias = 0.065
