@@ -12,6 +12,8 @@ const LINES: DialogueResource = preload("res://dialogue/opening.dialogue")
 const STAND: Vector3 = Vector3(0.3, 0.01, -0.35)
 ## The beds and desks of the friends, empty now.
 const EMPTY: Array[Vector3] = [Vector3(-1.6, 0.8, -3.4), Vector3(1.3, 1.1, -2.1)]
+## The lecture note on the desk is what the player sees first.
+const NOTE: Vector3 = Vector3(1.6, 0.8, -1.05)
 const PHONE_NEAR: Vector3 = Vector3(0.01, -0.015, -0.21)
 const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
@@ -69,7 +71,7 @@ func _play() -> void:
 	$Cloth.play()
 	$Wallet.hide()
 	await eyes.pause(0.5)
-	await eyes.look(stand, stand + Vector3(0, eyes.camera.position.y, -2.0), config.glance_seconds)
+	await eyes.look(stand, to_global(NOTE), config.glance_seconds)
 	player.call("set_held", false)
 	GameState.checkpoint_reached.emit()
 

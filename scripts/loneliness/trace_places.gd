@@ -3,8 +3,7 @@ extends Node
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Block = preload("res://scripts/lobby/block.gd")
-const GRILLE: PackedScene = preload("res://assets/models/trace_grille.glb")
-const COVER: PackedScene = preload("res://assets/models/trace_cover.glb")
+const Barrier = preload("res://scripts/traces/barrier.gd")
 const SCARVES: Array[PackedScene] = [
 	preload("res://assets/models/scarf_1.glb"),
 	preload("res://assets/models/scarf_2.glb"),
@@ -21,6 +20,7 @@ var _placed: Array[Node3D] = []
 
 func _ready() -> void:
 	GameState.chapter_changed.connect(_update)
+	GameState.traces.trace_found.connect(_on_trace_found)
 	_update.call_deferred(GameState.chapter)
 
 
@@ -30,6 +30,8 @@ func _update(chapter: GameState.Chapter) -> void:
 			if is_instance_valid(part):
 				part.queue_free()
 		_placed.clear()
+		for id: StringName in GameState.traces.config.all_ids():
+			night.release_light(id)
 		return
 	if not _placed.is_empty():
 		return
@@ -51,11 +53,20 @@ func _update(chapter: GameState.Chapter) -> void:
 	_scarf(3, floors[2].get_node("EastRoom/HallDoor"), Vector3(.8, 1.0545, -.086), 180)
 	_scarf(4, floors[3].get_node("WestRoom/HallDoor"), Vector3(.8, 1.0545, -.086), 180)
 	if not GameState.traces.is_area_open(&"upper_floors"):
-		for side: int in [-1, 1]:
-			_gate(floors[2], Vector3(side * 11.5, 0, -16.92), false)
-			_gate(floors[2], Vector3(side * 7.9, 0, -18.92), false)
-		for lift: String in ["WestNear", "WestFar", "EastNear", "EastFar"]:
-			_gate(block.get_node(lift).get_node("Cabin"), Vector3(0, 1.3, -2.077), true)
+		for flight: Vector2 in Barrier.UP:
+			for side: int in [-1, 1]:
+				_gate(floors[2], Vector3(side * flight.x, 0, flight.y), false)
+		for lift: String in Barrier.LIFTS:
+			_gate(block.get_node(lift).get_node("Cabin"), Barrier.KEYS, true)
+	# A lamp stays on wherever something can still be found.
+	for part: Node3D in _placed:
+		var trace: TracePickup = part as TracePickup
+		if trace and not GameState.traces.has(trace.trace_id):
+			night.hold_light(trace.trace_id, trace.global_position)
+
+
+func _on_trace_found(id: StringName, _total: int) -> void:
+	night.release_light(id)
 
 
 func _mount(parent: Node3D, part: Node3D, at: Vector3, yaw: float) -> void:
@@ -118,20 +129,12 @@ func _scarf(index: int, parent: Node3D, at: Vector3, yaw: float) -> void:
 	_mount(parent, body, at, yaw)
 
 
-func _gate(parent: Node3D, at: Vector3, panel: bool) -> void:
+func _gate(parent: Node3D, at: Vector3, is_cover: bool) -> void:
 	var gate: AreaGate = AreaGate.new()
-	gate.name = "UpperGate" if panel else "UpperGate%d" % roundi(at.x * 10)
+	gate.name = "UpperGate" if is_cover else "UpperGate%d" % roundi(at.x * 10)
 	gate.area = &"upper_floors"
-	var body: StaticBody3D = StaticBody3D.new()
-	var size: Vector3 = Vector3(.337, .556, .079) if panel else Vector3(1.78, 2.16, .08)
-	var center: Vector3 = Vector3.ZERO if panel else Vector3.UP * size.y * .5
-	var barrier: Node3D = COVER.instantiate() if panel else GRILLE.instantiate()
-	if panel:
-		barrier.scale.z = 1.2
-	body.add_child(barrier)
-	_shape(body, size, center)
-	gate.add_child(body)
+	gate.add_child(Barrier.make(is_cover))
 	gate.notifier = VisibleOnScreenNotifier3D.new()
-	gate.notifier.aabb = AABB(center - size * .5, size)
+	gate.notifier.aabb = Barrier.bounds(is_cover)
 	gate.add_child(gate.notifier)
 	_mount(parent, gate, at, 0)

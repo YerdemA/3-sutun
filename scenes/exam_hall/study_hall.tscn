@@ -14,6 +14,9 @@
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/study_shelf.tscn" id="shelf"]
 
 [ext_resource type="Script" path="res://scripts/stress/seating.gd" id="seating"]
+[ext_resource type="Script" path="res://scripts/loneliness/held_page.gd" id="held"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="paper"]
 [ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="locked_door"]
 [ext_resource type="Resource" path="res://data/stress_config.tres" id="config"]
 [ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
@@ -21,6 +24,9 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/lamp_click.wav" id="click"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/board_off.ogg" id="off"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+
+[sub_resource type="BoxShape3D" id="PlanBounds"]
+size = Vector3(0.36, 0.5, 0.42)
 
 [sub_resource type="BoxShape3D" id="CardBounds"]
 size = Vector3(0.16, 0.018, 0.11)
@@ -122,17 +128,44 @@ locked = true
 width = 1.08
 height = 2.06
 
-[node name="Plan" type="Node3D" parent="."]
-transform = Transform3D(-1.5, 0, 0, 0, 0, -1.5, 0, -1.5, 0, -3.07, 1.62, 5.992)
+[node name="Plan" type="StaticBody3D" parent="Desks/Desk10"]
+position = Vector3(0.5, 0.771, 0.24)
+rotation_degrees = Vector3(0, -9, 0)
+script = ExtResource("interact")
 
-[node name="Seating" type="Node" parent="." node_paths=PackedStringArray("player", "desks", "hall", "door", "plan")]
+[node name="Bounds" type="CollisionShape3D" parent="Desks/Desk10/Plan"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("PlanBounds")
+
+[node name="Lamp" type="SpotLight3D" parent="Desks/Desk10/Plan"]
+position = Vector3(0, 1.95, 0.1)
+rotation_degrees = Vector3(-90, 0, 0)
+light_color = Color(1, 0.9, 0.7, 1)
+light_energy = 2.2
+spot_range = 2.6
+spot_angle = 15.0
+
+[node name="HeldPage" type="Node3D" parent="."]
+script = ExtResource("held")
+shows_traces = false
+
+[node name="Hand" parent="HeldPage" instance=ExtResource("hand")]
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Paper" type="AudioStreamPlayer" parent="HeldPage"]
+stream = ExtResource("paper")
+volume_db = -14.0
+pitch_scale = 1.7
+
+[node name="Seating" type="Node" parent="." node_paths=PackedStringArray("player", "desks", "hall", "door", "plan", "held")]
 script = ExtResource("seating")
 config = ExtResource("config")
 player = NodePath("../PS1View/World/Player")
 desks = NodePath("../Desks")
 hall = NodePath("../Hall")
 door = NodePath("../ExamDoor")
-plan = NodePath("../Plan")
+plan = NodePath("../Desks/Desk10/Plan")
+held = NodePath("../HeldPage")
 
 [node name="DoorLight" parent="Seating" instance=ExtResource("light")]
 

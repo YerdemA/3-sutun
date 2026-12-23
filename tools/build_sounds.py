@@ -396,3 +396,11 @@ for at in np.sort(rng.uniform(0.2, 17, 17)):
     calls.append((at, rng.uniform(0.15, 0.8) * chirp(rng.choice((2900, 3600, 4400)))))
 birds = place(20, calls)
 save("morning_birds", hall(birds + 0.02 * band(rng.standard_normal(len(birds)), 150, 900), 1.2, 0.35), -20)
+
+# A washing machine far below: the drum turns, the water swings. Eight whole turns, no click.
+t = np.arange(int(9.6 * RATE)) / RATE
+turn = 2 * np.pi * t / 1.2
+drum = band(noise(9.6), 40, 420) * (0.55 + 0.45 * np.cos(turn))
+motor = 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 150 * t)
+slosh = 0.8 * band(noise(9.6), 500, 1800) * np.clip(np.sin(turn - 0.8), 0, 1) ** 2
+save("washer_run", drum / drum.std() + motor * (0.8 + 0.2 * np.cos(turn)) + slosh / slosh.std() * 0.5, -9)

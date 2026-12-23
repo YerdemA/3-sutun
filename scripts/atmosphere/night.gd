@@ -17,6 +17,8 @@ var corridors: Array[Array] = []
 
 ## Lamps that went out during the roll call and come back after it.
 var _taken: Array[OmniLight3D] = []
+## Lamps that have to stay on, by the thing they stand over.
+var _kept: Dictionary[StringName, OmniLight3D] = {}
 var _fixtures: Dictionary[OmniLight3D, MeshInstance3D] = {}
 var _dead: ShaderMaterial = _surface(DEAD_TINT, 0)
 var _glow: ShaderMaterial
@@ -82,7 +84,8 @@ func move_light(camera: Camera3D) -> bool:
 	var dead: Array[OmniLight3D] = []
 	for lamp: OmniLight3D in _near_lamps(camera.global_position):
 		if Sight.is_behind(camera, lamp.global_position, config.change_distance):
-			(lit if is_lit(lamp) else dead).append(lamp)
+			if lamp not in _kept.values():
+				(lit if is_lit(lamp) else dead).append(lamp)
 	if lit.is_empty() or dead.is_empty():
 		return false
 	var old: OmniLight3D = lit.pick_random()
@@ -91,6 +94,35 @@ func move_light(camera: Camera3D) -> bool:
 	_click.global_position = old.global_position
 	_click.play()
 	return true
+
+
+## Keeps the corridor lamp next to `spot` on, and puts out another one of that floor.
+## Does nothing when no lamp is near.
+func hold_light(key: StringName, spot: Vector3) -> void:
+	var nearest: OmniLight3D = null
+	var closest: float = config.keep_distance
+	var spare: Array[OmniLight3D] = []
+	for lamp: OmniLight3D in _near_lamps(spot - Vector3.UP):
+		var away: Vector3 = lamp.global_position - spot
+		away.y = 0.0
+		if away.length() < closest:
+			closest = away.length()
+			nearest = lamp
+		if is_lit(lamp) and lamp not in _kept.values():
+			spare.append(lamp)
+	if nearest == null:
+		return
+	_kept[key] = nearest
+	if is_lit(nearest):
+		return
+	_set_lit(nearest, true)
+	if not spare.is_empty():
+		_set_lit(spare.pick_random(), false)
+
+
+## The lamp stays as it is, but may go out later.
+func release_light(key: StringName) -> void:
+	_kept.erase(key)
 
 
 ## Wakes lamps behind the player until `count` of this floor are lit. False when it has

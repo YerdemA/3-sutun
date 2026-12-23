@@ -4,6 +4,8 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Nothing on the screen says what to do next. Light, sound and closed ways do: the floor is shut with grilles in Bölüm 1 and 3, lamps stay on over traces that are left, the washer runs until somebody comes, the lullaby plays behind the door that is next | Erdem got lost on ten empty floors, and AGENTS.md §3.8 forbids markers | claude |
+| 2026-12-23 | The seating plan lies on the first desk of the study hall and is read in the hand like the lecture note | It hung behind the player and was missed | claude |
 | 2026-12-23 | The game starts at the notice board of the garden gate and its papers are the menu. A save is only loaded by touching "Devam et", and it is deleted after SON | No menu window (AGENTS.md §3.8), and nobody continues a finished story | claude |
 | 2026-12-23 | The evening before is chapter INTRO of the dorm scene. Tests and direct runs of `dorm_room.tscn` still begin at 03:33, only the gate starts at INTRO | One room scene for evening, night and morning | claude |
 | 2026-12-23 | Bölüm 1 puzzles: the lecture note gives the exam day as n(n + 1), the calendar stops when it is touched on that day, and the seats 2, 6, 12 are taken in order. The door the player came through then leads to the exam | One pattern runs through note, seats and the exam questions, and all of it happens on objects. Numbers are in `data/stress_config.tres` | claude |

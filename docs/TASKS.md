@@ -42,6 +42,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-039 | Final: the morning room, the wallet and the crack in the pillar (Sahne 27 to 29) | done | claude, codex | `scenes/ending/`. After SON the game resets and starts over, until the menu of T-040 |
 | T-040 | Start menu inside the world, new game and continue | done | claude | `scenes/opening/opening.tscn` is the main scene. The papers on the board at the gate are the menu |
 | T-042 | Opening: the way home, the missing notice, falling asleep at 19:47 and waking at 03:33 (Sahne 1 to 4) | done | claude, codex | `arrival.gd`, `evening.gd`, `waking.gd` in `scripts/opening/`, places and models by codex |
+| T-044 | Guidance inside the world: what to do next in every chapter | done | claude | Phone and torn leaves lead to the calendar, stairs and lifts are closed while the story stays on one floor, lamps stay on over traces, the washer and the lullaby call |
 | T-043 | Bölüm 1: from the room to the exam, with the running calendar and the study hall (Sahne 5 to 7) | done | claude | `scenes/stress/`: note on desk 1, calendar on the floor board, numbered seats in the study hall |
 | T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

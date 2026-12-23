@@ -21,6 +21,9 @@
 [ext_resource type="PackedScene" path="res://scenes/room/room_signs.tscn" id="signs"]
 
 [ext_resource type="Script" path="res://scripts/loneliness/trace_places.gd" id="places"]
+[ext_resource type="Script" path="res://scripts/story/closed_ways.gd" id="ways"]
+[ext_resource type="Script" path="res://scripts/loneliness/washer_call.gd" id="washer"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/washer_run.ogg" id="washer_run"]
 
 [node name="DormRoom" type="Node3D"]
 script = ExtResource("room")
@@ -56,6 +59,20 @@ night = NodePath("../Night")
 player = NodePath("../PS1View/World/Player")
 
 [node name="Stress" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("stress")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
+[node name="ClosedWays" type="Node" parent="." node_paths=PackedStringArray("night", "block")]
+script = ExtResource("ways")
+night = NodePath("../Night")
+block = NodePath("../Block")
+
+[node name="WasherCall" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("night", "block", "player")]
+stream = ExtResource("washer_run")
+unit_size = 9.0
+max_distance = 60.0
+script = ExtResource("washer")
 night = NodePath("../Night")
 block = NodePath("../Block")
 player = NodePath("../PS1View/World/Player")

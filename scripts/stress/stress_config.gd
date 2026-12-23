@@ -16,6 +16,17 @@ extends Resource
 @export var days_until_line: int = 2
 @export var line_seconds: float = 4.0
 
+## The day also counts when the player tears down to it and waits this long.
+@export var still_seconds: float = 2.0
+
+@export_group("Lead")
+## Days tear off on their own this often, until somebody has seen the calendar.
+@export var restless_seconds: float = 5.0
+## The date on the phone runs, too.
+@export var date_seconds: float = 0.9
+## Torn leaves on the floor, from the door to the board: x, z and turn in degrees.
+@export var trail: Array[Vector3] = []
+
 @export_group("Doors")
 @export var study_floor: int = 2
 @export var study_door: Vector3 = Vector3(1.7, 0, -8)

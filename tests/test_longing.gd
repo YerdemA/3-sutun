@@ -288,7 +288,7 @@ func test_after_the_call_only_the_storage_is_open() -> void:
 	var story: Node = dorm.get_node("Longing")
 	var player: Node3D = dorm.get_node("%Player")
 	assert_false(story._storage_door().locked)
-	assert_false(story.get_node("DoorLight/Lullaby").playing, "she is silent now")
+	assert_true(story.get_node("DoorLight/Lullaby").playing, "she sings behind the next door")
 	assert_lt(player.global_position.distance_to(story.school_door.global_position), 1.5)
 	assert_eq(GameState.came_from, &"")
 

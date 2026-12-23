@@ -49,6 +49,7 @@ func _begin() -> void:
 	$Board.reparent(block.levels[config.study_floor], false)
 	study_door = block.nearest_door(config.study_floor, config.study_door)
 	study_door.toggled.connect(_on_study_door_toggled)
+	$Lead.begin(calendar, player)
 	_update(GameState.chapter)
 
 
@@ -57,17 +58,20 @@ func _update(chapter: GameState.Chapter) -> void:
 		night.begun and chapter == GameState.Chapter.STRESS and GameState.pending_pillar == 0
 	)
 	calendar.running = active
+	$Lead.set_active(active, block.levels[config.study_floor])
 	note.visible = active
 	note.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	set_process(active)
 	if active:
 		night.keep_shut(study_door)
+		night.hold_light(&"calendar", calendar.global_position)
 	else:
+		night.release_light(&"calendar")
 		_light.hide()
 
 
-func _process(_delta: float) -> void:
-	calendar.follow(_camera)
+func _process(delta: float) -> void:
+	calendar.follow(_camera, delta)
 
 
 func _note_words() -> String:

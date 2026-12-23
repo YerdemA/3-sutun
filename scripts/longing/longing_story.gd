@@ -58,7 +58,8 @@ func _update(chapter: GameState.Chapter) -> void:
 		_light.translate_object_local(Vector3.LEFT * storage.width)
 	_haze.set_shader_parameter("energy", 0.0)
 	_spill.set_shader_parameter("energy", config.haze_energy)
-	if leaks:
+	# She sings behind the door that is next.
+	if active:
 		_lullaby.play()
 	else:
 		_lullaby.stop()
@@ -67,7 +68,7 @@ func _update(chapter: GameState.Chapter) -> void:
 
 ## The haze fills the doorway, so nobody sees an ordinary room behind it.
 func _on_school_door_toggled(opening: bool) -> void:
-	if not opening or not _lullaby.playing:
+	if not opening or not _lullaby.playing or GameState.mother_called:
 		return
 	player.call("set_held", true)
 	var grow: Tween = create_tween()

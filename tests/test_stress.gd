@@ -59,6 +59,47 @@ func test_the_right_day_opens_the_way() -> void:
 	assert_eq(stress.calendar.day, stress.config.exam_day, "time stands still")
 
 
+func test_waiting_on_the_right_day_is_enough() -> void:
+	var dorm: Node3D = await _open(DORM)
+	var calendar: Node = dorm.get_node("Stress").calendar
+	var player: CharacterBody3D = dorm.get_node("%Player")
+	player.global_position = calendar.global_position + Vector3(0, -1.55, 1.6)
+	player.global_rotation.y = 0.0
+	while calendar.day != calendar.config.exam_day:
+		calendar.touch()
+	assert_true(calendar.running)
+	await wait_process_frames(2)
+	calendar.follow(player.get_node("Camera3D"), calendar.config.still_seconds)
+	assert_false(calendar.running)
+
+
+func test_torn_leaves_and_the_phone_lead_to_the_calendar() -> void:
+	var dorm: Node3D = await _open(DORM)
+	var stress: Node = dorm.get_node("Stress")
+	var lead: Node = stress.get_node("Lead")
+	assert_eq(lead._trail.size(), stress.config.trail.size())
+	var last: Vector3 = lead._trail.back().global_position - stress.calendar.global_position
+	assert_lt(Vector2(last.x, last.z).length(), 1.5)
+	var day: int = stress.calendar.day
+	dorm.get_node("%Player").set_physics_process(true)
+	lead._process(stress.config.restless_seconds)
+	assert_true(lead.get_node("Phone").visible)
+	assert_eq(stress.calendar.day, day + 1, "it tears itself until somebody comes")
+	stress.calendar.noticed = true
+	lead._process(stress.config.restless_seconds)
+	assert_eq(stress.calendar.day, day + 1)
+
+
+func test_the_floor_is_closed_until_the_pillar_falls() -> void:
+	var ways: Node = (await _open(DORM)).get_node("ClosedWays")
+	assert_eq(ways._up.size(), 8, "four flights and four lifts")
+	assert_eq(ways._down.size(), 4)
+	GameState.finish_chapter(GameState.Chapter.STRESS)
+	assert_eq(ways._down.size(), 4)
+	GameState.confirm_pillar_fall(1)
+	assert_eq(ways._up.size() + ways._down.size(), 0)
+
+
 func test_nothing_of_it_is_left_after_the_exam() -> void:
 	GameState.chapter = GameState.Chapter.LONELINESS
 	GameState.fallen_pillars = 1
