@@ -149,6 +149,8 @@ func test_hall_aisles_and_desks() -> void:
 		assert_false(player.test_move(start, Vector3.ZERO))
 		assert_eq(hall.get_node("Desks").get_child_count(), 20 if scene == EXAM else 12)
 		if scene == STUDY:
+			# The aisle to the right of the middle desks.
+			start.origin = Vector3(1.91, start.origin.y, 4.92)
 			assert_false(player.test_move(start, Vector3.FORWARD * 9))
 			assert_true(hall.has_node("Desks/Desk11/StudentCard"))
 		hall.free()

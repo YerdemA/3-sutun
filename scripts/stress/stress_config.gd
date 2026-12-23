@@ -1,0 +1,31 @@
+extends Resource
+
+## Tunable numbers of the way from the room to the exam.
+
+@export_group("Calendar")
+## The leaf that hangs there first, and the days the calendar runs through.
+@export var opening_day: int = 14
+@export var first_day: int = 11
+@export var last_day: int = 24
+## The answer of the lecture note: n(n + 1) for n = 4.
+@export var exam_day: int = 20
+@export var look_distance: float = 1.2
+## The days only run for somebody who is close enough to read them.
+@export var read_distance: float = 5.0
+## The inner voice speaks once this many days have gone.
+@export var days_until_line: int = 2
+@export var line_seconds: float = 4.0
+
+@export_group("Doors")
+@export var study_floor: int = 2
+@export var study_door: Vector3 = Vector3(1.7, 0, -8)
+@export var spill_energy: float = 0.5
+@export var haze_open: float = 1.6
+@export var note_lift_seconds: float = 0.7
+@export var note_seconds: float = 3.5
+
+@export_group("Study hall")
+## Seats to take, in this order.
+@export var seats: Array[int] = [2, 6, 12]
+@export_range(0, 1) var dim_share: float = 0.3
+@export var lamp_seconds: float = 0.8

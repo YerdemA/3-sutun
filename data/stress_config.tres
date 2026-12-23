@@ -1,0 +1,23 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/stress/stress_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+opening_day = 14
+first_day = 11
+last_day = 24
+exam_day = 20
+look_distance = 1.2
+read_distance = 5.0
+days_until_line = 2
+line_seconds = 4.0
+study_floor = 2
+study_door = Vector3(1.7, 0, -8)
+spill_energy = 0.5
+haze_open = 1.6
+note_lift_seconds = 0.7
+note_seconds = 3.5
+seats = Array[int]([2, 6, 12])
+dim_share = 0.3
+lamp_seconds = 0.8
