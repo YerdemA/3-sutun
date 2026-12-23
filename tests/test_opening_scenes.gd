@@ -42,3 +42,44 @@ func test_walk_cycles_plant_each_shoe_for_half_a_stride() -> void:
 			assert_almost_eq(bounds.position.y, 0.0, .001)
 			var planted: float = shoe.position.z - stride * fposmod(phase, .5)
 			assert_almost_eq(planted, -stride * .25, .001)
+
+
+func test_evening_props_fit_beside_the_wallet_and_match_the_morning() -> void:
+	var preview: Node3D = add_child_autofree(
+		preload("res://scenes/opening/evening_preview.tscn").instantiate()
+	)
+	var morning: Node3D = add_child_autofree(
+		preload("res://scenes/ending/morning_room.tscn").instantiate()
+	)
+	var layer: Node3D = preview.get_node("Evening")
+	var interior: Node3D = preview.get_node("Interior")
+	var wallet: Node3D = morning.get_node("Wallet")
+	assert_eq(layer.get_node("WalletSpot").transform, wallet.transform)
+	assert_eq(layer.get_node("LieSpot").transform, morning.get_node("WakeSpot").transform)
+	for mate: String in ["MateBed", "MateDesk"]:
+		assert_eq(layer.get_node(mate).transform, morning.get_node(mate).transform)
+	assert_false(layer.has_node("Light/Sun"))
+	var display: MeshInstance3D = layer.get_node("Phone/Screen")
+	assert_true(display.global_basis.z.is_equal_approx(Vector3.UP))
+	var phone: AABB = _bounds(layer.get_node("Phone"))
+	var top: AABB = _bounds(interior.get_node("Nightstand2"))
+	assert_almost_eq(phone.position.y, top.end.y, .0001)
+	assert_gt(phone.position.x, top.position.x)
+	assert_lt(phone.end.x, top.end.x)
+	assert_gt(phone.position.z, top.position.z)
+	assert_lt(phone.end.z, top.end.z)
+	assert_false(phone.grow(.002).intersects(_bounds(wallet)))
+	for part: MeshInstance3D in interior.get_node("BedItems2").find_children(
+		"*", "MeshInstance3D", true, false
+	):
+		assert_false(
+			phone.grow(.002).intersects(part.global_transform * part.get_aabb()), part.name
+		)
+
+
+func _bounds(root: Node3D) -> AABB:
+	var result: AABB
+	for part: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		var box: AABB = part.global_transform * part.get_aabb()
+		result = result.merge(box) if result.has_volume() else box
+	return result
