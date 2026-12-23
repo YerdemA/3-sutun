@@ -34,7 +34,7 @@ var _gone: int = 0
 func _ready() -> void:
 	$Board/Title.text = TEXT.get_meta("board")
 	_held.camera = _camera
-	Ink.written(note, TEXT.get_meta("note"), INK_SIZE)
+	Ink.written(note, _note_words(), INK_SIZE)
 	note.interacted.connect(_on_note_used)
 	calendar.day_gone.connect(_on_day_gone)
 	calendar.found.connect(_on_day_found)
@@ -70,12 +70,16 @@ func _process(_delta: float) -> void:
 	calendar.follow(_camera)
 
 
+func _note_words() -> String:
+	return TEXT.get_meta("note") % config.note_number
+
+
 func _on_note_used(_actor: CharacterBody3D) -> void:
 	if _held.visible:
 		return
 	note.hide()
 	var sheet: Node3D = Node3D.new()
-	Ink.written(sheet, TEXT.get_meta("note"), INK_SIZE)
+	Ink.written(sheet, _note_words(), INK_SIZE)
 	await _held.read(sheet, config.note_seconds)
 	note.visible = is_processing()
 

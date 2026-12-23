@@ -4,6 +4,8 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | The game starts at the notice board of the garden gate and its papers are the menu. A save is only loaded by touching "Devam et", and it is deleted after SON | No menu window (AGENTS.md §3.8), and nobody continues a finished story | claude |
+| 2026-12-23 | The evening before is chapter INTRO of the dorm scene. Tests and direct runs of `dorm_room.tscn` still begin at 03:33, only the gate starts at INTRO | One room scene for evening, night and morning | claude |
 | 2026-12-23 | Bölüm 1 puzzles: the lecture note gives the exam day as n(n + 1), the calendar stops when it is touched on that day, and the seats 2, 6, 12 are taken in order. The door the player came through then leads to the exam | One pattern runs through note, seats and the exam questions, and all of it happens on objects. Numbers are in `data/stress_config.tres` | claude |
 | 2026-12-23 | The morning is the same dorm scene with chapter ENDING. The wallet and the hair can be looked at in any order, then a look out of the window ends the game. The save is reset after SON | One room to maintain, and the last picture cannot come before the proofs | claude |
 | 2026-12-23 | Bölüm 3 is played in two scenes of its own, reached through doors of the dorm: `school_chapter.tscn` and `corridor_chapter.tscn` | The school and the endless corridor do not fit into the building, and they load faster alone | claude |

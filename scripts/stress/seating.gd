@@ -34,7 +34,8 @@ func _ready() -> void:
 	# The door of the shell is only painted on. A real one stands in its frame.
 	for part: String in ["part_35", "part_36"]:
 		hall.get_node("Shell").find_child(part, true, false).hide()
-	Ink.written(plan, TEXT.get_meta("plan"), 0.034)
+	var order: String = "  -  ".join(config.seats.map(func(seat: int) -> String: return str(seat)))
+	Ink.written(plan, TEXT.get_meta("plan") % order, 0.034)
 	numbers.assign(range(1, desks.get_child_count() + 1))
 	numbers.shuffle()
 	for index: int in desks.get_child_count():

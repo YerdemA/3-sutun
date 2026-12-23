@@ -7,8 +7,8 @@ extends Resource
 @export var opening_day: int = 14
 @export var first_day: int = 11
 @export var last_day: int = 24
-## The answer of the lecture note: n(n + 1) for n = 4.
-@export var exam_day: int = 20
+## n in the lecture note. The exam is on day n(n + 1), which has to lie between them.
+@export var note_number: int = 4
 @export var look_distance: float = 1.2
 ## The days only run for somebody who is close enough to read them.
 @export var read_distance: float = 5.0
@@ -29,3 +29,8 @@ extends Resource
 @export var seats: Array[int] = [2, 6, 12]
 @export_range(0, 1) var dim_share: float = 0.3
 @export var lamp_seconds: float = 0.8
+
+## The answer of the lecture note.
+var exam_day: int:
+	get:
+		return note_number * (note_number + 1)

@@ -4,9 +4,9 @@
 metadata/note = "SINAV GÜNÜ
 
 n · (n + 1)
-n = 4"
+n = %d"
 metadata/plan = "OTURMA
 DÜZENİ
 
-2  -  6  -  12"
+%s"
 metadata/board = "SINAV TAKVİMİ"

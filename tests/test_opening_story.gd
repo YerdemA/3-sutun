@@ -44,6 +44,17 @@ func test_continue_needs_a_save() -> void:
 	assert_null(arrival.player._looked_at())
 
 
+func test_the_way_home_looks_as_well_kept_as_the_evening() -> void:
+	var opening: Node3D = await _open(OPENING)
+	assert_eq(opening.wear, opening.morning_wear)
+
+
+func test_a_save_that_makes_no_sense_is_not_offered() -> void:
+	GameState.fallen_pillars = 3
+	SaveSystem.save_game()
+	assert_false(SaveSystem.has_save())
+
+
 func test_a_cleared_save_cannot_be_continued() -> void:
 	SaveSystem.save_game()
 	assert_true(SaveSystem.has_save())

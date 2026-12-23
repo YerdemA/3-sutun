@@ -15,7 +15,7 @@ func _ready() -> void:
 
 
 func has_save() -> bool:
-	return not _read().is_empty()
+	return GameState.is_valid_save(_read())
 
 
 func save_game() -> bool:

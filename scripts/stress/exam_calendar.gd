@@ -40,7 +40,16 @@ func follow(camera: Camera3D) -> void:
 			_seen = false
 			_next()
 	elif away.length() < config.read_distance:
-		_seen = _seen or away.normalized().dot(-camera.global_basis.z) > 0.85
+		var faced: bool = away.normalized().dot(-camera.global_basis.z) > 0.85
+		_seen = _seen or (faced and _is_in_sight(camera.global_position))
+
+
+func _is_in_sight(eyes: Vector3) -> bool:
+	if not is_visible_in_tree():
+		return false
+	var spot: Vector3 = $Bounds.global_position
+	var ray: PhysicsRayQueryParameters3D = PhysicsRayQueryParameters3D.create(eyes, spot, 1)
+	return get_world_3d().direct_space_state.intersect_ray(ray).get("collider") == self
 
 
 func touch() -> void:

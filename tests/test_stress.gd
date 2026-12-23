@@ -23,7 +23,7 @@ func _open(scene: PackedScene) -> Node3D:
 func test_the_note_names_a_day_the_calendar_reaches() -> void:
 	var stress: Node = (await _open(DORM)).get_node("Stress")
 	var config: Resource = stress.config
-	assert_eq(config.exam_day, 4 * 5, "n(n + 1) with n = 4, as the note says")
+	assert_true(stress._note_words().ends_with("n = %d" % config.note_number))
 	assert_between(config.exam_day, config.first_day, config.last_day)
 	assert_true(stress.note.visible)
 

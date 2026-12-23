@@ -53,7 +53,8 @@ func _ready() -> void:
 	else:
 		$Grounds/Approach/Access.grant_entry()
 	# The real dorm, before the night and after it.
-	if GameState.chapter in [GameState.Chapter.INTRO, GameState.Chapter.ENDING]:
+	var is_real: bool = GameState.chapter in [GameState.Chapter.INTRO, GameState.Chapter.ENDING]
+	if start_in_garden or is_real:
 		wear = morning_wear
 	_apply_finishes()
 	# The garden is seen at dusk. Everyone who starts inside wakes up at 03:33, until the
