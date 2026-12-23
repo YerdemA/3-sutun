@@ -103,7 +103,10 @@ func test_cabin_keys_and_threshold() -> void:
 	_walk_to(-8.4, -12.5)
 	_walk_to(-8.4, -9.5)
 	_walk_to(1.74, -9.5)
-	await _use_door(residence.get_node("Block/Level2/EastRoom/HallDoor"))
+	var door: Door = residence.get_node("Block/Level2/EastRoom/HallDoor")
+	assert_true(door.locked, "a room of somebody else")
+	door.locked = false
+	await _use_door(door)
 	_walk_to(1.74, -14)
 
 
@@ -202,6 +205,7 @@ func test_all_room_thresholds_can_be_crossed() -> void:
 		var start: Transform3D = Transform3D(Basis.IDENTITY, center - door.global_basis.z * 1.42)
 		starts.append(start)
 		assert_true(player.test_move(start, door.global_basis.z * 2.84), str(door.get_path()))
+		door.locked = false
 		door.toggle()
 	await wait_seconds(.8)
 	for i: int in doors.size():

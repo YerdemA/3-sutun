@@ -26,7 +26,7 @@ extends Resource
 @export var lift_seconds: float = 1.3
 @export var hair_seconds: float = 2.6
 @export var near_fov: float = 50.0
-@export var clock_fov: float = 14.0
+@export var clock_fov: float = 34.0
 @export var lie_down_seconds: float = 2.4
 @export var lie_seconds: float = 5.0
 ## How far the lids fall, and the seconds it takes.

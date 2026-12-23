@@ -18,6 +18,7 @@ func join(
 	door: HingedDoor, front: Vector3, far_door: HingedDoor, room: Vector3, air: Environment
 ) -> Passage:
 	finish_all()
+	door.locked = false
 	var passage: Passage = Passage.new()
 	passage.player = player
 	passage.far_air = air

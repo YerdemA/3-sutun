@@ -158,6 +158,9 @@ func _corridor() -> Endless:
 	hair.set_script(LeaveHair)
 	hair.hands = load("res://assets/models/arm_hair.glb").instantiate()
 	hair.add_child(hair.hands)
+	var wallet: Node3D = load("res://assets/models/open_wallet.glb").instantiate()
+	wallet.name = "Wallet"
+	hair.hands.add_child(wallet)
 	hair.let_go = AudioStreamPlayer.new()
 	hair.add_child(hair.let_go)
 	hair.cloth = AudioStreamPlayer.new()

@@ -10,17 +10,17 @@ extends StaticBody3D
 
 
 func _ready() -> void:
-	GameState.traces.room_revealed.connect(_refresh)
-	_refresh()
+	GameState.traces.room_revealed.connect(refresh)
+	refresh()
 
 
 func interact(_actor: CharacterBody3D) -> void:
 	if GameState.traces.collect(trace_id):
 		GameState.checkpoint_reached.emit()
-		_refresh()
+		refresh()
 
 
-func _refresh() -> void:
+func refresh() -> void:
 	var traces: TraceProgress = GameState.traces
 	var waiting: bool = trace_id == traces.config.final_scarf_id and not traces.is_room_revealed()
 	var found: bool = traces.has(trace_id)

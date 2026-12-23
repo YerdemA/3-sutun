@@ -1,7 +1,10 @@
 extends Node
 
-## Child of the dorm. Grilles over the stairs and covers over the lift keys keep the player
-## between two floors, so nobody searches ten empty ones. The limits move with the story.
+## Child of the dorm. Grilles over the stairs and dead lift keys keep the player between
+## two floors, so nobody searches ten empty ones. The limits move with the story.
+
+## The player may go further up than before.
+signal opened
 
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Block = preload("res://scripts/lobby/block.gd")
@@ -22,13 +25,13 @@ var bottom: int = OPEN
 
 var _up: Array[Node3D] = []
 var _down: Array[Node3D] = []
-var _covers: Array[Node3D] = []
 
 
 func _ready() -> void:
 	GameState.chapter_changed.connect(_update.unbind(1))
 	# The limits also move with every memory.
 	GameState.checkpoint_reached.connect(_update)
+	GameState.traces.trace_found.connect(_on_trace_found)
 	_update.call_deferred()
 	night.started.connect(_update, CONNECT_DEFERRED)
 
@@ -39,6 +42,8 @@ func _update() -> void:
 	if night.begun and GameState.chapter == GameState.Chapter.STRESS:
 		highest = stress.study_floor
 		lowest = HOME_FLOOR
+	elif night.begun and GameState.chapter == GameState.Chapter.LONELINESS:
+		highest = GameState.traces.top_floor()
 	elif night.begun and GameState.chapter == GameState.Chapter.LONGING:
 		# After the call everything is open, the way leads down to the storage.
 		if not GameState.mother_called:
@@ -51,7 +56,7 @@ func _update() -> void:
 	if lowest != bottom:
 		bottom = lowest
 		_close_stairs(_down, Barrier.DOWN, bottom)
-	_cover_keys(top != OPEN)
+	_limit_lifts()
 
 
 func _close_stairs(parts: Array[Node3D], flights: Array[Vector2], storey: int) -> void:
@@ -61,17 +66,26 @@ func _close_stairs(parts: Array[Node3D], flights: Array[Vector2], storey: int) -
 	for flight: Vector2 in flights:
 		for side: int in [-1, 1]:
 			var at: Vector3 = Vector3(side * flight.x, 0, flight.y)
-			parts.append(_put(block.levels[storey], at, false))
+			parts.append(_put(block.levels[storey], at))
 
 
-func _cover_keys(covered: bool) -> void:
-	var are_covered: bool = not _covers.is_empty()
-	if covered == are_covered:
+func _limit_lifts() -> void:
+	for lift: String in Barrier.LIFTS:
+		block.get_node(lift).set_limits(
+			0 if bottom == OPEN else bottom, block.levels.size() - 1 if top == OPEN else top
+		)
+
+
+## A grille falls open somewhere above, and the player hears where to go next.
+func _on_trace_found(_id: StringName, _total: int) -> void:
+	var before: int = top
+	_update()
+	if top == before or before == OPEN:
 		return
-	_clear(_covers)
-	if covered:
-		for lift: String in Barrier.LIFTS:
-			_covers.append(_put(block.get_node(lift).get_node("Cabin"), Barrier.KEYS, true))
+	var from: Vector3 = block.levels[before].global_position
+	$Open.global_position = from + Vector3(0, 1.5, Barrier.UP[0].y)
+	$Open.play()
+	opened.emit()
 
 
 func _clear(parts: Array[Node3D]) -> void:
@@ -80,8 +94,8 @@ func _clear(parts: Array[Node3D]) -> void:
 	parts.clear()
 
 
-func _put(parent: Node3D, at: Vector3, is_cover: bool) -> Node3D:
-	var barrier: StaticBody3D = Barrier.make(is_cover)
+func _put(parent: Node3D, at: Vector3) -> Node3D:
+	var barrier: StaticBody3D = Barrier.make(false)
 	barrier.name = "Closed"
 	barrier.position = at
 	parent.add_child(barrier, true)

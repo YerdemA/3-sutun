@@ -17,8 +17,8 @@ const WALLET_NEAR: Vector3 = Vector3(0.05, 0.05, -0.46)
 const STAND: Vector3 = Vector3(0.3, 0.01, -0.35)
 ## The player is in the room, and not only in the little hall in front of it.
 const INSIDE: AABB = AABB(Vector3(-2.6, -0.5, -6.0), Vector3(5.2, 2.0, 7.6))
-const BED: Vector3 = Vector3(1.1, 0.75, 2.1)
-const TABLE: Vector3 = Vector3(0.6, 0.5, 0.6)
+const BED: Vector3 = Vector3(1.1, 0.75, 1.5)
+const TABLE: Vector3 = Vector3(0.6, 0.5, 0.5)
 
 @export var config: OpeningConfig
 @export var player: CharacterBody3D
@@ -52,7 +52,7 @@ func prepare() -> void:
 	signs.run_from.call_deferred(config.clock_starts_at)
 	eyes.take(player)
 	var lying: Vector3 = room.get_node("LieSpot").position
-	bed = _touch("BedTouch", Vector3(lying.x, 0.4, lying.z - 0.35), BED, _on_bed_used)
+	bed = _touch("BedTouch", Vector3(lying.x, 0.4, lying.z + 0.17), BED, _on_bed_used)
 	table = _touch("TableTouch", wallet.position + Vector3.DOWN * 0.2, TABLE, _on_table_used)
 	state = State.WAITING
 	set_process(true)

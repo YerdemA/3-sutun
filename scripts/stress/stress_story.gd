@@ -9,7 +9,6 @@ signal returned
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Block = preload("res://scripts/lobby/block.gd")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
-const Belonging = preload("res://scripts/room/belonging.gd")
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
 const ExamCalendar = preload("res://scripts/stress/exam_calendar.gd")
 const StressConfig = preload("res://scripts/stress/stress_config.gd")
@@ -33,13 +32,18 @@ var _gone: int = 0
 
 func _ready() -> void:
 	$Board/Title.text = TEXT.get_meta("board")
-	Ink.written(note, Belonging.words(&"note"), Belonging.INK_SIZE)
+	note.add_child(Ink.sheet(&"note"))
 	note.interacted.connect(_on_note_used)
 	calendar.day_gone.connect(_on_day_gone)
 	calendar.found.connect(_on_day_found)
 	GameState.chapter_changed.connect(_update)
 	_begin.call_deferred()
-	night.started.connect(func() -> void: _update(GameState.chapter), CONNECT_DEFERRED)
+	# Not a lambda: a deferred one crashes the engine when this node is freed first.
+	night.started.connect(_on_night_started, CONNECT_DEFERRED)
+
+
+func _on_night_started() -> void:
+	_update(GameState.chapter)
 
 
 ## The night begins after this node is ready.

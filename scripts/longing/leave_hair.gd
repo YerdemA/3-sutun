@@ -1,6 +1,6 @@
 extends Node3D
 
-## The hands take the hair of the mother out of its pouch and lay it on bed four.
+## The hands take the hair of the mother out of the wallet and lay it on bed four.
 
 ## The hair lies on the bed, and the eyes are still on it.
 signal laid
@@ -9,7 +9,7 @@ signal finished
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
 const LOW: Vector3 = Vector3(0.02, -0.7, -0.28)
 ## The left hand sinks out of the picture while the right one lays the hair down.
-const POUCH_AWAY: Vector3 = Vector3(-0.35, -0.3, 0.3)
+const WALLET_AWAY: Vector3 = Vector3(-0.45, -0.35, 0.3)
 const NEAR: Vector3 = Vector3(0.03, -0.12, -0.42)
 ## Where the player stands beside the bed, seen from the hair.
 const STAND: Vector3 = Vector3(0.85, 0, 0.3)
@@ -24,12 +24,16 @@ var _camera: Camera3D
 var _from: Transform3D
 var _to: Transform3D
 
-@onready var _pouch: MeshInstance3D = hands.get_node("Left")
+@onready var _wallet: Node3D = hands.get_node("Wallet")
 @onready var _strand: MeshInstance3D = hands.get_node("Strand")
 
 
 func _ready() -> void:
 	hands.hide()
+	# The right hand holds the hair, which is no longer behind the window of the wallet.
+	hands.get_node("Left").hide()
+	_wallet.get_node("Right").hide()
+	_wallet.get_node("Hair").hide()
 
 
 ## The bed has to be looked at. The body goes where the hair will lie.
@@ -69,8 +73,8 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	var yaw: Basis = Basis(Vector3.UP, atan2(-down.x, -down.z))
 	_to = Transform3D(yaw * Basis(Vector3.RIGHT, pitch), at + Vector3.UP * 0.05)
 	_look_at(stand, at, config.hair_lay_seconds, config.hair_fov)
-	var pouch: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	pouch.tween_property(_pouch, "position", POUCH_AWAY, config.hair_lay_seconds * 0.7)
+	var away: Tween = create_tween().set_trans(Tween.TRANS_SINE)
+	away.tween_property(_wallet, "position", WALLET_AWAY, config.hair_lay_seconds * 0.7)
 	await _reach(config.hair_lay_seconds)
 	_lay_down(spot)
 	let_go.play()

@@ -7,7 +7,6 @@ extends Node
 signal solved
 
 const StressConfig = preload("res://scripts/stress/stress_config.gd")
-const Belonging = preload("res://scripts/room/belonging.gd")
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
 const CHAIR: Vector3 = Vector3(0.52, 0.9, 0.52)
 ## The two chairs of a desk, seen from its middle.
@@ -33,7 +32,7 @@ func _ready() -> void:
 	if GameState.has_item(&"plan"):
 		plan.queue_free()
 	else:
-		Ink.written(plan, Belonging.words(&"plan"), Belonging.INK_SIZE)
+		plan.add_child(Ink.sheet(&"plan"))
 		plan.interacted.connect(_on_plan_used)
 	numbers.assign(range(1, desks.get_child_count() + 1))
 	numbers.shuffle()

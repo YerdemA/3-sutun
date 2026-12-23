@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/story/room_signs.gd" id="signs"]
-[ext_resource type="PackedScene" path="res://scenes/exam_hall/wall_clock.tscn" id="clock"]
+[ext_resource type="PackedScene" path="res://scenes/room/digital_clock.tscn" id="clock"]
 [ext_resource type="PackedScene" path="res://assets/models/bed_four_sheet.glb" id="sheet"]
 [ext_resource type="PackedScene" path="res://assets/models/bed_four_pillow.glb" id="pillow"]
 [ext_resource type="PackedScene" path="res://assets/models/bed_four_dent.glb" id="dent"]
@@ -17,9 +17,6 @@ dented_pillow = NodePath("Bed/Dent")
 open_cover = NodePath("Bed/Cover")
 
 [node name="Clock" parent="." instance=ExtResource("clock")]
-position = Vector3(2.135, 2.2, -4.06)
-rotation_degrees = Vector3(0, -90, 0)
-scale = Vector3(0.3, 0.3, 0.3)
 
 [node name="Bed" type="Node3D" parent="."]
 position = Vector3(-1.076, 0, -5.13)
@@ -33,6 +30,6 @@ position = Vector3(-1.076, 0, -5.13)
 [node name="Cover" parent="Bed" instance=ExtResource("cover")]
 
 [node name="Tick" type="AudioStreamPlayer3D" parent="."]
-position = Vector3(2.1, 2.2, -4.06)
+position = Vector3(1.61, 0.84, -1.196)
 stream = ExtResource("tick")
 volume_db = 2.0

@@ -1,6 +1,5 @@
 extends GutTest
 
-const Belonging = preload("res://scripts/room/belonging.gd")
 const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
 const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
 
@@ -24,7 +23,6 @@ func _open(scene: PackedScene) -> Node3D:
 func test_the_note_names_a_day_the_calendar_reaches() -> void:
 	var stress: Node = (await _open(DORM)).get_node("Stress")
 	var config: Resource = stress.config
-	assert_true(Belonging.words(&"note").ends_with("n = %d" % config.note_number))
 	assert_between(config.exam_day, config.first_day, config.last_day)
 	assert_true(stress.note.visible)
 
@@ -95,14 +93,19 @@ func test_the_stairs_only_lead_to_the_study_hall_until_the_pillar_falls() -> voi
 	var dorm: Node3D = await _open(DORM)
 	var ways: Node = dorm.get_node("ClosedWays")
 	assert_eq(ways._up.size(), 4, "four flights")
-	assert_eq(ways._covers.size(), 4, "four lifts")
+	var lift: Node3D = dorm.get_node("Block/WestNear")
+	assert_true(lift._works(4))
+	assert_false(lift._works(5), "a dead key")
+	assert_false(lift._works(1))
 	assert_eq(ways._down.size(), 4)
 	assert_eq(ways._up[0].get_parent(), dorm.get_node("Block").levels[4])
 	assert_eq(ways._down[0].get_parent(), dorm.get_node("Block").levels[2])
 	GameState.finish_chapter(GameState.Chapter.STRESS)
 	assert_eq(ways._down.size(), 4)
 	GameState.confirm_pillar_fall(1)
-	assert_eq(ways._up.size() + ways._down.size() + ways._covers.size(), 0)
+	assert_eq(ways._down.size(), 0)
+	assert_eq(ways.top, 2, "the next floors open with the traces")
+	assert_true(lift._works(0))
 
 
 func test_nothing_of_it_is_left_after_the_exam() -> void:

@@ -99,3 +99,23 @@ Yatak... Tek istediğim yatak. [ID:think_door]
 ~ at_lifts
 Merdiveni çekemem. Asansörle ikinci kata çıkarım. [ID:think_lifts]
 => END
+
+~ way_opened
+Yukarıdan geldi. Demir bir kapı açıldı sanki. [ID:think_way_opened]
+=> END
+
+~ phone_home
+İyiyim diyor. Ben de hep öyle diyorum. [ID:think_phone_home]
+=> END
+
+~ steps_above
+Üst katta biri koşuyor. Hep aynı yerde duruyor. [ID:think_steps_above]
+=> END
+
+~ steps_below
+Şimdi de aşağıdan geliyor. Demin ben oradaydım. [ID:think_steps_below]
+=> END
+
+~ knocked
+İçeriden vurdu. Kilitli bir odadan. [ID:think_knocked]
+=> END

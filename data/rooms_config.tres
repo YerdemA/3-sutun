@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/rooms_config.gd" id="1_config"]
+
+[resource]
+script = ExtResource("1_config")
+open = Dictionary[int, Array]({
+1: [Vector3(-1.74, 3, -11)],
+2: [Vector3(-1.74, 3, -11), Vector3(-20.54, 5, -11), Vector3(17.06, 6, -11)]
+})

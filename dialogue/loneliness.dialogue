@@ -29,3 +29,10 @@ Anons: Kayıp bir kız çocuğu bulunmuştur. Ailesinin danışmaya gelmesi rica
 ~ rescue_heart
 Defne: Beni gördüğün için. [ID:rescue_heart]
 => END
+
+~ phone_home
+Defne: Alo... Yok anne, iyiyim. [ID:phone_home_1]
+Defne: Arkadaşlarım var tabii. Kalabalığız burada. [ID:phone_home_2]
+Defne: Sesim mi? Biraz üşüttüm, ondandır. [ID:phone_home_3]
+Defne: Anne? Orada mısın? [ID:phone_home_4]
+=> END

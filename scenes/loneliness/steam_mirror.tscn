@@ -1,0 +1,105 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/steam_mirror.gd" id="mirror"]
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="body"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/tap_water.ogg" id="water"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/glass_finger.ogg" id="finger"]
+
+[sub_resource type="BoxShape3D" id="Reach"]
+size = Vector3(0.7, 0.3, 0.4)
+
+[sub_resource type="QuadMesh" id="Pane"]
+size = Vector2(0.782, 0.816)
+
+[sub_resource type="StandardMaterial3D" id="Fog"]
+resource_local_to_scene = true
+transparency = 1
+albedo_color = Color(0.56, 0.63, 0.65, 1)
+roughness = 1.0
+
+[sub_resource type="CylinderMesh" id="Water"]
+top_radius = 0.007
+bottom_radius = 0.009
+height = 0.13
+radial_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="Wet"]
+transparency = 1
+albedo_color = Color(0.8, 0.9, 0.95, 0.55)
+
+[sub_resource type="QuadMesh" id="Puff"]
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="Gradient" id="Fade"]
+colors = PackedColorArray(1, 1, 1, 0.1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="Soft"]
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.95, 0.5)
+gradient = SubResource("Fade")
+
+[sub_resource type="StandardMaterial3D" id="Cloud"]
+transparency = 1
+billboard_mode = 3
+albedo_texture = SubResource("Soft")
+
+[node name="SteamMirror" type="Node3D"]
+script = ExtResource("mirror")
+
+[node name="Glass" type="Node3D" parent="."]
+position = Vector3(-1.32, 1.578, 0.953)
+
+[node name="Fog" type="MeshInstance3D" parent="Glass"]
+cast_shadow = 0
+mesh = SubResource("Pane")
+material_override = SubResource("Fog")
+
+[node name="Tap" type="StaticBody3D" parent="."]
+position = Vector3(-1.32, 1.0, 1.1)
+script = ExtResource("body")
+hand = "press"
+
+[node name="Shape" type="CollisionShape3D" parent="Tap"]
+shape = SubResource("Reach")
+
+[node name="Jet" type="MeshInstance3D" parent="."]
+visible = false
+position = Vector3(-1.32, 0.92, 1.09)
+cast_shadow = 0
+mesh = SubResource("Water")
+material_override = SubResource("Wet")
+
+[node name="Steam" type="CPUParticles3D" parent="."]
+position = Vector3(-1.32, 0.9, 1.1)
+emitting = false
+amount = 14
+lifetime = 3.2
+mesh = SubResource("Puff")
+material_override = SubResource("Cloud")
+emission_shape = 1
+emission_sphere_radius = 0.12
+direction = Vector3(0, 1, 0)
+spread = 18.0
+gravity = Vector3(0, 0.05, 0)
+initial_velocity_min = 0.15
+initial_velocity_max = 0.32
+scale_amount_min = 0.7
+scale_amount_max = 1.6
+
+[node name="Light" type="OmniLight3D" parent="."]
+position = Vector3(-1.33, 2.24, 2.2)
+light_color = Color(0.86, 0.95, 0.9, 1)
+omni_range = 4.0
+shadow_enabled = true
+
+[node name="Water" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-1.32, 0.9, 1.1)
+stream = ExtResource("water")
+volume_db = -6.0
+
+[node name="Finger" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-1.32, 1.55, 1.0)
+stream = ExtResource("finger")

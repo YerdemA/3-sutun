@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/locked_rooms.gd" id="rooms"]
+[ext_resource type="PackedScene" path="res://scenes/stress/door_light.tscn" id="light"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_locked.wav" id="rattle"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_knock.ogg" id="knock"]
+
+[node name="LockedRooms" type="Node"]
+script = ExtResource("rooms")
+
+[node name="Rattle" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("rattle")
+volume_db = -4.0
+
+[node name="Knock" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("knock")
+volume_db = -6.0
+max_distance = 18.0
+
+[node name="DoorLight" parent="." instance=ExtResource("light")]

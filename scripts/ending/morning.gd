@@ -1,6 +1,6 @@
 extends Node3D
 
-## Child of the dorm. 07:40, the real room: the friends, the empty pouch, the hair on bed
+## Child of the dorm. 07:40, the real room: the friends, the empty wallet, the hair on bed
 ## four, the heart on the hand and one crack in a pillar.
 
 signal over
@@ -58,7 +58,7 @@ func _ready() -> void:
 	room.process_mode = Node.PROCESS_MODE_DISABLED
 	for hands: Node3D in [_wallet_hands, _pinch, _palm]:
 		hands.hide()
-	# This hand only holds the hair, the pouch stays where it is.
+	# This hand only holds the hair, the wallet stays where it is.
 	_pinch.get_node("Left").hide()
 	set_process(false)
 
@@ -172,7 +172,7 @@ func _set_free() -> void:
 	set_process(wallet_seen and hair_taken)
 
 
-## The wallet lies where it was put last night. The pouch in it is empty.
+## The wallet lies where it was put last night. There is nothing behind its window.
 func open_wallet() -> void:
 	if state != State.FREE:
 		return

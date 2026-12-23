@@ -5,6 +5,7 @@ enum State { CLOSED, OPENING, OPEN, CLOSING, TRAVELLING }
 const SETTINGS: Resource = preload("res://data/lift.tres")
 
 const LANDING: PackedScene = preload("res://scenes/lobby/lift_landing.tscn")
+const DEAD: Color = Color(0.13, 0.12, 0.12)
 const KEY: PackedScene = preload("res://scenes/lobby/lift_key.tscn")
 
 var _state: State = State.CLOSED
@@ -14,6 +15,9 @@ var _landings: Array[StaticBody3D] = []
 var _stops: PackedStringArray = SETTINGS.get_meta("stops")
 var _selected: StaticBody3D
 var _elapsed: float = 0.0
+## The keys that still work, from the lowest to the highest floor.
+var _lowest: int = 0
+var _highest: int = _stops.size() - 1
 
 @onready var cabin: AnimatableBody3D = $Cabin
 
@@ -59,21 +63,36 @@ func _press(actor: CharacterBody3D, index: int, button: StaticBody3D) -> void:
 		return
 	_selected = button
 	var cap: Node3D = button.get_node("Cap")
-	cap.get_node("Digit").modulate = Color(1, .68, .22)
-	cap.get_node("Glow").light_energy = .14
-	cap.get_node("Glow").show()
+	if _works(index):
+		cap.get_node("Digit").modulate = Color(1, .68, .22)
+		cap.get_node("Glow").light_energy = .14
+		cap.get_node("Glow").show()
 	var push: Tween = create_tween()
 	push.tween_property(cap, "position:z", -.015, .1)
 	push.tween_property(cap, "position:z", 0.0, .17)
-	if index == _floor:
+	if index == _floor or not _works(index):
 		push.tween_callback(_release_key)
 	else:
 		_select(index, actor)
 
 
+func _works(index: int) -> bool:
+	return index >= _lowest and index <= _highest
+
+
+## The keys of all other floors go dark and do nothing.
+func set_limits(lowest: int, highest: int) -> void:
+	_lowest = lowest
+	_highest = highest
+	for index: int in _stops.size():
+		var digit: Label3D = cabin.get_node("Floor%d/Cap/Digit" % index)
+		digit.modulate = Color.WHITE if _works(index) else DEAD
+
+
 func _release_key() -> void:
 	if _selected:
-		_selected.get_node("Cap/Digit").modulate = Color.WHITE
+		var index: int = int(String(_selected.name).trim_prefix("Floor"))
+		_selected.get_node("Cap/Digit").modulate = Color.WHITE if _works(index) else DEAD
 		_selected.get_node("Cap/Glow").light_energy = 0
 		_selected.get_node("Cap/Glow").hide()
 		_selected = null

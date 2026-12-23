@@ -124,6 +124,15 @@ func hold_light(key: StringName, spot: Vector3) -> void:
 		_set_lit(spare.pick_random(), false)
 
 
+## Puts a lamp that is held out, or on again.
+func set_held_light(key: StringName, lit: bool) -> void:
+	if not _kept.has(key) or is_lit(_kept[key]) == lit:
+		return
+	_set_lit(_kept[key], lit)
+	_click.global_position = _kept[key].global_position
+	_click.play()
+
+
 ## The lamp stays as it is, but may go out later.
 func release_light(key: StringName) -> void:
 	_kept.erase(key)

@@ -1,18 +1,20 @@
 extends Node3D
 
-## What changes in the player's room with each fallen pillar: the second hand of the
-## stopped clock moves once, and somebody prepares bed four a little more.
+## What changes in the player's room with each fallen pillar: the clock on
+## the desk tries to go on and falls back, and somebody prepares bed four a little more.
 
 const Sight = preload("res://scripts/atmosphere/sight.gd")
-const WallClock = preload("res://scripts/exam_hall/presentation/wall_clock.gd")
+const DigitalClock = preload("res://scripts/room/digital_clock.gd")
 const Night = preload("res://scripts/atmosphere/night.gd")
-const HALF_DAY: float = 43200.0
 ## 03:33
 const STOPPED_AT: float = 12780.0
+const MINUTE: float = 60.0
+## So long the clock shows the time that should have come.
+const TRY_SECONDS: float = 1.6
 
 @export var night: Night
 @export var player: CharacterBody3D
-@export var clock: WallClock
+@export var clock: DigitalClock
 @export var bed: Node3D
 @export var smooth_pillow: Node3D
 @export var dented_pillow: Node3D
@@ -39,7 +41,7 @@ func _begin() -> void:
 		_second.queue_free()
 	show()
 	bed.show()
-	_set_clock(GameState.fallen_pillars)
+	clock.set_time_of_day(STOPPED_AT)
 	_dress_bed(GameState.fallen_pillars)
 	GameState.chapter_changed.connect(_on_chapter_changed)
 
@@ -49,7 +51,7 @@ func run_from(time_of_day: float) -> void:
 	show()
 	bed.hide()
 	_time = time_of_day
-	clock.show_time(HALF_DAY - fmod(_time, HALF_DAY), 1.0)
+	clock.set_time_of_day(_time)
 	_second = Timer.new()
 	_second.timeout.connect(_on_second)
 	add_child(_second)
@@ -58,7 +60,7 @@ func run_from(time_of_day: float) -> void:
 
 func _on_second() -> void:
 	_time += 1.0
-	clock.show_time(HALF_DAY - fmod(_time, HALF_DAY), 1.0)
+	clock.set_time_of_day(_time)
 	$Tick.play()
 
 
@@ -69,14 +71,18 @@ func _process(_delta: float) -> void:
 
 
 func _on_chapter_changed(_chapter: GameState.Chapter) -> void:
-	_set_clock(GameState.fallen_pillars)
-	$Tick.play()
+	_try_to_go_on(GameState.fallen_pillars)
 	set_process(_shown != GameState.fallen_pillars)
 
 
-## The clock of the exam counts down, so it is given the time left until twelve.
-func _set_clock(ticks: int) -> void:
-	clock.show_time(HALF_DAY - STOPPED_AT - ticks, 1.0)
+## One minute more for every pillar, and then it is 03:33 again.
+func _try_to_go_on(minutes: int) -> void:
+	$Tick.play()
+	clock.set_time_of_day(STOPPED_AT + minutes * MINUTE)
+	await get_tree().create_timer(TRY_SECONDS).timeout
+	if _second == null:
+		clock.set_time_of_day(STOPPED_AT)
+		$Tick.play()
 
 
 func _dress_bed(pillars: int) -> void:

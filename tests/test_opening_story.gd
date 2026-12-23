@@ -115,6 +115,8 @@ func test_the_bed_waits_until_everyone_said_hello() -> void:
 	evening._set_usable(evening.bed, true)
 	evening._set_usable(evening.table, true)
 	await wait_physics_frames(2)
+	player.global_position += Vector3(-0.6, 0, -0.2)
+	await wait_physics_frames(1)
 	for touch: Node3D in [evening.bed, evening.table]:
 		player.camera.look_at(touch.global_position + Vector3.UP * 0.2)
 		assert_eq(player._looked_at(), touch, touch.name)

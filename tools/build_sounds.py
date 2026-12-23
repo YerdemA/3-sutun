@@ -404,3 +404,37 @@ drum = band(noise(9.6), 40, 420) * (0.55 + 0.45 * np.cos(turn))
 motor = 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 150 * t)
 slosh = 0.8 * band(noise(9.6), 500, 1800) * np.clip(np.sin(turn - 0.8), 0, 1) ** 2
 save("washer_run", drum / drum.std() + motor * (0.8 + 0.2 * np.cos(turn)) + slosh / slosh.std() * 0.5, -9)
+
+# A handle that is pressed down against a lock, twice.
+def rattle():
+    parts = []
+    for at in (0.0, 0.07, 0.24, 0.3):
+        t = np.arange(int(0.12 * RATE)) / RATE
+        metal = sum(np.sin(2 * np.pi * f * t) for f in (910, 1730, 2960)) * np.exp(-t * 70)
+        parts.append((at, 0.35 * metal + band(noise(0.12), 300, 3500) * np.exp(-t * 55)))
+        parts.append((at + 0.01, 0.8 * thump(140, 40, 0.15)))
+    return place(0.6, parts)
+
+
+save("door_locked", hall(rattle(), 0.7, 0.25), -11, False)
+
+# Knuckles on the inside of a wooden door. Slow, and not angry.
+knock = lambda p: thump(p, 34, 0.25) + 0.25 * band(noise(0.25), 400, 1800) * np.exp(-np.arange(int(0.25 * RATE)) / RATE * 80)
+save("door_knock", hall(place(2.1, [(0, knock(172)), (0.62, 0.8 * knock(165)), (1.3, 0.55 * knock(160))]), 1.3, 0.35), -11)
+
+# A grille falls open on another floor.
+t = np.arange(int(1.6 * RATE)) / RATE
+iron = sum(np.sin(2 * np.pi * f * t + f) / k for k, f in enumerate((187, 311, 523, 811, 1290), 1)) * np.exp(-t * 3.4)
+bolt = band(noise(1.6), 300, 2600) * np.exp(-t * 26)
+save("gate_open", hall(place(3.2, [(0, 0.5 * bolt), (0.45, iron + bolt), (0.86, 0.45 * iron), (1.1, 0.2 * iron)]), 3.2, 0.7), -7)
+
+# Hot water into a basin. Circular, so it loops.
+water = band(noise(6), 700, 6500) + 0.7 * band(noise(6), 180, 700)
+t = np.arange(len(water)) / RATE
+save("tap_water", water * (0.9 + 0.1 * np.sin(2 * np.pi * t / 1.5)), -14)
+
+# A finger that writes on wet glass.
+t = np.arange(int(2.6 * RATE)) / RATE
+strokes = np.clip(np.sin(2 * np.pi * 1.7 * t), 0, 1) ** 0.5
+squeak = np.sin(2 * np.pi * np.cumsum(1250 + 260 * np.sin(2 * np.pi * 1.7 * t) + 40 * band(noise(2.6), 0, 30)) / RATE)
+save("glass_finger", hall((0.25 * squeak + 0.5 * band(noise(2.6), 900, 4000) / 0.4) * strokes, 0.9, 0.3), -22)

@@ -8,6 +8,9 @@ extends Resource
 ## Area ID to the number of traces that opens it.
 @export var area_thresholds: Dictionary[StringName, int]
 
+## Traces found, and the highest floor the player may reach with them. -1 is every floor.
+@export var floor_steps: Array[Vector2i]
+
 
 func all_ids() -> Array[StringName]:
 	return scarf_ids + page_ids + writing_ids

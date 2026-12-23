@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/gate_open.ogg" id="gate_open"]
 [ext_resource type="Script" path="res://scripts/story/room_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_view.gd" id="window_view"]
 
@@ -68,6 +70,16 @@ script = ExtResource("ways")
 night = NodePath("../Night")
 block = NodePath("../Block")
 
+[node name="Open" type="AudioStreamPlayer3D" parent="ClosedWays"]
+stream = ExtResource("gate_open")
+unit_size = 14.0
+max_distance = 90.0
+
+[node name="LockedRooms" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("locked")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
 [node name="WasherCall" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("night", "block", "player")]
 stream = ExtResource("washer_run")
 unit_size = 9.0
@@ -100,11 +112,13 @@ player = NodePath("../PS1View/World/Player")
 signs = NodePath("../Signs")
 window = NodePath("../WindowView")
 
-[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior")]
+[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior", "player")]
 script = ExtResource("places")
 block = NodePath("../Block")
 night = NodePath("../Night")
 interior = NodePath("../Interior")
+player = NodePath("../PS1View/World/Player")
 
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
 [connection signal="returned" from="Loneliness" to="Story" method="show_pending"]
+[connection signal="opened" from="ClosedWays" to="PS1View/World/Player/InnerVoice" method="think" binds= ["way_opened"]]

@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/phone_room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="body"]
+[ext_resource type="PackedScene" path="res://assets/models/evening_phone.glb" id="phone"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/phone_ring.ogg" id="ring"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+
+[sub_resource type="BoxShape3D" id="Reach"]
+size = Vector3(0.34, 0.16, 0.34)
+
+[sub_resource type="QuadMesh" id="Face"]
+size = Vector2(0.064, 0.13)
+
+[sub_resource type="StandardMaterial3D" id="Lit"]
+resource_local_to_scene = true
+shading_mode = 0
+albedo_color = Color(0.5, 0.68, 0.9, 1)
+
+[node name="PhoneRoom" type="Node3D"]
+script = ExtResource("room")
+
+[node name="Phone" type="StaticBody3D" parent="."]
+position = Vector3(1.55, 0.779, -3.05)
+script = ExtResource("body")
+hand = "press"
+
+[node name="Shape" type="CollisionShape3D" parent="Phone"]
+position = Vector3(0, 0.06, 0)
+shape = SubResource("Reach")
+
+[node name="Case" parent="Phone" instance=ExtResource("phone")]
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Screen" type="MeshInstance3D" parent="Phone"]
+position = Vector3(0, 0.0138, 0)
+rotation_degrees = Vector3(-90, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Face")
+material_override = SubResource("Lit")
+
+[node name="Glow" type="OmniLight3D" parent="Phone"]
+position = Vector3(-0.05, 0.3, 0)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.0
+omni_range = 5.5
+
+[node name="Ring" type="AudioStreamPlayer3D" parent="Phone"]
+stream = ExtResource("ring")
+unit_size = 7.0
+max_distance = 45.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="Phone"]
+unit_size = 4.0
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("creak")
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
