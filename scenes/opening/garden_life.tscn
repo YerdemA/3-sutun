@@ -1,0 +1,68 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/passer_a.glb" id="passer_a"]
+[ext_resource type="PackedScene" path="res://assets/models/passer_b.glb" id="passer_b"]
+[ext_resource type="PackedScene" path="res://assets/models/gate_guard.glb" id="guard"]
+[ext_resource type="PackedScene" path="res://assets/models/wood_chair.glb" id="chair"]
+[ext_resource type="PackedScene" path="res://assets/models/bench_reader.glb" id="seated"]
+[ext_resource type="PackedScene" path="res://assets/models/garden_friend.glb" id="friend"]
+[ext_resource type="PackedScene" path="res://assets/models/garden_speaker.glb" id="speaker"]
+[ext_resource type="AnimationLibrary" path="res://data/passer_motion.tres" id="motion"]
+[ext_resource type="PackedScene" path="res://assets/models/study_items.glb" id="register"]
+
+[node name="GardenLife" type="Node3D"]
+
+[node name="PasserA" type="Node3D" parent="."]
+position = Vector3(-0.795, 0.023, 39.86)
+metadata/stride_m = 1.2
+
+[node name="Model" parent="PasserA" instance=ExtResource("passer_a")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PasserA"]
+libraries = {
+&"": ExtResource("motion")
+}
+autoplay = "idle"
+
+[node name="PasserB" type="Node3D" parent="."]
+position = Vector3(0.189, 0.023, 39.61)
+metadata/stride_m = 1.2
+
+[node name="Model" parent="PasserB" instance=ExtResource("passer_b")]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PasserB"]
+libraries = {
+&"": ExtResource("motion")
+}
+autoplay = "idle"
+
+[node name="Guard" parent="." instance=ExtResource("guard")]
+position = Vector3(1.925, 0.008, 37.205)
+rotation_degrees = Vector3(0, 90, 0)
+
+[node name="Chair" parent="." instance=ExtResource("chair")]
+position = Vector3(1.925, 0.008, 37.205)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="CounterBooks" parent="." instance=ExtResource("register")]
+position = Vector3(1.341, 0.9385, 36.86)
+
+[node name="CounterLight" type="OmniLight3D" parent="."]
+position = Vector3(2.42, 2.325, 37.24)
+light_color = Color(1, 0.864, 0.682, 1)
+light_energy = 0.82
+omni_range = 2.6
+
+[node name="Students" type="Node3D" parent="."]
+
+[node name="OnBench" parent="Students" instance=ExtResource("seated")]
+position = Vector3(-6.25, 0, 19.15)
+rotation_degrees = Vector3(0, -90, 0)
+
+[node name="Listener" parent="Students" instance=ExtResource("friend")]
+position = Vector3(2.48, 0.008, 30.6)
+rotation_degrees = Vector3(0, -58, 0)
+
+[node name="Speaker" parent="Students" instance=ExtResource("speaker")]
+position = Vector3(3.41, 0.008, 29.86)
+rotation_degrees = Vector3(0, 125, 0)
