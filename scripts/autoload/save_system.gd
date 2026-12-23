@@ -9,11 +9,9 @@ var path: String = "user://save.json"
 
 func _ready() -> void:
 	GameState.checkpoint_reached.connect(save_game)
-	# Runs from the editor start fresh and never touch the save of the real game.
+	# Runs from the editor never touch the save of the real game.
 	if OS.has_feature("editor"):
 		path = "user://save_dev.json"
-	else:
-		load_game()
 
 
 func has_save() -> bool:
@@ -30,6 +28,12 @@ func save_game() -> bool:
 	file.close()
 	# Replace in one step so a crash while writing keeps the previous save.
 	return DirAccess.rename_absolute(temporary, path) == OK
+
+
+## The story is over, there is nothing left to continue.
+func clear() -> void:
+	if FileAccess.file_exists(path):
+		DirAccess.remove_absolute(path)
 
 
 func load_game() -> bool:

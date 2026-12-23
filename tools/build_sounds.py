@@ -368,6 +368,18 @@ friend = voice("okuldan geldin yattın  sabaha kadar uyudun", pitch=114, size=0.
 save("roommate_slept", hall(friend, 0.4, 0.12), -9, folder=VO)
 
 
+# The opening. Two students in passing, and the announcement of the phone, thin and close.
+save("passer_missing", voice("geçen sene biri kaybolmuş", pitch=128, size=0.95, pace=1.0), -10, folder=VO)
+save("passer_ran", voice("yurttan kaçmıştır", pitch=108, size=1.0, pace=1.02), -10, folder=VO)
+announcer = voice("aradığınız kişiye şu an ulaşılamıyor", pitch=205, size=1.14, pace=0.95)
+save("call_unreachable", band(announcer, 420, 3000), -11, folder=VO)
+gust = band(noise(4.5), 120, 900) * np.sin(np.pi * np.linspace(0, 1, int(4.5 * RATE))) ** 2
+save("gate_wind", gust, -14)
+beep = np.sin(2 * np.pi * 440 * np.arange(int(1.0 * RATE)) / RATE)
+beep *= np.minimum(1, np.minimum(np.arange(len(beep)), np.arange(len(beep))[::-1]) / (0.02 * RATE))
+save("phone_ring", np.concatenate([beep, np.zeros(int(2.0 * RATE))]), -20)
+
+
 def chirp(kind):
     out = []
     for i in range(rng.integers(2, 7)):

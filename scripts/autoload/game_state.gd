@@ -41,6 +41,18 @@ func reset() -> void:
 	traces.from_save([])
 
 
+## A new game begins at the garden gate, on the evening before.
+func begin_story() -> void:
+	reset()
+	chapter = Chapter.INTRO
+
+
+## The night begins. The next scene plays the waking.
+func fall_asleep() -> void:
+	chapter = Chapter.STRESS
+	came_from = &"sleep"
+
+
 ## The feeling of `finished` is overcome. Its pillar falls once the player looks at it.
 func finish_chapter(finished: Chapter) -> bool:
 	if finished != chapter or pending_pillar > 0:

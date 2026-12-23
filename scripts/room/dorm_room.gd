@@ -83,7 +83,7 @@ func _physics_process(_delta: float) -> void:
 ## The next start is a new game.
 func _on_story_over() -> void:
 	GameState.reset()
-	SaveSystem.save_game()
+	SaveSystem.clear()
 	SceneFade.change_to(get_tree(), ProjectSettings.get_setting("application/run/main_scene"))
 
 

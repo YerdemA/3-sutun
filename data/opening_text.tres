@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/title = "3 SÜTUN"
+metadata/continue = "DEVAM ET"
+metadata/new = "YENİ OYUN"
+metadata/quit = "ÇIKIŞ"
+metadata/missing = "KAYIP"
+metadata/missing_year = "1998"
+metadata/calling = "Aranıyor..."
