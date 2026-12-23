@@ -87,4 +87,17 @@ Both write tests and look at every place through the eyes of the player.
 
 ## Findings of our own playthroughs (T-060)
 
-None yet.
+An automatic player walks the whole game. It uses every object through the ray of the player.
+
+- 2026-12-23: The hill, the garden, the lift ride, the greeting, room 306, the calendar, the
+  study hall, all 15 traces, the rescue, three films, the endless corridor and the morning can
+  be reached and used.
+- 2026-12-23, open: In the opening the graphics driver runs out of resource descriptors
+  (65536) after the walk through the garden. One world keeps the materials of all places
+  loaded. With 262144 the error is gone. This is a project setting, so Erdem decides.
+- 2026-12-23, open: A door that swings towards the player stops at about 60 degrees when it
+  is used from 1.3 m, and waits until the player steps back. Better: the leaf moves the
+  player aside gently, or opens away from them.
+- 2026-12-23, open: Page 5 still hangs behind the laundry (floor B), the garden bench and the
+  cafeteria are not built. The route above promises them.
+- 2026-12-23, open: Nobody has listened to the new sounds.

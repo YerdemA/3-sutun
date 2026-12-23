@@ -194,7 +194,7 @@ Her katta DEFNE’nin yükünü anlatan bir an vardır:
 
 > **KARAKTER (iç ses):** “İyiyim diyor. Ben de hep öyle diyorum.”
 
-- **Altıncı kat.** Sıcak su kendiliğinden akar. Ayna buğulanır, üzerinde parmakla yazılmış bir yazı belirir.
+- **Altıncı kat.** KARAKTER sıcak suyu açar. Ayna buğulanır, üzerinde parmakla yazılmış bir yazı belirir.
 - **Yedinci ve sekizinci kat.** Yukarıda biri koşar ve hep aynı yerde durur. KARAKTER oraya çıkınca adımlar aşağıdan gelir.
 
 ### Sahne 14 · DEFNE’nin defteri. Yurdun çeşitli yerlerinde.

@@ -119,7 +119,7 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 
 ## Giriş
 
-Giriş yokuşun başından uykuya kadar kesintisiz akar. Yürüyüş kendiliğinden ilerler, oyuncu etrafa bakar. Kontrol, karakterin arkadaşlarına ulaşamadığı anda oyuncuya geçer.
+Giriş yokuşun başından uykuya kadar kesintisiz akar. Yokuşu, bahçeyi ve asansörü oyuncu kendisi yürür, istediği yerde durup etrafa bakar. Yalnızca uzanma ve uyanma kendiliğinden akar. Kontrol, karakterin arkadaşlarına ulaşamadığı anda yeniden oyuncuya geçer.
 
 1. **Yokuş, akşamüstü.** Karakter okuldan yorgun döner. 10-15 saniyelik karlı bir yokuş, aşağıda kasaba, çevrede yerleşke. Yanından geçen iki öğrenci: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
 2. **Bahçe.** Panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Karakter parmağını okutur. Bahçe ve hol öğrencilerle doludur: sigara içenler, vampir-köylü oynayanlar, top sektirenler. Bu canlılık uyanıştan sonraki boşluğu büyütür. Üç sütun görünür. Asansörle 2. kata çıkılır.
