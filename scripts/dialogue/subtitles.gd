@@ -1,38 +1,44 @@
 class_name Subtitles
 extends CanvasLayer
 
-## What is heard, written into the dark instead of on a bar. Every voice has its own look,
-## and the words stand on the side the voice comes from.
+## What is said and thought, in a dark box at the lower edge: above it who speaks, below
+## the words. The thoughts of the character come with a whisper nobody can make out.
 
 const GROUP: StringName = &"subtitles"
-## The camera of the player. The words may be drawn in another viewport.
+## The camera of the player.
 const EYES: StringName = &"eyes"
 const LetterEffect = preload("res://scripts/dialogue/letter_effect.gd")
 const VoiceLook = preload("res://scripts/dialogue/voice_look.gd")
-## How far the words move to the side, as a share of the width.
-const SIDE: float = 0.27
-## From the lower edge of the screen to the last line.
-const BOTTOM: float = 60.0
-const FADE_SECONDS: float = 0.6
+const TEXT: Resource = preload("res://data/subtitle_text.tres")
+## Share of the width of the screen.
+const WIDTH: float = 0.7
+## From the lower edge of the screen to the box.
+const BOTTOM: float = 34.0
+const FADE_IN_SECONDS: float = 0.18
+const FADE_SECONDS: float = 0.5
 
 ## Keyed by the name in front of the line, "" for the thoughts of the player.
 @export var looks: Dictionary[String, VoiceLook] = {}
 @export var other_look: VoiceLook
+@export var whispers: Array[AudioStream] = []
 
 var words: String = ""
 
-var _source: Node3D
 var _left: float = 0.0
+var _age: float = 0.0
 var _clarity: float = 1.0
-var _look: VoiceLook
 var _effect: LetterEffect = LetterEffect.new()
 
-@onready var caption: RichTextLabel = $Caption
+@onready var box: PanelContainer = $Box
+@onready var title: Label = $Box/Lines/Title
+@onready var caption: RichTextLabel = $Box/Lines/Caption
+@onready var _whisper: AudioStreamPlayer = $Whisper
+@onready var _loudness: float = _whisper.volume_db
 
 
 static func is_someone_speaking(tree: SceneTree) -> bool:
 	for layer: Node in tree.get_nodes_in_group(GROUP):
-		if (layer as Subtitles).caption.visible:
+		if (layer as Subtitles).box.visible:
 			return true
 	return false
 
@@ -45,55 +51,64 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_left -= delta
+	_age += delta
 	if _left <= 0.0:
 		hush()
 		return
 	_effect.age += delta
-	caption.modulate.a = _clarity * clampf(_left / FADE_SECONDS, 0.0, 1.0)
-	caption.position.x = lerpf(caption.position.x, _side_position(), 1.0 - exp(-4.0 * delta))
+	_place()
+	var shown: float = clampf(_left / FADE_SECONDS, 0.0, 1.0)
+	box.modulate.a = shown * clampf(_age / FADE_IN_SECONDS, 0.0, 1.0)
+	_whisper.volume_db = _loudness + linear_to_db(maxf(shown, 0.001))
 
 
-## `from` is where the voice comes from. Without it the words stand in the middle.
-func say(line: DialogueLine, seconds: float, clarity: float = 1.0, from: Node3D = null) -> void:
+## A voice that is hardly heard has a low `clarity`, its words are paler.
+func say(line: DialogueLine, seconds: float, clarity: float = 1.0) -> void:
 	if line == null:
 		return
 	get_tree().call_group(GROUP, "hush")
-	_look = looks.get(line.character, other_look)
-	words = line.text.to_upper() if _look.is_loud else line.text
-	_source = from
+	var look: VoiceLook = looks.get(line.character, other_look)
+	words = line.text.to_upper() if look.is_loud else line.text
 	_left = seconds
+	_age = 0.0
 	_clarity = clarity
-	_effect.begin(_look)
-	caption.add_theme_font_size_override("normal_font_size", _look.size)
-	caption.add_theme_color_override("default_color", _look.color)
-	caption.text = "[center][voice]%s[/voice][/center]" % words
-	caption.position = Vector2(_side_position(), _screen().y - caption.size.y - BOTTOM)
-	caption.modulate.a = clarity
-	caption.show()
+	_effect.begin(look)
+	title.text = TEXT.get_meta("title") % _name_of(line, look)
+	caption.add_theme_font_size_override("normal_font_size", look.size)
+	caption.add_theme_color_override("default_color", Color(look.color, clarity))
+	caption.text = "[center][voice]%s[/voice][/center]" % [TEXT.get_meta("line") % words]
+	box.modulate.a = 0.0
+	box.show()
+	_place()
 	set_process(true)
+	if look.is_whispered and not whispers.is_empty():
+		_whisper.stream = whispers.pick_random()
+		_whisper.pitch_scale = randf_range(0.93, 1.05)
+		_whisper.volume_db = _loudness
+		_whisper.play(randf_range(0.0, 0.6))
 
 
 func hush() -> void:
-	caption.hide()
+	box.hide()
 	words = ""
+	_whisper.stop()
 	set_process(false)
+
+
+func _name_of(line: DialogueLine, look: VoiceLook) -> String:
+	if look.title:
+		return TEXT.get_meta(look.title)
+	return line.character if line.character else TEXT.get_meta("voice")
+
+
+## The box is as high as its lines and stands in the middle.
+func _place() -> void:
+	var screen: Vector2 = _screen()
+	box.size = Vector2(screen.x * WIDTH, 0.0)
+	box.position = Vector2((screen.x - box.size.x) / 2.0, screen.y - box.size.y - BOTTOM)
 
 
 ## A control only knows the viewport it is a child of, not the one it is drawn in.
 func _screen() -> Vector2:
 	var viewport: Viewport = custom_viewport as Viewport
 	return (viewport if viewport else get_viewport()).get_visible_rect().size
-
-
-func _side_position() -> float:
-	var middle: float = (_screen().x - caption.size.x) / 2.0
-	var camera: Camera3D = get_tree().get_first_node_in_group(EYES)
-	if camera == null or not is_instance_valid(_source) or not _source.is_inside_tree():
-		return middle
-	var way: Vector3 = (
-		camera.global_basis.inverse() * (_source.global_position - camera.global_position)
-	)
-	var flat: Vector2 = Vector2(way.x, way.z)
-	if flat.length() < 0.3:
-		return middle
-	return middle + flat.normalized().x * _screen().x * SIDE

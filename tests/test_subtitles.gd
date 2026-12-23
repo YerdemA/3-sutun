@@ -15,11 +15,11 @@ func test_a_line_goes_by_itself() -> void:
 	var ui: Subtitles = _open()
 	assert_false(Subtitles.is_someone_speaking(get_tree()))
 	ui.say(await INTRO.get_next_dialogue_line("inner_voice"), 0.3)
-	assert_true(ui.caption.visible)
+	assert_true(ui.box.visible)
 	assert_string_contains(ui.caption.text, ui.words)
 	assert_true(Subtitles.is_someone_speaking(get_tree()))
 	await wait_seconds(0.5)
-	assert_false(ui.caption.visible)
+	assert_false(ui.box.visible)
 	assert_eq(ui.words, "")
 
 
@@ -28,29 +28,34 @@ func test_only_one_voice_stands_on_the_screen() -> void:
 	var second: Subtitles = _open()
 	first.say(await INTRO.get_next_dialogue_line("inner_voice"), 5.0)
 	second.say(await DEFNE.get_next_dialogue_line("whisper_anyone"), 5.0)
-	assert_false(first.caption.visible)
-	assert_true(second.caption.visible)
+	assert_false(first.box.visible)
+	assert_true(second.box.visible)
 
 
-func test_each_voice_has_its_own_look() -> void:
+func test_the_box_says_who_speaks() -> void:
 	var ui: Subtitles = _open()
-	ui.say(await DEFNE.get_next_dialogue_line("whisper_anyone"), 5.0)
-	var whisper: Color = ui.caption.get_theme_color("default_color")
+	ui.say(await INTRO.get_next_dialogue_line("inner_voice"), 5.0)
+	var own: String = ui.title.text
+	assert_string_contains(own, Subtitles.TEXT.get_meta("thought"))
 	ui.say(await DEFNE.get_next_dialogue_line("market_announcement"), 5.0)
-	assert_ne(ui.caption.get_theme_color("default_color"), whisper)
+	assert_ne(ui.title.text, own)
 	assert_eq(ui.words, ui.words.to_upper(), "a loudspeaker")
 
 
-func test_the_words_stand_where_the_voice_comes_from() -> void:
-	var camera: Camera3D = Camera3D.new()
-	add_child_autofree(camera)
-	camera.add_to_group(Subtitles.EYES)
-	var voice: Node3D = Node3D.new()
-	add_child_autofree(voice)
+func test_only_the_thoughts_are_whispered() -> void:
 	var ui: Subtitles = _open()
-	voice.position = Vector3(-5, 0, -1)
-	ui.say(await DEFNE.get_next_dialogue_line("whisper_anyone"), 5.0, 1.0, voice)
-	var left: float = ui.caption.position.x
-	voice.position.x = 5.0
-	ui.say(await DEFNE.get_next_dialogue_line("whisper_anyone"), 5.0, 1.0, voice)
-	assert_gt(ui.caption.position.x, left + 100.0)
+	var whisper: AudioStreamPlayer = ui.get_node("Whisper")
+	ui.say(await INTRO.get_next_dialogue_line("inner_voice"), 5.0)
+	assert_true(whisper.playing)
+	ui.say(await DEFNE.get_next_dialogue_line("whisper_anyone"), 5.0)
+	assert_false(whisper.playing)
+
+
+func test_the_box_stays_low_and_in_the_middle() -> void:
+	var ui: Subtitles = _open()
+	ui.say(await INTRO.get_next_dialogue_line("inner_voice"), 5.0)
+	await wait_process_frames(3)
+	var screen: Vector2 = ui.get_viewport().get_visible_rect().size
+	assert_almost_eq(ui.box.get_rect().get_center().x, screen.x / 2.0, 1.0)
+	assert_gt(ui.box.position.y, screen.y * 0.6)
+	assert_lt(ui.box.get_rect().end.y, screen.y)

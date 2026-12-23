@@ -1,9 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/rendering/thrift.gd" id="thrift"]
 [ext_resource type="PackedScene" path="res://scenes/atmosphere/echoes.tscn" id="echoes"]
 [ext_resource type="PackedScene" path="res://scenes/mirror/mirrors.tscn" id="mirrors"]
 [ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/gate_open.ogg" id="gate_open"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_shut.ogg" id="door_shut"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_latch.wav" id="door_latch"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/pillar_groan.ogg" id="pillar_groan"]
 [ext_resource type="Script" path="res://scripts/story/room_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_view.gd" id="window_view"]
 
@@ -55,10 +59,25 @@ script = ExtResource("window_view")
 
 [node name="Night" parent="." instance=ExtResource("night")]
 
-[node name="Story" type="Node" parent="." node_paths=PackedStringArray("window", "facade")]
+[node name="Story" type="Node" parent="." node_paths=PackedStringArray("window", "facade", "door")]
 script = ExtResource("story")
 window = NodePath("../WindowView")
 facade = NodePath("../Grounds/Building")
+door = NodePath("../Interior/HallDoor")
+
+[node name="Shut" type="AudioStreamPlayer3D" parent="Story"]
+stream = ExtResource("door_shut")
+unit_size = 5.0
+
+[node name="Latch" type="AudioStreamPlayer3D" parent="Story"]
+stream = ExtResource("door_latch")
+unit_size = 5.0
+
+[node name="Groan" type="AudioStreamPlayer3D" parent="Story"]
+stream = ExtResource("pillar_groan")
+unit_size = 9.0
+
+[node name="Pause" type="Timer" parent="Story/Groan"]
 
 [node name="Signs" parent="." node_paths=PackedStringArray("night", "player") instance=ExtResource("signs")]
 night = NodePath("../Night")
@@ -145,6 +164,12 @@ night = NodePath("../Night")
 interior = NodePath("../Interior")
 player = NodePath("../PS1View/World/Player")
 canteen_way = NodePath("../CanteenWay")
+
+[node name="Thrift" type="Node" parent="." node_paths=PackedStringArray("block", "world", "fronts")]
+script = ExtResource("thrift")
+block = NodePath("../Block")
+world = NodePath("../PS1View/World")
+fronts = [NodePath("../Grounds/Building/Facade"), NodePath("../Grounds/Building/Mullions")]
 
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
 [connection signal="returned" from="Loneliness" to="Story" method="show_pending"]

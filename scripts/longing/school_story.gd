@@ -126,4 +126,4 @@ func _dim(index: int, share: float) -> void:
 
 func _caption(id: StringName, seconds: float = 4.5) -> void:
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
-	$Subtitles.say(line, seconds, 1.0, _voice if calling else null)
+	$Subtitles.say(line, seconds)

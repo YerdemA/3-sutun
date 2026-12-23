@@ -15,7 +15,7 @@ Defne: Yine kimse aramayacak. [ID:whisper_market]
 => END
 
 ~ roll_call_answer
-Buradayım. [ID:roll_call_answer]
+Ben: Buradayım. [ID:roll_call_answer]
 => END
 
 ~ roll_call_reply

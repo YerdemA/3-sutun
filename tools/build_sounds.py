@@ -198,12 +198,28 @@ for name, pitch in (("clock_tick", 2100), ("clock_tock", 1650)):
     ] * np.exp(-t * 260)
     save(name, hall(tick, 0.7, 0.3), -12, False)
 
-for i in range(3):
-    heel = thump(150 + 14 * i, 60, 0.25) + 0.25 * band(noise(0.25), 1200, 4200) * np.exp(
-        -np.arange(int(0.25 * RATE)) / RATE * 95
-    )
-    toe = 0.3 * thump(210 + 10 * i, 75, 0.2)
-    save(f"heel_{i + 1}", hall(place(0.4, [(0, heel), (0.11, toe)]), 1.1, 0.4), -9, False)
+# The invigilator has no shoes: weight, a wide wet sole and blunt claws on stone.
+for i in range(4):
+    weight = thump(46 + 5 * i, 15, 0.6) + 0.4 * thump(88 + 7 * i, 26, 0.6)
+    n = int(0.22 * RATE)
+    sole = band(noise(0.22), 160, 1100) * np.exp(-np.arange(n) / RATE * 26)
+    claw = struck([830 + 60 * i, 1430, 2210], 95, 0.09)
+    events = [(0, weight), (0.015, 0.2 * sole), (0.085, 0.09 * claw), (0.105 + 0.006 * i, 0.07 * claw)]
+    save(f"beast_step_{i + 1}", hall(place(0.7, events), 1.0, 0.25), -4, False)
+
+# One slow breath through a large chest: in, held, out.
+t = np.arange(int(3.4 * RATE)) / RATE
+air = np.clip(np.sin(np.pi * t / 1.3), 0, None) * (t < 1.3) * 0.55
+air += np.clip(np.sin(np.pi * (t - 1.5) / 1.9), 0, None) * (t > 1.5)
+throat = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * np.cumsum(23 + 5 * np.sin(t * 2.1)) / RATE))
+low = band(noise(3.4), 60, 420) * throat
+save("beast_breath", hall(fade_out(band(low + 0.25 * band(noise(3.4), 500, 1500), 50, 1500) * air, 0.4), 0.8, 0.2), -6)
+
+# A sheet slides over wood, turns in the air twice and lies down.
+t = np.arange(int(1.9 * RATE)) / RATE
+path = np.exp(-((t - 0.45) / 0.3) ** 2) * 0.6 + np.exp(-((t - 1.0) / 0.09) ** 2) * 0.5
+path += np.exp(-((t - 1.3) / 0.08) ** 2) * 0.4 + np.exp(-((t - 1.62) / 0.04) ** 2)
+save("sheet_fall", hall(band(noise(1.9), 700, 5200) * path, 0.9, 0.25), -12)
 
 t = np.arange(int(3.2 * RATE)) / RATE
 partials = [(523, 1.0), (1241, 0.5), (1688, 0.32), (2470, 0.15)]
@@ -273,6 +289,19 @@ for name, text in {
     save(name, hall(voice(text, size=1.17, pace=1.15), 1.5, 0.4), -9, folder=VO)
 murmur = band(voice("buradayım", pitch=108, size=0.95), 70, 1100)
 save("roll_call_answer", murmur, -12, folder=VO)
+
+# What the character thinks is only a breath behind the teeth: two whispers at once that
+# never meet, so no word can be made out of either.
+for i, (near, far) in enumerate((
+    ("sahe fışına ute hasıf keşi avus hite", "ışe hufas çite asuh fete"),
+    ("hıfa seşu tahis efuş kahı süfe hasa", "fuşe hıta sefu ahış çufa"),
+    ("üşef hasıt fehu saşı tehif asuş kıfe", "sıha fuşet ahis hefü şata"),
+    ("faşı hetus sıfah üşe tasuh çefi haşu", "hase fıtu şihe usaf tehış"),
+)):
+    first = band(voice(near, size=0.93, pace=0.92), 350, 5200)
+    second = band(voice(far, size=1.06, pace=1.2), 500, 6500)
+    own = place(max(len(first), len(second)) / RATE + 0.4, [(0, first / first.std()), (0.17, 0.6 * second / second.std())])
+    save(f"inner_whisper_{i + 1}", hall(own, 0.5, 0.18), -17)
 
 # The names on the loudspeaker: somebody is reading, nobody can say what.
 for i, name in enumerate(("mehağa sıroğlo", "hürıma değen", "ösafe yoldağa", "abuğı ınsaloğ")):
@@ -473,6 +502,24 @@ drum = band(noise(9.6), 40, 420) * (0.55 + 0.45 * np.cos(turn))
 motor = 0.5 * np.sin(2 * np.pi * 100 * t) + 0.25 * np.sin(2 * np.pi * 150 * t)
 slosh = 0.8 * band(noise(9.6), 500, 1800) * np.clip(np.sin(turn - 0.8), 0, 1) ** 2
 save("washer_run", drum / drum.std() + motor * (0.8 + 0.2 * np.cos(turn)) + slosh / slosh.std() * 0.5, -9)
+
+# The own door swings shut by itself: moving air, the leaf in its frame, the latch.
+t = np.arange(int(0.55 * RATE)) / RATE
+draught = band(noise(0.55), 80, 500) * (t / 0.55) ** 2
+falls = thump(74, 15, 0.7) + 0.5 * band(noise(0.7), 60, 600) * np.exp(-np.arange(int(0.7 * RATE)) / RATE * 22)
+shut = [(0, 0.12 * draught / draught.std() * 0.3), (0.5, falls), (0.56, 0.3 * iron(510, 48, 0.25))]
+save("door_shut", hall(place(1.5, shut), 1.1, 0.3), -7)
+save("door_latch", hall(place(0.6, [(0, 0.5 * iron(620, 60, 0.2)), (0.13, iron(470, 48, 0.25))]), 0.8, 0.3), -14, False)
+
+# A pillar that gives way: the load sinks in jerks and the stone answers.
+grind = band(noise(4.6), 28, 150) * (0.35 + 0.65 * np.clip(np.interp(
+    np.arange(int(4.6 * RATE)) / RATE, np.linspace(0, 4.6, 24), rng.random(24)), 0, 1) ** 2)
+stone = [(0, 0.7 * grind / grind.std() * 0.3)]
+for at in np.sort(rng.uniform(0.5, 4.0, 9)):
+    n = int(0.25 * RATE)
+    crack = band(noise(0.25), 200, 1900) * np.exp(-np.arange(n) / RATE * rng.uniform(35, 90))
+    stone.append((at, rng.uniform(0.25, 0.7) * crack / np.abs(crack).max()))
+save("pillar_groan", fade_out(hall(place(4.9, stone), 2.4, 0.5), 1.2), -6)
 
 # A handle that is pressed down against a lock, twice.
 def rattle():

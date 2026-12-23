@@ -73,9 +73,6 @@ unit_size = 8.0
 volume_db = -10.0
 unit_size = 5.0
 
-[node name="Own" type="AudioStreamPlayer" parent="."]
-volume_db = -14.0
-
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
 

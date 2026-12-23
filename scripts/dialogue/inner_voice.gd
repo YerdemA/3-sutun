@@ -4,7 +4,6 @@ extends Node
 ## until everybody else has finished speaking.
 
 const LINES: DialogueResource = preload("res://dialogue/findings.dialogue")
-const VOICE: String = "res://assets/audio/vo/%s.ogg"
 
 @export var seconds_per_letter: float = 0.055
 @export var least_seconds: float = 2.4
@@ -54,11 +53,6 @@ func _speak() -> void:
 			while Subtitles.is_someone_speaking(get_tree()):
 				await _pause(0.2)
 			var seconds: float = maxf(line.text.length() * seconds_per_letter, least_seconds)
-			var voice: String = VOICE % line.static_id
-			if ResourceLoader.exists(voice):
-				$Voice.stream = load(voice)
-				$Voice.play()
-				seconds = maxf(seconds, $Voice.stream.get_length() + 0.4)
 			$Subtitles.say(line, seconds)
 			await _pause(seconds + pause_seconds * 0.5)
 			cue = line.next_id

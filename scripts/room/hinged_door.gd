@@ -67,6 +67,13 @@ func is_open() -> bool:
 	return _opening
 
 
+## Swings shut from wide open, wherever it stood before.
+func fall_shut() -> void:
+	_angle = deg_to_rad(swing_degrees)
+	transform = _closed.rotated_local(Vector3.UP, _angle)
+	set_open(false)
+
+
 func shut_at_once() -> void:
 	_opening = false
 	_angle = 0.0

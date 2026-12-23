@@ -5,7 +5,6 @@ Köşede de bir oda numarası var. Cebimde dursun. [ID:find_note_hint]
 
 ~ plan
 Oturma düzeni... Masaların üstünde de numaralar var. [ID:find_plan]
-Bu sırayla oturmamı mı istiyor? [ID:find_plan_hint]
 => END
 
 ~ student_card
@@ -24,12 +23,12 @@ Aynaya uzun bakma... Hangi aynaya? [ID:find_page_1_hint]
 
 ~ page_2
 Hangi anons? Bu saatte kim anons yapar? [ID:find_page_2]
-Duyarsam peşinden gitmem. [ID:find_page_2_hint]
+İçim ürperdi nedense. [ID:find_page_2_hint]
 => END
 
 ~ page_3
 Yoklama... Koridorda adım okunursa ne yapacağım? [ID:find_page_3]
-Boşluğa doğru "buradayım" mı diyeceğim? [ID:find_page_3_hint]
+Kim okuyacak ki adımı, bu saatte? [ID:find_page_3_hint]
 => END
 
 ~ page_4
@@ -44,7 +43,7 @@ Seni kimse aramadı mı? [ID:find_page_5_hint]
 
 ~ page_6
 Bunlar kim? Bastıra bastıra karalamış yüzlerini. [ID:find_page_6]
-Kâğıtların arkasında da çizgiler var... Birleşiyorlar. [ID:find_page_6_hint]
+Kâğıtların arkası da boş değil. [ID:find_page_6_hint]
 => END
 
 ~ page_7
@@ -86,6 +85,14 @@ Okuyorum. Duyuyor musun? Okuyorum. [ID:find_writing_3]
 
 ~ writing_4
 Bu çizim silinmiş. Sanki kendisi de siliniyor. [ID:find_writing_4]
+=> END
+
+~ cracking
+Dışarıda taş çatırdıyor. [ID:think_cracking]
+=> END
+
+~ held_in
+Açılmıyor. Az önce kendi kendine kapandı. [ID:think_held_in]
 => END
 
 ~ at_reader
@@ -137,7 +144,7 @@ Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu? [
 => END
 
 ~ tally_hint
-n, uykusuz geceler olmasın? [ID:think_tally_hint]
+Hiç uyumamış... Kaç gece eder bu? [ID:think_tally_hint]
 => END
 
 ~ keep_2

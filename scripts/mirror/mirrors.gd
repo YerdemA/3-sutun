@@ -4,6 +4,9 @@ extends Node3D
 ## that is closest to the player. The character is never seen in it, but sometimes
 ## somebody else is. That one is on a layer that no eye of a living person sees.
 
+## Right behind the player, still in a corner, or only on its way past.
+enum Manner { BEHIND, STILL, PASSING }
+
 const Mirror = preload("res://scripts/loneliness/mirror.gd")
 const MirrorConfig = preload("res://scripts/mirror/mirror_config.gd")
 const Night = preload("res://scripts/atmosphere/night.gd")
@@ -37,10 +40,15 @@ class Glass:
 var glasses: Array[Glass] = []
 var current: Glass
 var looks: int = 0
+var manner: Manner = Manner.BEHIND
+var form: int = -1
 
 var _looked: float = 0.0
 var _away: float = INF
 var _present: float = 0.0
+## What is still to come before a manner is repeated.
+var _manners: Array[int] = []
+var _side: float = 1.0
 
 @onready var _pane: Mirror = $Pane
 @onready var _figure: MeshInstance3D = $Figure
@@ -104,6 +112,10 @@ func _nearest() -> Glass:
 	for glass: Glass in glasses:
 		var at: Vector3 = glass.parent.to_global(glass.at)
 		var away: float = at.distance_to(_camera.global_position)
+		# Never one that hangs on the other side of the wall.
+		var out: Vector3 = glass.parent.global_basis * glass.out
+		if out.dot(_camera.global_position - at) <= 0.0:
+			continue
 		if away < closest and not (own_mirror.visible and _is_own(at)):
 			closest = away
 			best = glass
@@ -137,24 +149,54 @@ func _watch(delta: float) -> void:
 	if before < config.look_seconds and _looked >= config.look_seconds:
 		looks += 1
 		if looks in config.haunted_looks:
-			_figure.show()
-			$Figure/Presence.play()
+			_appear()
 	if _figure.visible:
 		_stand(delta)
 
 
+## Never the same shape twice in a row, and every manner once before one comes again.
+func _appear() -> void:
+	form = (form + randi_range(1, config.forms - 1)) % config.forms if form >= 0 else 0
+	if _manners.is_empty():
+		_manners.assign(Manner.values())
+		_manners.shuffle()
+		if _manners[0] == manner and form >= 0:
+			_manners.reverse()
+	manner = _manners.pop_front() as Manner
+	var from: Vector3 = _pane.to_local(_camera.global_position)
+	_side = -1.0 if from.x > 0.0 else 1.0
+	_shape.set_shader_parameter("form", form)
+	_figure.show()
+	$Figure/Presence.play()
+
+
 ## Where the player would see it by turning round. There is nobody.
 func _stand(delta: float) -> void:
-	_present = minf(_present + delta, config.fade_seconds + config.approach_seconds)
+	_present += delta
 	var from: Vector3 = _pane.to_local(_camera.global_position)
-	var closer: float = clampf((_present - config.fade_seconds) / config.approach_seconds, 0.0, 1.0)
-	var away: float = minf(from.z + config.behind, current.depth) - closer * config.approach
-	var side: float = from.x + config.beside * (-1.0 if from.x > 0.0 else 1.0)
+	var shown: float = smoothstep(0.0, config.fade_seconds, _present)
+	var at: Vector2 = Vector2.ZERO
+	match manner:
+		Manner.BEHIND:
+			var leaning: float = (_present - config.fade_seconds) / config.approach_seconds
+			at.x = from.x + config.beside * _side
+			at.y = minf(from.z + config.behind, current.depth)
+			at.y -= clampf(leaning, 0.0, 1.0) * config.approach
+		Manner.STILL:
+			at = Vector2(config.corner * _side, current.depth)
+			shown = smoothstep(0.0, config.still_seconds, _present)
+		Manner.PASSING:
+			var share: float = _present / config.passing_seconds
+			if share >= 1.0:
+				_vanish()
+				return
+			at.x = lerpf(-config.passing_reach, config.passing_reach, share) * _side
+			at.y = minf(from.z + config.passing_behind, current.depth)
+			shown = sin(share * PI) ** 0.5
 	var feet: float = _pane.to_local(player.global_position).y
 	_figure.global_transform = _pane.global_transform.translated_local(
-		Vector3(side, feet + (_figure.mesh as QuadMesh).size.y / 2.0, maxf(away, 0.3))
+		Vector3(at.x, feet + (_figure.mesh as QuadMesh).size.y / 2.0, maxf(at.y, 0.3))
 	)
-	var shown: float = smoothstep(0.0, config.fade_seconds, _present)
 	_shape.set_shader_parameter("presence", shown * config.strength)
 
 

@@ -19,11 +19,17 @@ const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 ## Lamps further than this from the player's desk fade faster.
 @export var near_light: float = 5.0
 @export var dark_reach: float = .35
+## How much of the lost light comes back while the paper is left alone.
+@export var calm_light: float = .8
 
 var _fade: Tween
 var _slide: Tween
 var _loop: Node
 var _cue: int = 0
+## The light of this round, before the calm brightens it.
+var _level: float = 1.0
+var _pressure: float = 0.0
+var _calm: float = 0.0
 
 @onready var _paper: Node3D = %AnswerSheet
 @onready var _origin: Transform3D = _paper.transform
@@ -54,6 +60,8 @@ func _ready() -> void:
 ## The player is in the hall now.
 func arrive() -> void:
 	$Sounds.attach($ExamLoop)
+	$Invigilator.attach($ExamLoop)
+	$FallingSheets.attach($ExamLoop)
 
 
 func _start() -> void:
@@ -122,9 +130,23 @@ func show_round(pressure: float) -> void:
 	_paper.transform = _origin
 	$Desks/Desk18/Pencil.show()
 	$WallClock.reset_face()
-	var intensity: float = clampf(pressure, 0, 1)
-	$Calendar.set_pressure(intensity)
-	_fade_lights(lerpf(1, minimum_light, intensity))
+	_pressure = clampf(pressure, 0, 1)
+	_calm = 0.0
+	$Calendar.set_pressure(_pressure)
+	_fade_lights(lerpf(1, minimum_light, _pressure))
+
+
+## The hall breathes out while nobody writes.
+func _process(_delta: float) -> void:
+	if not _loop is ExamLoop or _loop.state == ExamLoop.State.BREAK:
+		return
+	var calm: float = _loop.calm()
+	if is_equal_approx(calm, _calm):
+		return
+	_calm = calm
+	$Calendar.set_pressure(_pressure * (1.0 - calm))
+	if _fade == null or not _fade.is_running():
+		_shine(_level)
 
 
 func show_failure() -> void:
@@ -153,9 +175,15 @@ func show_hint(id: StringName) -> void:
 func _fade_lights(energy: float) -> void:
 	if _fade:
 		_fade.kill()
-	_fade = create_tween().set_parallel()
+	_fade = create_tween()
+	_fade.tween_method(_shine, _level, energy, fade_seconds)
+
+
+func _shine(level: float) -> void:
+	_level = level
+	var bright: float = lerpf(level, 1.0, _calm * calm_light)
 	for light: OmniLight3D in $Hall/Lights.get_children():
-		_fade.tween_property(light, "light_energy", _lamp_level(light, energy), fade_seconds)
+		light.light_energy = _lamp_level(light, bright)
 
 
 ## The far end of the hall goes dark first and the darkness comes closer every round.

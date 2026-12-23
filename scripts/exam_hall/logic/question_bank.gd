@@ -16,11 +16,12 @@ func _init(rng: RandomNumberGenerator) -> void:
 	_rng = rng
 
 
-func create_paper(round_index: int) -> Array[ExamQuestion]:
+## The last `lost` questions cannot be read any more.
+func create_paper(round_index: int, lost: int = 0) -> Array[ExamQuestion]:
 	var paper: Array[ExamQuestion] = []
 	for slot: int in range(QUESTION_COUNT):
 		var question: ExamQuestion = _create_unused(slot, round_index)
-		question.solvable = slot < QUESTION_COUNT - 1
+		question.solvable = slot < QUESTION_COUNT - lost
 		question.choices = _create_choices(question)
 		paper.append(question)
 	return paper

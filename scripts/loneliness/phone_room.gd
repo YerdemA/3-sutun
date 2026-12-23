@@ -73,7 +73,7 @@ func _on_answered(_actor: CharacterBody3D) -> void:
 			$Phone/Voice.stream = load(file)
 			$Phone/Voice.play()
 			seconds = maxf(seconds, $Phone/Voice.stream.get_length() + 0.3)
-		$Subtitles.say(line, seconds, 1.0, phone)
+		$Subtitles.say(line, seconds)
 		await _pause(seconds)
 		cue = line.next_id
 	await _pause(gap_seconds * 2.0)

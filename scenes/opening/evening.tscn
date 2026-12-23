@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/opening/stroll.gd" id="stroll"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
 [ext_resource type="PackedScene" path="res://scenes/opening/eyelids.tscn" id="lids"]
 [ext_resource type="Script" path="res://scripts/opening/evening.gd" id="evening"]
@@ -36,6 +37,9 @@ volume_db = -8.0
 [node name="Warm" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("warm")
 volume_db = -14.0
+
+[node name="Stroll" type="Node" parent="."]
+script = ExtResource("stroll")
 
 [node name="Lids" parent="." instance=ExtResource("lids")]
 

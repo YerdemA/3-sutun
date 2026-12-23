@@ -4,6 +4,12 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | From "Yeni Oyun" until sleep the opening plays by itself, only the mouse is free (`scripts/opening/stroll.gd`, route in `scripts/opening/opening_config.gd`). | Erdem, second playthrough, note 1 | erdem |
+| 2026-12-23 | The invigilator is an invisible body with prints that are not human. Its legs show only while the eyes rest on the paper. | Notes 5 and 6; second exception to "no visible beings" | erdem |
+| 2026-12-23 | Exam: 60 s instead of 120 s, calm shows after 8 s, the paper starts clean and is ruined by round 7. Hints no longer name the solution. | Notes 2, 3 and 4 | erdem, claude |
+| 2026-12-23 | The room door stays shut until the player has seen the pillar fall. A groan outside the window shows where to look. | Note 12 | erdem |
+| 2026-12-23 | The main character never gets a real voice. A whisper nobody can make out goes with his subtitles. | Note 10 | erdem |
+| 2026-12-23 | Saving frames: occluders in the floors, small things end at a distance, the front is one mesh, mirrors draw only while seen and without lamp shadows, unseen students do not move (`scripts/rendering/thrift.gd`). Occlusion culling is switched on for the world view, not in the project settings. | Note 15. Two views with lamp shadows made every lamp redraw its shadow each frame, that was the stutter. | claude |
 | 2026-12-23 | T-050: the cafeteria lies behind the last door of floor 1 and is open during Bölüm 2. Its places fill only out of sight, once page 2 is taken. | Answers T-021 in QUESTIONS; shows the loneliness of Defne without any figure | Claude |
 | 2026-12-23 | Mirrors may show a dark figure that is not in the room. It exists only in the glass and does nothing. | Erdem, revision item 17. The rule "no visible beings" stays for everything else. | erdem, claude |
 | 2026-12-23 | The pouch is gone. The hair lies behind the clear window of the wallet. | Revision item 13, Erdem left the choice open. | claude |

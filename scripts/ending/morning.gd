@@ -162,7 +162,7 @@ func _say(id: StringName) -> void:
 	$Voice.global_position = room.get_node("MateDesk/Head").global_position
 	$Voice.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
-	$Subtitles.say(line, config.line_seconds, 1.0, $Voice)
+	$Subtitles.say(line, config.line_seconds)
 	await eyes.pause(config.line_seconds)
 
 

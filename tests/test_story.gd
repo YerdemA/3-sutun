@@ -80,6 +80,18 @@ func test_room_arms_the_window_and_records_the_fall() -> void:
 	assert_true(room.get_node("Grounds/Building/Pillar2").visible)
 
 
+func test_the_room_holds_the_player_until_the_pillar_fell() -> void:
+	GameState.finish_chapter(GameState.Chapter.STRESS)
+	var room: Node3D = add_child_autofree(ROOM.instantiate())
+	await wait_physics_frames(4)
+	var story: Node = room.get_node("Story")
+	assert_true(story.holding)
+	assert_true(story.door.locked)
+	story.window.collapse_finished.emit(1)
+	assert_false(story.holding)
+	assert_false(story.door.locked)
+
+
 func test_passing_the_exam_finishes_the_chapter() -> void:
 	var hall: Node3D = load("res://scenes/exam_hall/exam_hall.tscn").instantiate()
 	add_child_autofree(hall)

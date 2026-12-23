@@ -109,7 +109,7 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 - Mekânlar birbirine sızar: okulun sınav salonu, karşıdaki Yüksektepe Kız Öğrenci Yurdu’nun koridorları ve annenin evinin parçaları yurdun içinde belirir.
 - Koridorlarda kimse yoktur, ama sesler vardır. Her katın kendi hatırası vardır, bir kapının ardından gelir ve o kapıya varınca bir daha dönmemek üzere kesilir.
 - Bütün mekânlar tek bir dünyadır. Bir kapı başka bir yere açılıyorsa orası kapıdan görünür ve yürüyerek geçilir, ekran kararmaz. Yalnızca oyunun sonundaki ışık ekranı kaplar.
-- Aynalar yansıtır. Bazıları orada olmayan karanlık birini gösterir. O yalnızca aynadadır ve hiçbir şey yapmaz. “Hiçbir varlık görünmez” kuralının tek istisnası budur.
+- Aynalar yansıtır. Bazıları orada olmayan karanlık birini gösterir. O yalnızca aynadadır ve hiçbir şey yapmaz. Beş ayrı şekli vardır ve üç türlü görünür: hemen arkada, sabit bir köşede ya da geçerken. Aynı şekil art arda gelmez. “Hiçbir varlık görünmez” kuralının iki istisnası aynalar ve sınavdaki gözetmenin bacaklarıdır.
 
 **Fotoğraf referansı kuralları**
 
@@ -119,21 +119,21 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 
 ## Giriş
 
-Giriş yokuşun başından uykuya kadar kesintisiz akar. Yokuşu, bahçeyi ve asansörü oyuncu kendisi yürür, istediği yerde durup etrafa bakar. Yalnızca uzanma ve uyanma kendiliğinden akar. Kontrol, karakterin arkadaşlarına ulaşamadığı anda yeniden oyuncuya geçer.
+Giriş yokuşun başından uykuya kadar kesintisiz akar. “Yeni Oyun”dan uykuya kadar her şey kendiliğinden oynar; oyuncu yalnızca fareyle etrafa bakar. Fare bırakılınca baş yavaşça yola döner. Kontrol, karakterin arkadaşlarına ulaşamadığı anda yeniden oyuncuya geçer.
 
 1. **Yokuş, akşamüstü.** Karakter okuldan yorgun döner. 10-15 saniyelik karlı bir yokuş, aşağıda kasaba, çevrede yerleşke. Yanından geçen iki öğrenci: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
 2. **Bahçe.** Panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Karakter parmağını okutur. Bahçe ve hol öğrencilerle doludur: sigara içenler, vampir-köylü oynayanlar, top sektirenler. Bu canlılık uyanıştan sonraki boşluğu büyütür. Üç sütun görünür. Asansörle 2. kata çıkılır.
 3. **Oda.** Bir arkadaş yatağında telefonla uğraşıyor, diğeri masada ders çalışıyor. Selamlaşırlar. 4 numaralı yatakta çıplak bir şilte var.
 4. **Saç teli.** Karakter cüzdanını komodine bırakırken şeffaf gözünde annesinin saç teli kısa bir an görünür. Ayrı bir kese yoktur.
 5. **Uyku.** Çalışma masasındaki dijital saat 19:47’yi gösterir. Karakter uzanır, göz kapakları birkaç kez kapanıp açılır, uykuya yenilir.
-6. **Uyanış.** Saat 03:33, oda karanlık, karakter yalnız. İki arkadaşını da arar; ikisinde de “Aradığınız kişiye şu an ulaşılamıyor” anonsu çıkar.
+6. **Uyanış.** Saat 03:33, oda karanlık, karakter yalnız. İki arkadaşını da arar; ekranda adları (Bişare Çeto, Musti Kusti) ve oyundaki modellerinden çizilmiş resimleri görünür; ikisinde de “Aradığınız kişiye şu an ulaşılamıyor” anonsu çıkar.
 7. **Kontrol oyuncuya geçer.** Karakter telefonunu ve komodindeki cüzdanını yanına alır; saç teli artık onunladır. Arkadaşlarının nerede olduğuna bakmak için kalktığında hiçbir şeyin uyumadan önceki gibi olmadığını fark eder.
 
 **İkinci oynayış ipucu:** Uyanıştaki saat 03:33’te durmuştur, iki noktası yanıp sönmez. Arkadaşlar gerçekte hep odadaydı; yani geçiş anı uykuya dalıştır ve karakter zaten öteki katmanda uyanır.
 
 ## Bölümler arası geçiş
 
-Karakterin odası bölümler arasındaki duraktır. Her bölümün sonunda açılan kapı bu odaya çıkar, sütunun yıkılışı buradaki pencereden görülür ve sonraki bölüm normal koridordan başlar.
+Karakterin odası bölümler arasındaki duraktır. Her bölümün sonunda açılan kapı bu odaya çıkar, sütunun yıkılışı buradaki pencereden görülür ve sonraki bölüm normal koridordan başlar. Oyuncu içeri girince kapı arkasından kapanır ve yıkılışı görene kadar açılmaz; pencereden gelen taş iniltisi yönü gösterir.
 
 | An | Oda | Sonraki bölüme çağrı |
 | --- | --- | --- |
@@ -154,16 +154,16 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 2. **Akan takvim.** Kat panosundaki sınav takvimi oyuncu her baktığında bir gün ilerler; telefondaki tarih sürekli atlar. İç ses: “Yarın sınav vardı... Bugün müydü?” Karakter sınav haftasının tamamını içeride kaçırdığını hisseder.
 3. **Bulmacalar.** Masadaki ders notunda bir formül vardır ama n’nin yazdığı köşe yırtıktır, yanında daire içinde 306 yazar. 3. kattaki 306, kayıp 3’ün odasıdır: her yer aynı formülün denemeleriyle doludur, duvardaki uykusuz gece çentiklerinin sayısı n’dir. Formülün sonucu sınavın günüdür. 4. kattaki etüt salonunda sıralar her girişte yer değiştirir; doğru oturma düzeni sınav salonuna açılan kapıyı açar. Kat panosundaki takvimde doğru gün bulununca takvim bir an durur ve kapalı yol açılır.
 4. **İz.** Etüt salonunda bir sıranın altında kayıp 3’ün, fotoğrafı silinmiş öğrenci kartı bulunur.
-5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar. Gözetmen hiç görünmez: kürsü boştur, yalnızca sesi ve sıraların arasında dolaşan ayak sesi vardır.
+5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar. Kürsü boştur. Gözetmen sıraların arasında dolaşır: yerde insana ait olmayan ayak izleri belirir, adım sesi izlerin olduğu yerden gelir ve oyuncu onun içinden geçemez. Oyuncu kâğıda eğildiğinde yalnızca kıllı bacakları görünür, baş kalkınca kaybolur, her seferinde başka yerde durur.
 
 **Sınav mekaniği**
 
 - Kâğıtta 5 soru vardır: oyuncunun gerçekten çözebileceği basit örüntü ve matematik soruları (örnek: 2, 6, 12, 20, ?).
-- Süre 2 dakikadır ve yalnızca duvardaki analog saatte görünür: uzakta ve hafif bulanık. Dijital sayaç yoktur.
-- Çözülen her soru süreden 25 ile 50 saniye arası rastgele bir miktar keser. Kesinti sıçrama olarak değil, saatin daha hızlı tıklaması olarak hissedilir.
+- Süre 1 dakikadır ve yalnızca duvardaki analog saatte görünür: uzakta ve hafif bulanık. Dijital sayaç yoktur.
+- Çözülen her soru süreden 10 ile 20 saniye arası rastgele bir miktar keser. Kesinti sıçrama olarak değil, saatin daha hızlı tıklaması olarak hissedilir.
 - **Yanlış umut:** İlk turda ilk doğru cevap görünür şekilde +10 saniye kazandırır. Sonraki turlarda tersi gizlice olur.
 - Sorular giderek zorlaşır. Oyuncu “biraz daha hızlı olsam yetişirdim” der ve yetişememeyi kendi hatası sanır.
-- **Yedek kilit:** 5. soru zaten çözülemez; kâğıdın o kısmı yırtık ya da mürekkebi akmıştır. Sınavı bitirmek hiçbir şekilde mümkün değildir.
+- **Kâğıt bozulur:** İlk tur tertemiz ve okunaklıdır. Sonraki her turda yazı silikleşir, mürekkep yayılır, kâğıt yırtılır; yedinci turda çözülecek soru kalmaz. Sınavı bitirmek hiçbir şekilde mümkün değildir.
 
 **Döngü**
 
@@ -173,16 +173,16 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 
 **Çözüm: irade**
 
-1. Oyuncu hiçbir soruya dokunmadan 2 dakikanın dolmasını bekler. Etrafa bakmak serbesttir, kâğıda dokunmak yoktur.
+1. Oyuncu hiçbir soruya dokunmadan 1 dakikanın dolmasını bekler. Etrafa bakmak serbesttir, kâğıda dokunmak yoktur. Doğru yolda olduğunu birkaç saniye sonra hisseder: saat susar, ışık geri gelir, diğer sıraların kâğıtları yere süzülür.
 2. Süre dolunca gözetmenin anonsu gelir: “30 saniye ek süre verilmiştir.” Asıl sınav budur.
 3. Oyuncu ek sürede de dokunmazsa iç ses gelir: “Bazı şeyler benim elimde değil.” Ek sürede tek bir soru bile çözerse döngü yeniden başlar.
 4. **Birinci sütun yıkılır.** Salonun kapısı karakterin kendi odasına açılır; odanın penceresinden bakınca dışarıdaki sütunlardan biri çöker (bkz. Bölümler arası geçiş).
 
 **Takılan oyuncu için ipuçları** (yalnızca gerçekten takılanlara)
 
-- 5\. turdan sonra: Sıraya kazınmış bir yazı, “Bitirmeye çalışma.”
-- 7\. turdan sonra: İç ses, “Belki de mesele çözmek değil.”
-- 10\. turdan sonra: Ayak sesi yanında durur, kâğıt kendiliğinden yavaşça karakterin önünden kayar. Çeken kimse görünmez.
+- 4\. turdan sonra: Sıraya kazınmış bir yazı, “Bitirmeye çalışma.”
+- 5\. turdan sonra: İç ses, “Belki de mesele çözmek değil.”
+- 7\. turdan sonra: Ayak sesi yanında durur, kâğıt kendiliğinden yavaşça karakterin önünden kayar. Çeken kimse görünmez.
 
 ## Bölüm 2 · Yalnızlık
 
@@ -287,13 +287,13 @@ Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların
 
 ## Atmosfer, gerilim ve ses
 
-Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ekranda hiçbir varlık görünmez. Tek istisna aynalardır.
+Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ekranda hiçbir varlık görünmez. İki istisna aynalar ve yalnızca kâğıda bakarken görünen gözetmen bacaklarıdır.
 
 **Oyuncunun elleri**
 
 - Bulunan her şey saklanır. **Tab** buluntuları sırayla ele alır, **G** eli boşaltır. Pencere, liste ya da bildirim yoktur, yalnızca kol görünür.
 - İç ses her buluntuyu yorumlar ve bir sonraki adım için küçük bir ipucu verir.
-- Altyazılar siyah şeritsizdir, her sesin kendi rengi ve hareketi vardır.
+- Altyazılar altta yarı saydam koyu bir kutudadır: üstte sarı harflerle konuşan ([İç Ses] gibi), altında tırnak içinde söz.
 - Üç el yazısı birbirinden farklıdır: ders notları, Defne, 2025’te kaybolan öğrenci. Defne’nin çizimleri bastırarak karalanmış ve rahatsız edicidir.
 
 **Gerilim araçları**
@@ -311,7 +311,7 @@ Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ek
 - Hedef tam seslendirmedir. Maliyet, girişteki 5-10 replik yerel ve açık kaynak bir Türkçe TTS ile seslendirilerek test edilecek.
 - Maliyet yüksek çıkarsa: iç ses altyazı olarak verilir, altında karakterin mırıldanma sesi olur.
 - Teknik karar: Bütün diyaloglar tek bir dosyadan okunur. Böylece sesler ileride kodu bozmadan eklenebilir.
-- Durum (2026-12-23): Defne, anne, telefon, pazar ve sınav anonsları ile yoldan geçen iki öğrenci yerel ve ücretsiz bir Türkçe modelle seslendirildi. Ana karakter ve oda arkadaşları için inandırıcı bir erkek sesi aranıyor; o zamana kadar düşünceler altyazıyla okunur.
+- Durum (2026-12-23): Defne, anne, telefon, pazar ve sınav anonsları ile yoldan geçen iki öğrenci yerel ve ücretsiz bir Türkçe modelle seslendirildi. Ana karakterin gerçek bir sesi olmayacak; altyazısına anlaşılmaz bir fısıltı eşlik eder (Erdem). Oda arkadaşları için erkek sesi aranıyor.
 
 **Müzik**
 

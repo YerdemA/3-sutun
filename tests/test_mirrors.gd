@@ -64,3 +64,47 @@ func test_somebody_stands_there_on_some_looks_and_only_in_the_glass() -> void:
 		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), Vector3(2, 1.6, -1.1))
 		mirrors._process(1.0)
 		assert_false(figure.visible, "gone when the player turns round")
+
+
+func test_the_own_bathroom_is_only_left_alone_during_loneliness() -> void:
+	var own: Node3D = mirrors.own_mirror
+	_stand_before(own.get_parent(), Vector3(-1.32, 0.02, 2.1), mirrors.BATH_GLASS)
+	mirrors._process(0.01)
+	assert_false(own.visible)
+	assert_eq(mirrors.current.parent, own.get_parent())
+	GameState.chapter = GameState.Chapter.LONELINESS
+	dorm.get_node("Loneliness")._on_chapter_changed(GameState.chapter)
+	mirrors._process(0.01)
+	assert_true(own.visible)
+	assert_true(mirrors.current == null or mirrors.current.parent != own.get_parent())
+
+
+func test_the_shape_and_the_manner_always_change() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+	mirrors._process(0.01)
+	var manners: Dictionary[int, bool] = {}
+	var form: int = -1
+	var manner: int = -1
+	for turn: int in 30:
+		mirrors._appear()
+		assert_ne(mirrors.form, form)
+		if turn > 0:
+			assert_ne(mirrors.manner, manner)
+		form = mirrors.form
+		manner = mirrors.manner
+		manners[manner] = true
+	assert_eq(manners.size(), 3)
+
+
+func test_whoever_passes_by_is_gone_again() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+	mirrors._process(0.01)
+	mirrors._appear()
+	mirrors.manner = mirrors.Manner.PASSING
+	mirrors._present = 0.0
+	mirrors._stand(mirrors.config.passing_seconds / 2.0)
+	assert_true(mirrors.get_node("Figure").visible)
+	mirrors._stand(mirrors.config.passing_seconds)
+	assert_false(mirrors.get_node("Figure").visible)

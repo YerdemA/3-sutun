@@ -4,4 +4,4 @@
 
 [resource]
 script = ExtResource("1_config")
-haunted_looks = Array[int]([2, 5, 9, 14, 20])
+haunted_looks = Array[int]([2, 4, 7, 10, 13, 17, 21, 26])

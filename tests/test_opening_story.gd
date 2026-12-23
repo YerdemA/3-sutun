@@ -105,21 +105,33 @@ func test_a_save_of_the_first_night_skips_the_waking() -> void:
 	assert_false(dorm.get_node("Waking").visible)
 
 
-func test_the_bed_waits_until_everyone_said_hello() -> void:
+func test_the_evening_goes_by_itself_and_the_head_stays_free() -> void:
 	GameState.begin_story()
 	var evening: Node3D = (await _open(DORM)).get_node("Evening")
-	evening.config = evening.config.duplicate()
-	assert_true(evening.bed.get_child(0).disabled)
 	var player: CharacterBody3D = evening.player
-	evening.state = evening.State.FREE
-	evening._set_usable(evening.bed, true)
-	evening._set_usable(evening.table, true)
-	await wait_physics_frames(2)
-	player.global_position += Vector3(-0.6, 0, -0.2)
-	await wait_physics_frames(1)
-	for touch: Node3D in [evening.bed, evening.table]:
-		player.camera.look_at(touch.global_position + Vector3.UP * 0.2)
-		assert_eq(player._looked_at(), touch, touch.name)
+	assert_false(player.is_physics_processing(), "the feet belong to the scene")
+	assert_true(player.is_processing_unhandled_input(), "the mouse still turns the head")
+	assert_eq(evening.state, evening.State.HOME)
+
+
+func test_the_wallet_is_put_down_within_reach() -> void:
+	GameState.begin_story()
+	var evening: Node3D = (await _open(DORM)).get_node("Evening")
+	var spot: Vector3 = evening.wallet.position
+	var eyes: Vector3 = evening.BENT + Vector3.UP * evening.player.camera.position.y
+	assert_lt(eyes.distance_to(spot), 1.2)
+
+
+func test_the_feet_find_the_way() -> void:
+	GameState.begin_story()
+	var evening: Node3D = (await _open(DORM)).get_node("Evening")
+	var stroll: Node = evening.stroll
+	stroll.begin(evening.player, 3.0)
+	var goal: Vector3 = evening.to_global(evening.BESIDE_TABLE)
+	stroll.to(goal)
+	await wait_for_signal(stroll.reached, 4.0)
+	var left: Vector3 = goal - evening.player.global_position
+	assert_lt(Vector2(left.x, left.z).length(), 0.15)
 
 
 func test_the_finger_opens_the_garden() -> void:
@@ -130,3 +142,21 @@ func test_the_finger_opens_the_garden() -> void:
 	opening.player.global_position = reader.to_global(Vector3(0.5, 0.05, 1.0))
 	reader.interact(opening.player)
 	assert_true(reader.get_node("Check").disabled)
+
+
+## Nobody can help the character on this way, so all of it has to work.
+func test_the_way_home_goes_all_the_way_by_itself() -> void:
+	var opening: Node3D = await _open(OPENING)
+	GameState.begin_story()
+	var evening: Node3D = opening.get_node("Evening")
+	var player: CharacterBody3D = opening.player
+	player.global_position = opening.get_node("Arrival").to_global(Vector3(0, 0.05, 45))
+	var steps: int = Engine.max_physics_steps_per_frame
+	Engine.time_scale = 5.0
+	Engine.max_physics_steps_per_frame = 40
+	opening.get_node("Arrival/Homeward").go(player)
+	await wait_until(func() -> bool: return evening.state == evening.State.HOME, 200.0)
+	Engine.time_scale = 1.0
+	Engine.max_physics_steps_per_frame = steps
+	assert_eq(evening.state, evening.State.HOME)
+	assert_almost_eq(player.global_position.y, evening.global_position.y, 0.2, "on the own floor")
