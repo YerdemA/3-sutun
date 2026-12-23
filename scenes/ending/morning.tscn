@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ending/morning_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/ending/pillar_crack.tscn" id="crack"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/pillar_backdrop.tscn" id="facade"]
-[ext_resource type="PackedScene" path="res://assets/models/arm_wallet.glb" id="wallet"]
+[ext_resource type="PackedScene" path="res://assets/models/open_wallet.glb" id="wallet"]
 [ext_resource type="PackedScene" path="res://assets/models/arm_hair.glb" id="hair"]
 [ext_resource type="PackedScene" path="res://assets/models/arm_palm.glb" id="palm"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
@@ -34,6 +34,9 @@ script = ExtResource("eyes")
 [node name="Room" parent="." instance=ExtResource("room")]
 
 [node name="WalletHands" parent="." instance=ExtResource("wallet")]
+
+[node name="Hair" parent="WalletHands"]
+visible = false
 
 [node name="HairHand" parent="." instance=ExtResource("hair")]
 
@@ -79,3 +82,5 @@ anchor_bottom = 1.0
 theme_override_font_sizes/font_size = 44
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[editable path="WalletHands"]

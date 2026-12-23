@@ -114,3 +114,19 @@ func _check_digits(clock: Node3D, masks: Array[int]) -> void:
 			if clock.digits[i].get_surface_override_material(j) == clock.lit:
 				mask |= 1 << j
 		assert_eq(mask, masks[i])
+
+
+func test_wallet_window_contains_one_strand_only_in_the_evening() -> void:
+	for phase: String in ["opening/evening", "ending/morning"]:
+		var scene: Node3D = load("res://scenes/%s.tscn" % phase).instantiate()
+		var hands: Node3D = scene.get_node("WalletHands")
+		assert_eq(hands.find_children("Hair*", "MeshInstance3D", true, false).size(), 1)
+		var strand: MeshInstance3D = hands.get_node("Hair")
+		assert_eq(strand.visible, phase == "opening/evening")
+		var film: MeshInstance3D = hands.get_node("Window")
+		var pane: AABB = film.get_aabb()
+		var relative: Transform3D = film.transform.affine_inverse() * strand.transform
+		var bounds: AABB = relative * strand.get_aabb()
+		assert_true(pane.grow(.003).encloses(bounds))
+		assert_lt(bounds.end.y, pane.position.y + .0001)
+		scene.free()
