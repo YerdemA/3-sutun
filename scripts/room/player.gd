@@ -12,6 +12,8 @@ const MovementSettings = preload("res://scripts/room/movement_settings.gd")
 
 @export var settings: MovementSettings
 
+## The head and the hand are free, the feet stay where they are.
+var rooted: bool = false
 var focus: PhysicsBody3D
 ## The chair the player sits on, or null.
 var seat: Seat
@@ -73,6 +75,9 @@ func _physics_process(delta: float) -> void:
 	if _interact:
 		_interact = false
 		interact()
+	if rooted:
+		_update_focus()
+		return
 	var direction: Vector3 = Vector3.ZERO
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		direction.x = (

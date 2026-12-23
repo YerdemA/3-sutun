@@ -29,14 +29,29 @@ static func finish(body: Node3D, cloth: bool) -> void:
 
 
 static func caption(parent: Node3D, id: StringName, at: Vector3, size: float) -> Label3D:
-	var label: Label3D = Label3D.new()
-	label.text = WORDS.get_meta(id)
+	var label: Label3D = _words(WORDS.get_meta(id), size)
 	label.position = at
+	parent.add_child(label)
+	return label
+
+
+## A plain sheet with a few words on it.
+static func written(body: Node3D, words: String, size: float) -> void:
+	body.add_child(PAPER.instantiate())
+	finish(body, false)
+	var label: Label3D = _words(words, size)
+	label.rotation.x = -PI / 2
+	label.position.y = .0045
+	body.add_child(label)
+
+
+static func _words(text: String, size: float) -> Label3D:
+	var label: Label3D = Label3D.new()
+	label.text = text
 	label.font_size = 48
 	label.outline_size = 0
 	label.pixel_size = size / label.font_size
 	label.modulate = INK
-	parent.add_child(label)
 	return label
 
 

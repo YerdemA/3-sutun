@@ -32,7 +32,7 @@ func _ready() -> void:
 
 ## The night begins after this node is ready.
 func _begin() -> void:
-	school_door = _find_door()
+	school_door = block.nearest_door(config.school_floor, config.school_door)
 	night.keep_shut(school_door)
 	school_door.toggled.connect(_on_school_door_toggled)
 	_storage_door().toggled.connect(_on_storage_door_toggled)
@@ -100,15 +100,3 @@ func _outwards() -> Vector3:
 
 func _storage_door() -> InteractiveDoor:
 	return block.levels[0].get_node("linen_store/LongingDoor")
-
-
-func _find_door() -> HingedDoor:
-	var level: Node3D = block.levels[config.school_floor]
-	var nearest: HingedDoor = null
-	var best: float = INF
-	for door: Node in level.find_children("HallDoor", "AnimatableBody3D", true, false):
-		var away: float = level.to_local(door.global_position).distance_to(config.school_door)
-		if away < best:
-			best = away
-			nearest = door
-	return nearest

@@ -1,0 +1,96 @@
+extends GutTest
+
+const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
+const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
+
+
+func before_each() -> void:
+	GameState.reset()
+
+
+func after_each() -> void:
+	GameState.reset()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func _open(scene: PackedScene) -> Node3D:
+	var place: Node3D = add_child_autofree(scene.instantiate())
+	place.get_node("%Player").set_physics_process(false)
+	await wait_physics_frames(3)
+	return place
+
+
+func test_the_note_names_a_day_the_calendar_reaches() -> void:
+	var stress: Node = (await _open(DORM)).get_node("Stress")
+	var config: Resource = stress.config
+	assert_true(stress._note_words().ends_with("n = %d" % config.note_number))
+	assert_between(config.exam_day, config.first_day, config.last_day)
+	assert_true(stress.note.visible)
+
+
+func test_a_day_is_gone_each_time_the_player_looks_away() -> void:
+	var dorm: Node3D = await _open(DORM)
+	var stress: Node = dorm.get_node("Stress")
+	var player: CharacterBody3D = dorm.get_node("%Player")
+	var day: int = stress.calendar.day
+	var front: Vector3 = stress.calendar.global_position + Vector3(0, -1.55, 1.6)
+	player.global_position = front
+	player.global_rotation.y = PI
+	await wait_process_frames(3)
+	assert_eq(stress.calendar.day, day, "nobody has seen it yet")
+	player.global_rotation.y = 0.0
+	await wait_process_frames(3)
+	assert_eq(stress.calendar.day, day)
+	player.global_rotation.y = PI
+	await wait_process_frames(3)
+	assert_eq(stress.calendar.day, day + 1)
+
+
+func test_the_right_day_opens_the_way() -> void:
+	var stress: Node = (await _open(DORM)).get_node("Stress")
+	assert_false(stress.get_node("DoorLight").visible)
+	var tries: int = 0
+	while stress.calendar.running and tries < 30:
+		tries += 1
+		stress.calendar.touch()
+	assert_eq(stress.calendar.day, stress.config.exam_day)
+	assert_true(stress.get_node("DoorLight").visible)
+	stress.calendar.touch()
+	assert_eq(stress.calendar.day, stress.config.exam_day, "time stands still")
+
+
+func test_nothing_of_it_is_left_after_the_exam() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	GameState.fallen_pillars = 1
+	var stress: Node = (await _open(DORM)).get_node("Stress")
+	assert_false(stress.calendar.running)
+	assert_false(stress.note.visible)
+
+
+func _seat(study: Node3D, number: int) -> Seat:
+	var seating: Node = study.get_node("Seating")
+	return seating.desks.get_child(seating.numbers.find(number)).get_node("Seat1")
+
+
+func test_every_number_is_on_one_desk() -> void:
+	var study: Node3D = await _open(STUDY)
+	var numbers: Array[int] = study.get_node("Seating").numbers.duplicate()
+	numbers.sort()
+	assert_eq(numbers, range(1, 13) as Array[int])
+
+
+func test_the_seats_open_the_door_only_in_order() -> void:
+	var study: Node3D = await _open(STUDY)
+	var seating: Node = study.get_node("Seating")
+	var player: Node = study.get_node("%Player")
+	assert_true(seating.door.locked)
+	for number: int in [2, 6, 5]:
+		player.sat_down.emit(_seat(study, number))
+	assert_eq(seating.taken, 0, "a wrong seat starts over")
+	for number: int in [2, 2, 6]:
+		player.sat_down.emit(_seat(study, number))
+	assert_eq(seating.taken, 2, "the same seat twice does no harm")
+	assert_true(seating.door.locked)
+	player.sat_down.emit(_seat(study, 12))
+	assert_false(seating.door.locked)
+	assert_true(seating.get_node("DoorLight").visible)

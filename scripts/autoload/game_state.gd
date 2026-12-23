@@ -41,6 +41,18 @@ func reset() -> void:
 	traces.from_save([])
 
 
+## A new game begins at the garden gate, on the evening before.
+func begin_story() -> void:
+	reset()
+	chapter = Chapter.INTRO
+
+
+## The night begins. The next scene plays the waking.
+func fall_asleep() -> void:
+	chapter = Chapter.STRESS
+	came_from = &"sleep"
+
+
 ## The feeling of `finished` is overcome. Its pillar falls once the player looks at it.
 func finish_chapter(finished: Chapter) -> bool:
 	if finished != chapter or pending_pillar > 0:
@@ -93,18 +105,23 @@ func to_save() -> Dictionary:
 	}
 
 
+func is_valid_save(data: Dictionary) -> bool:
+	var saved: int = int(data.get("chapter", -1))
+	var pending: int = int(data.get("pending_pillar", -1))
+	if saved < Chapter.INTRO or saved > Chapter.ENDING:
+		return false
+	if int(data.get("fallen_pillars", -1)) != maxi(saved - 1, 0):
+		return false
+	return pending in [0, saved] and pending <= 3
+
+
 ## Returns false and keeps the current state when the data makes no sense.
 func from_save(data: Dictionary) -> bool:
-	var new_chapter: int = int(data.get("chapter", -1))
-	var fallen: int = int(data.get("fallen_pillars", -1))
-	var pending: int = int(data.get("pending_pillar", -1))
-	if new_chapter < Chapter.INTRO or new_chapter > Chapter.ENDING:
+	if not is_valid_save(data):
 		return false
-	if fallen != maxi(new_chapter - 1, 0) or pending not in [0, new_chapter] or pending > 3:
-		return false
-	chapter = new_chapter as Chapter
-	fallen_pillars = fallen
-	pending_pillar = pending
+	chapter = int(data["chapter"]) as Chapter
+	fallen_pillars = int(data["fallen_pillars"])
+	pending_pillar = int(data["pending_pillar"])
 	student_card_found = bool(data.get("student_card_found", false))
 	memories_seen = clampi(int(data.get("memories_seen", 0)), 0, MEMORIES)
 	mother_called = memories_seen == MEMORIES and bool(data.get("mother_called", false))

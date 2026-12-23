@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/note = "SINAV GÜNÜ
+
+n · (n + 1)
+n = %d"
+metadata/plan = "OTURMA
+DÜZENİ
+
+%s"
+metadata/board = "SINAV TAKVİMİ"

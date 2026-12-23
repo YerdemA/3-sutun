@@ -109,6 +109,19 @@ func update_visibility(player: Vector3) -> void:
 			contents.visible = active
 
 
+## The room door of a floor that is closest to `near`, in the space of that floor.
+func nearest_door(floor_index: int, near: Vector3) -> AnimatableBody3D:
+	var level: Node3D = levels[floor_index]
+	var nearest: AnimatableBody3D = null
+	var best: float = INF
+	for door: Node3D in level.find_children("HallDoor", "AnimatableBody3D", true, false):
+		var away: float = level.to_local(door.global_position).distance_to(near)
+		if away < best:
+			best = away
+			nearest = door
+	return nearest
+
+
 func _number_doors(level: Node3D, index: int) -> void:
 	_doors.sort_custom(
 		func(a: Vector3, b: Vector3) -> bool: return a.x < b.x or (a.x == b.x and a.z < b.z)

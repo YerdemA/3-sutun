@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/door_light.gd" id="script"]
+[ext_resource type="Shader" path="res://shaders/door_light.gdshader" id="light"]
+
+[sub_resource type="ShaderMaterial" id="Haze"]
+resource_local_to_scene = true
+shader = ExtResource("light")
+
+[sub_resource type="ShaderMaterial" id="Spill"]
+resource_local_to_scene = true
+shader = ExtResource("light")
+shader_parameter/spill = true
+
+[sub_resource type="QuadMesh" id="Opening"]
+size = Vector2(1.0, 2.13)
+
+[sub_resource type="PlaneMesh" id="Floor"]
+size = Vector2(1.0, 0.9)
+
+[node name="DoorLight" type="Node3D"]
+script = ExtResource("script")
+
+[node name="Haze" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 1.065, 0)
+material_override = SubResource("Haze")
+mesh = SubResource("Opening")
+cast_shadow = 0
+
+[node name="Spill" type="MeshInstance3D" parent="."]
+position = Vector3(0.5, 0.012, -0.47)
+rotation_degrees = Vector3(0, 180, 0)
+material_override = SubResource("Spill")
+mesh = SubResource("Floor")
+cast_shadow = 0
+
+[node name="Glow" type="OmniLight3D" parent="."]
+position = Vector3(0.5, 0.12, -0.35)
+light_color = Color(0.5, 0.68, 1, 1)
+light_energy = 0.7
+omni_range = 1.9
+

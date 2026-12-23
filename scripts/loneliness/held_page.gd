@@ -17,6 +17,9 @@ const FOLLOW: float = 14.0
 
 @export var config: LoneConfig = preload("res://data/loneliness_config.tres")
 
+## False for a hand that only shows what `read` is given.
+@export var shows_traces: bool = true
+
 var camera: Camera3D
 ## The page in the hand, 0 for none.
 var shown: int = 0
@@ -33,7 +36,8 @@ func _ready() -> void:
 	set_process(false)
 	for part: MeshInstance3D in $Hand.find_children("*", "MeshInstance3D", true, false):
 		part.layers = Arm.LAYER
-	GameState.traces.trace_found.connect(_on_trace_found)
+	if shows_traces:
+		GameState.traces.trace_found.connect(_on_trace_found)
 
 
 func _process(delta: float) -> void:
@@ -64,6 +68,21 @@ func _on_trace_found(id: StringName, _total: int) -> void:
 	_motion.tween_callback(_put_away)
 
 
+## Holds up any sheet that lies flat, and returns once the hand is down again.
+func read(sheet: Node3D, seconds: float) -> void:
+	if _motion:
+		_motion.kill()
+	_raised = 0.0
+	_turn = camera.global_basis.get_rotation_quaternion()
+	_lift(sheet)
+	_motion = create_tween().set_trans(Tween.TRANS_SINE)
+	_motion.tween_property(self, "_raised", 1.0, config.page_lift_seconds)
+	_motion.tween_interval(seconds)
+	_motion.tween_property(self, "_raised", 0.0, config.page_lift_seconds)
+	_motion.tween_callback(_put_away)
+	await _motion.finished
+
+
 func _hold(index: int, seconds: float) -> void:
 	_motion.tween_callback(_take.bind(index))
 	_motion.tween_property(self, "_raised", 1.0, config.page_lift_seconds)
@@ -72,13 +91,18 @@ func _hold(index: int, seconds: float) -> void:
 
 
 func _take(index: int) -> void:
-	_clear()
+	var sheet: Node3D = Node3D.new()
+	Ink.page(sheet, index)
+	_lift(sheet)
 	shown = index
-	_sheet = Node3D.new()
+
+
+func _lift(sheet: Node3D) -> void:
+	_clear()
+	_sheet = sheet
 	_sheet.position = SHEET
 	_sheet.rotation.x = PI / 2
 	add_child(_sheet)
-	Ink.page(_sheet, index)
 	for part: VisualInstance3D in _sheet.find_children("*", "VisualInstance3D", true, false):
 		part.layers = Arm.LAYER
 	$Paper.play()

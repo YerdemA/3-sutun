@@ -55,7 +55,9 @@ shape = SubResource("Box5")
 [node name="Board" parent="." instance=ExtResource("lobby_board")]
 position = Vector3(2.55, 0, 1.92)
 
-[node name="Box6" type="CollisionShape3D" parent="."]
+[node name="BoardBody" type="StaticBody3D" parent="."]
+
+[node name="Box6" type="CollisionShape3D" parent="BoardBody"]
 position = Vector3(2.55, 1.14, 1.92)
 shape = SubResource("Box6")
 

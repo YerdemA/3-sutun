@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/exterior/grounds.tscn" id="grounds"]
+[ext_resource type="PackedScene" path="res://scenes/opening/menu_board.tscn" id="menu"]
+
+[node name="BoardPreview" type="Node3D"]
+
+[node name="Grounds" parent="." instance=ExtResource("grounds")]
+
+[node name="MenuBoard" parent="." instance=ExtResource("menu")]
+position = Vector3(0, 0, 38)
+
+[node name="Eye" type="Camera3D" parent="."]
+position = Vector3(2.55, 1.6, 41.235)
+fov = 60.0

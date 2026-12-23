@@ -15,6 +15,9 @@
 [ext_resource type="PackedScene" path="res://scenes/loneliness/loneliness.tscn" id="loneliness"]
 [ext_resource type="PackedScene" path="res://scenes/longing/longing.tscn" id="longing"]
 [ext_resource type="PackedScene" path="res://scenes/ending/morning.tscn" id="morning"]
+[ext_resource type="PackedScene" path="res://scenes/stress/stress.tscn" id="stress"]
+[ext_resource type="PackedScene" path="res://scenes/opening/evening.tscn" id="evening"]
+[ext_resource type="PackedScene" path="res://scenes/opening/waking.tscn" id="waking"]
 [ext_resource type="PackedScene" path="res://scenes/room/room_signs.tscn" id="signs"]
 
 [ext_resource type="Script" path="res://scripts/loneliness/trace_places.gd" id="places"]
@@ -52,6 +55,11 @@ facade = NodePath("../Grounds/Building")
 night = NodePath("../Night")
 player = NodePath("../PS1View/World/Player")
 
+[node name="Stress" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("stress")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
 [node name="Loneliness" parent="." node_paths=PackedStringArray("night", "player") instance=ExtResource("loneliness")]
 night = NodePath("../Night")
 player = NodePath("../PS1View/World/Player")
@@ -60,6 +68,15 @@ player = NodePath("../PS1View/World/Player")
 night = NodePath("../Night")
 block = NodePath("../Block")
 player = NodePath("../PS1View/World/Player")
+
+[node name="Evening" parent="." node_paths=PackedStringArray("player", "signs", "bare_bed") instance=ExtResource("evening")]
+player = NodePath("../PS1View/World/Player")
+signs = NodePath("../Signs")
+bare_bed = NodePath("../Interior/bed_4")
+
+[node name="Waking" parent="." node_paths=PackedStringArray("player", "signs") instance=ExtResource("waking")]
+player = NodePath("../PS1View/World/Player")
+signs = NodePath("../Signs")
 
 [node name="Morning" parent="." node_paths=PackedStringArray("player", "signs", "window") instance=ExtResource("morning")]
 player = NodePath("../PS1View/World/Player")

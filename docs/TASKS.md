@@ -40,8 +40,8 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-037 | Bölüm 2: the door with the drawn number, the hidden room, the rescue and the second pillar (Sahne 18 to 20) | done | claude | `scenes/loneliness/hidden_room.tscn`, signs in the room in `scenes/room/room_signs.tscn` |
 | T-038 | Bölüm 3: classrooms with the three memories, the storage door and the endless corridor (Sahne 21 to 26) | done | claude, codex | `scenes/longing/`. Ends in the dorm for now, the morning is T-039 |
 | T-039 | Final: the morning room, the wallet and the crack in the pillar (Sahne 27 to 29) | done | claude, codex | `scenes/ending/`. After SON the game resets and starts over, until the menu of T-040 |
-| T-040 | Start menu inside the world, new game and continue | todo | claude | |
-| T-042 | Opening: the way home, the missing notice, falling asleep at 19:47 and waking at 03:33 (Sahne 1 to 4) | todo | claude, codex | With T-040. Codex: places and models |
-| T-043 | Bölüm 1: from the room to the exam, with the running calendar and the study hall (Sahne 5 to 7) | todo | claude | The exam is only reached through `preview.tscn` until then |
+| T-040 | Start menu inside the world, new game and continue | done | claude | `scenes/opening/opening.tscn` is the main scene. The papers on the board at the gate are the menu |
+| T-042 | Opening: the way home, the missing notice, falling asleep at 19:47 and waking at 03:33 (Sahne 1 to 4) | done | claude, codex | `arrival.gd`, `evening.gd`, `waking.gd` in `scripts/opening/`, places and models by codex |
+| T-043 | Bölüm 1: from the room to the exam, with the running calendar and the study hall (Sahne 5 to 7) | done | claude | `scenes/stress/`: note on desk 1, calendar on the floor board, numbered seats in the study hall |
 | T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

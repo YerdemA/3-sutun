@@ -52,7 +52,9 @@ func _ready() -> void:
 		camera.fov = 64.0
 	else:
 		$Grounds/Approach/Access.grant_entry()
-	if GameState.chapter == GameState.Chapter.ENDING:
+	# The real dorm, before the night and after it.
+	var is_real: bool = GameState.chapter in [GameState.Chapter.INTRO, GameState.Chapter.ENDING]
+	if start_in_garden or is_real:
 		wear = morning_wear
 	_apply_finishes()
 	# The garden is seen at dusk. Everyone who starts inside wakes up at 03:33, until the
@@ -63,11 +65,15 @@ func _ready() -> void:
 		lighting = outside.duplicate()
 		$Morning.over.connect(_on_story_over)
 		$Morning.begin(self)
+	elif not start_in_garden and GameState.chapter == GameState.Chapter.INTRO:
+		$Evening.begin()
 	elif not start_in_garden:
 		_interior = $Night.config.interior
 		outside = $Night.config.sky
 		lighting = outside.duplicate()
 		$Night.begin(self)
+		if GameState.came_from == &"sleep":
+			$Waking.begin()
 	$Grounds/Sky.environment = lighting
 	_update_lighting()
 	for label: Label3D in find_children("*", "Label3D", true, false):
@@ -83,7 +89,7 @@ func _physics_process(_delta: float) -> void:
 ## The next start is a new game.
 func _on_story_over() -> void:
 	GameState.reset()
-	SaveSystem.save_game()
+	SaveSystem.clear()
 	SceneFade.change_to(get_tree(), ProjectSettings.get_setting("application/run/main_scene"))
 
 

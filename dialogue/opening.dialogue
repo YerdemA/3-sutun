@@ -1,0 +1,11 @@
+~ passer_missing
+Geçen sene biri kaybolmuş. [ID:passer_missing]
+=> END
+
+~ passer_ran
+Yurttan kaçmıştır. [ID:passer_ran]
+=> END
+
+~ call_unreachable
+Aradığınız kişiye şu an ulaşılamıyor. [ID:call_unreachable]
+=> END
