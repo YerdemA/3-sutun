@@ -31,6 +31,11 @@ func begin() -> void:
 		_read(1)
 
 
+## Nobody is called any more, not even in the middle of a name.
+func stop() -> void:
+	state = State.DONE
+
+
 ## The interaction while the loudspeaker waits. Too early or too late does nothing.
 func answer() -> bool:
 	if state != State.WAITING:

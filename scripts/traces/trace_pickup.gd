@@ -5,6 +5,8 @@ extends StaticBody3D
 ## wall writing stays on the wall.
 
 @export var trace_id: StringName
+## The arm reaches for it, see InteractiveBody.
+@export_enum("none", "press", "write") var hand: String = "press"
 
 
 func _ready() -> void:

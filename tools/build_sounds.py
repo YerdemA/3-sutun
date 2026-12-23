@@ -255,3 +255,24 @@ for person in range(46):
 wet = hall(crowd, 2.8, 0.6)
 wet[: len(wet) - size] += wet[size:]
 save("market_crowd", wet[:size], -8)
+
+# The rescue: wool over wool, a pencil on skin, a voice close by and a chord like morning.
+t = np.arange(int(1.6 * RATE)) / RATE
+wool = band(noise(1.6), 300, 2600) * (np.sin(np.pi * t / 1.6) ** 2) * (0.6 + 0.4 * np.sin(t * 17))
+save("scarf_cloth", wool, -20)
+t = np.arange(int(3.6 * RATE)) / RATE
+line = band(noise(3.6), 900, 4200) * (0.35 + 0.65 * np.abs(np.sin(t * 5.2) * np.sin(t * 2.1 + 0.4)))
+save("pencil_skin", line * np.minimum(1, (3.6 - t) / 0.3), -24)
+thanks = voice("beni gördüğün için", size=1.17, pace=1.3)
+warm = band(voice("beni gördüğün için", pitch=205, size=1.17, pace=1.3), 120, 2600)
+both = np.zeros(max(len(thanks), len(warm)))
+both[: len(thanks)] += 0.6 * thanks / thanks.std()
+both[: len(warm)] += warm / warm.std()
+save("rescue_heart", hall(both, 0.7, 0.18), -9, folder=VO)
+t = np.arange(int(15 * RATE)) / RATE
+chord = np.zeros(len(t))
+for i, f in enumerate((130.8, 196.0, 261.6, 329.6, 392.0, 493.9)):
+    swell = np.clip((t - 0.9 * i) / 4.0, 0, 1) ** 1.5 * np.clip((15 - t) / 6.0, 0, 1) ** 1.5
+    for detune in (-0.4, 0.0, 0.5):
+        chord += swell * np.sin(2 * np.pi * (f + detune) * t + i) / (1 + 0.5 * i)
+save("warm_light", hall(chord, 2.5, 0.4), -13)

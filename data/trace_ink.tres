@@ -1,0 +1,12 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/scarf_1 = "Defne"
+metadata/page_1 = "Aynaya\nuzun bakma."
+metadata/page_2 = "Anonsu\ntakip etme."
+metadata/page_3 = "Yoklamada\nadın okununca\ncevap ver."
+metadata/page_4 = "Sütunları ancak\nkendi yükünü\nbırakınca\nyıkabilirsin."
+metadata/page_5 = "Kimse aramadı."
+metadata/writing_1 = "Burası neresi?"
+metadata/writing_2 = "12. gün"
+metadata/writing_3 = "Biri bunu okuyorsa\nlütfen..."

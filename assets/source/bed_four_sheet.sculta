@@ -1,0 +1,4 @@
+# Metres, Z up. The origin is the origin of storage_bed.
+sheet = box(1.86, 1.0, 0.03, at=(0.06, 0, 0.568)) | mat("sheet", color=(0.86,0.85,0.8))
+hang_a = box(1.86, 0.014, 0.16, at=(0.06, 0.497, 0.5)) | mat("sheet", color=(0.86,0.85,0.8))
+hang_b = box(1.86, 0.014, 0.16, at=(0.06, -0.497, 0.5)) | mat("sheet", color=(0.86,0.85,0.8))

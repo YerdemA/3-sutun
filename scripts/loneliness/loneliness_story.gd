@@ -6,6 +6,7 @@ extends Node3D
 const LINES: DialogueResource = preload("res://dialogue/loneliness.dialogue")
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Market = preload("res://scripts/loneliness/market.gd")
+const HiddenRoom = preload("res://scripts/loneliness/hidden_room.gd")
 const Mirror = preload("res://scripts/loneliness/mirror.gd")
 
 @export var night: Night
@@ -22,6 +23,7 @@ var _cue: int = 0
 var _line: StringName
 
 var _market: Market
+var _hidden: HiddenRoom
 
 @onready var _camera: Camera3D = player.get_node("Camera3D")
 @onready var _mirror: Mirror = $Mirror
@@ -34,6 +36,7 @@ var _market: Market
 
 func _ready() -> void:
 	_guide.listener = player
+	$HeldPage.camera = _camera
 	_guide.whispered.connect(_on_whispered)
 	_roll.name_read.connect(_on_name_read)
 	_roll.unanswered.connect(night.give_lights_back)
@@ -54,6 +57,12 @@ func _begin() -> void:
 		_market.announced.connect(_on_announced)
 		_market.hushed.connect(_on_market_hushed)
 		_market.begin()
+		_hidden = get_parent().find_child("HiddenRoom", true, false)
+		_hidden.spoken.connect(_on_voice_requested)
+		_hidden.rescue_started.connect(_on_rescue_started)
+		_hidden.begin()
+		_guide.source = _hidden.defne
+		GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
 	_on_chapter_changed(GameState.chapter)
 
 
@@ -61,6 +70,8 @@ func _process(delta: float) -> void:
 	_mirror.follow(_camera, delta)
 	if _market:
 		_market.follow(_camera.global_position, delta, _is_roll_heard())
+	if _hidden:
+		_hidden.follow(_camera)
 	if not _mirror.haunted or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]:
 		return
 	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
@@ -84,11 +95,15 @@ func _on_player_used(target: PhysicsBody3D) -> void:
 
 
 func _on_chapter_changed(chapter: GameState.Chapter) -> void:
-	var active: bool = chapter == GameState.Chapter.LONELINESS and night.begun
+	# After the rescue the chapter only waits for the fall of the pillar.
+	var active: bool = (
+		chapter == GameState.Chapter.LONELINESS and GameState.pending_pillar == 0 and night.begun
+	)
 	_mirror.haunted = active
 	if _market:
 		_market.haunted = active
-	_guide.set_process(active)
+	# Whoever holds the whole scarf stands at her door. She is silent now.
+	_guide.set_process(active and not GameState.traces.is_scarf_complete())
 	_roll.set_process(active)
 	if not active:
 		night.give_lights_back()
@@ -124,6 +139,13 @@ func _on_market_hushed() -> void:
 	_cue += 1
 	$CaptionTimer.stop()
 	$Subtitles.caption.hide()
+
+
+func _on_rescue_started() -> void:
+	_roll.stop()
+	_speaker.stop()
+	_mirror.haunted = false
+	night.give_lights_back()
 
 
 func _is_roll_heard() -> bool:

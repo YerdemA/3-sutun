@@ -1,0 +1,6 @@
+# Z up. Export with origin pivot.
+plate = box(0.337,0.066,0.556) | move(0,0,0) | mat("steel",color=(.27,.31,.32))
+bolt_0 = box(0.016,0.005,0.016) | move(-0.148,-0.035,0.257) | mat("silver",color=(.67,.68,.68))
+bolt_1 = box(0.016,0.005,0.016) | move(0.148,-0.035,0.257) | mat("silver",color=(.67,.68,.68))
+bolt_2 = box(0.016,0.005,0.016) | move(-0.148,-0.035,-0.257) | mat("silver",color=(.67,.68,.68))
+bolt_3 = box(0.016,0.005,0.016) | move(0.148,-0.035,-0.257) | mat("silver",color=(.67,.68,.68))

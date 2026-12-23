@@ -4,6 +4,10 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | The hidden door replaces one blank wall panel in the west corridor of floor 2. It appears only behind the player, after all six pages, and is gone once the second pillar falls | Deliberate story anomaly (Sahne 18): the player has passed this wall many times | claude |
+| 2026-12-23 | Defne is a visible person: faded and see-through at first, in full colour after the scarf | She is not a creature and never a threat (Sahne 19) | claude |
+| 2026-12-23 | A found page is held up in the left hand and read there. After the sixth, the last page shows the door | No page viewer on the screen (AGENTS.md §3.8), and the player learns where to go | claude |
+| 2026-12-23 | A clock stopped at 03:33 hangs in room 206 at night. It ticks once per fallen pillar, and bed four is prepared step by step while unseen | Sahne 20: the room shows progress without any notice on the screen | claude |
 | 2026-12-23 | Nothing may float, end in the air or be illogical unless it is recorded here as a story anomaly. `tests/test_supports.gd` scans the dorm, garden, exam hall, study hall and final corridor | The human reported a front door without a frame and stair rails that ended before the wall | human |
 | 2026-12-23 | The sliding front doors run into wall pockets inside a portal, and open 1.95 m from the middle so that the handles stop at the wall | The portal also carries the stair rails and the glass canopy | claude |
 | 2026-12-22 | The market corridor is a closed ring of four equal sides. Voice, crowd and the only lit lamp are always at the next bend in the walking direction. Before four traces the back door of the laundry opens onto a bare wall | Following the voice returns the player to the start without teleporting, and the door has been there all along | claude |

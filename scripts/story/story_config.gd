@@ -8,3 +8,5 @@ extends Resource
 @export_file("*.tscn") var room_scene: String
 ## Where the player stands when a door leads back to the room, just inside the entrance.
 @export var room_arrival: Vector3
+## How far the player must be from bed four when it changes behind their back.
+@export var bed_distance: float = 1.6

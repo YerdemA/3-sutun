@@ -36,7 +36,8 @@ func show_time(remaining: float, rate: float) -> void:
 
 func _process(delta: float) -> void:
 	_draw_hands(move_toward(_shown, _target, delta * _speed))
-	if is_equal_approx(_shown, _target):
+	# is_equal_approx() is too generous for a time of day in seconds.
+	if absf(_shown - _target) < 0.001:
 		set_process(false)
 
 

@@ -26,7 +26,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-018 | General interaction: `player.gd` calls `interact(actor)` on whatever the player looks at, instead of naming doors, lifts and the reader one by one | done | claude | Attach `InteractiveBody` or define `interact(actor)`. A small dot shows when something is usable; not yet checked on screen |
 | T-019 | Lower draw calls and frame time in corridors and stairs | done | codex | T-013 measured a 22 ms median on a GTX 1650 Ti; 60 FPS needs under 16.7 ms. Checkpoint 4afcdb1 on `codex/T-019-corridor-performance` |
 | T-020 | `GameState`, `SaveSystem`, and the way from the exam back to the room with the falling pillar | done | claude | Exported builds continue the save at start, editor runs start fresh. A new game option comes with the start menu |
-| T-021 | Pick up traces and the student card in the world | doing | claude | `TracePickup`, `AreaGate` and the card are ready. Traces still need models and places in the building |
+| T-021 | Pick up traces and the student card in the world | done | codex, claude | 15 traces in `scripts/loneliness/trace_places.gd`. Found pages are held up and read (`held_page.gd`). The cafeteria gate waits for the cafeteria |
 | T-022 | Lift: click the floor buttons on the panel inside the cabin, remove the `floor_panel.gd` window | done | codex, claude | AGENTS.md §3.8 |
 | T-023 | Exam: sit at the desk and mark answers directly on the paper on it, remove any on-screen paper or answer box | done | claude | AGENTS.md §3.8. Claude adds answer choices to `ExamQuestion` first |
 | T-024 | First-person arm model with press and write animations for T-022 and T-023 | done | claude | Blender, low poly |
@@ -36,6 +36,10 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-032 | Things that change while the player looks away: chairs turn to bed 4, doors stand ajar | done | claude | `scripts/atmosphere/unseen.gd`. Writing on walls follows with the T-021 models |
 | T-033 | Wear and dirt on walls, floors and ceilings | done | claude | `shaders/wear.gdshaderinc`, taken over while Codex was out of quota |
 | T-034 | Bölüm 2 moments in the building: real mirror without the character, roll call that takes the lights, whispers from the side of Defne | done | claude | `scenes/loneliness/`. Try `loneliness_preview.tscn`. The `Defne` marker moves to the hidden room once it exists |
-| T-035 | Bölüm 2: corridor of the girls' dorm behind the laundry with the market and its announcement (Sahne 12 and 16) | review | claude | `scenes/loneliness/market_corridor.tscn`, opens after 4 traces. T-021 can place traces inside |
-| T-037 | Bölüm 2: hidden room and rescue scene (Sahne 19 and later) | todo | claude, codex | Needs the traces of T-021 |
+| T-035 | Bölüm 2: corridor of the girls' dorm behind the laundry with the market and its announcement (Sahne 12 and 16) | done | claude | `scenes/loneliness/market_corridor.tscn`, opens after 4 traces. T-021 can place traces inside |
+| T-037 | Bölüm 2: the door with the drawn number, the hidden room, the rescue and the second pillar (Sahne 18 to 20) | done | claude | `scenes/loneliness/hidden_room.tscn`, signs in the room in `scenes/room/room_signs.tscn` |
+| T-038 | Bölüm 3: classrooms with the three memories, the storage door and the endless corridor (Sahne 21 to 26) | todo | claude, codex | Codex: spaces and models. Claude: story, memories and sound |
+| T-039 | Final: the morning room, the wallet and the crack in the pillar (Sahne 27 to 29) | todo | claude, codex | After T-038 |
+| T-040 | Start menu inside the world, new game and continue | todo | claude | |
+| T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

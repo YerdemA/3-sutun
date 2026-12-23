@@ -1,0 +1,5 @@
+# Metres, Z up. The origin is the origin of storage_bed.
+pillow = box(0.4, 0.72, 0.075, at=(-0.69, 0, 0.617)) | bevel(all,0.034,segs=2) | mat("sheet", color=(0.86,0.85,0.8))
+side_0 = box(0.4, 0.24, 0.135, at=(-0.69, -0.24, 0.648)) | bevel(all,0.058,segs=2) | mat("sheet", color=(0.86,0.85,0.8))
+side_1 = box(0.4, 0.24, 0.135, at=(-0.69, 0.24, 0.648)) | bevel(all,0.058,segs=2) | mat("sheet", color=(0.86,0.85,0.8))
+top = box(0.13, 0.4, 0.115, at=(-0.825, 0, 0.638)) | bevel(all,0.05,segs=2) | mat("sheet", color=(0.86,0.85,0.8))
