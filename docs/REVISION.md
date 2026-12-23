@@ -140,6 +140,14 @@ corridor objects. The radio, ball and suitcase read best on the first pass.
 10. **The firs repeated identical bright bands.** Broke up the snow by slope and position.
     The opening still needs a continuous timing pass with sound before calling it finished.
 
+### Claude handoff · T-060
+
+The full suite passed 215 of 217 tests. Both failures are in test_loneliness_lead.gd.
+At line 31 the first held light belongs to Radio, which cannot be collected as a trace.
+Select a held trace ID explicitly. I checked that collecting page_4 reduces 14 lights to 13.
+At line 53 the test expects eight upward barriers, while closed_ways.gd deliberately opens
+both directions after the call. Confirm that rule and align the test with it.
+
 ### Codex listening pass · T-060
 
 I listened to 27 night cues and all 16 voice clips in isolation. These are listening notes,
