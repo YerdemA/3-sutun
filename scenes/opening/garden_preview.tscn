@@ -4,6 +4,14 @@
 [ext_resource type="PackedScene" path="res://scenes/opening/garden_life.tscn" id="life"]
 [ext_resource type="PackedScene" path="res://scenes/opening/menu_board.tscn" id="board"]
 
+[ext_resource type="PackedScene" path="res://scenes/opening/campus_life.tscn" id="campus"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/entry_wing.tscn" id="entry"]
+[ext_resource type="PackedScene" path="res://scenes/lobby/wing_shell.tscn" id="wing"]
+
+[ext_resource type="PackedScene" path="res://scenes/lobby/vestibule_link.tscn" id="link"]
+
+[ext_resource type="PackedScene" path="res://scenes/lobby/residential_hall.tscn" id="hall"]
+
 [node name="GardenPreview" type="Node3D"]
 
 [node name="Grounds" parent="." instance=ExtResource("grounds")]
@@ -17,3 +25,28 @@ rotation_degrees = Vector3(0, -90, 0)
 [node name="Eye" type="Camera3D" parent="."]
 position = Vector3(0.1, 1.6, 42.1)
 fov = 69.0
+
+[node name="CampusLife" parent="." instance=ExtResource("campus")]
+
+[node name="EastHall" parent="." instance=ExtResource("entry")]
+position = Vector3(10.5, 1.2, 0)
+
+[node name="EastLanding" parent="." instance=ExtResource("wing")]
+position = Vector3(10.6, 1.2, -3.2)
+scale = Vector3(1,1,1)
+
+[node name="WestHall" parent="." instance=ExtResource("entry")]
+position = Vector3(-10.5, 1.2, 0)
+
+[node name="WestLanding" parent="." instance=ExtResource("wing")]
+position = Vector3(-10.6, 1.2, -3.2)
+scale = Vector3(-1,1,1)
+
+[node name="Link-1" parent="." instance=ExtResource("link")]
+position = Vector3(-10.5,1.2,-11.2)
+
+[node name="Link1" parent="." instance=ExtResource("link")]
+position = Vector3(10.5,1.2,-11.2)
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+position = Vector3(0,1.2,-3.2)

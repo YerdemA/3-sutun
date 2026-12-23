@@ -1,0 +1,4 @@
+ball = sphere(.119,segs=16) | mat("leather",color=(.59,.19,.046))
+seam = torus(.118,.003,segs=16) | mat("stitch",color=(.09,.054,.048))
+arc = torus(.118,.003,segs=16) | rot(90,0,0) | mat("stitch",color=(.09,.054,.048))
+cross = torus(.118,.003,segs=16) | rot(0,90,0) | mat("stitch",color=(.09,.054,.048))

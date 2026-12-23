@@ -16,6 +16,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_missing.ogg" id="missing"]
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_ran.ogg" id="ran"]
 
+[ext_resource type="PackedScene" path="res://scenes/opening/campus_life.tscn" id="campus"]
+
 [node name="Opening" instance=ExtResource("yard")]
 
 [node name="Arrival" type="Node3D" parent="." node_paths=PackedStringArray("player", "reader")]
@@ -96,3 +98,6 @@ layer = 3
 
 [node name="CaptionTimer" type="Timer" parent="Arrival"]
 one_shot = true
+
+[node name="CampusLife" parent="Arrival" node_paths=PackedStringArray("viewer") instance=ExtResource("campus")]
+viewer = NodePath("../../PS1View/World/Player/Camera3D")

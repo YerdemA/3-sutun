@@ -27,3 +27,37 @@ func test_hill_is_walkable_from_the_board_to_the_reader() -> void:
 		var point: Vector3 = hit.position
 		assert_between(point.y - prev.y, -.02, .06)
 		prev = point
+
+
+func test_campus_choreography_stays_grounded_and_out_of_phase() -> void:
+	var life: Node3D = add_child_autofree(
+		preload("res://scenes/opening/campus_life.tscn").instantiate()
+	)
+	await wait_physics_frames(2)
+	var periods: Array[float] = []
+	var phases: Array[float] = []
+	for actor: Node3D in life.get_children():
+		if actor.get_script() == null:
+			continue
+		assert_gte(actor.period, 8.0)
+		assert_false(periods.has(actor.period))
+		assert_false(phases.has(actor.offset))
+		periods.append(actor.period)
+		phases.append(actor.offset)
+	var player: Node3D = life.get_node("Dribble")
+	var ball: Node3D = player.get_node("Ball")
+	var low: float = INF
+	var gap: float = INF
+	var caller: Node3D = life.get_node("Caller")
+	var shoe_l: MeshInstance3D = caller.get_node("Model/BootL")
+	var shoe_r: MeshInstance3D = caller.get_node("Model/BootR")
+	var lift: float = 0.0
+	for i: int in 1200:
+		caller._process(caller.period / 1200)
+		lift = maxf(lift, absf(minf(shoe_l.position.y, shoe_r.position.y) - .086))
+		player._process(player.period / 1200)
+		low = minf(low, ball.position.y)
+		gap = minf(gap, ball.position.distance_to(player.get_node("Model/HandR").position))
+	assert_lt(lift, .001)
+	assert_almost_eq(low, .121, .025)
+	assert_between(gap, .15, .16)
