@@ -119,3 +119,7 @@ func test_garden_students_and_guard_have_supports() -> void:
 
 func test_the_evening_room_has_no_floating_parts() -> void:
 	await _check(preload("res://scenes/opening/evening_preview.tscn"), "", 100)
+
+
+func test_open_wallet_and_window_rest_in_the_hand() -> void:
+	await _check(preload("res://assets/models/open_wallet.glb"), "", 5)

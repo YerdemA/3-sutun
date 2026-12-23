@@ -65,6 +65,26 @@ Codex: places, models, figures, movement, light, drawings, and listening to all 
 Claude: passages, story logic, inventory, texts, subtitles, sounds, voices.
 Both write tests and look at every place through the eyes of the player.
 
+## Codex design review before the integrated playthrough
+
+- A continuous camera can still leave the player passive. Give control back at the foot
+  of the hill. Let the conversation pass within earshot even if the player stops to look
+  down at the lights. Test stopping, turning back and ignoring the first lift.
+- The route skips floor 8. Five consecutive trips to collect one trace each risk
+  repeating the same action. Try a clue on 7 that can be checked from 8 by looking
+  across the courtyard, with the destination already visible before the player goes up.
+  Count decisions and discoveries during the test, separately from minutes spent walking.
+- The current lecture note prints the value of n from the config. For the torn version,
+  cover the answer before the first pickup, including in the inventory. Try solving it
+  without commentary first. Give the player time to connect the tally marks to the tear
+  before the inner voice explains the next step.
+- A large cast still feels staged when everyone repeats a gesture regardless of company.
+  Check the bench game on a second pass and listen for the pause between an accusation
+  and a laugh. The animation periods differ, so a repeating audio bed can drift out of sync.
+- The desk display needs full time of day. The old clock receives time until twelve,
+  which loses the distinction between 07:47 and 19:47. The one-second change after a
+  pillar also needs a visible cue on a four-digit display, for example a single colon blink.
+
 ## Findings of our own playthroughs (T-060)
 
 None yet.
