@@ -12,6 +12,24 @@
 [sub_resource type="BoxShape3D" id="Box6"]
 size = Vector3(2.64, 2.3, 0.16)
 
+[sub_resource type="StandardMaterial3D" id="NotePaper"]
+albedo_color = Color(0.86, 0.8, 0.62, 1)
+roughness = 1.0
+
+[sub_resource type="BoxMesh" id="NoteSheet"]
+material = SubResource("NotePaper")
+size = Vector3(0.28, 0.68, 0.004)
+
+[sub_resource type="StandardMaterial3D" id="PinRed"]
+albedo_color = Color(0.6, 0.12, 0.1, 1)
+
+[sub_resource type="SphereMesh" id="PinHead"]
+material = SubResource("PinRed")
+radius = 0.016
+height = 0.032
+radial_segments = 6
+rings = 3
+
 [node name="MenuBoard" type="Node3D"]
 
 [node name="Board" parent="." instance=ExtResource("lobby_board")]
@@ -60,6 +78,18 @@ rotation_degrees = Vector3(0, 0, -4)
 metadata/paper_size = Vector2(0.625, 0.908)
 
 [node name="Sheet" parent="MissingNotice" instance=ExtResource("menu_missing")]
+
+[node name="KeysNote" type="Node3D" parent="."]
+position = Vector3(3.655, 1.5, 2.052)
+rotation_degrees = Vector3(0, 0, -1.6)
+metadata/paper_size = Vector2(0.28, 0.68)
+
+[node name="Sheet" type="MeshInstance3D" parent="KeysNote"]
+mesh = SubResource("NoteSheet")
+
+[node name="Pin" type="MeshInstance3D" parent="KeysNote"]
+position = Vector3(0, 0.315, 0.008)
+mesh = SubResource("PinHead")
 
 [node name="StandSpot" type="Marker3D" parent="."]
 position = Vector3(2.55, 0, 3.235)

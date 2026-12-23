@@ -56,8 +56,19 @@ func _check_passage(start: Vector3, path: Vector3, door: Door) -> void:
 	assert_true(player.test_move(from, path))
 
 
-func test_door_waits_for_player_to_leave_swing_arc() -> void:
+func test_door_moves_a_free_player_aside() -> void:
 	var door: Door = room.get_node("Interior/HallDoor")
+	player.position = Vector3(0.56, 0, 5.3)
+	await get_tree().physics_frame
+	door.toggle()
+	await wait_seconds(door.swing_seconds * 2.0 + 0.4)
+	assert_false(door.is_physics_processing(), "fully open")
+	assert_gt(player.position.distance_to(Vector3(0.56, 0, 5.3)), 0.02)
+
+
+func test_door_waits_for_a_player_who_cannot_move() -> void:
+	var door: Door = room.get_node("Interior/HallDoor")
+	player.set_physics_process(false)
 	player.position = Vector3(0.56, 0, 4.88)
 	await get_tree().physics_frame
 	door.toggle()

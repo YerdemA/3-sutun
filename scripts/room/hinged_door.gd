@@ -88,13 +88,26 @@ func _physics_process(delta: float) -> void:
 	var target: float = arc if _opening else 0.0
 	var next: float = move_toward(_angle, target, delta * absf(arc) / swing_seconds)
 	var pose: Transform3D = _closed.rotated_local(Vector3.UP, next)
-	# Wait instead of pushing a player standing in the swing arc.
+	# A player in the swing arc is moved aside first. The leaf waits while there is no room.
 	_clearance.transform = (
 		global_transform.rotated_local(Vector3.UP, next - _angle) * _panel.transform
 	)
-	if not get_world_3d().direct_space_state.intersect_shape(_clearance, 1).is_empty():
+	var hits: Array[Dictionary] = get_world_3d().direct_space_state.intersect_shape(_clearance, 1)
+	if not hits.is_empty():
+		_move_aside(hits[0]["collider"] as CharacterBody3D, absf(next - _angle))
 		return
 	transform = pose
 	_angle = next
 	if is_equal_approx(_angle, target):
 		set_physics_process(false)
+
+
+## As far as the leaf would have moved at the place of the player.
+func _move_aside(body: CharacterBody3D, turn: float) -> void:
+	if body == null or not body.is_physics_processing():
+		return
+	var way: Vector3 = _clearance.transform.origin - _panel.global_position
+	way.y = 0.0
+	var gap: Vector3 = body.global_position - global_position
+	gap.y = 0.0
+	body.move_and_collide(way.normalized() * (gap.length() * turn + 0.004))

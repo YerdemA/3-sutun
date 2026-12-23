@@ -47,10 +47,24 @@ func _ready() -> void:
 		var text: Label3D = MenuPaper.label(TEXT.get_meta(words[0]), size.y * words[2], FADED)
 		text.position.y = size.y * words[1]
 		notice.add_child(text)
+	_write_keys()
 	for passer: Node3D in _passers:
 		passer.hide()
 	set_process(false)
 	_stand.call_deferred()
+
+
+## Somebody has noted how the hands work.
+func _write_keys() -> void:
+	var at: float = 0.24
+	for id: String in ["key_use", "key_pocket", "key_empty"]:
+		var key: Label3D = MenuPaper.label(TEXT.get_meta(id), 0.1, Color(0.13, 0.11, 0.15))
+		key.position.y = at
+		var means: Label3D = MenuPaper.label(TEXT.get_meta(id + "_means"), 0.066, FADED)
+		means.position.y = at - 0.085
+		_board.get_node("KeysNote").add_child(key)
+		_board.get_node("KeysNote").add_child(means)
+		at -= 0.2
 
 
 func _pin(id: StringName, paper: String, share: float) -> MenuPaper:
