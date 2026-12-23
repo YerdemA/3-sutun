@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/mate_bed.glb" id="mate_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/morning_phone.glb" id="morning_phone"]
+[ext_resource type="PackedScene" path="res://assets/models/mate_desk.glb" id="mate_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/mate_head.glb" id="mate_head"]
+[ext_resource type="PackedScene" path="res://assets/models/morning_book.glb" id="morning_book"]
+[ext_resource type="PackedScene" path="res://assets/models/wallet.glb" id="wallet"]
+[ext_resource type="Shader" path="res://shaders/morning_sun.gdshader" id="sun"]
+
+[sub_resource type="ShaderMaterial" id="Warm"]
+shader = ExtResource("sun")
+
+[sub_resource type="PlaneMesh" id="Patch"]
+material = SubResource("Warm")
+size = Vector2(2.56, 3.54)
+
+[node name="MorningRoom" type="Node3D" ]
+
+[node name="MateBed" type="Node3D" parent="."]
+position = Vector3(-1.615, 0, -3.42)
+
+[node name="Student" parent="MateBed" instance=ExtResource("mate_bed")]
+
+[node name="Phone" parent="MateBed" instance=ExtResource("morning_phone")]
+position = Vector3(0.222, 1.195, 0)
+rotation_degrees = Vector3(0, 0, -26)
+
+[node name="MateDesk" type="Node3D" parent="."]
+position = Vector3(1.18, 0, -2.08)
+
+[node name="Student" parent="MateDesk" instance=ExtResource("mate_desk")]
+
+[node name="Head" parent="MateDesk" instance=ExtResource("mate_head")]
+position = Vector3(0.18, 1.126, 0)
+rotation_degrees = Vector3(0, 0, -42)
+
+[node name="Notebook" parent="MateDesk" instance=ExtResource("morning_book")]
+position = Vector3(0.493, 0.778, 0)
+
+[node name="Wallet" type="Node3D" parent="."]
+position = Vector3(-1.707, 0.556, -0.855)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="Leather" parent="Wallet" instance=ExtResource("wallet")]
+
+[node name="WakeSpot" type="Marker3D" parent="."]
+position = Vector3(-1.623, 0.911, -0.023)
+rotation_degrees = Vector3(47, -28, 0)
+
+[node name="HairSpot" type="Marker3D" parent="."]
+position = Vector3(-1.745, 0.571, -4.996)
+
+[node name="Light" type="Node3D" parent="."]
+
+[node name="Sun" type="SpotLight3D" parent="Light"]
+position = Vector3(0.18, 2.13, -6.28)
+rotation_degrees = Vector3(-23, 185, 0)
+light_color = Color(1, 0.796, 0.544, 1)
+light_energy = 2.55
+light_size = 0.21
+shadow_enabled = true
+shadow_blur = 2.6
+spot_range = 9.5
+spot_angle = 42
+spot_angle_attenuation = 0.68
+spot_attenuation = 0.57
+
+[node name="WindowBounce" type="OmniLight3D" parent="Light"]
+position = Vector3(0.01, 1.78, -5.71)
+light_color = Color(1,0.88,0.72,1)
+light_energy = 0.95
+omni_range = 6.8
+
+[node name="CeilingBounce" type="OmniLight3D" parent="Light"]
+position = Vector3(0.23, 2.46, -0.72)
+light_color = Color(1,0.908,0.807,1)
+light_energy = 0.36
+omni_range = 5.3
+
+[node name="OnTiles" type="MeshInstance3D" parent="Light"]
+position = Vector3(0.29, 0.001, -3.26)
+cast_shadow = 0
+mesh = SubResource("Patch")
