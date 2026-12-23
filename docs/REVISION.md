@@ -108,4 +108,9 @@ An automatic player walks the whole game. It uses every object through the ray o
   beside the door each floor hears its sound from: radio, tea, saz, slippers, ball, game
   table, bed, suitcase, feathers. Each can be touched. The ball rolls away and is back once
   nobody looks.
+- 2026-12-23, fixed (code review): a grille opened without a sound when a page or a piece of
+  the scarf opened the next floor; the scarf could come back into the pocket after loading;
+  the dark writing of floor 4 could start while the player was on floor 3 or 5.
+- 2026-12-23, open: No door drifts ajar at night any more, because every door that opens now
+  belongs to the story. `scripts/atmosphere/night.gd` is longer than 300 lines.
 - 2026-12-23, open: Nobody has listened to the new sounds.

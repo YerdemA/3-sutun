@@ -39,6 +39,7 @@ func _ready() -> void:
 func _begin() -> void:
 	if _second:
 		_second.queue_free()
+		_second = null
 	show()
 	bed.show()
 	clock.set_time_of_day(STOPPED_AT)

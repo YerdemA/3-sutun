@@ -106,6 +106,7 @@ func give(id: StringName) -> void:
 	if has_item(id):
 		belongings.erase(id)
 		item_given.emit(id)
+		checkpoint_reached.emit()
 
 
 ## Writing stays on its wall, everything else is taken along.

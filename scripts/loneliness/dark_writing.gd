@@ -6,6 +6,8 @@ extends Node
 const Night = preload("res://scripts/atmosphere/night.gd")
 
 const NEAR: float = 4.2
+## The same spot one floor above or below does not count.
+const SAME_FLOOR: float = 1.8
 
 var night: Night
 var player: CharacterBody3D
@@ -27,7 +29,8 @@ func begin(trace: TracePickup) -> void:
 
 
 func _physics_process(_delta: float) -> void:
-	if writing.global_position.distance_to(player.global_position + Vector3.UP * 1.4) > NEAR:
+	var gap: Vector3 = writing.global_position - player.global_position - Vector3.UP * 1.4
+	if gap.length() > NEAR or absf(gap.y) > SAME_FLOOR:
 		return
 	set_physics_process(false)
 	await get_tree().create_timer(0.8).timeout

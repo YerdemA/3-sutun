@@ -84,7 +84,9 @@ func test_a_scene_needs_both_hands() -> void:
 
 func test_what_is_given_leaves_the_hand() -> void:
 	GameState.keep(&"scarf_5")
+	watch_signals(GameState)
 	GameState.give(&"scarf_5")
+	assert_signal_emitted(GameState, "checkpoint_reached", "a gift is saved")
 	await wait_seconds(0.2)
 	assert_false(pocket.visible)
 	assert_false(GameState.has_item(&"scarf_5"))

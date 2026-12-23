@@ -23,6 +23,8 @@ const OPEN: int = -1
 var top: int = OPEN
 var bottom: int = OPEN
 
+## The chapter of the last update.
+var _chapter: GameState.Chapter = GameState.Chapter.INTRO
 var _up: Array[Node3D] = []
 var _down: Array[Node3D] = []
 
@@ -31,7 +33,7 @@ func _ready() -> void:
 	GameState.chapter_changed.connect(_update.unbind(1))
 	# The limits also move with every memory.
 	GameState.checkpoint_reached.connect(_update)
-	GameState.traces.trace_found.connect(_on_trace_found)
+	GameState.traces.trace_found.connect(_update.unbind(2))
 	_update.call_deferred()
 	night.started.connect(_update, CONNECT_DEFERRED)
 
@@ -51,8 +53,14 @@ func _update() -> void:
 			highest = int(longing.class_doors[next].y)
 			lowest = HOME_FLOOR
 	if highest != top:
+		var before: int = top
 		top = highest
 		_close_stairs(_up, Barrier.UP, top)
+		# Only what the player has found in this chapter opens a way with a sound.
+		if before != OPEN and _chapter == GameState.Chapter.LONELINESS:
+			if GameState.chapter == _chapter:
+				_announce(before)
+	_chapter = GameState.chapter
 	if lowest != bottom:
 		bottom = lowest
 		_close_stairs(_down, Barrier.DOWN, bottom)
@@ -77,11 +85,7 @@ func _limit_lifts() -> void:
 
 
 ## A grille falls open somewhere above, and the player hears where to go next.
-func _on_trace_found(_id: StringName, _total: int) -> void:
-	var before: int = top
-	_update()
-	if top == before or before == OPEN:
-		return
+func _announce(before: int) -> void:
 	var from: Vector3 = block.levels[before].global_position
 	$Open.global_position = from + Vector3(0, 1.5, Barrier.UP[0].y)
 	$Open.play()

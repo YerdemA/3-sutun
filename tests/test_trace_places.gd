@@ -60,6 +60,8 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 		&"page_6",
 		&"scarf_5"
 	]
+	watch_signals(ways)
+	var openings: int = 0
 	for id: StringName in order:
 		var item: TracePickup = found[id]
 		if id == traces.config.final_scarf_id:
@@ -79,7 +81,11 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 		var target: Vector3 = hit.global_position
 		assert_false(hit.disabled, String(id))
 		assert_eq(_ray(item, target + direction * .45, target), item, String(id))
+		var below: int = ways.top
 		item.interact(player)
+		if ways.top != below:
+			openings += 1
+		assert_signal_emit_count(ways, "opened", openings, "heard after %s" % id)
 		assert_true(traces.has(id))
 		assert_eq(item.visible, id in traces.config.writing_ids)
 		await wait_physics_frames(2)
