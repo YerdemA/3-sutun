@@ -99,6 +99,8 @@ An automatic player walks the whole game. It uses every object through the ray o
   it was used from 1.3 m. Now the leaf moves the player aside.
 - 2026-12-23, fixed: Nothing told the player about Tab and G. A note on the board at the gate
   names the three keys.
-- 2026-12-23, open: Page 5 still hangs behind the laundry (floor B), the garden bench and the
-  cafeteria are not built. The route above promises them.
+- 2026-12-23, fixed: Page 5 was behind the laundry and the garden had no use at night. Now
+  the prints of a small bare foot run from the hall to a bench in the snow, a few steps ahead
+  of the player, and none lead back. Page 5 lies on that bench.
+- 2026-12-23, open: The cafeteria is not built. The route above promises it.
 - 2026-12-23, open: Nobody has listened to the new sounds.

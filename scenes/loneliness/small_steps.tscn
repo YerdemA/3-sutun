@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/small_steps.gd" id="story"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_2.wav" id="step"]
+
+[node name="SmallSteps" type="Node3D"]
+script = ExtResource("story")
+
+[node name="Prints" type="MultiMeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("step")
+volume_db = -9.0
+unit_size = 4.0

@@ -95,3 +95,25 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 	GameState.chapter_changed.emit(GameState.chapter)
 	await wait_physics_frames(2)
 	assert_null(dorm.find_child("page_1", true, false))
+
+
+func test_small_prints_lead_out_to_the_bench_and_not_back() -> void:
+	GameState.reset()
+	GameState.chapter = GameState.Chapter.LONELINESS
+	var dorm: Node3D = add_child_autofree(DORM.instantiate())
+	await wait_physics_frames(8)
+	var story: Node3D = dorm.find_child("SmallSteps", true, false)
+	var page: Node3D = dorm.find_child("page_5", true, false)
+	var player: CharacterBody3D = dorm.get_node("%Player")
+	player.set_physics_process(false)
+	assert_eq(story.shown, 0, "nobody is near")
+	assert_gt(story._prints.size(), 60)
+	var last: Transform3D = story._prints.back()
+	assert_lt(story.to_global(last.origin).distance_to(page.global_position), 1.6)
+	for index: int in story._prints.size() - 1:
+		var step: float = story._prints[index + 1].origin.y - story._prints[index].origin.y
+		assert_between(step, -0.4, 0.05, "on the ground")
+	player.global_position = story.to_global(story._prints[0].origin)
+	for index: int in 40:
+		story._physics_process(0.2)
+	assert_between(story.shown, 5, 20, "only a few steps ahead")

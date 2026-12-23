@@ -188,7 +188,7 @@ Neyden kaçtığı hiçbir zaman görünmez. Uzaktan adım sesi sanılan şey bi
 
 Her katta DEFNE’nin yükünü anlatan bir an vardır:
 
-- **Bahçe.** Karların içinde bir bank, üzerinde defterden bir sayfa.
+- **Bahçe.** Giriş koridorunda küçük, çıplak ayak izleri belirir; KARAKTER yürüdükçe önünden dışarı ilerler. Karların içindeki bir bankta biter, geri dönen iz yoktur. Bankta defterden bir sayfa durur.
 - **Dördüncü kat.** Koridorun lambası söner. Duvarda, yalnızca karanlıkta görünen bir yazı parlar: “12. gün”.
 - **Beşinci kat.** Boş bir odada telefon çalar. KARAKTER yaklaşınca susar, DEFNE’nin annesiyle konuşması duyulur. DEFNE hep iyi olduğunu söyler. Banyonun kapısı açılır, atkının bir parçası lavabonun kenarındadır.
 

@@ -9,6 +9,10 @@ const SteamMirror = preload("res://scripts/loneliness/steam_mirror.gd")
 const StepsAbove = preload("res://scripts/loneliness/steps_above.gd")
 const PHONE_ROOM: PackedScene = preload("res://scenes/loneliness/phone_room.tscn")
 const STEAM_MIRROR: PackedScene = preload("res://scenes/loneliness/steam_mirror.tscn")
+const SmallSteps = preload("res://scripts/loneliness/small_steps.gd")
+const SMALL_STEPS: PackedScene = preload("res://scenes/loneliness/small_steps.tscn")
+## A bench in the garden, as seen from the entrance level.
+const BENCH: Vector3 = Vector3(7.2, -0.701, 31.15)
 const STEPS_ABOVE: PackedScene = preload("res://scenes/loneliness/steps_above.tscn")
 ## These doors are open in Bölüm 2, see data/rooms_config.tres.
 const PHONE_DOOR: Vector3 = Vector3(-20.54, 0, -11)
@@ -62,7 +66,7 @@ func _update(chapter: GameState.Chapter) -> void:
 	_page(1, interior, Vector3(-.32, 1.52, 1.38), 90)
 	_page(2, floors[1], Vector3(1.4, 1.56, -10.94), 0)
 	_page(3, floors[0], Vector3(-15.7, 1.49, -8.06), 180)
-	_page(5, floors[0], Vector3(12.8, 0, -9.32), -14)
+	_page(5, floors[1], BENCH, 76)
 	_writing(1, 2, -5.8)
 	# Rim of the first washer on the left, then the outer handrail above the lobby.
 	_scarf(1, floors[0], Vector3(9.235, .764, -6.69), 90)
@@ -73,6 +77,7 @@ func _update(chapter: GameState.Chapter) -> void:
 	_phone_room()
 	_steam_mirror()
 	_steps_above()
+	_small_steps()
 	_page(6, floors[10], Vector3(10.7, 0, -13.4), 12)
 	_writing(4, 10, -5.8)
 	# A lamp stays on wherever something can still be found.
@@ -80,6 +85,12 @@ func _update(chapter: GameState.Chapter) -> void:
 		var trace: TracePickup = part as TracePickup
 		if trace and not GameState.traces.has(trace.trace_id):
 			night.hold_light(trace.trace_id, trace.global_position)
+
+
+func _small_steps() -> void:
+	var story: SmallSteps = SMALL_STEPS.instantiate()
+	_mount(block.levels[1], story, Vector3.ZERO, 0)
+	story.begin(player, GameState.traces.has(&"page_5"))
 
 
 func _dark_writing() -> void:
@@ -158,7 +169,11 @@ func _page(index: int, parent: Node3D, at: Vector3, yaw: float) -> void:
 	if index < 5:
 		body.add_child(Ink.strip())
 		body.rotation_degrees.x = 90
-	_shape(body, Vector3(.28, .012, .35), Vector3(0, .006, 0))
+	if index == 5:
+		# Stands out of the bench, whose body would catch the ray.
+		_shape(body, Vector3(.5, .6, .76), Vector3(0, .25, 0))
+	else:
+		_shape(body, Vector3(.28, .012, .35), Vector3(0, .006, 0))
 	_mount(parent, body, at, yaw)
 
 
