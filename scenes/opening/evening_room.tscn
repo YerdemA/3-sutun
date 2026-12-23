@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/mate_bed.glb" id="mate_bed"]
+[ext_resource type="PackedScene" path="res://assets/models/morning_phone.glb" id="morning_phone"]
+[ext_resource type="PackedScene" path="res://assets/models/mate_desk.glb" id="mate_desk"]
+[ext_resource type="PackedScene" path="res://assets/models/mate_head.glb" id="mate_head"]
+[ext_resource type="PackedScene" path="res://assets/models/morning_book.glb" id="morning_book"]
+[ext_resource type="PackedScene" path="res://assets/models/evening_phone.glb" id="handset"]
+
+[sub_resource type="StandardMaterial3D" id="Off"]
+resource_local_to_scene = true
+albedo_color = Color(0.032, 0.042, 0.062, 1)
+roughness = 0.35
+
+[sub_resource type="QuadMesh" id="Display"]
+size = Vector2(0.066, 0.135)
+
+[node name="EveningRoom" type="Node3D"]
+
+[node name="MateBed" type="Node3D" parent="."]
+position = Vector3(-1.615, 0, -3.42)
+
+[node name="Student" parent="MateBed" instance=ExtResource("mate_bed")]
+
+[node name="Phone" parent="MateBed" instance=ExtResource("morning_phone")]
+position = Vector3(0.222, 1.195, 0)
+rotation_degrees = Vector3(0, 0, -26)
+
+[node name="MateDesk" type="Node3D" parent="."]
+position = Vector3(1.18, 0, -2.08)
+
+[node name="Student" parent="MateDesk" instance=ExtResource("mate_desk")]
+
+[node name="Head" parent="MateDesk" instance=ExtResource("mate_head")]
+position = Vector3(0.18, 1.126, 0)
+rotation_degrees = Vector3(0, 0, -42)
+
+[node name="Notebook" parent="MateDesk" instance=ExtResource("morning_book")]
+position = Vector3(0.493, 0.778, 0)
+
+[node name="WalletSpot" type="Marker3D" parent="."]
+position = Vector3(-1.707, 0.556, -0.855)
+rotation_degrees = Vector3(0, 90, 0)
+scale = Vector3(0.8, 0.8, 0.8)
+
+[node name="LieSpot" type="Marker3D" parent="."]
+position = Vector3(-1.623, 0.911, -0.023)
+rotation_degrees = Vector3(47, -28, 0)
+
+[node name="Phone" type="Node3D" parent="."]
+position = Vector3(-1.748, 0.556, -0.684)
+
+[node name="Case" parent="Phone" instance=ExtResource("handset")]
+
+[node name="Screen" type="MeshInstance3D" parent="Phone"]
+position = Vector3(0.001, 0.0133, 0)
+rotation_degrees = Vector3(-90, 90, 0)
+cast_shadow = 0
+mesh = SubResource("Display")
+material_override = SubResource("Off")
+
+[node name="Light" type="Node3D" parent="."]
+
+[node name="DeskLamp" type="OmniLight3D" parent="Light"]
+position = Vector3(0.43, 2.59, -0.68)
+light_color = Color(1, 0.735, 0.491, 1)
+light_energy = 1.52
+light_size = 0.18
+omni_range = 4.7
+shadow_enabled = true
+
+[node name="RearLamp" type="OmniLight3D" parent="Light"]
+position = Vector3(0.43, 2.59, -4.3)
+light_color = Color(1, 0.806, 0.602, 1)
+light_energy = 1.16
+light_size = 0.18
+omni_range = 4.8
+shadow_enabled = true

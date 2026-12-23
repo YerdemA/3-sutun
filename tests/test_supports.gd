@@ -114,3 +114,7 @@ func test_the_pinned_menu_is_attached_to_the_gate() -> void:
 
 func test_garden_students_and_guard_have_supports() -> void:
 	await _check(preload("res://scenes/opening/garden_preview.tscn"), "Mullions", 100)
+
+
+func test_the_evening_room_has_no_floating_parts() -> void:
+	await _check(preload("res://scenes/opening/evening_preview.tscn"), "", 100)
