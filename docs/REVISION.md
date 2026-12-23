@@ -201,3 +201,23 @@ not measurements of the in-game mix. Filenames are relative to assets/audio/nigh
 - whisper_is_it_gone.ogg — The three bright pulses resemble an alert. Keep a continuous exhale between words.
 - whisper_leave_me.ogg — The hard consonant bursts sound processed. Back off the gate and keep the breath close.
 - whisper_market.ogg — The ending repeats like a stuck sample. Let the voice trail into silence once.
+
+## Second playthrough by Erdem (2026-12-23) · 15 notes
+
+| Note | What changed |
+| --- | --- |
+| 1 | The opening plays by itself until sleep, the mouse stays free |
+| 2 | Hints in the exam and the study hall no longer give the answer away |
+| 3 | The wait is 60 + 30 s, and after 8 s without writing the hall answers: the clock grows quiet, light returns, other papers fall |
+| 4 | The first paper is clean. Smears, ink and tears grow each round |
+| 5 | Prints that are not human, steps that sound from the prints, a body nobody can walk through |
+| 6 | Legs beside the desk while the eyes are on the paper, in another place each time |
+| 7 | Chairs moved, the way to the window is free |
+| 8 | Subtitles in a dark box with the name of the speaker |
+| 9 | The character steps between the beds and bends down to the nightstand |
+| 10 | Four whispers nobody can make out instead of a voice |
+| 11 | The calls show the names and faces of Bişare Çeto and Musti Kusti |
+| 12 | The door shuts behind the player and opens after the fall |
+| 13 | Five shapes and three manners in the mirrors, now in the own bathroom too |
+| 14 | The road goes on behind the start. Passers leave behind the buildings |
+| 15 | See the decision about saving frames. Walking home, frames over 25 ms went from about 170 to 1 |

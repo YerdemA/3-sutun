@@ -24,11 +24,11 @@ Yüksektepe Erkek Öğrenci Yurdu, içinde yaşayanların stresiyle, yalnızlı�
 
 ## GİRİŞ
 
-Giriş, yokuşun başından uykuya kadar tek parça akar. Görüntü hiç kesilmez.
+Giriş, yokuşun başından uykuya kadar tek parça akar. Görüntü hiç kesilmez. KARAKTER her şeyi kendiliğinden yapar, oyuncu yalnızca başını çevirip etrafa bakar.
 
 ### Sahne 1 · Dış. Yurda çıkan yokuş. Akşamüstü.
 
-KARAKTER okuldan yorgun döner. Karlı bir yokuşu ağır ağır çıkar. Aşağıda kasabanın ışıkları, çevresinde yurdun yerleşkesi vardır. Yokuş aşağı inen iki öğrenci yanından geçer.
+KARAKTER okuldan yorgun döner. Karlı bir yokuşu ağır ağır çıkar. Arkasında yol lambaların altında aşağı doğru sürer. Aşağıda kasabanın ışıkları, çevresinde yurdun yerleşkesi vardır. Yokuş aşağı inen iki öğrenci yanından geçer.
 
 > **ÖĞRENCİ 1:** “Geçen sene biri kaybolmuş.”
 >
@@ -48,19 +48,19 @@ Dört kişilik oda. Arkadaşlardan biri yatağında telefonla uğraşır, diğer
 
 > **KARAKTER:** “Selam.”
 >
-> **ODA ARKADAŞI 1:** “Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin?”
+> **MUSTİ KUSTİ:** “Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin?”
 >
-> **ODA ARKADAŞI 2:** “Yemeğe de inmedin yine.”
+> **BİŞARE ÇETO:** “Yemeğe de inmedin yine.”
 >
 > **KARAKTER:** “İyiyim. Çok yorgunum sadece, biraz uzanacağım.”
 
-KARAKTER cüzdanını komodine bırakır. Şeffaf gözünde annesinin saç teli kısa bir an görünür.
+KARAKTER yatakların arasına girer, komodine eğilir ve cüzdanını bırakır. Şeffaf gözünde annesinin saç teli kısa bir an görünür.
 
 Masasındaki dijital saat 19:47’yi gösterir. KARAKTER uzanır. Göz kapakları ağır ağır kapanır, açılır, yine kapanır. Uykuya yenilir.
 
 ### Sahne 4 · İç. Oda. Gece, 03:33.
 
-KARAKTER uyanır. Oda karanlıktır, yalnızdır. İki arkadaşını da arar. İkisinde de aynı anons çıkar:
+KARAKTER uyanır. Oda karanlıktır, yalnızdır. İki arkadaşını da arar. Ekranda önce “Bişare Çeto”, sonra “Musti Kusti” yazar, üstünde kendi resimleri, altında “Aranıyor...” vardır. İkisinde de aynı anons çıkar, yazı “Ulaşılamıyor” olur:
 
 > **ANONS:** “Aradığınız kişiye şu an ulaşılamıyor.”
 
@@ -110,9 +110,11 @@ Bir sıranın altında, fotoğrafı silinmiş bir öğrenci kartı bulur. 2025�
 
 ### Sahne 8 · İç. Sınav salonu.
 
-Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan bir ayak sesi duyulur.
+Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan adımlar duyulur. Her adım yerde ıslak bir iz bırakır. İzler bir insana ait değildir. KARAKTER izlerin üstünden geçemez, görünmeyen bir gövdeye takılır.
 
-Sorular çözülebilir görünür. İlk doğru cevap ona zaman bile kazandırır. Sonra saat hızlanır. Her cevapta biraz daha hızlı tıklar, sorular zorlaşır, süre yetmez. Son sorunun olduğu yer yırtıktır ya da mürekkebi akmıştır, yani sınav zaten bitirilemez. KARAKTER ise suçu kendinde arar: biraz daha hızlı olsa yetişecektir.
+Kâğıda eğildiğinde gözünün ucunda, sıranın yanında kıllı iki bacak durur. Başını kaldırdığı anda orada kimse yoktur. Her seferinde başka bir yerde durur. Gözetmen odur.
+
+Sorular çözülebilir görünür. İlk doğru cevap ona zaman bile kazandırır. Sonra saat hızlanır. Her cevapta biraz daha hızlı tıklar, sorular zorlaşır, süre yetmez. İlk kâğıt tertemizdir. Her yeni turda yazılar biraz daha solar, mürekkep akar, kâğıt yırtılır. Sonunda okunacak soru kalmaz, yani sınav zaten bitirilemez. KARAKTER ise suçu kendinde arar: biraz daha hızlı olsa yetişecektir.
 
 Salon kararır. Zil çalar. Sınav, başka sorularla baştan başlar.
 
@@ -130,7 +132,7 @@ En sonunda ayak sesi yanında durur ve kâğıt kendiliğinden, yavaşça önün
 
 ### Sahne 10 · İç. Sınav salonu. Son tur.
 
-KARAKTER kâğıda dokunmaz. Etrafına bakar ve sürenin dolmasını sakince bekler. Süre dolar.
+KARAKTER kâğıda dokunmaz. Bekledikçe saat yavaşlar, ışık geri gelir, diğer sıralardaki kâğıtlar birer birer yere süzülür. Süre dolar.
 
 > **GÖZETMEN (anons):** “30 saniye ek süre verilmiştir.”
 
@@ -142,11 +144,11 @@ Ayak sesi uzaklaşır. Salonun kapısı açılır.
 
 ### Sahne 11 · İç. Oda. Hâlâ 03:33.
 
-Kapının ardı okul değil, kendi odasıdır. KARAKTER pencereye yürür. Dışarıda, binanın üç sütunundan biri çöker.
+Kapının ardı okul değil, kendi odasıdır. İçeri girince kapı arkasından kapanır ve açılmaz. Dışarıdan taşın inlemesi gelir. KARAKTER pencereye yürür. Dışarıda, binanın üç sütunundan biri çöker.
 
 **Birinci sütun yıkılır.**
 
-Masadaki saatin iki noktası bir kez yanar ve yine söner. 4 numaralı yatağın yastığında bir baş izi vardır. Biri orada yatmış gibidir.
+Kapının kilidi açılır. Masadaki saatin iki noktası bir kez yanar ve yine söner. 4 numaralı yatağın yastığında bir baş izi vardır. Biri orada yatmış gibidir.
 
 Koridora çıkar. Koridor normal uzunluğuna dönmüştür. Merdiven boşluğundan, aşağıdan, çalışan bir çamaşır makinesinin sesi gelir.
 
@@ -221,7 +223,7 @@ Birinde pazarda kaybolmuş küçük bir kız çizilidir. Altında şu yazar: “
 
 ### Sahne 15 · İç. Lavabolar. Ayna.
 
-Yurdun bütün aynaları çalışır, asansörlerde de ayna vardır. Bazen KARAKTER’in arkasında kocaman, karanlık biri durur. Döndüğünde kimse yoktur. O yalnızca aynada vardır.
+Yurdun bütün aynaları çalışır, asansörlerde de ayna vardır. Bazen içlerinde karanlık biri vardır. Kimi zaman KARAKTER’in hemen arkasında, kimi zaman bir köşede kıpırdamadan durur, kimi zaman yalnızca geçip gider. Şekli her seferinde başkadır. Döndüğünde kimse yoktur. O yalnızca aynada vardır.
 
 Bir aynada ise tersi olur. Lavabolar, kapılar, titreyen lamba görünür. KARAKTER görünmez. Baktığı yerde kimse yoktur.
 
