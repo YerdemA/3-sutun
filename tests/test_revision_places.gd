@@ -61,3 +61,22 @@ func test_campus_choreography_stays_grounded_and_out_of_phase() -> void:
 	assert_lt(lift, .001)
 	assert_almost_eq(low, .121, .025)
 	assert_between(gap, .15, .16)
+
+
+func test_handwriting_has_a_distinct_close_up_for_each_trace() -> void:
+	var keys: Array[String] = ["note", "plan", "test_sheet"]
+	for index: int in range(1, 8):
+		keys.append("page_%d" % index)
+	for index: int in range(1, 5):
+		keys.append("writing_%d" % index)
+	var seen: Array[int] = []
+	for key: String in keys:
+		var texture: Texture2D = load("res://assets/textures/hand/%s.png" % key)
+		assert_eq(texture.get_height(), 512)
+		assert_eq(texture.get_width(), 512 if key == "test_sheet" else 384)
+		var pixels: Image = texture.get_image()
+		var checksum: int = hash(pixels.get_data())
+		assert_false(seen.has(checksum), key)
+		seen.append(checksum)
+		if key.begins_with("writing"):
+			assert_eq(pixels.get_pixel(0, 0).a, 0.0, key)
