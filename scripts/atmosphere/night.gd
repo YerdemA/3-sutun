@@ -242,7 +242,7 @@ func _steady() -> void:
 
 
 func _play_far(camera: Camera3D) -> void:
-	if config.far_sounds.is_empty() or _far.playing:
+	if config.far_sounds.is_empty() or _far.playing or Subtitles.is_talk(get_tree()):
 		return
 	# From behind or from the side, and never close.
 	var turn: float = randf_range(PI * 0.4, PI * 1.6)

@@ -38,6 +38,7 @@ var _calm: float = 0.0
 func _ready() -> void:
 	for part: MeshInstance3D in $Hall/Shell.find_children("*", "MeshInstance3D", true, false):
 		part.material_overlay = WEAR
+	$FaultyLamps.changed.connect(func() -> void: _shine(_level))
 	if not auto_start:
 		return
 	var exam: ExamLoop = $ExamLoop
@@ -144,12 +145,14 @@ func _process(_delta: float) -> void:
 	if is_equal_approx(calm, _calm):
 		return
 	_calm = calm
+	$FaultyLamps.is_calm = calm > .4
 	$Calendar.set_pressure(_pressure * (1.0 - calm))
 	if _fade == null or not _fade.is_running():
 		_shine(_level)
 
 
 func show_failure() -> void:
+	_calm = 0.0
 	$Calendar.stop()
 	_fade_lights(0)
 
@@ -183,7 +186,7 @@ func _shine(level: float) -> void:
 	_level = level
 	var bright: float = lerpf(level, 1.0, _calm * calm_light)
 	for light: OmniLight3D in $Hall/Lights.get_children():
-		light.light_energy = _lamp_level(light, bright)
+		$FaultyLamps.shine(light, _lamp_level(light, bright), lamp_energy)
 
 
 ## The far end of the hall goes dark first and the darkness comes closer every round.

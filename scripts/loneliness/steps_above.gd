@@ -26,6 +26,8 @@ func _process(delta: float) -> void:
 	var storey: int = roundi(block.to_local(player.global_position).y / block.height_step) + 1
 	if storey not in [HEARD_ON, HEARD_ON + 1] or GameState.traces.has(&"page_4"):
 		return
+	if Subtitles.is_talk(get_tree()):
+		return
 	_wait -= delta
 	if _wait > 0.0:
 		return

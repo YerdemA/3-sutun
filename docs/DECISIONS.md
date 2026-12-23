@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Sounds from afar run on the bus `FromAfar`, made at runtime by `scripts/atmosphere/hush.gd`. It goes silent while anything in the group `talk` speaks. New corridor sounds belong into its list. | Erdem: a whisper from the corridor cut into the phone call | erdem, claude |
 | 2026-12-23 | From "Yeni Oyun" until sleep the opening plays by itself, only the mouse is free (`scripts/opening/stroll.gd`, route in `scripts/opening/opening_config.gd`). | Erdem, second playthrough, note 1 | erdem |
 | 2026-12-23 | The invigilator is an invisible body with prints that are not human. Its legs show only while the eyes rest on the paper. | Notes 5 and 6; second exception to "no visible beings" | erdem |
 | 2026-12-23 | Exam: 60 s instead of 120 s, calm shows after 8 s, the paper starts clean and is ruined by round 7. Hints no longer name the solution. | Notes 2, 3 and 4 | erdem, claude |

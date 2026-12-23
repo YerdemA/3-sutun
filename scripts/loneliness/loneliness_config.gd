@@ -18,6 +18,8 @@ extends Resource
 @export var whisper_ids: Array[StringName]
 @export var whisper_gap_min: float
 @export var whisper_gap_max: float
+## Silence after somebody else has talked.
+@export var whisper_rest: float = 8.0
 ## Metres to Defne at which whispers are fully clear and fully blurred.
 @export var clear_distance: float
 @export var blurred_distance: float

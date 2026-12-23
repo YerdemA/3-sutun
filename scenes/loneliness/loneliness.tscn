@@ -75,4 +75,5 @@ unit_size = 5.0
 
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
+from_afar = true
 

@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/rendering/thrift.gd" id="thrift"]
+[ext_resource type="Script" path="res://scripts/atmosphere/hush.gd" id="hush"]
+[ext_resource type="Resource" path="res://data/night.tres" id="night_config"]
 [ext_resource type="PackedScene" path="res://scenes/atmosphere/echoes.tscn" id="echoes"]
 [ext_resource type="PackedScene" path="res://scenes/mirror/mirrors.tscn" id="mirrors"]
 [ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
@@ -174,3 +176,8 @@ fronts = [NodePath("../Grounds/Building/Facade"), NodePath("../Grounds/Building/
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
 [connection signal="returned" from="Loneliness" to="Story" method="show_pending"]
 [connection signal="opened" from="ClosedWays" to="PS1View/World/Player/InnerVoice" method="think" binds= ["way_opened"]]
+
+[node name="Hush" type="Node" parent="." node_paths=PackedStringArray("sounds")]
+script = ExtResource("hush")
+config = ExtResource("night_config")
+sounds = [NodePath("../Echoes/Voice"), NodePath("../Night/Far"), NodePath("../Night/Unseen/Creak"), NodePath("../Loneliness/Whisper")]

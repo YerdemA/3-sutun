@@ -221,3 +221,12 @@ not measurements of the in-game mix. Filenames are relative to assets/audio/nigh
 | 13 | Five shapes and three manners in the mirrors, now in the own bathroom too |
 | 14 | The road goes on behind the start. Passers leave behind the buildings |
 | 15 | See the decision about saving frames. Walking home, frames over 25 ms went from about 170 to 1 |
+
+## Third round of notes by Erdem (2026-12-23)
+
+| Note | What changed |
+| --- | --- |
+| Exam hall too bright | Pools of light, two dead lamps, three that go out and come back (`scripts/exam_hall/presentation/faulty_lamps.gd`) |
+| Inner voice sounds bad | Open: short whispers and reactions from ElevenLabs, waits for Erdem |
+| Cellar under water | The snowy ground of the garden ran through it at 2.15 m. A pit was cut into `hill_court.sculta` |
+| Corridor sounds cut into talks | They fade out while somebody talks or thinks aloud |

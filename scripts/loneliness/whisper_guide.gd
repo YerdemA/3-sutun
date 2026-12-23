@@ -26,7 +26,11 @@ func _process(delta: float) -> void:
 	advance(delta)
 
 
+## Never into a talk, and not right after one.
 func advance(delta: float) -> void:
+	if is_inside_tree() and Subtitles.is_talk(get_tree()):
+		_left = maxf(_left, config.whisper_rest)
+		return
 	_left -= delta
 	if _left > 0.0 or not is_instance_valid(listener) or not is_instance_valid(source):
 		return

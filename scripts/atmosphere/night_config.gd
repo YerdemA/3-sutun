@@ -27,6 +27,9 @@ extends Resource
 
 @export_group("Sound")
 @export var far_sounds: Array[AudioStream] = []
+## While somebody talks, sounds from afar are gone this fast and come back this slowly.
+@export var hush_seconds: float = 0.35
+@export var return_seconds: float = 2.5
 @export var far_seconds: Vector2 = Vector2(18, 44)
 @export var far_distance: Vector2 = Vector2(9, 16)
 @export var far_volume_db: float = -10.0
