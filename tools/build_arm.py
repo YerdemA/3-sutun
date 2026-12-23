@@ -25,6 +25,9 @@ COLORS = {
     "pouch": (0.3, 0.07, 0.1, 1),
     "cord": (0.7, 0.55, 0.25, 1),
     "strand": (0.05, 0.03, 0.02, 1),
+    "leather": (0.2, 0.09, 0.045, 1),
+    "lining": (0.3, 0.17, 0.09, 1),
+    "paper": (0.72, 0.68, 0.56, 1),
 }
 
 
@@ -275,8 +278,8 @@ def hair():
     sleeve((0.155, -0.023, -0.032), (0.58, -0.8, -0.46))
 
 
-def pouch():
-    """The left hand below, palm up, with the open pouch on it. A part of its own."""
+def open_hand():
+    """The left hand below, palm up."""
     x, y, z = -0.05, 0.0, -0.17
     tube([(x + 0.03, y + 0.02, z), (x, y - 0.005, z - 0.004), (x - 0.045, y - 0.03, z - 0.01), (x - 0.08, y - 0.05, z - 0.018)],
          [(0.038, 0.011), (0.043, 0.0135), (0.034, 0.0165), (0.027, 0.02)], "skin", 8)
@@ -286,10 +289,40 @@ def pouch():
              [0.0102, 0.0095, 0.0085, 0.006], "skin")
     tube([(x - 0.03, y - 0.05, z), (x + 0.005, y - 0.058, z + 0.014), (x + 0.032, y - 0.048, z + 0.024)], [0.015, 0.0115, 0.0075], "skin")
     sleeve((x - 0.072, y - 0.046, z - 0.017), (-0.6, -0.72, -0.64))
-    tube([(x + 0.004, y, z + 0.012), (x + 0.004, y, z + 0.03), (x + 0.004, y, z + 0.055), (x + 0.004, y, z + 0.066), (x + 0.004, y, z + 0.08)],
+
+
+def bag(x, y, z):
+    """The open pouch, standing on (x, y, z)."""
+    tube([(x, y, z + 0.012), (x, y, z + 0.03), (x, y, z + 0.055), (x, y, z + 0.066), (x, y, z + 0.08)],
          [0.026, 0.034, 0.026, 0.017, 0.024], "pouch", 9)
-    tube([(x + 0.004, y, z + 0.063), (x + 0.004, y, z + 0.069)], [0.0195, 0.0195], "cord", 9)
-    tube([(x + 0.004, y, z + 0.079), (x + 0.004, y, z + 0.0815)], [0.019, 0.019], "lead", 9)
+    tube([(x, y, z + 0.063), (x, y, z + 0.069)], [0.0195, 0.0195], "cord", 9)
+    tube([(x, y, z + 0.079), (x, y, z + 0.0815)], [0.019, 0.019], "lead", 9)
+
+
+def pouch():
+    """The left hand with the open pouch on it. A part of its own."""
+    open_hand()
+    bag(-0.046, 0.0, -0.17)
+
+
+def wallet():
+    """The left hand with the open wallet. The pouch is not in it any more."""
+    open_hand()
+    x, y, z = -0.045, 0.004, -0.15
+    for side, lean in ((-1, 0.18), (1, 0.18)):
+        inner, outer = Vector((x, y, z)), Vector((x + side * 0.088, y, z + 0.088 * lean))
+        tube([inner, outer], [(0.052, 0.0035)] * 2, "leather", 4)
+        lift = Vector((0, 0, 0.0046))
+        tube([inner.lerp(outer, 0.12) + lift, inner.lerp(outer, 0.93) + lift], [(0.045, 0.0016)] * 2, "lining", 4)
+        for k in range(2):
+            at = inner.lerp(outer, 0.5) + Vector((0, -0.012 - 0.014 * k, 0.0065 + 0.001 * (1 - k)))
+            tube([at - (outer - inner) * 0.36, at + (outer - inner) * 0.36], [(0.016, 0.0007)] * 2, ("paper", "cord")[k], 4)
+
+
+def fingers():
+    """The right hand turns the empty pouch upside down. The origin is the grip."""
+    hair()
+    bag(0.0, 0.0, -0.085)
 
 
 def strand():
@@ -299,9 +332,21 @@ def strand():
     part.name = "Strand"
 
 
+def extra(build_part, name):
+    """Builds a part that can move on its own."""
+    before = set(bpy.data.objects)
+    build_part()
+    bpy.ops.object.select_all(action="DESELECT")
+    for part in set(bpy.data.objects) - before:
+        part.select_set(True)
+        bpy.context.view_layer.objects.active = part
+    bpy.ops.object.join()
+    bpy.context.view_layer.objects.active.name = name
+
+
 # With a name after the folder, only that pose is written.
 wanted = sys.argv[sys.argv.index("--") + 2 :]
-for pose in (press, write, palm, offer, page, hair):
+for pose in (press, write, palm, offer, page, hair, wallet):
     if wanted and pose.__name__ not in wanted:
         continue
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -314,15 +359,10 @@ for pose in (press, write, palm, offer, page, hair):
     if pose is palm:
         heart()
     if pose is hair:
-        before = set(bpy.data.objects)
-        pouch()
-        bpy.ops.object.select_all(action="DESELECT")
-        for part in set(bpy.data.objects) - before:
-            part.select_set(True)
-            bpy.context.view_layer.objects.active = part
-        bpy.ops.object.join()
-        bpy.context.view_layer.objects.active.name = "Left"
+        extra(pouch, "Left")
         strand()
+    if pose is wallet:
+        extra(fingers, "Right")
     name = f"arm_{pose.__name__}"
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "assets/source" / f"{name}.blend"))
     bpy.ops.export_scene.gltf(

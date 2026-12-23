@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | The morning is the same dorm scene with chapter ENDING. The wallet and the hair can be looked at in any order, then a look out of the window ends the game. The save is reset after SON | One room to maintain, and the last picture cannot come before the proofs | claude |
 | 2026-12-23 | Bölüm 3 is played in two scenes of its own, reached through doors of the dorm: `school_chapter.tscn` and `corridor_chapter.tscn` | The school and the endless corridor do not fit into the building, and they load faster alone | claude |
 | 2026-12-23 | The home videos are small 3D scenes shown on the boards, not video files. The models of the mother have no face at all | No face can ever be seen by accident (AGENTS.md §3.4), and the timing stays in data | claude |
 | 2026-12-23 | Deliberate anomaly: the storage corridor has no end until the hair is given back. Segments are laid ahead of the player and removed far behind | Sahne 23 to 25 | claude |

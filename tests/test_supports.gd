@@ -26,6 +26,10 @@ func _check(scene: PackedScene, skip: String, least: int) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	await wait_physics_frames(3)
 	place.process_mode = Node.PROCESS_MODE_DISABLED
+	await _scan(place, skip, least)
+
+
+func _scan(place: Node3D, skip: String, least: int) -> void:
 	var scan: SupportScan = SupportScan.new(place, skip)
 	await wait_physics_frames(2)
 	gut.p("%d parts" % scan.count())
@@ -87,3 +91,18 @@ func test_nothing_floats_in_storage_corridor() -> void:
 
 func test_nothing_floats_in_the_linen_store() -> void:
 	await _check(preload("res://scenes/lobby/linen_store.tscn"), "", 100)
+
+
+func test_the_morning_layer_rests_on_room_furniture() -> void:
+	await _check(preload("res://scenes/ending/morning_preview.tscn"), "", 100)
+
+
+func test_the_crack_is_supported_by_the_middle_pillar() -> void:
+	var building: Node3D = add_child_autofree(
+		preload("res://scenes/exterior/building.tscn").instantiate()
+	)
+	var pillar: Node3D = building.get_node("Pillar2")
+	pillar.add_child(preload("res://scenes/ending/pillar_crack.tscn").instantiate())
+	var count: int = pillar.find_children("*", "MeshInstance3D", true, false).size()
+	assert_gt(count, 5)
+	await _scan(pillar, "", count)

@@ -1,0 +1,81 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/ending/morning.gd" id="morning"]
+[ext_resource type="Script" path="res://scripts/ending/eyes.gd" id="eyes"]
+[ext_resource type="PackedScene" path="res://scenes/ending/morning_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/ending/pillar_crack.tscn" id="crack"]
+[ext_resource type="PackedScene" path="res://scenes/exam_hall/pillar_backdrop.tscn" id="facade"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_wallet.glb" id="wallet"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_hair.glb" id="hair"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_palm.glb" id="palm"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="Environment" path="res://data/morning_environment.tres" id="interior"]
+[ext_resource type="Environment" path="res://data/morning_sky.tres" id="sky"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/morning_birds.ogg" id="birds"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/warm_light.ogg" id="warm"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/roommate_what.ogg" id="what"]
+[ext_resource type="AudioStream" path="res://assets/audio/vo/roommate_slept.ogg" id="slept"]
+
+[node name="Morning" type="Node3D"]
+script = ExtResource("morning")
+interior = ExtResource("interior")
+sky = ExtResource("sky")
+facade = ExtResource("facade")
+crack = ExtResource("crack")
+voices = Dictionary[StringName, AudioStream]({
+&"roommate_what": ExtResource("what"),
+&"roommate_slept": ExtResource("slept")
+})
+
+[node name="Eyes" type="Node" parent="."]
+script = ExtResource("eyes")
+
+[node name="Room" parent="." instance=ExtResource("room")]
+
+[node name="WalletHands" parent="." instance=ExtResource("wallet")]
+
+[node name="HairHand" parent="." instance=ExtResource("hair")]
+
+[node name="Palm" parent="." instance=ExtResource("palm")]
+
+[node name="Birds" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(0, 1.8, -8)
+stream = ExtResource("birds")
+unit_size = 6.0
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+unit_size = 5.0
+
+[node name="Cloth" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("cloth")
+volume_db = -8.0
+
+[node name="Warm" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("warm")
+volume_db = -10.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3
+
+[node name="CaptionTimer" type="Timer" parent="."]
+one_shot = true
+
+[node name="End" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Shade" type="ColorRect" parent="End"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="Word" type="Label" parent="End"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_font_sizes/font_size = 44
+horizontal_alignment = 1
+vertical_alignment = 1

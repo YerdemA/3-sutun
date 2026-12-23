@@ -18,6 +18,8 @@ const STOPPED_AT: float = 12780.0
 @export var dented_pillow: Node3D
 @export var open_cover: Node3D
 
+## Time of day once the clock runs again, in seconds.
+var _time: float = 0.0
 ## Pillars whose sign is on the bed already.
 var _shown: int = 0
 
@@ -30,6 +32,9 @@ func _ready() -> void:
 
 ## The night begins after this node is ready.
 func _begin() -> void:
+	if GameState.chapter == GameState.Chapter.ENDING:
+		set_process(false)
+		return
 	visible = night.begun
 	set_process(false)
 	if not night.begun:
@@ -37,6 +42,24 @@ func _begin() -> void:
 	_set_clock(GameState.fallen_pillars)
 	_dress_bed(GameState.fallen_pillars)
 	GameState.chapter_changed.connect(_on_chapter_changed)
+
+
+## The real clock. It simply runs.
+func run_from(time_of_day: float) -> void:
+	show()
+	bed.hide()
+	_time = time_of_day
+	clock.show_time(HALF_DAY - fmod(_time, HALF_DAY), 1.0)
+	var second: Timer = Timer.new()
+	second.timeout.connect(_on_second)
+	add_child(second)
+	second.start(1.0)
+
+
+func _on_second() -> void:
+	_time += 1.0
+	clock.show_time(HALF_DAY - fmod(_time, HALF_DAY), 1.0)
+	$Tick.play()
 
 
 func _process(_delta: float) -> void:

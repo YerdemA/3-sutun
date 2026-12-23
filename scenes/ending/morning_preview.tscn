@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/room/unit.tscn" id="room_unit"]
+[ext_resource type="PackedScene" path="res://scenes/ending/morning_room.tscn" id="ending_morning_room"]
+
+[ext_resource type="Environment" path="res://data/morning_environment.tres" id="interior"]
+
+[node name="MorningPreview" type="Node3D"]
+
+[node name="Daylight" type="WorldEnvironment" parent="."]
+environment = ExtResource("interior")
+
+[node name="Interior" parent="." instance=ExtResource("room_unit")]
+
+[node name="Morning" parent="." instance=ExtResource("ending_morning_room")]
+
+[node name="Eye" type="Camera3D" parent="."]
+position = Vector3(0.41, 1.6, -5.34)
+rotation_degrees = Vector3(-11, 172, 0)
+fov = 79.0
