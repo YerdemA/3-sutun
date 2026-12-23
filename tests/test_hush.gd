@@ -102,3 +102,26 @@ func test_broken_lamps_go_out_and_come_back_until_it_is_calm() -> void:
 	for i: int in 400:
 		lamps._process(0.05)
 		assert_eq(lamps.level(light), 1.0)
+
+
+func test_the_roll_call_waits_for_the_end_of_a_talk() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	var dorm: Node3D = add_child_autofree(DORM.instantiate())
+	await wait_physics_frames(6)
+	var story: Node = dorm.get_node("Loneliness")
+	var roll: RollCall = story.get_node("RollCall")
+	roll.state = RollCall.State.PAUSED
+	roll.set_process(true)
+	add_to_group(Subtitles.TALK)
+	story._process(0.1)
+	remove_from_group(Subtitles.TALK)
+	assert_false(roll.is_processing())
+
+
+func test_defne_is_heard_while_the_building_is_silent() -> void:
+	var dorm: Node3D = add_child_autofree(DORM.instantiate())
+	await wait_physics_frames(2)
+	var story: Node = dorm.get_node("Loneliness")
+	story._on_rescue_started()
+	assert_true(Subtitles.is_talk(get_tree()))
+	assert_eq(story.get_node("Whisper").bus, &"Master")

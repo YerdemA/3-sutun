@@ -152,6 +152,7 @@ func _process(_delta: float) -> void:
 
 
 func show_failure() -> void:
+	_calm = 0.0
 	$Calendar.stop()
 	_fade_lights(0)
 
