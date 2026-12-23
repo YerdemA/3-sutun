@@ -1,6 +1,6 @@
 ~ note
-Bu formül de ne? Benim yazım değil. [ID:find_note]
-"Sınav günü" diyor... Bir güne denk geliyor olmalı. Cebimde dursun. [ID:find_note_hint]
+Bu formül de ne? Benim yazım değil. n kaçmış, orası yırtılmış. [ID:find_note]
+Köşede de bir oda numarası var. Cebimde dursun. [ID:find_note_hint]
 => END
 
 ~ plan
@@ -118,4 +118,16 @@ Yukarıdan geldi. Demir bir kapı açıldı sanki. [ID:think_way_opened]
 
 ~ knocked
 İçeriden vurdu. Kilitli bir odadan. [ID:think_knocked]
+=> END
+
+~ lost_room
+Aynı formül. Yüzlerce kez... Hiçbiri doğru çıkmamış. [ID:think_lost_room]
+=> END
+
+~ tally
+Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu? [ID:think_tally]
+=> END
+
+~ tally_hint
+n, uykusuz geceler olmasın? [ID:think_tally_hint]
 => END

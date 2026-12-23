@@ -375,7 +375,8 @@ func _closest_mesh(lamp: OmniLight3D, meshes: Array[MeshInstance3D]) -> MeshInst
 
 
 func _is_fixture(mesh: MeshInstance3D, surface: int) -> bool:
-	return mesh.mesh.surface_get_material(surface).resource_name == "fixture"
+	var paint: Material = mesh.mesh.surface_get_material(surface)
+	return paint != null and paint.resource_name == "fixture"
 
 
 static func _surface(tint: Color, finish: int) -> ShaderMaterial:

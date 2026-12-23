@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/stress/lost_room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="body"]
+[ext_resource type="PackedScene" path="res://scenes/stress/door_light.tscn" id="light"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/pencil_paper.ogg" id="pencil"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lamp_click.wav" id="click"]
+
+[sub_resource type="BoxShape3D" id="Reach"]
+size = Vector3(0.9, 1.0, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.1, 0.13, 0.12, 1)
+
+[sub_resource type="StandardMaterial3D" id="Glow"]
+resource_local_to_scene = true
+albedo_color = Color(0.75, 0.68, 0.5, 1)
+emission = Color(1, 0.82, 0.5, 1)
+emission_energy_multiplier = 1.6
+
+[sub_resource type="CylinderMesh" id="Foot"]
+material = SubResource("Metal")
+top_radius = 0.06
+bottom_radius = 0.075
+height = 0.025
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="Stem"]
+material = SubResource("Metal")
+top_radius = 0.009
+bottom_radius = 0.009
+height = 0.3
+radial_segments = 6
+
+[sub_resource type="CylinderMesh" id="Shade"]
+material = SubResource("Metal")
+top_radius = 0.035
+bottom_radius = 0.09
+height = 0.1
+radial_segments = 10
+cap_bottom = false
+
+[sub_resource type="SphereMesh" id="Bulb"]
+radius = 0.03
+height = 0.06
+radial_segments = 8
+rings = 4
+
+[node name="LostRoom" type="Node3D"]
+script = ExtResource("room")
+papers = Array[Vector4]([Vector4(1.62, 0.785, -3.62, -84), Vector4(1.58, 0.788, -3.12, -101), Vector4(1.66, 0.785, -2.3, -72), Vector4(1.6, 0.786, -1.86, -95), Vector4(1.63, 0.785, -5, -80), Vector4(0.2, 0.004, -3.2, 24), Vector4(0.62, 0.006, -2.55, -58), Vector4(0.35, 0.005, -4.3, 131), Vector4(0.05, 0.007, -1.5, 80), Vector4(0.55, 0.004, -0.6, -20), Vector4(0.3, 0.005, 0.5, 47)])
+wall_papers = Array[Vector3]([Vector3(1.75, -3.75, 5), Vector3(1.35, -4.15, -8), Vector3(1.9, -4.35, 3), Vector3(1.4, -1.35, 7), Vector3(1.85, -1.1, -5), Vector3(1.5, -0.7, 11)])
+
+[node name="Tally" type="StaticBody3D" parent="."]
+position = Vector3(-2.135, 1.5, -2.56)
+rotation_degrees = Vector3(0, 90, 0)
+script = ExtResource("body")
+hand = "press"
+
+[node name="Bounds" type="CollisionShape3D" parent="Tally"]
+shape = SubResource("Reach")
+
+[node name="LastSheet" type="Node3D" parent="."]
+position = Vector3(1.52, 0.794, -3.36)
+rotation_degrees = Vector3(0, -88, 0)
+
+[node name="Lamp" type="Node3D" parent="."]
+position = Vector3(1.86, 0.779, -2.95)
+
+[node name="Foot" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 0.0125, 0)
+mesh = SubResource("Foot")
+
+[node name="Stem" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 0.17, 0)
+mesh = SubResource("Stem")
+
+[node name="Shade" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 0.34, 0)
+mesh = SubResource("Shade")
+
+[node name="Bulb" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 0.32, 0)
+mesh = SubResource("Bulb")
+material_override = SubResource("Glow")
+
+[node name="Light" type="OmniLight3D" parent="Lamp"]
+position = Vector3(-0.16, 0.42, 0)
+light_color = Color(1, 0.8, 0.52, 1)
+omni_range = 7.0
+shadow_enabled = true
+
+[node name="Pencil" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(1.6, 0.85, -3.4)
+stream = ExtResource("pencil")
+unit_size = 5.0
+max_distance = 16.0
+
+[node name="Click" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(1.86, 0.8, -2.95)
+stream = ExtResource("click")
+
+[node name="DoorLight" parent="." instance=ExtResource("light")]

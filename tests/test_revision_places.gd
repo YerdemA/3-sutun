@@ -72,7 +72,7 @@ func test_handwriting_has_a_distinct_close_up_for_each_trace() -> void:
 	var seen: Array[int] = []
 	for key: String in keys:
 		var texture: Texture2D = load("res://assets/textures/hand/%s.png" % key)
-		assert_eq(texture.get_height(), 512)
+		assert_eq(texture.get_height(), 640 if key == "test_sheet" else 512)
 		assert_eq(texture.get_width(), 512 if key == "test_sheet" else 384)
 		var pixels: Image = texture.get_image()
 		var checksum: int = hash(pixels.get_data())

@@ -4,7 +4,9 @@
 metadata/note = "SINAV GÜNÜ
 
 n · (n + 1)
-n = %d"
+n ="
+metadata/lost_room = "306"
+metadata/tally = "uyku yok"
 metadata/plan = "OTURMA
 DÜZENİ
 

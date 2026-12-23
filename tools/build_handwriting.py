@@ -18,7 +18,7 @@ BLUE = (20, 42, 105)
 BIRO = (19, 32, 74)
 # Each pair is a nib position, with ascenders at 0 and the baseline at 9.
 GLYPHS = dict(line.split() for line in """
-a 6454240416284968646979
+a 6443230507294967646979
 b 0009062434546567583908
 c 64542405073869
 d 6069/645424050718495864
@@ -91,9 +91,9 @@ def words():
     config = resource("stress_config")
     number = int(re.search(r"note_number = (\d+)", config)[1])
     seats = json.loads(re.search(r"seats = .*?\((\[.*?\])\)", config)[1])
-    data["note"] %= number
+    data["number"] = number
     data["plan"] %= "  -  ".join(map(str, seats))
-    return {k: v.replace("\\n", "\n") for k, v in data.items()}
+    return {k: v.replace("\\n", "\n") if isinstance(v, str) else v for k, v in data.items()}
 
 
 def line(points, color=INK, width=1, alpha=120, shake=.5):
@@ -122,14 +122,15 @@ def smooth(points):
     return out+[points[-1]]
 
 
-def script(text,y,size,style,decay=0):
+def script(text,y,size,style,decay=0,middle=192,broad=1):
     school = style == "biro"
     old = style == "ink"
     pigment = BIRO if school else BLUE if old else INK
     for row, sentence in enumerate(text.split("\n")):
-        advances = [4 if c in " ıi.l·" else 9.6 for c in sentence]
+        # Words on a wall need more room between them than on ruled paper.
+        advances = [(6.5 if style=="graphite" else 5) if c==" " else 4 if c in "ıi.l·" else 9.6 for c in sentence]
         unit = min(size,336/max(1,sum(advances)))
-        left = 192-unit*sum(advances)*.5+rand(-6,5)
+        left = middle-unit*sum(advances)*.5+rand(-6,5)
         slant = .41 if old else .17 if school else -.035
         for char,advance in zip(sentence,advances):
             if char != " ":
@@ -146,7 +147,7 @@ def script(text,y,size,style,decay=0):
                         path = [pt for a,b in zip(path,path[1:]) for pt in (a,((a[0]+b[0])/2+rand(-.18,.18),(a[1]+b[1])/2+rand(-.15,.15)))]+[path[-1]]
                     pts=[(left+scale*(x+angle*(9-h)),base+h*scale) for x,h in path]
                     for _ in range(2 if old or school else 4):
-                        line(pts,pigment,unit*(.60 if school else .51),157 if school else 108,.4+decay*.24)
+                        line(pts,pigment,unit*broad*(.60 if school else .82 if old else .62),157 if school else 108,.4+decay*.24)
                     if old and char.islower() and rand(0,1)<.65:
                         line([pts[-1],(left+advance*unit,base+unit*7)],BLUE,.85,104)
             left += advance*unit
@@ -177,13 +178,59 @@ def lecture(text,plan):
     y=168 if plan else 110
     for j in range(2):
         line([(51,y+j*3),(222,y-5),(335,y-9+j)],BIRO,1.7,187)
-    script(formula,226 if plan else 186,4.3,"biro")
+    script(formula,226 if plan else 192,4.3,"biro")
     for j in range(3):
         line([(rand(52,105),rand(336,361)) for _ in range(19)],BIRO,.86,120)
     for i in range(4):
         line([(44,355+i),(116,340+rand(-3,4))],BIRO,1.5,195)
     line([(127,364),(258,357),(272,344),(253,345)],BIRO,1.6,186)
     line([(272,344),(267,361)],BIRO,1.4,189)
+
+
+def torn():
+    """The lower part is gone, and with it the number after "n =". A room stands in the corner."""
+    script(data_room, 121, 4.4, "biro", 0, 312)
+    for i in range(3):
+        line(curve(312,141,66+rand(-3,3),34+rand(-3,3),rand(0,1),rand(6.4,7.4)),BIRO,1.3,170,1.2)
+    edge=[(384,247),(341,256),(300,241),(262,244),(246,262),(251,291),(222,309),(170,318),(121,307),(66,329),(0,318)]
+    rough=[]
+    for a,b in zip(edge,edge[1:]):
+        for k in range(7):
+            rough.append((a[0]+(b[0]-a[0])*k/7+rand(-2,2),a[1]+(b[1]-a[1])*k/7+rand(-3,3)))
+    rough.append(edge[-1])
+    draw.polygon([(x*S,(y-5)*S) for x,y in rough]+[(0,512*S),(384*S,512*S)],fill=(247,242,228))
+    return rough
+
+
+def sums(i,n):
+    """Pages of somebody who tried every number but the right one."""
+    tries=[k for k in range(1,9) if k!=n]
+    R.shuffle(tries)
+    y=26
+    if i==3:
+        # The same line over itself until nothing is left to read.
+        for j in range(26):
+            script(TORN_FORMULA,rand(30,410),rand(2.2,4.8),"biro",3,rand(120,265))
+        for j in range(16):
+            line([(rand(30,350),rand(60,470)) for _ in range(14)],BIRO,1.2,95)
+        return
+    for j in range(8 if i==1 else 10):
+        k=tries[j%len(tries)]
+        size=rand(2.3,2.9)
+        x=rand(150,225)
+        script(f"{k} · ({k} + 1) = {k*(k+1)}",y,size,"biro",1.3,x)
+        for q in range(rand(0,1)<.8 and 3):
+            line([(x-105,y+rand(4,20)),(x+rand(70,120),y+rand(4,20))],BIRO,1.3,150)
+        y+=rand(43,50) if i==2 else rand(54,60)
+    line(curve(rand(120,260),rand(200,320),66,31),BIRO,1.4,140,2)
+
+
+def tally(n):
+    """One stroke for every night, cut into the plaster."""
+    for k in range(n):
+        x=192+(k-(n-1)/2)*58
+        for j in range(9):
+            line([(x+rand(-5,5),rand(118,132)),(x+rand(-4,4),205),(x+rand(-7,7),rand(278,300))],INK,rand(1.4,3.4),110,1.2)
 
 
 def shade(points,weight=1,shade=INK):
@@ -313,21 +360,31 @@ def wall(i,text):
 def bake():
     global draw
     data=words()
-    sheet=Image.new("RGB",(512,512),(98,89,76))
-    ids=["note","plan"]+[f"page_{i}" for i in range(1,8)]+[f"writing_{i}" for i in range(1,5)]
+    sheet=Image.new("RGB",(512,640),(98,89,76))
+    global data_room, TORN_FORMULA
+    data_room=data["lost_room"]
+    TORN_FORMULA=data["note"].split("\n")[2]
+    ids=["note","plan"]+[f"page_{i}" for i in range(1,8)]+[f"writing_{i}" for i in range(1,5)]+["sums_1","sums_2","sums_3","tally"]
     for index,key in enumerate(ids):
-        is_wall=key.startswith("writing")
+        is_wall=key.startswith(("writing","tally"))
+        cut=None
         img=Image.new("RGB",(384*S,512*S),"white")
         draw=ImageDraw.Draw(img,"RGBA")
         if not is_wall:
             paper()
         text=data.get(key,"")
-        if is_wall:
+        if key=="tally":
+            tally(data["number"])
+            script(data["tally"],345,5.6,"graphite",1)
+        elif is_wall:
             wall(int(key[-1]),text)
         elif key.startswith("page"):
             trace(int(key[-1]),text)
+        elif key.startswith("sums"):
+            sums(int(key[-1]),data["number"])
         else:
             lecture(text,key=="plan")
+            cut=torn() if key=="note" else None
         img=img.resize((384,512),Image.Resampling.LANCZOS)
         if is_wall:
             mask=img.convert("L").point(lambda v: min(255,(255-v)*1.32))
@@ -339,10 +396,15 @@ def bake():
                 for x in range(384):
                     noise=int(R.gauss(0,4)-9*(abs(x-192)/192)**6)
                     pixels[x,y]=tuple(v+noise for v in pixels[x,y])
+        if cut:
+            mask=Image.new("L",(384*S,512*S),255)
+            ImageDraw.Draw(mask).polygon([(x*S,y*S) for x,y in cut]+[(0,512*S),(384*S,512*S)],fill=0)
+            img=img.convert("RGBA")
+            img.putalpha(mask.resize(img.size,Image.Resampling.LANCZOS))
         img.save(OUT/f"{key}.png")
         tile=Image.new("RGB",(120,120),(199,191,176))
         thumb=img.resize((90,120),Image.Resampling.LANCZOS)
-        tile.paste(thumb,(15,0),thumb if is_wall else None)
+        tile.paste(thumb,(15,0),thumb if thumb.mode=="RGBA" else None)
         sheet.paste(tile,(4+127*(index%4),4+127*(index//4)))
     sheet.save(OUT/"test_sheet.png")
 

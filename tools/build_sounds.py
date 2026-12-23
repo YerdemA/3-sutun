@@ -438,3 +438,18 @@ t = np.arange(int(2.6 * RATE)) / RATE
 strokes = np.clip(np.sin(2 * np.pi * 1.7 * t), 0, 1) ** 0.5
 squeak = np.sin(2 * np.pi * np.cumsum(1250 + 260 * np.sin(2 * np.pi * 1.7 * t) + 40 * band(noise(2.6), 0, 30)) / RATE)
 save("glass_finger", hall((0.25 * squeak + 0.5 * band(noise(2.6), 900, 4000) / 0.4) * strokes, 0.9, 0.3), -22)
+
+# A pencil on paper behind a door: short hurried strokes, now and then a line underneath.
+def scribble():
+    parts, at = [], 0.1
+    order = np.random.default_rng(306)
+    while at < 7.0:
+        d = order.uniform(0.05, 0.13) if order.random() > 0.12 else 0.42
+        m = int(d * RATE)
+        stroke = band(noise(d), 1400, 6000)[:m] * np.sin(np.pi * np.arange(m) / m) ** 0.7
+        parts.append((at, stroke * order.uniform(0.5, 1)))
+        at += d + order.uniform(0.02, 0.07) + (0.45 if order.random() < 0.09 else 0)
+    return place(8.0, parts)
+
+
+save("pencil_paper", scribble(), -16)

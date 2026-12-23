@@ -27,6 +27,30 @@ func test_the_note_names_a_day_the_calendar_reaches() -> void:
 	assert_true(stress.note.visible)
 
 
+func test_the_room_on_the_torn_note_holds_the_missing_number() -> void:
+	var dorm: Node3D = await _open(DORM)
+	var stress: Node = dorm.get_node("Stress")
+	var room: Node3D = stress.lost_room
+	var level: Node3D = dorm.get_node("Block").levels[stress.config.lost_floor]
+	var noted: String = load("res://data/stress_text.tres").get_meta("lost_room")
+	var plates: Array[Node] = level.get_children().filter(
+		func(node: Node) -> bool:
+			return node.has_node("Number") and node.get_node("Number").text == noted
+	)
+	assert_lt(plates[0].global_position.distance_to(room.door.global_position), 3.0)
+	assert_false(room.door.locked)
+	assert_true(room.get_node("Pencil").playing, "somebody writes in there")
+	room.door.set_open(true)
+	await wait_seconds(0.3)
+	assert_false(room.get_node("Pencil").playing, "and stops")
+	room.dark_seconds = 0.1
+	room.tally.interact(room.player)
+	assert_eq(room.get_node("Lamp/Light").light_energy, 0.0)
+	await wait_seconds(1.1)
+	assert_true(room.last_sheet.visible)
+	assert_gt(room.get_node("Lamp/Light").light_energy, 0.0)
+
+
 func test_a_day_is_gone_each_time_the_player_looks_away() -> void:
 	var dorm: Node3D = await _open(DORM)
 	var stress: Node = dorm.get_node("Stress")

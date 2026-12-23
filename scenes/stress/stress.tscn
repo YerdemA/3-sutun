@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/stress/lost_room.tscn" id="lost"]
 [ext_resource type="Script" path="res://scripts/stress/stress_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/stress/board.gd" id="board_script"]
 [ext_resource type="Script" path="res://scripts/stress/exam_calendar.gd" id="calendar"]
@@ -109,8 +110,8 @@ volume_db = 4.0
 pitch_scale = 0.6
 
 [node name="Note" type="StaticBody3D" parent="."]
-position = Vector3(1.66, 0.78, -1.14)
-rotation_degrees = Vector3(0, -78, 0)
+position = Vector3(1.6, 0.781, -0.36)
+rotation_degrees = Vector3(0, -98, 0)
 script = ExtResource("interact")
 
 [node name="Bounds" type="CollisionShape3D" parent="Note"]
@@ -162,3 +163,5 @@ script = ExtResource("way")
 stream = ExtResource("bell")
 unit_size = 10.0
 max_distance = 60.0
+
+[node name="LostRoom" parent="." instance=ExtResource("lost")]

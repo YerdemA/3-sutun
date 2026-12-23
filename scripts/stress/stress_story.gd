@@ -26,6 +26,7 @@ var _gone: int = 0
 
 @onready var calendar: ExamCalendar = $Board/Calendar
 @onready var note: InteractiveBody = $Note
+@onready var lost_room: Node3D = $LostRoom
 @onready var _light: DoorLight = $DoorLight
 @onready var _camera: Camera3D = player.get_node("Camera3D")
 
@@ -53,6 +54,7 @@ func _begin() -> void:
 	study_door = block.nearest_door(config.study_floor, config.study_door)
 	$Way.came_home.connect(_on_came_home)
 	$Lead.begin(calendar, player)
+	lost_room.move_in(block.nearest_door(config.lost_floor, config.lost_door).get_parent(), player)
 	_update(GameState.chapter)
 
 
@@ -63,6 +65,7 @@ func _update(chapter: GameState.Chapter) -> void:
 	calendar.running = active
 	$Lead.set_active(active, block.levels[config.board_floor])
 	_offer_note(active and not GameState.has_item(&"note"))
+	lost_room.set_active(active)
 	set_process(active)
 	if active:
 		$Way.prepare(get_parent(), player)

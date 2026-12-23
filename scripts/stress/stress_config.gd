@@ -32,6 +32,9 @@ extends Resource
 @export var board_floor: int = 2
 @export var study_floor: int = 4
 @export var study_door: Vector3 = Vector3(1.7, 0, -8)
+## The room that is noted on the torn paper, see lost_room in stress_text.tres.
+@export var lost_floor: int = 3
+@export var lost_door: Vector3 = Vector3(-1.74, 0, -11)
 ## The bell calls again this often.
 @export var bell_seconds: float = 9.0
 @export var spill_energy: float = 0.5
