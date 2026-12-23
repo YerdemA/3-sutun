@@ -80,3 +80,37 @@ func test_handwriting_has_a_distinct_close_up_for_each_trace() -> void:
 		seen.append(checksum)
 		if key.begins_with("writing"):
 			assert_eq(pixels.get_pixel(0, 0).a, 0.0, key)
+
+
+func test_clock_has_four_independent_digits_on_the_first_desk() -> void:
+	var scene: Node3D = add_child_autofree(
+		preload("res://scenes/opening/evening_preview.tscn").instantiate()
+	)
+	var clock: Node3D = scene.get_node("Clock")
+	await wait_physics_frames(2)
+	assert_eq(clock.digits.size(), 4)
+	for part: MeshInstance3D in clock.digits:
+		assert_eq(part.mesh.get_surface_count(), 7)
+	_check_digits(clock, [6, 111, 102, 7])
+	clock.set_time_of_day(12780.0)
+	_check_digits(clock, [63, 79, 79, 79])
+	clock.set_time_of_day(86400.0)
+	_check_digits(clock, [63, 63, 63, 63])
+	var desk: Node3D = scene.get_node("Interior/Desk1")
+	var table: MeshInstance3D = desk.get_node("writing_top")
+	var bounds: AABB = table.global_transform * table.get_aabb()
+	var housing: Node3D = clock.get_node("Housing")
+	for pad: String in ["left_pad", "right_pad"]:
+		var base: MeshInstance3D = housing.get_node(pad)
+		var contact: AABB = base.global_transform * base.get_aabb()
+		assert_almost_eq(contact.position.y, bounds.end.y, .001)
+		assert_true(bounds.grow(.001).has_point(contact.position))
+
+
+func _check_digits(clock: Node3D, masks: Array[int]) -> void:
+	for i: int in 4:
+		var mask: int = 0
+		for j: int in 7:
+			if clock.digits[i].get_surface_override_material(j) == clock.lit:
+				mask |= 1 << j
+		assert_eq(mask, masks[i])
