@@ -28,8 +28,9 @@ var near_door: HingedDoor
 var far_door: HingedDoor
 ## The air on the other side. Null is the air of the dorm.
 var far_air: Environment
-## False for a door that stays open.
-var shuts: bool = true
+## The player comes back. The passage is over when that has happened after `done`.
+var round_trip: bool = false
+var done: bool = false
 var inside: bool = false
 var finished: bool = false
 
@@ -135,7 +136,7 @@ func _physics_process(_delta: float) -> void:
 	_before = from.z
 	if through and from.y > 0.0 and from.y < _size.y + 0.4:
 		_cross()
-	elif inside and shuts and _is_left_behind():
+	elif _is_left_behind():
 		finish()
 
 
@@ -166,7 +167,9 @@ func _cross() -> void:
 
 
 func _is_left_behind() -> bool:
-	return Sight.is_behind(_camera, _far.origin, shut_distance)
+	if round_trip:
+		return done and not inside and Sight.is_behind(_camera, _near.origin, shut_distance)
+	return inside and Sight.is_behind(_camera, _far.origin, shut_distance)
 
 
 ## Unseen, both leaves stand in their frames again.

@@ -28,10 +28,13 @@ extends Resource
 @export var trail: Array[Vector3] = []
 
 @export_group("Doors")
-@export var study_floor: int = 2
+## The board with the calendar, and the door that leads to the study hall.
+@export var board_floor: int = 2
+@export var study_floor: int = 4
 @export var study_door: Vector3 = Vector3(1.7, 0, -8)
+## The bell calls again this often.
+@export var bell_seconds: float = 9.0
 @export var spill_energy: float = 0.5
-@export var haze_open: float = 1.6
 @export var note_lift_seconds: float = 0.7
 @export var note_seconds: float = 3.5
 

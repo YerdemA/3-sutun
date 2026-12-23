@@ -107,3 +107,4 @@ night = NodePath("../Night")
 interior = NodePath("../Interior")
 
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
+[connection signal="returned" from="Loneliness" to="Story" method="show_pending"]

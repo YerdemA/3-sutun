@@ -90,14 +90,18 @@ func test_torn_leaves_and_the_phone_lead_to_the_calendar() -> void:
 	assert_eq(stress.calendar.day, day + 1)
 
 
-func test_the_floor_is_closed_until_the_pillar_falls() -> void:
-	var ways: Node = (await _open(DORM)).get_node("ClosedWays")
-	assert_eq(ways._up.size(), 8, "four flights and four lifts")
+func test_the_stairs_only_lead_to_the_study_hall_until_the_pillar_falls() -> void:
+	var dorm: Node3D = await _open(DORM)
+	var ways: Node = dorm.get_node("ClosedWays")
+	assert_eq(ways._up.size(), 4, "four flights")
+	assert_eq(ways._covers.size(), 4, "four lifts")
 	assert_eq(ways._down.size(), 4)
+	assert_eq(ways._up[0].get_parent(), dorm.get_node("Block").levels[4])
+	assert_eq(ways._down[0].get_parent(), dorm.get_node("Block").levels[2])
 	GameState.finish_chapter(GameState.Chapter.STRESS)
 	assert_eq(ways._down.size(), 4)
 	GameState.confirm_pillar_fall(1)
-	assert_eq(ways._up.size() + ways._down.size(), 0)
+	assert_eq(ways._up.size() + ways._down.size() + ways._covers.size(), 0)
 
 
 func test_nothing_of_it_is_left_after_the_exam() -> void:

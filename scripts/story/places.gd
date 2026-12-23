@@ -33,4 +33,5 @@ static func _take_air(place: Node3D) -> Environment:
 	var air: Environment = (found[0] as WorldEnvironment).environment
 	for node: Node in found:
 		node.free()
-	return air
+	# Its light may change, and the other places share the file.
+	return air.duplicate()

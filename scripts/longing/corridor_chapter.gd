@@ -9,6 +9,8 @@ const Endless = preload("res://scripts/longing/endless_corridor.gd")
 @export var endless: Endless
 @export var player: CharacterBody3D
 @export var entry: Node3D
+## Part of the dorm. Begins when the player steps in.
+@export var hosted: bool = false
 
 @onready var _tone: AudioStreamPlayer = $Tone
 @onready var _clock: AudioStreamPlayer3D = $Clock
@@ -16,16 +18,25 @@ const Endless = preload("res://scripts/longing/endless_corridor.gd")
 
 func _ready() -> void:
 	(_tone.stream as AudioStreamOggVorbis).loop = true
-	_tone.play()
+	endless.hair_given.connect(_on_hair_given)
+	endless.pillar_fallen.connect(_on_pillar_fallen)
+	endless.left.connect(_on_left)
+	$Tick.timeout.connect(_clock.play)
+	if hosted:
+		endless.use_air(get_meta("air"))
+		endless.set_physics_process(false)
+		return
 	var spawn: Marker3D = entry.get_node("Spawn")
 	player.global_position = spawn.global_position
 	player.global_rotation.y = spawn.global_rotation.y
 	# The player has just opened it.
 	(entry.get_node("Door") as InteractiveDoor).set_open(true)
-	endless.hair_given.connect(_on_hair_given)
-	endless.pillar_fallen.connect(_on_pillar_fallen)
-	endless.left.connect(_on_left)
-	$Tick.timeout.connect(_clock.play)
+	arrive()
+
+
+func arrive() -> void:
+	_tone.play()
+	endless.set_physics_process(true)
 
 
 func _on_hair_given() -> void:

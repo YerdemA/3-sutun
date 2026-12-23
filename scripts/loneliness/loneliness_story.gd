@@ -3,6 +3,9 @@ extends Node3D
 ## Child of the dorm. Brings the moments of Bölüm 2 into the building: the mirror, the
 ## roll call in the corridor and the whispers that lead to Defne.
 
+## The second pillar is about to fall and the player stands in the own room.
+signal returned
+
 const LINES: DialogueResource = preload("res://dialogue/loneliness.dialogue")
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Market = preload("res://scripts/loneliness/market.gd")
@@ -60,6 +63,7 @@ func _begin() -> void:
 		_hidden = get_parent().find_child("HiddenRoom", true, false)
 		_hidden.spoken.connect(_on_voice_requested)
 		_hidden.rescue_started.connect(_on_rescue_started)
+		_hidden.rescue_over.connect(_on_rescue_over)
 		_hidden.begin()
 		_guide.source = _hidden.defne
 		GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
@@ -146,6 +150,16 @@ func _on_rescue_started() -> void:
 	_speaker.stop()
 	_mirror.haunted = false
 	night.give_lights_back()
+
+
+## The way out of the hidden room is the player's own door.
+func _on_rescue_over() -> void:
+	var way: Way = Way.new()
+	way.dorm = get_parent()
+	way.player = player
+	add_child(way)
+	var home: Passage = way.join_home(_hidden.door, _hidden.defne.global_position)
+	home.entered.connect(returned.emit)
 
 
 func _is_roll_heard() -> bool:

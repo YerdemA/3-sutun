@@ -46,11 +46,16 @@ func _ready() -> void:
 	hair.finished.connect(_on_hair_left)
 	figure.presence = 1.0
 	if surroundings:
-		_air = surroundings.environment.duplicate()
-		_entrance_air = _air.ambient_light_energy
-		surroundings.environment = _air
+		surroundings.environment = surroundings.environment.duplicate()
+		use_air(surroundings.environment)
 	_lay(0)
 	_move_figure()
+
+
+## The light of this air follows the lamps from now on.
+func use_air(air: Environment) -> void:
+	_air = air
+	_entrance_air = air.ambient_light_energy
 
 
 func _physics_process(delta: float) -> void:

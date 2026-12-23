@@ -6,6 +6,8 @@ extends Node3D
 ## A line of Defne. The story plays it from where she is.
 signal spoken(line_id: StringName)
 signal rescue_started
+## Defne is safe. The way out leads somewhere else now.
+signal rescue_over
 
 const Sight = preload("res://scripts/atmosphere/sight.gd")
 const LoneConfig = preload("res://scripts/loneliness/loneliness_config.gd")
@@ -34,7 +36,6 @@ func _ready() -> void:
 	# Takes every body behind the wall out of the physics space.
 	opened.process_mode = Node.PROCESS_MODE_DISABLED
 	defne.interacted.connect(_on_defne_used)
-	door.toggled.connect(_on_door_toggled)
 	rescue.spoken.connect(spoken.emit)
 
 
@@ -84,13 +85,8 @@ func _on_defne_used(actor: CharacterBody3D) -> void:
 		return
 	door.set_open(false)
 	rescue_started.emit()
-	rescue.play(actor)
-
-
-## The way out of this room is the player's own door.
-func _on_door_toggled(opening: bool) -> void:
-	if opening and rescue.state == Rescue.State.OVER:
-		SceneFade.change_to(get_tree(), GameState.config.room_scene)
+	await rescue.play(actor)
+	rescue_over.emit()
 
 
 func _lit(tint: Color, warmth: float) -> ShaderMaterial:

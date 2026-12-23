@@ -3,6 +3,9 @@ extends Node
 ## Child of the school that has leaked into the dorm. The boards play the three home
 ## videos in order, then the figure in the last classroom asks for the hair.
 
+## A film is over, or the figure has asked for the hair.
+signal went_on
+
 const MemoryBoard = preload("res://scripts/longing/memory_board.gd")
 const MotherFigure = preload("res://scripts/longing/mother_figure.gd")
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
@@ -10,6 +13,8 @@ const BOARD: PackedScene = preload("res://scenes/longing/memory_board.tscn")
 const LINES: DialogueResource = preload("res://dialogue/longing.dialogue")
 
 @export var config: LongingConfig = preload("res://data/longing_config.tres")
+## Part of the dorm: no hallway, each classroom has its own way in.
+@export var hosted: bool = false
 ## Holds Spawn, Exit and Classroom1 to Classroom3.
 @export var school: Node3D
 @export var player: CharacterBody3D
@@ -37,11 +42,11 @@ func _ready() -> void:
 		board.ended.connect(_on_board_ended.bind(index))
 		boards.append(board)
 	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
-	exit.toggled.connect(_on_exit_toggled)
-	var spawn: Marker3D = school.get_node("Spawn")
-	player.global_position = spawn.global_position
-	player.global_rotation.y = spawn.global_rotation.y
-	$Kitchen.play()
+	if not hosted:
+		var spawn: Marker3D = school.get_node("Spawn")
+		player.global_position = spawn.global_position
+		player.global_rotation.y = spawn.global_rotation.y
+		$Kitchen.play()
 	_refresh()
 
 
@@ -63,7 +68,7 @@ func _refresh() -> void:
 	for index: int in range(1, GameState.MEMORIES + 1):
 		_room(index).get_node("Door").locked = index > seen + 1
 	exit.locked = not GameState.mother_called
-	if seen < GameState.MEMORIES:
+	if seen < GameState.MEMORIES and not hosted:
 		_far.global_position = boards[seen].global_position
 		_far.play()
 	else:
@@ -85,17 +90,13 @@ func call_for_hair() -> void:
 	GameState.hear_call()
 	calling = false
 	_refresh()
+	went_on.emit()
 
 
 func _on_board_ended(index: int) -> void:
 	GameState.see_memory(index)
 	_refresh()
-
-
-func _on_exit_toggled(opening: bool) -> void:
-	if opening:
-		GameState.came_from = &"school"
-		SceneFade.change_to(get_tree(), GameState.config.room_scene)
+	went_on.emit()
 
 
 func _room(index: int) -> Node3D:

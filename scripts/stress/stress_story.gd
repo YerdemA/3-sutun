@@ -48,7 +48,7 @@ func _ready() -> void:
 ## The night begins after this node is ready.
 func _begin() -> void:
 	# The board is a part of the floor and is hidden together with it.
-	$Board.reparent(block.levels[config.study_floor], false)
+	$Board.reparent(block.levels[config.board_floor], false)
 	study_door = block.nearest_door(config.study_floor, config.study_door)
 	$Way.came_home.connect(_on_came_home)
 	$Lead.begin(calendar, player)
@@ -60,7 +60,7 @@ func _update(chapter: GameState.Chapter) -> void:
 		night.begun and chapter == GameState.Chapter.STRESS and GameState.pending_pillar == 0
 	)
 	calendar.running = active
-	$Lead.set_active(active, block.levels[config.study_floor])
+	$Lead.set_active(active, block.levels[config.board_floor])
 	note.visible = active
 	note.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	set_process(active)
@@ -104,9 +104,26 @@ func _on_day_gone(_day: int) -> void:
 ## The closed way opens: light behind one of the doors.
 func _on_day_found() -> void:
 	study_door.set_open(false)
-	_light.shine(study_door, player.global_position, config.spill_energy)
+	_light.shine(study_door, _in_front(), config.spill_energy)
 	$DoorLight/Creak.play()
-	$Way.open_study(study_door, player.global_position)
+	$Way.open_study(study_door, _in_front())
+	_ring()
+
+
+## The corridor on the side of the study door.
+func _in_front() -> Vector3:
+	var spot: Vector3 = study_door.global_position
+	spot.z = block.to_global(Vector3(0, 0, -9.5)).z
+	return spot
+
+
+## The bell of the lesson, two floors up, until the player has come.
+func _ring() -> void:
+	var bell: AudioStreamPlayer3D = $Bell
+	bell.global_position = study_door.global_position + Vector3.UP * 2.4
+	while is_processing() and player.global_position.distance_to(bell.global_position) > 5.0:
+		bell.play()
+		await get_tree().create_timer(config.bell_seconds).timeout
 
 
 func _on_came_home() -> void:
