@@ -110,3 +110,22 @@ func test_papers_fall_while_the_own_one_is_left_alone() -> void:
 	assert_lt(sheets._sheets[0].position.y, 0.05)
 	exam.round_started.emit(2)
 	assert_almost_eq(sheets._sheets[0].position.y, 0.759, 0.001)
+
+
+func test_the_player_never_gets_up_into_it() -> void:
+	body.position = body._local(player.seat.exit.global_position)
+	player.stand_up()
+	var feet: Vector3 = body._local(player.global_position)
+	assert_gt(body.position.distance_to(feet), body.respect)
+
+
+func test_a_player_in_front_of_the_door_does_not_lock_it_in() -> void:
+	player.stand_up()
+	body._on_exam_passed()
+	body.set_physics_process(true)
+	for i: int in 200:
+		if not body.is_physics_processing():
+			break
+		player.global_position = hall.to_global(body.position.move_toward(body._target(), 0.7))
+		body._step()
+	assert_false(body.is_physics_processing(), "gone, although the way was blocked")

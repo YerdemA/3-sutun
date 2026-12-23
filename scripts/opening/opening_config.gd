@@ -36,6 +36,8 @@ var way_to_reader: Array[Vector3] = [Vector3(0, 0, 60), Vector3(0.6, 0, 52), Vec
 @export var welcome_spot: Vector3 = Vector3(0.45, 0, 0.55)
 @export var aim_seconds: float = 0.55
 @export var use_seconds: float = 0.9
+## Longer than the lift needs for one floor.
+@export var press_again_seconds: float = 8.0
 
 @export_group("Evening")
 ## 19:47

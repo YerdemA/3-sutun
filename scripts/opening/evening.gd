@@ -106,6 +106,8 @@ func _say(id: String, who: Node3D) -> void:
 ## Leans over the nightstand, so the hands never let go of anything out of reach.
 func _put_down_wallet() -> void:
 	var place: Vector3 = wallet.global_position
+	# The hands belong to this view. For these few seconds the head stays with them.
+	player.set_held(true)
 	await eyes.look(to_global(BENT), place, config.glance_seconds, config.near_fov)
 	var low: Transform3D = eyes.before(Vector3(0, -0.6, -0.3))
 	_hands.global_transform = low
@@ -120,6 +122,7 @@ func _put_down_wallet() -> void:
 	$Cloth.play()
 	await eyes.bring(_hands, low, config.lift_seconds * 0.6)
 	_hands.hide()
+	player.set_held(true, true)
 
 
 func _lie_down() -> void:

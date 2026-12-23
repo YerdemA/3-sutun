@@ -35,7 +35,8 @@ func _open_exam() -> void:
 	var passage: Passage = _join_hall(
 		study.get_node("ExamDoor"), study.to_global(HALL_SPOT), exam, "WayOut"
 	)
-	passage.entered.connect(exam.arrive)
+	# Whoever steps back and comes in again is still in the same exam.
+	passage.entered.connect(exam.arrive, CONNECT_ONE_SHOT)
 
 
 func _open_home() -> void:

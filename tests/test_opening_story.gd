@@ -142,3 +142,21 @@ func test_the_finger_opens_the_garden() -> void:
 	opening.player.global_position = reader.to_global(Vector3(0.5, 0.05, 1.0))
 	reader.interact(opening.player)
 	assert_true(reader.get_node("Check").disabled)
+
+
+## Nobody can help the character on this way, so all of it has to work.
+func test_the_way_home_goes_all_the_way_by_itself() -> void:
+	var opening: Node3D = await _open(OPENING)
+	GameState.begin_story()
+	var evening: Node3D = opening.get_node("Evening")
+	var player: CharacterBody3D = opening.player
+	player.global_position = opening.get_node("Arrival").to_global(Vector3(0, 0.05, 45))
+	var steps: int = Engine.max_physics_steps_per_frame
+	Engine.time_scale = 5.0
+	Engine.max_physics_steps_per_frame = 40
+	opening.get_node("Arrival/Homeward").go(player)
+	await wait_until(func() -> bool: return evening.state == evening.State.HOME, 200.0)
+	Engine.time_scale = 1.0
+	Engine.max_physics_steps_per_frame = steps
+	assert_eq(evening.state, evening.State.HOME)
+	assert_almost_eq(player.global_position.y, evening.global_position.y, 0.2, "on the own floor")

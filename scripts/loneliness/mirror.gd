@@ -8,6 +8,10 @@ const Arm = preload("res://scripts/room/arm.gd")
 ## The middle of the glass and near its corners, as shares of its size.
 const CORNERS: Array[Vector2] = [
 	Vector2.ZERO,
+	Vector2(-0.45, 0),
+	Vector2(0.45, 0),
+	Vector2(-0.22, 0),
+	Vector2(0.22, 0),
 	Vector2(-0.45, 0.45),
 	Vector2(0.45, 0.45),
 	Vector2(-0.45, -0.45),

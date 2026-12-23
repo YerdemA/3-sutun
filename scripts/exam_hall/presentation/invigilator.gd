@@ -8,6 +8,7 @@ const Footprints = preload("res://scripts/exam_hall/presentation/footprints.gd")
 ## Where the eyes have to rest on the paper, half of its width and depth.
 const PAPER: Vector2 = Vector2(0.24, 0.29)
 
+@export var longest_block: float = 3.0
 @export var steps: Array[AudioStream] = []
 @export var route: Node3D
 ## Places beside the desk. Each one names the stop of the route it goes on to.
@@ -30,6 +31,7 @@ const PAPER: Vector2 = Vector2(0.24, 0.29)
 
 var is_beside: bool = false
 
+var _blocked: float = 0.0
 var _exam: ExamLoop
 var _goal: int = 0
 var _next_step: float = 2.0
@@ -65,6 +67,7 @@ func attach(exam: ExamLoop) -> void:
 	exam.round_started.connect(_on_round_started)
 	exam.hint_triggered.connect(_on_hint)
 	exam.exam_passed.connect(_on_exam_passed)
+	player.stood_up.connect(_make_room)
 	position = _stop(0)
 	$Shape.disabled = false
 	set_physics_process(true)
@@ -104,7 +107,12 @@ func _step() -> void:
 	var next: Vector3 = position.move_toward(goal, stride)
 	if _is_in_the_way(next):
 		_next_step = 0.4
+		_blocked += _next_step
+		# Whoever waits in front of the door must not lock himself in.
+		if _is_leaving and _blocked > longest_block:
+			_leave()
 		return
+	_blocked = 0.0
 	var way: Vector3 = (next - position).normalized()
 	position = next
 	if way.length() > 0.5:
@@ -127,6 +135,20 @@ func _target() -> Vector3:
 ## With the paper left alone it goes on to the front of the hall and waits there.
 func _is_calm() -> bool:
 	return _exam.calm() > 0.4 and _stop(_goal).z < -4.0
+
+
+## Nobody gets up into it. It then goes on from the nearest place that is free.
+func _make_room() -> void:
+	var feet: Vector3 = _local(player.global_position)
+	if position.distance_to(feet) > respect * 1.5:
+		return
+	var best: float = INF
+	for index: int in route.get_child_count():
+		var away: float = _stop(index).distance_to(feet)
+		if away > respect * 1.5 and away < best:
+			best = away
+			_goal = index
+	position = _stop(_goal)
 
 
 func _is_in_the_way(next: Vector3) -> bool:

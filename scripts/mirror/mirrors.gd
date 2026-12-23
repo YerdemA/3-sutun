@@ -112,6 +112,10 @@ func _nearest() -> Glass:
 	for glass: Glass in glasses:
 		var at: Vector3 = glass.parent.to_global(glass.at)
 		var away: float = at.distance_to(_camera.global_position)
+		# Never one that hangs on the other side of the wall.
+		var out: Vector3 = glass.parent.global_basis * glass.out
+		if out.dot(_camera.global_position - at) <= 0.0:
+			continue
 		if away < closest and not (own_mirror.visible and _is_own(at)):
 			closest = away
 			best = glass

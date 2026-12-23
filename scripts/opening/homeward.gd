@@ -41,19 +41,30 @@ func _ride() -> void:
 	await stroll.to(block.to_global(Vector3(config.lift_front, 0, line)))
 	var call_key: Node3D = lift.get_node("Stop1")
 	await _use(call_key, 0.0)
-	call_key.interact(_player)
-	stroll.watch(lift.cabin.global_position + Vector3.UP * 1.5)
-	await _until(lift.waits_at.bind(1))
+	await _press_until(call_key, 1, lift, lift.cabin, Vector3(0, 1.5, 0))
 	await stroll.to(lift.cabin.to_global(Vector3(0, 0, -1.0)))
 	var key: Node3D = lift.cabin.get_node("Floor%d" % FLOOR)
 	await _use(key, 0.0)
-	key.interact(_player)
-	await eyes.pause(config.use_seconds)
-	stroll.watch(lift.cabin.to_global(Vector3(0, 1.55, 2.5)))
-	while not lift.waits_at(FLOOR):
-		stroll.watch(lift.cabin.to_global(Vector3(0, 1.55, 2.5)))
-		await get_tree().physics_frame
+	await _press_until(key, FLOOR, lift, lift.cabin, Vector3(0, 1.55, 2.5))
+	# The way ahead begins on this floor, whatever happened during the ride.
+	if absf(_player.global_position.y - lift.cabin.global_position.y) > 0.4:
+		_player.global_position = lift.cabin.to_global(Vector3(0, 0.03, -1.0))
 	await stroll.to(block.to_global(Vector3(config.lift_front, 0, line)), false)
+
+
+## A key does nothing while the lift is busy, so it is pressed again if nobody comes.
+## Meanwhile the head rests on `sight`, a place in the cabin.
+func _press_until(
+	key: Node3D, floor_index: int, lift: Node3D, cabin: Node3D, sight: Vector3
+) -> void:
+	var left: float = 0.0
+	while not lift.waits_at(floor_index):
+		if left <= 0.0:
+			key.interact(_player)
+			left = config.press_again_seconds
+		stroll.watch(cabin.to_global(sight))
+		await get_tree().physics_frame
+		left -= get_physics_process_delta_time()
 
 
 func _enter_room() -> void:
@@ -79,11 +90,6 @@ func _use(target: Node3D, along: float) -> void:
 	_player.get_node("Camera3D/Arm").use(target, "press")
 	stroll.hold(false)
 	await eyes.pause(along)
-
-
-func _until(condition: Callable) -> void:
-	while not condition.call():
-		await get_tree().physics_frame
 
 
 static func _points(spots: Array[Vector3], from: Node3D) -> Array[Vector3]:
