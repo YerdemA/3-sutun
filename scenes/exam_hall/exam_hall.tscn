@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/faulty_lamps.gd" id="faulty"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/lamp_click.wav" id="lamp_click"]
 [ext_resource type="Script" path="res://scripts/story/exam_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/logic/exam_loop.gd" id="loop"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/answer_sheet.gd" id="interact"]
@@ -80,7 +82,7 @@ position = Vector3(0, 0, -21)
 
 [node name="Daylight" type="DirectionalLight3D" parent="."]
 rotation_degrees = Vector3(-39, -27, 0)
-light_energy = 0.3
+light_energy = 0.14
 light_color = Color(0.66,0.8,1,1)
 shadow_enabled = true
 directional_shadow_max_distance = 45.0
@@ -410,3 +412,13 @@ own_desk = NodePath("../Desks/Desk18")
 stream = ExtResource("rustle")
 volume_db = -9.0
 unit_size = 4.0
+
+[node name="FaultyLamps" type="Node" parent="." node_paths=PackedStringArray("lights", "hall")]
+script = ExtResource("faulty")
+lights = NodePath("../Hall/Lights")
+hall = NodePath("../Hall")
+
+[node name="Click" type="AudioStreamPlayer3D" parent="FaultyLamps"]
+stream = ExtResource("lamp_click")
+volume_db = -14.0
+unit_size = 5.0

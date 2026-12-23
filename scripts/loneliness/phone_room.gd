@@ -61,6 +61,7 @@ func _set_awake(awake: bool) -> void:
 func _on_answered(_actor: CharacterBody3D) -> void:
 	$Phone/Shape.set_deferred("disabled", true)
 	$Phone/Ring.stop()
+	add_to_group(Subtitles.TALK)
 	var cue: String = "phone_home"
 	while true:
 		var line: DialogueLine = await LINES.get_next_dialogue_line(cue)
@@ -86,6 +87,7 @@ func _on_answered(_actor: CharacterBody3D) -> void:
 	bath_door.swing_seconds *= 4.0
 	bath_door.set_open(true)
 	answered.emit()
+	remove_from_group(Subtitles.TALK)
 	player.get_node("InnerVoice").think("phone_home")
 
 

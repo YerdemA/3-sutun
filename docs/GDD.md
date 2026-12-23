@@ -168,6 +168,7 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 **Döngü**
 
 - Süre bitince salon kararır, zil çalar ve sınav baştan başlar. Sorular her turda değişir, ezberlenemez.
+- Salon baştan loştur: iki lamba ölüdür, üçü kendi kendine sönüp yanar. Oyuncu kâğıda dokunmadan bekleyince arızalı lambalar da durulur.
 - Her tur daha bunaltıcıdır: ışık azalır, takvim yaprakları daha hızlı dökülür, iç ses sertleşir.
 - 3-4. turda patlama gelir: “Neden hep benim başıma geliyor?”
 
@@ -293,6 +294,7 @@ Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ek
 
 - Bulunan her şey saklanır. **Tab** buluntuları sırayla ele alır, **G** eli boşaltır. Pencere, liste ya da bildirim yoktur, yalnızca kol görünür.
 - İç ses her buluntuyu yorumlar ve bir sonraki adım için küçük bir ipucu verir.
+- Biri telefonda konuşurken ya da karakter bir buluntu üzerine düşünürken uzaktan gelen sesler susar, sonra yavaşça döner.
 - Altyazılar altta yarı saydam koyu bir kutudadır: üstte sarı harflerle konuşan ([İç Ses] gibi), altında tırnak içinde söz.
 - Üç el yazısı birbirinden farklıdır: ders notları, Defne, 2025’te kaybolan öğrenci. Defne’nin çizimleri bastırarak karalanmış ve rahatsız edicidir.
 

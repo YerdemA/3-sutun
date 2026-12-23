@@ -110,7 +110,7 @@ Bir sıranın altında, fotoğrafı silinmiş bir öğrenci kartı bulur. 2025�
 
 ### Sahne 8 · İç. Sınav salonu.
 
-Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan adımlar duyulur. Her adım yerde ıslak bir iz bırakır. İzler bir insana ait değildir. KARAKTER izlerin üstünden geçemez, görünmeyen bir gövdeye takılır.
+Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Salon loştur. İki lamba yanmaz, birkaçı kendi kendine sönüp yeniden yanar. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan adımlar duyulur. Her adım yerde ıslak bir iz bırakır. İzler bir insana ait değildir. KARAKTER izlerin üstünden geçemez, görünmeyen bir gövdeye takılır.
 
 Kâğıda eğildiğinde gözünün ucunda, sıranın yanında kıllı iki bacak durur. Başını kaldırdığı anda orada kimse yoktur. Her seferinde başka bir yerde durur. Gözetmen odur.
 

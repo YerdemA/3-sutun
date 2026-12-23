@@ -67,13 +67,20 @@ func _begin() -> void:
 
 
 func _process(delta: float) -> void:
+	var talk: bool = Subtitles.is_talk(get_tree())
 	if _mirror.visible:
 		_mirror.follow(_camera, delta)
 	if _market:
-		_market.follow(_camera.global_position, delta, _is_roll_heard())
+		_market.follow(_camera.global_position, delta, _is_roll_heard() or talk)
 	if _hidden:
 		_hidden.follow(_camera)
-	if not _mirror.haunted or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]:
+	if _mirror.haunted and _is_roll_heard():
+		_roll.set_process(not talk)
+	if (
+		talk
+		or not _mirror.haunted
+		or _roll.state not in [RollCall.State.IDLE, RollCall.State.PAUSED]
+	):
 		return
 	var spot: Vector3 = night.corridor_spot(_camera.global_position, _roll.config.speaker_distance)
 	var ready_to_read: bool = (

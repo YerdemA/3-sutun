@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	if _gap(current) < silent_distance:
 		finish(current)
 		return
-	if _voice.playing:
+	if _voice.playing or Subtitles.is_talk(get_tree()):
 		return
 	_wait -= delta
 	if _wait > 0.0:

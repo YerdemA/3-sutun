@@ -52,10 +52,12 @@ func _speak() -> void:
 				break
 			while Subtitles.is_someone_speaking(get_tree()):
 				await _pause(0.2)
+			add_to_group(Subtitles.TALK)
 			var seconds: float = maxf(line.text.length() * seconds_per_letter, least_seconds)
 			$Subtitles.say(line, seconds)
 			await _pause(seconds + pause_seconds * 0.5)
 			cue = line.next_id
+		remove_from_group(Subtitles.TALK)
 	_busy = false
 
 

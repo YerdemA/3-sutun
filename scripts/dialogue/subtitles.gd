@@ -5,6 +5,8 @@ extends CanvasLayer
 ## the words. The thoughts of the character come with a whisper nobody can make out.
 
 const GROUP: StringName = &"subtitles"
+## Whoever is in the middle of a conversation or a thought, pauses included.
+const TALK: StringName = &"talk"
 ## The camera of the player.
 const EYES: StringName = &"eyes"
 const LetterEffect = preload("res://scripts/dialogue/letter_effect.gd")
@@ -21,6 +23,8 @@ const FADE_SECONDS: float = 0.5
 @export var looks: Dictionary[String, VoiceLook] = {}
 @export var other_look: VoiceLook
 @export var whispers: Array[AudioStream] = []
+## Voices of the building. They give way to a talk instead of being one.
+@export var from_afar: bool = false
 
 var words: String = ""
 
@@ -39,6 +43,16 @@ var _effect: LetterEffect = LetterEffect.new()
 static func is_someone_speaking(tree: SceneTree) -> bool:
 	for layer: Node in tree.get_nodes_in_group(GROUP):
 		if (layer as Subtitles).box.visible:
+			return true
+	return false
+
+
+## True while the building should not interrupt.
+static func is_talk(tree: SceneTree) -> bool:
+	if tree.get_first_node_in_group(TALK):
+		return true
+	for layer: Node in tree.get_nodes_in_group(GROUP):
+		if (layer as Subtitles).box.visible and not (layer as Subtitles).from_afar:
 			return true
 	return false
 
