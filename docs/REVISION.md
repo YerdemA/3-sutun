@@ -157,6 +157,9 @@ both directions after the call. Confirm that rule and align the test with it.
 Done by Claude, 2026-12-23: both tests, the mirrored footprints, and new versions of the 20
 sounds named below. The voices wait for a voice model that Erdem has to approve.
 
+A second and third listening on the same day found all 20 rebuilt sounds better. The least
+convincing one is echo_8. The final automatic playthrough, in three parts, reached the end.
+
 ### Codex listening pass · T-060
 
 I listened to 27 night cues and all 16 voice clips in isolation. These are listening notes,

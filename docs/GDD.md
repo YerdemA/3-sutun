@@ -194,6 +194,9 @@ Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbe
 - Katlar ve kız yurduna bağlanan koridor oyuncu iz buldukça erişilebilir olur. Kapalı yol bir demir kapı ya da asansörde sönük bir düğmedir, hiçbir zaman bir mesaj değildir.
 - Belirli bir sıra yoktur. Oyun bir sonraki adımı “kaç iz bulundu” ile açar, “hangi sırayla bulundu” ile değil. Toplam 15 iz vardır (5 atkı parçası, 6 defter sayfası, 4 duvar yazısı): başta 1-2. katlar, bahçe ve bodrum, sonra 6. kata kadar, en son bütün katlar açılır (eşikler `data/trace_config.tres` içinde); oda, 6 defter sayfasının hepsi bulununca belirir.
 - Her katta Defne’yi anlatan bir an vardır: bahçede karlı bir bank, 4’te karanlıkta parlayan yazı, 5’te çalan telefon ve annesine “iyiyim” diyen Defne, 6’da buğulanan ayna, 7 ve 8’de hep başka kattan gelen adımlar.
+- **Bahçedeki bank:** Giriş koridorunda küçük, çıplak ayak izleri belirir ve oyuncunun birkaç adım önünden karların içindeki banka gider. Geri dönen iz yoktur.
+- **Yemekhane:** Sandalyeler masaların üstündedir, yalnız bir kişilik yer hazırdır ve çorba hâlâ sıcaktır. Defter sayfası alındıktan sonra, oyuncu bakmazken bütün salon kurulmuş olur.
+- **Katlarda kalanlar:** Gece 2’den 10’a her katta, o katın sesinin geldiği kapının yanında ışık altında dokunulabilen tek bir eşya durur (radyo, çay, saz, terlik, top, okey masası, yatak, bavul, kuş tüyü). Dokununca ses verir ve karakter tek bir cümle düşünür. İtilen top, bakılmadığı bir anda yerine döner. Bunlar iz sayılmaz.
 - Karakterle Defne arasında telefon görüşmesi yoktur. Defne ile ilk birebir temas bölümün sonunda, odada gerçekleşir.
 
 **Üç tür iz** (bina geneline dağınık, her sırayla bulunabilir)
