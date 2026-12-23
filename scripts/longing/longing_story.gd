@@ -1,101 +1,100 @@
 extends Node3D
 
-## Child of the dorm. One door of the second floor leads to the school until the mother
-## has called. After that the storage in the basement is open instead.
+## Child of the dorm. The lullaby leads up the floors, to one classroom after the other.
+## After the call of the mother the storage in the basement is open instead.
 
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Block = preload("res://scripts/lobby/block.gd")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
+const DoorLight = preload("res://scripts/story/door_light.gd")
 const LongingConfig = preload("res://scripts/longing/longing_config.gd")
-const SCHOOL: String = "res://scenes/longing/school_chapter.tscn"
-const CORRIDOR: String = "res://scenes/longing/corridor_chapter.tscn"
 
 @export var config: LongingConfig = preload("res://data/longing_config.tres")
 @export var night: Night
 @export var block: Block
 @export var player: CharacterBody3D
 
-var school_door: HingedDoor
+## The doors that lead to the three classrooms.
+var class_doors: Array[HingedDoor] = []
 
-@onready var _light: Node3D = $DoorLight
-@onready var _haze: ShaderMaterial = $DoorLight/Haze.material_override
-@onready var _spill: ShaderMaterial = $DoorLight/Spill.material_override
+@onready var _light: DoorLight = $DoorLight
 @onready var _lullaby: AudioStreamPlayer3D = $DoorLight/Lullaby
 
 
 func _ready() -> void:
-	_light.hide()
 	(_lullaby.stream as AudioStreamOggVorbis).loop = true
-	GameState.chapter_changed.connect(_update)
+	GameState.chapter_changed.connect(_update.unbind(1))
 	_begin.call_deferred()
+	night.started.connect(_update, CONNECT_DEFERRED)
 
 
 ## The night begins after this node is ready.
 func _begin() -> void:
-	school_door = block.nearest_door(config.school_floor, config.school_door)
-	night.keep_shut(school_door)
-	school_door.toggled.connect(_on_school_door_toggled)
-	_storage_door().toggled.connect(_on_storage_door_toggled)
-	_update(GameState.chapter)
-	if GameState.came_from == &"school" and night.begun:
-		_arrive()
-	GameState.came_from = &""
+	for spot: Vector3 in config.class_doors:
+		var door: HingedDoor = block.nearest_door(int(spot.y), Vector3(spot.x, 0, spot.z))
+		night.keep_shut(door)
+		class_doors.append(door)
+	_update()
 
 
-func _update(chapter: GameState.Chapter) -> void:
+func _update() -> void:
 	var active: bool = (
-		night.begun and chapter == GameState.Chapter.LONGING and GameState.pending_pillar == 0
+		night.begun
+		and GameState.chapter == GameState.Chapter.LONGING
+		and GameState.pending_pillar == 0
 	)
-	var leaks: bool = active and not GameState.mother_called
-	_light.visible = active
-	if leaks:
-		school_door.set_open(false)
-		_light.global_transform = school_door.closed_transform()
-	else:
-		# Light under the storage door now. The other side of that leaf faces the player.
-		var storage: InteractiveDoor = _storage_door()
-		_light.global_transform = storage.closed_transform().rotated_local(Vector3.UP, PI)
-		_light.translate_object_local(Vector3.LEFT * storage.width)
-	_haze.set_shader_parameter("energy", 0.0)
-	_spill.set_shader_parameter("energy", config.haze_energy)
-	if leaks:
-		_lullaby.play()
-	else:
-		_lullaby.stop()
 	_storage_door().locked = not (active and GameState.mother_called)
-
-
-## The haze fills the doorway, so nobody sees an ordinary room behind it.
-func _on_school_door_toggled(opening: bool) -> void:
-	if not opening or not _lullaby.playing:
+	if not active:
+		_light.hide()
+		_lullaby.stop()
 		return
-	player.call("set_held", true)
-	var grow: Tween = create_tween()
-	grow.tween_method(_set_haze, 0.0, config.haze_open, school_door.swing_seconds * 0.4)
-	SceneFade.change_to(get_tree(), SCHOOL)
+	if $Way.school == null:
+		$Way.prepare(get_parent(), player)
+		$Way.story.went_on.connect(_on_went_on)
+	_lead_on()
 
 
-func _set_haze(energy: float) -> void:
-	_haze.set_shader_parameter("energy", energy)
+## The film has ended. The next door is chosen while the player is still in the classroom.
+func _on_went_on() -> void:
+	if GameState.memories_seen == GameState.MEMORIES and not GameState.mother_called:
+		return
+	for passage: Node in $Way.get_children():
+		if passage is Passage:
+			(passage as Passage).done = true
+			(passage as Passage).closed.connect(_lead_on)
+	# The way back has to stay, so only the sound moves on for now.
+	_storage_door().locked = not GameState.mother_called
+	_light.shine(_next_door(), _front_of(_next_door()), config.haze_energy)
 
 
-func _on_storage_door_toggled(opening: bool) -> void:
-	if opening:
-		SceneFade.change_to(get_tree(), CORRIDOR)
+## Light under the next door, and she sings behind it.
+func _lead_on() -> void:
+	var door: HingedDoor = _next_door()
+	var front: Vector3 = _front_of(door)
+	if not GameState.mother_called:
+		door.set_open(false)
+	_light.shine(door, front, config.haze_energy)
+	if not _lullaby.playing:
+		_lullaby.play()
+	if GameState.mother_called:
+		$Way.open_corridor(door, front)
+	else:
+		$Way.open_classroom(class_doors.find(door) + 1, door, front)
 
 
-## Out of the same door, with the corridor in front.
-func _arrive() -> void:
-	var middle: Vector3 = school_door.closed_transform() * Vector3(school_door.width / 2.0, 0, 0)
-	var out: Vector3 = _outwards()
-	player.global_position = middle + out * 0.8 + Vector3.UP * 0.01
-	player.global_rotation.y = atan2(-out.x, -out.z)
+func _next_door() -> HingedDoor:
+	if GameState.mother_called:
+		return _storage_door()
+	return class_doors[mini(GameState.memories_seen, class_doors.size() - 1)]
 
 
-## From the door into the corridor.
-func _outwards() -> Vector3:
-	var hall_z: float = block.to_global(Vector3(0, 0, -9.5)).z
-	return Vector3(0, 0, signf(hall_z - school_door.global_position.z))
+## A spot in the corridor in front of `door`, or in the storage.
+func _front_of(door: HingedDoor) -> Vector3:
+	var middle: Vector3 = door.closed_transform() * Vector3(door.width / 2.0, 0, 0)
+	if door == _storage_door():
+		return (door.get_parent() as Node3D).global_position
+	middle.z = block.to_global(Vector3(0, 0, -9.5)).z
+	return middle
 
 
 func _storage_door() -> InteractiveDoor:

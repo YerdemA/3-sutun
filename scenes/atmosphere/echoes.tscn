@@ -1,0 +1,83 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/atmosphere/echoes.gd" id="echoes"]
+[ext_resource type="Script" path="res://scripts/atmosphere/echo.gd" id="echo"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_1.ogg" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_2.ogg" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_3.ogg" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_4.ogg" id="s4"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_5.ogg" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_6.ogg" id="s6"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_7.ogg" id="s7"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_8.ogg" id="s8"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_9.ogg" id="s9"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/echo_10.ogg" id="s10"]
+
+[sub_resource type="Resource" id="Echo1"]
+script = ExtResource("echo")
+sound = ExtResource("s1")
+storey = 1
+spot = Vector2(-10.6, -1.0)
+has_door = false
+
+[sub_resource type="Resource" id="Echo2"]
+script = ExtResource("echo")
+sound = ExtResource("s2")
+storey = 2
+spot = Vector2(17.06, -11)
+
+[sub_resource type="Resource" id="Echo3"]
+script = ExtResource("echo")
+sound = ExtResource("s3")
+storey = 3
+spot = Vector2(-17.06, -8)
+
+[sub_resource type="Resource" id="Echo4"]
+script = ExtResource("echo")
+sound = ExtResource("s4")
+storey = 4
+spot = Vector2(20.54, -8)
+
+[sub_resource type="Resource" id="Echo5"]
+script = ExtResource("echo")
+sound = ExtResource("s5")
+storey = 5
+spot = Vector2(17.06, -8)
+
+[sub_resource type="Resource" id="Echo6"]
+script = ExtResource("echo")
+sound = ExtResource("s6")
+storey = 6
+spot = Vector2(-17.06, -11)
+
+[sub_resource type="Resource" id="Echo7"]
+script = ExtResource("echo")
+sound = ExtResource("s7")
+storey = 7
+spot = Vector2(-7.46, -8)
+
+[sub_resource type="Resource" id="Echo8"]
+script = ExtResource("echo")
+sound = ExtResource("s8")
+storey = 8
+spot = Vector2(20.54, -11)
+
+[sub_resource type="Resource" id="Echo9"]
+script = ExtResource("echo")
+sound = ExtResource("s9")
+storey = 9
+spot = Vector2(-20.54, -8)
+
+[sub_resource type="Resource" id="Echo10"]
+script = ExtResource("echo")
+sound = ExtResource("s10")
+storey = 10
+spot = Vector2(17.06, -8)
+
+[node name="Echoes" type="Node3D"]
+script = ExtResource("echoes")
+echoes = Array[ExtResource("echo")]([SubResource("Echo1"), SubResource("Echo2"), SubResource("Echo3"), SubResource("Echo4"), SubResource("Echo5"), SubResource("Echo6"), SubResource("Echo7"), SubResource("Echo8"), SubResource("Echo9"), SubResource("Echo10")])
+
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+unit_size = 6.0
+max_distance = 26.0

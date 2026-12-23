@@ -31,6 +31,11 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_sounds.gd" id="sounds"]
 
+[ext_resource type="Script" path="res://scripts/longing/interactive_door.gd" id="locked_door"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
+[ext_resource type="PackedScene" path="res://scenes/stress/door_light.tscn" id="light"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+
 [sub_resource type="BoxShape3D" id="Podium"]
 size = Vector3(1.04, 1.12, 0.7)
 
@@ -52,8 +57,9 @@ material = SubResource("Ink")
 [sub_resource type="BoxShape3D" id="PaperBounds"]
 size = Vector3(0.28, 0.016, 0.39)
 
-[node name="ExamHall" type="Node3D"]
+[node name="ExamHall" type="Node3D" node_paths=PackedStringArray("player")]
 script = ExtResource("script")
+player = NodePath("PS1View/World/Player")
 
 [node name="Hall" parent="." instance=ExtResource("hall")]
 position = Vector3(0, 0, 0)
@@ -302,12 +308,25 @@ script = ExtResource("loop")
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
 
-[node name="CaptionTimer" type="Timer" parent="."]
-one_shot = true
+[node name="WayOut" parent="." instance=ExtResource("door")]
+position = Vector3(-4.54, 0, 5.87)
+script = ExtResource("locked_door")
+locked = true
+width = 1.08
+height = 2.06
 
-[node name="Story" type="Node" parent="." node_paths=PackedStringArray("exam")]
+[node name="WayLight" parent="." instance=ExtResource("light")]
+
+[node name="Story" type="Node" parent="." node_paths=PackedStringArray("exam", "player", "door", "light")]
 script = ExtResource("story")
 exam = NodePath("../ExamLoop")
+player = NodePath("../PS1View/World/Player")
+door = NodePath("../WayOut")
+light = NodePath("../WayLight")
+
+[node name="Creak" type="AudioStreamPlayer3D" parent="Story"]
+stream = ExtResource("creak")
+unit_size = 7.0
 
 [node name="Sounds" type="Node3D" parent="." node_paths=PackedStringArray("route")]
 script = ExtResource("sounds")

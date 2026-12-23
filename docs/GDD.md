@@ -61,7 +61,7 @@ Kemik ve kalıntılar yalnızca ima edilir: kıyafetler, öğrenci kartları, ya
 - Adı yoktur; gündelik bir isim oyunun büyüsünü bozar. Diyaloglarda arkadaşları “kanka”, annesi “oğlum” der.
 - Bölümü, sınıfı ve yaşı önemli değildir; gerekirse ileride belirlenir.
 - Düşünceleri iç sesle verilir. Yüksek sesle söylediği tek kelime, yoklamadaki “Buradayım.” cevabıdır. Defne’yle konuşmaz; atkıyı sarması cevabın kendisidir.
-- Yıllar önce annesini kaybetmiştir ve onun saç telini cüzdanındaki küçük bir kesede taşır.
+- Yıllar önce annesini kaybetmiştir ve onun saç telini cüzdanının şeffaf gözünde taşır.
 - Taşıdığı üç yük: sınavlardan gelen stres, bir partnerin eksikliğinden gelen yalnızlık ve annesine duyduğu özlem.
 
 **Defne**
@@ -92,11 +92,12 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 
 - Giriş cephesine gömülü, tabanları yere basan üç kalın sütun vardır. Bunlar oyunun adı ve ilerleme göstergesidir.
 - Bahçeye girişte mavi halının yanındaki küçük siyah cihaza parmak okutulur. Kayıp ilanı buradaki panodadır. Kart veya turnike yoktur.
+- Bahçeye, aşağıda kasabanın göründüğü karlı bir yokuştan çıkılır.
 - İki blok girişindeki cam kapılar yaklaşınca iki yana kayar, uzaklaşınca kapanır. Girişlerin bağlandığı koridor dış uçlara doğru kısa, diğer girişe doğru uzundur.
 - Zemin 1. kattır. Bodrum ve 1–10. katlar merdivenle ve asansör panelinden erişilebilir. İki kanat birbirinin aynasıdır. Sol girişte soldaki merdiven bodrumdaki mescit ve lavabolara iner, sağdaki yukarı çıkar. Sağ girişte sağdaki merdiven çamaşırhaneye iner, soldaki yukarı çıkar.
 - Her iki girişin karşısında yukarı çıkan merdivenin iç tarafında yangın merdiveni kapısı, ona dik duvarda asansörler vardır. Yan yana odalar birbirinin ayna görüntüsüdür.
 - Dört kişilik oda. Bir duvar boyunca dört tek kişilik baza, karşılarında bölmeli çalışma masaları vardır. Girişte ahşap dolaplar, odanın sonunda pencere ve petek bulunur. Yataklar kapıdan pencereye doğru 1, 2, 3, 4 olarak numaralanır. Pencere kenarındaki 4 numaralı yatak yalnızca oyuncunun odasında yıllardır boştur. Diğer öğrenci odalarında dört yatağın da nevresimi vardır.
-- Oda koridoru giriş holünün üst katındadır. Hole merdivenle veya asansörle bağlanır. Tüm katlardaki odalara girilebilir.
+- Oda koridoru giriş holünün üst katındadır. Hole merdivenle veya asansörle bağlanır. Odaların çoğu kilitlidir, her bölümde yalnızca içinde bir şey olan birkaç kapı açılır. Kilitli kapılar zorlandıkça içeriden cevap gelir: bir vuruş, kendiliğinden inen bir kol, sönen bir ışık. Her kapı bir şey vaat etmez, ama boş da değildir.
 - Normal merdiven ve yangın merdiveninde her ara sahanlıkta tek pencere bulunur. Soldaki cam sabittir, sağ kanat açılır. Pencerelerden dışarısı görünür.
 - Bodrumun iki tarafı arasında geçiş yoktur. Solda yalnızca mescit, lavabolar ve depo, sağda yalnızca çamaşırhane ve personel odası bulunur. Kapılı çamaşırhanenin sol, sağ ve karşı duvarlarında her çamaşır makinesinin üstünde bir kurutma makinesi vardır.
 - Ortak alanlar: koridorlar, etüt salonu, TV salonu, çamaşırhane, yemekhane, merdivenler, asansörler, bodrum.
@@ -106,7 +107,9 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 - Yurdun aynısıdır ama bozulmuştur: koridorlar fazla uzundur, kapılar yanlış yerlere açılır, eşyalar oyuncu bakmadığında yer değiştirir.
 - Zaman dışarıdakinden farklı akar. Bir gece, içeride haftalara denk gelebilir.
 - Mekânlar birbirine sızar: okulun sınav salonu, karşıdaki Yüksektepe Kız Öğrenci Yurdu’nun koridorları ve annenin evinin parçaları yurdun içinde belirir.
-- Koridorlarda kimse yoktur, ama sesler vardır.
+- Koridorlarda kimse yoktur, ama sesler vardır. Her katın kendi hatırası vardır, bir kapının ardından gelir ve o kapıya varınca bir daha dönmemek üzere kesilir.
+- Bütün mekânlar tek bir dünyadır. Bir kapı başka bir yere açılıyorsa orası kapıdan görünür ve yürüyerek geçilir, ekran kararmaz. Yalnızca oyunun sonundaki ışık ekranı kaplar.
+- Aynalar yansıtır. Bazıları orada olmayan karanlık birini gösterir. O yalnızca aynadadır ve hiçbir şey yapmaz. “Hiçbir varlık görünmez” kuralının tek istisnası budur.
 
 **Fotoğraf referansı kuralları**
 
@@ -116,17 +119,17 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 
 ## Giriş
 
-Giriş otomatik oynanır: oyuncu müdahale edemez, yalnızca baktığı yönü değiştirerek etrafı inceleyebilir. Kontrol, karakterin arkadaşlarına ulaşamadığı anda oyuncuya geçer.
+Giriş yokuşun başından uykuya kadar kesintisiz akar. Yokuşu, bahçeyi ve asansörü oyuncu kendisi yürür, istediği yerde durup etrafa bakar. Yalnızca uzanma ve uyanma kendiliğinden akar. Kontrol, karakterin arkadaşlarına ulaşamadığı anda yeniden oyuncuya geçer.
 
-1. **Yurda dönüş, akşamüstü.** Karakter okuldan yorgun döner. Öğrenciler girip çıkıyor, güvenlik yerinde, dışarıda sesler var. Giriş cephesindeki üç sütun görünür.
-2. **İlk tohumlar.** Bahçe girişindeki panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Yanından geçen iki öğrencinin sohbeti: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
-3. **Oda.** Bir arkadaş yatağında telefonla uğraşıyor, diğeri masada ders çalışıyor. 4 numaralı yatakta çıplak bir şilte var.
-4. **Saç teli.** Karakter cüzdanını komodine bırakırken içindeki keseden annesinin saç teli kısa bir an görünür.
-5. **Uyku.** Duvardaki saat 19:47’yi gösterir. Karakter uzanır, uyuyakalır.
+1. **Yokuş, akşamüstü.** Karakter okuldan yorgun döner. 10-15 saniyelik karlı bir yokuş, aşağıda kasaba, çevrede yerleşke. Yanından geçen iki öğrenci: “Geçen sene biri kaybolmuş.” “Yurttan kaçmıştır.” (kayıp 3).
+2. **Bahçe.** Panoda güneşten solmuş bir kayıp ilanı (kayıp 1). Karakter parmağını okutur. Bahçe ve hol öğrencilerle doludur: sigara içenler, vampir-köylü oynayanlar, top sektirenler. Bu canlılık uyanıştan sonraki boşluğu büyütür. Üç sütun görünür. Asansörle 2. kata çıkılır.
+3. **Oda.** Bir arkadaş yatağında telefonla uğraşıyor, diğeri masada ders çalışıyor. Selamlaşırlar. 4 numaralı yatakta çıplak bir şilte var.
+4. **Saç teli.** Karakter cüzdanını komodine bırakırken şeffaf gözünde annesinin saç teli kısa bir an görünür. Ayrı bir kese yoktur.
+5. **Uyku.** Çalışma masasındaki dijital saat 19:47’yi gösterir. Karakter uzanır, göz kapakları birkaç kez kapanıp açılır, uykuya yenilir.
 6. **Uyanış.** Saat 03:33, oda karanlık, karakter yalnız. İki arkadaşını da arar; ikisinde de “Aradığınız kişiye şu an ulaşılamıyor” anonsu çıkar.
 7. **Kontrol oyuncuya geçer.** Karakter telefonunu ve komodindeki cüzdanını yanına alır; saç teli artık onunladır. Arkadaşlarının nerede olduğuna bakmak için kalktığında hiçbir şeyin uyumadan önceki gibi olmadığını fark eder.
 
-**İkinci oynayış ipucu:** Uyanıştaki saat 03:33’te durmuştur, saniye ibresi kıpırdamaz. Arkadaşlar gerçekte hep odadaydı; yani geçiş anı uykuya dalıştır ve karakter zaten öteki katmanda uyanır.
+**İkinci oynayış ipucu:** Uyanıştaki saat 03:33’te durmuştur, iki noktası yanıp sönmez. Arkadaşlar gerçekte hep odadaydı; yani geçiş anı uykuya dalıştır ve karakter zaten öteki katmanda uyanır.
 
 ## Bölümler arası geçiş
 
@@ -135,8 +138,8 @@ Karakterin odası bölümler arasındaki duraktır. Her bölümün sonunda açı
 | An | Oda | Sonraki bölüme çağrı |
 | --- | --- | --- |
 | Uyanış | Saat 03:33’te durmuş; 4 numaralı yatağın çarşafları serili | Kapalı kapılar, akan takvim |
-| Bölüm 1 sonu | Birinci sütun çöker; saniye ibresi bir kez atıp durur; 4 numaralı yastıkta bir baş izi | Merdiven boşluğundan gelen çamaşır makinesi sesi |
-| Bölüm 2 sonu | İkinci sütun çöker; ibre bir kez daha atar; 4 numaralı yatağın yorganı kenarından açılmış | Bir kapının altından sızan ekran ışığı ve bir mırıldanma |
+| Bölüm 1 sonu | Birinci sütun çöker; saatin iki noktası bir kez yanıp söner; 4 numaralı yastıkta bir baş izi | Merdiven boşluğundan gelen çamaşır makinesi sesi |
+| Bölüm 2 sonu | İkinci sütun çöker; iki nokta bir kez daha yanar; 4 numaralı yatağın yorganı kenarından açılmış | Bir kapının altından sızan ekran ışığı ve bir mırıldanma |
 | Bölüm 3 sonu | Odaya dönülmez. Üçüncü sütun koridorun sonundaki camlı kapıdan görülür; kapıdan geçen karakter sabah yatağında uyanır | Saat yeniden işler |
 
 4 numaralı yatağın adım adım hazırlanması, yurdun karakteri dördüncü kayıp yapmak istediğini yazı göstermeden anlatır.
@@ -149,7 +152,7 @@ Stres bölümü bitirilmesi imkânsız bir sınavla oyuncunun iradesini sınar. 
 
 1. **Bozulmuş yurt.** Oda neredeyse aynıdır ama 4 numaralı yatağın çarşafları serilmiştir. Koridor biraz fazla uzundur, bütün kapılar kapalıdır.
 2. **Akan takvim.** Kat panosundaki sınav takvimi oyuncu her baktığında bir gün ilerler; telefondaki tarih sürekli atlar. İç ses: “Yarın sınav vardı... Bugün müydü?” Karakter sınav haftasının tamamını içeride kaçırdığını hisseder.
-3. **Bulmacalar.** Kapı şifreleri ders notlarındaki formüllerde saklıdır. Etüt salonunda sıralar her girişte yer değiştirir; doğru oturma düzeni bir sonraki kapıyı açar. Kat panosundaki takvimde doğru gün bulununca takvim bir an durur ve kapalı yol açılır.
+3. **Bulmacalar.** Masadaki ders notunda bir formül vardır ama n’nin yazdığı köşe yırtıktır, yanında daire içinde 306 yazar. 3. kattaki 306, kayıp 3’ün odasıdır: her yer aynı formülün denemeleriyle doludur, duvardaki uykusuz gece çentiklerinin sayısı n’dir. Formülün sonucu sınavın günüdür. 4. kattaki etüt salonunda sıralar her girişte yer değiştirir; doğru oturma düzeni sınav salonuna açılan kapıyı açar. Kat panosundaki takvimde doğru gün bulununca takvim bir an durur ve kapalı yol açılır.
 4. **İz.** Etüt salonunda bir sıranın altında kayıp 3’ün, fotoğrafı silinmiş öğrenci kartı bulunur.
 5. **Sınav salonu.** Okulun sınav salonu katmana sızar ve sınav döngüsü başlar. Gözetmen hiç görünmez: kürsü boştur, yalnızca sesi ve sıraların arasında dolaşan ayak sesi vardır.
 
@@ -188,9 +191,13 @@ Yalnızlık bölümü, oyuncunun Defne’yi izlerinden bulup kurtardığı serbe
 **Yapı: kademeli açılan yurt**
 
 - Bodrumdaki çamaşırhanenin arka kapısı normalde orada olmayan bir koridora açılır. Koridor Yüksektepe Kız Öğrenci Yurdu’nun tabelalarıyla doludur.
-- Katlar, çamaşırhane, yemekhane ve kız yurduna bağlanan koridorlar oyuncu iz buldukça erişilebilir olur.
-- Belirli bir sıra yoktur. Oyun bir sonraki adımı “kaç iz bulundu” ile açar, “hangi sırayla bulundu” ile değil. Toplam 15 iz vardır (5 atkı parçası, 6 defter sayfası, 4 duvar yazısı): 4 iz kız yurdu koridorunu, 8 iz üst katları ve yemekhaneyi açar; oda, 6 defter sayfasının hepsi bulununca belirir.
-- Telefon görüşmesi yoktur. Defne ile ilk birebir temas bölümün sonunda, odada gerçekleşir.
+- Katlar ve kız yurduna bağlanan koridor oyuncu iz buldukça erişilebilir olur. Kapalı yol bir demir kapı ya da asansörde sönük bir düğmedir, hiçbir zaman bir mesaj değildir.
+- Belirli bir sıra yoktur. Oyun bir sonraki adımı “kaç iz bulundu” ile açar, “hangi sırayla bulundu” ile değil. Toplam 15 iz vardır (5 atkı parçası, 6 defter sayfası, 4 duvar yazısı): başta 1-2. katlar, bahçe ve bodrum, sonra 6. kata kadar, en son bütün katlar açılır (eşikler `data/trace_config.tres` içinde); oda, 6 defter sayfasının hepsi bulununca belirir.
+- Her katta Defne’yi anlatan bir an vardır: bahçede karlı bir bank, 4’te karanlıkta parlayan yazı, 5’te çalan telefon ve annesine “iyiyim” diyen Defne, 6’da buğulanan ayna, 7 ve 8’de hep başka kattan gelen adımlar.
+- **Bahçedeki bank:** Giriş koridorunda küçük, çıplak ayak izleri belirir ve oyuncunun birkaç adım önünden karların içindeki banka gider. Geri dönen iz yoktur.
+- **Yemekhane:** Sandalyeler masaların üstündedir, yalnız bir kişilik yer hazırdır ve çorba hâlâ sıcaktır. Defter sayfası alındıktan sonra, oyuncu bakmazken bütün salon kurulmuş olur.
+- **Katlarda kalanlar:** Gece 2’den 10’a her katta, o katın sesinin geldiği kapının yanında ışık altında dokunulabilen tek bir eşya durur (radyo, çay, saz, terlik, top, okey masası, yatak, bavul, kuş tüyü). Dokununca ses verir ve karakter tek bir cümle düşünür. İtilen top, bakılmadığı bir anda yerine döner. Bunlar iz sayılmaz.
+- Karakterle Defne arasında telefon görüşmesi yoktur. Defne ile ilk birebir temas bölümün sonunda, odada gerçekleşir.
 
 **Üç tür iz** (bina geneline dağınık, her sırayla bulunabilir)
 
@@ -271,7 +278,7 @@ Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların
 1. **Sabah.** Saat 07:40, oda aydınlık. İki arkadaş da odadadır ve hiçbir yere gitmediklerini söylerler: “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
 2. **Rahatlama.** Karakter ve oyuncu her şeyin bir rüyadan ibaret olduğunu sanar.
 3. **Kanıtlar.**
-   - Cüzdan akşam bırakıldığı gibi komodindedir ama içindeki kese boştur.
+   - Cüzdan akşam bırakıldığı gibi komodindedir ama saç telinin durduğu şeffaf gözü boştur.
    - Saç teli 4 numaralı yatağın çıplak şiltesinin üzerindedir. Karakter onu oraya gerçekte hiç koymamıştır; öteki katmanda bıraktığı hatıra ona ödül olarak geri verilmiştir.
    - Elinde Defne’nin çizdiği mürekkep kalp vardır.
 4. **Son kare.** Pencereden yurdun girişi görünür. Üç sütun ayaktadır ama birinde ince bir çatlak vardır.
@@ -280,10 +287,18 @@ Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların
 
 ## Atmosfer, gerilim ve ses
 
-Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ekranda hiçbir varlık görünmez.
+Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ekranda hiçbir varlık görünmez. Tek istisna aynalardır.
+
+**Oyuncunun elleri**
+
+- Bulunan her şey saklanır. **Tab** buluntuları sırayla ele alır, **G** eli boşaltır. Pencere, liste ya da bildirim yoktur, yalnızca kol görünür.
+- İç ses her buluntuyu yorumlar ve bir sonraki adım için küçük bir ipucu verir.
+- Altyazılar siyah şeritsizdir, her sesin kendi rengi ve hareketi vardır.
+- Üç el yazısı birbirinden farklıdır: ders notları, Defne, 2025’te kaybolan öğrenci. Defne’nin çizimleri bastırarak karalanmış ve rahatsız edicidir.
 
 **Gerilim araçları**
 
+- Uzun bir yürüyüşten sonra durunca arkadan gelen fazladan bir adım.
 - Oyuncu bakmadığında değişen ortam: kapılar, eşyalar, yazılar yer değiştirir.
 - Sonsuz ya da tekrar eden koridorlar, yanlış kattaki aynı oda.
 - Uzaktan gelen sesler: su, adım, yoklama anonsu, kalabalık bir pazar.

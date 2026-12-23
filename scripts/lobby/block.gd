@@ -144,6 +144,8 @@ func _number_doors(level: Node3D, index: int) -> void:
 		plate.add_child(label)
 		if index == 0:
 			_label(plate, DIRECTORY.get_meta("storage" if i == 0 else "office"), 0, .32, .04)
+		elif index == 1 and entry.x > 20.0 and direction > 0:
+			_label(plate, DIRECTORY.get_meta("canteen"), 0, .32, .04)
 	_doors.clear()
 
 

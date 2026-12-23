@@ -34,6 +34,3 @@ farewell_seconds = 6.0
 scarf_seconds = 3.5
 faded_presence = 0.36
 warm_energy = 2.6
-page_seconds = 3.2
-last_page_seconds = 5.0
-page_lift_seconds = 0.55

@@ -1,5 +1,9 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/atmosphere/echoes.tscn" id="echoes"]
+[ext_resource type="PackedScene" path="res://scenes/mirror/mirrors.tscn" id="mirrors"]
+[ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/gate_open.ogg" id="gate_open"]
 [ext_resource type="Script" path="res://scripts/story/room_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/pillar_view.gd" id="window_view"]
 
@@ -21,6 +25,11 @@
 [ext_resource type="PackedScene" path="res://scenes/room/room_signs.tscn" id="signs"]
 
 [ext_resource type="Script" path="res://scripts/loneliness/trace_places.gd" id="places"]
+[ext_resource type="Script" path="res://scripts/loneliness/canteen_way.gd" id="canteen_way"]
+[ext_resource type="PackedScene" path="res://scenes/atmosphere/keepsakes.tscn" id="keepsakes"]
+[ext_resource type="Script" path="res://scripts/story/closed_ways.gd" id="ways"]
+[ext_resource type="Script" path="res://scripts/loneliness/washer_call.gd" id="washer"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/washer_run.ogg" id="washer_run"]
 
 [node name="DormRoom" type="Node3D"]
 script = ExtResource("room")
@@ -60,6 +69,41 @@ night = NodePath("../Night")
 block = NodePath("../Block")
 player = NodePath("../PS1View/World/Player")
 
+[node name="ClosedWays" type="Node" parent="." node_paths=PackedStringArray("night", "block")]
+script = ExtResource("ways")
+night = NodePath("../Night")
+block = NodePath("../Block")
+
+[node name="Open" type="AudioStreamPlayer3D" parent="ClosedWays"]
+stream = ExtResource("gate_open")
+unit_size = 14.0
+max_distance = 90.0
+
+[node name="LockedRooms" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("locked")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
+[node name="Mirrors" parent="." node_paths=PackedStringArray("night", "block", "player", "own_mirror") instance=ExtResource("mirrors")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+own_mirror = NodePath("../Loneliness/Mirror")
+
+[node name="Echoes" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("echoes")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
+[node name="WasherCall" type="AudioStreamPlayer3D" parent="." node_paths=PackedStringArray("night", "block", "player")]
+stream = ExtResource("washer_run")
+unit_size = 9.0
+max_distance = 60.0
+script = ExtResource("washer")
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
 [node name="Loneliness" parent="." node_paths=PackedStringArray("night", "player") instance=ExtResource("loneliness")]
 night = NodePath("../Night")
 player = NodePath("../PS1View/World/Player")
@@ -83,8 +127,25 @@ player = NodePath("../PS1View/World/Player")
 signs = NodePath("../Signs")
 window = NodePath("../WindowView")
 
-[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior")]
+[node name="Keepsakes" parent="." node_paths=PackedStringArray("night", "block", "player") instance=ExtResource("keepsakes")]
+night = NodePath("../Night")
+block = NodePath("../Block")
+player = NodePath("../PS1View/World/Player")
+
+[node name="CanteenWay" type="Node3D" parent="." node_paths=PackedStringArray("night", "block", "visitor")]
+script = ExtResource("canteen_way")
+night = NodePath("../Night")
+block = NodePath("../Block")
+visitor = NodePath("../PS1View/World/Player")
+
+[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior", "player", "canteen_way")]
 script = ExtResource("places")
 block = NodePath("../Block")
 night = NodePath("../Night")
 interior = NodePath("../Interior")
+player = NodePath("../PS1View/World/Player")
+canteen_way = NodePath("../CanteenWay")
+
+[connection signal="returned" from="Stress" to="Story" method="show_pending"]
+[connection signal="returned" from="Loneliness" to="Story" method="show_pending"]
+[connection signal="opened" from="ClosedWays" to="PS1View/World/Player/InnerVoice" method="think" binds= ["way_opened"]]

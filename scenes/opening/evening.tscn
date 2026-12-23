@@ -1,12 +1,13 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
+[ext_resource type="PackedScene" path="res://scenes/opening/eyelids.tscn" id="lids"]
 [ext_resource type="Script" path="res://scripts/opening/evening.gd" id="evening"]
 [ext_resource type="Script" path="res://scripts/ending/eyes.gd" id="eyes"]
 [ext_resource type="Resource" path="res://data/opening_config.tres" id="config"]
 [ext_resource type="PackedScene" path="res://scenes/opening/evening_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://assets/models/wallet.glb" id="wallet"]
-[ext_resource type="PackedScene" path="res://assets/models/arm_wallet.glb" id="hands"]
-[ext_resource type="PackedScene" path="res://scenes/opening/hair_strand.tscn" id="strand"]
+[ext_resource type="PackedScene" path="res://assets/models/open_wallet.glb" id="hands"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/warm_light.ogg" id="warm"]
 
@@ -28,11 +29,6 @@ scale = Vector3(0.8, 0.8, 0.8)
 
 [node name="WalletHands" parent="." instance=ExtResource("hands")]
 
-[node name="Hair" parent="WalletHands" instance=ExtResource("strand")]
-position = Vector3(-0.018, -0.012, 0.022)
-rotation_degrees = Vector3(0, 0, -55)
-scale = Vector3(1.8, 0.5, 1.8)
-
 [node name="Cloth" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("cloth")
 volume_db = -8.0
@@ -41,12 +37,10 @@ volume_db = -8.0
 stream = ExtResource("warm")
 volume_db = -14.0
 
-[node name="Lids" type="CanvasLayer" parent="."]
-layer = 2
+[node name="Lids" parent="." instance=ExtResource("lids")]
 
-[node name="Shade" type="ColorRect" parent="Lids"]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
-color = Color(0, 0, 0, 0)
+[node name="Voice" type="AudioStreamPlayer3D" parent="."]
+unit_size = 5.0
+
+[node name="Subtitles" parent="." instance=ExtResource("subs")]
+layer = 3

@@ -3,6 +3,9 @@ extends Node3D
 ## Child of the dorm. Brings the moments of Bölüm 2 into the building: the mirror, the
 ## roll call in the corridor and the whispers that lead to Defne.
 
+## The second pillar is about to fall and the player stands in the own room.
+signal returned
+
 const LINES: DialogueResource = preload("res://dialogue/loneliness.dialogue")
 const Night = preload("res://scripts/atmosphere/night.gd")
 const Market = preload("res://scripts/loneliness/market.gd")
@@ -36,33 +39,32 @@ var _hidden: HiddenRoom
 
 func _ready() -> void:
 	_guide.listener = player
-	$HeldPage.camera = _camera
 	_guide.whispered.connect(_on_whispered)
 	_roll.name_read.connect(_on_name_read)
 	_roll.unanswered.connect(night.give_lights_back)
 	_roll.answered.connect(night.give_lights_back)
 	_roll.voice_requested.connect(_on_voice_requested)
 	player.used.connect(_on_player_used)
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
 	GameState.chapter_changed.connect(_on_chapter_changed)
-	_begin.call_deferred()
+	_mirror.hide()
+	_on_chapter_changed.call_deferred(GameState.chapter)
+	night.started.connect(_begin, CONNECT_DEFERRED | CONNECT_ONE_SHOT)
 
 
-## The night begins after this node is ready.
 func _begin() -> void:
-	_mirror.visible = night.begun
-	if night.begun:
-		_market = get_parent().find_child("MarketCorridor", true, false)
-		_market.whispered.connect(_on_voice_requested)
-		_market.announced.connect(_on_announced)
-		_market.hushed.connect(_on_market_hushed)
-		_market.begin()
-		_hidden = get_parent().find_child("HiddenRoom", true, false)
-		_hidden.spoken.connect(_on_voice_requested)
-		_hidden.rescue_started.connect(_on_rescue_started)
-		_hidden.begin()
-		_guide.source = _hidden.defne
-		GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
+	_mirror.show()
+	_market = get_parent().find_child("MarketCorridor", true, false)
+	_market.whispered.connect(_on_voice_requested)
+	_market.announced.connect(_on_announced)
+	_market.hushed.connect(_on_market_hushed)
+	_market.begin()
+	_hidden = get_parent().find_child("HiddenRoom", true, false)
+	_hidden.spoken.connect(_on_voice_requested)
+	_hidden.rescue_started.connect(_on_rescue_started)
+	_hidden.rescue_over.connect(_on_rescue_over)
+	_hidden.begin()
+	_guide.source = _hidden.defne
+	GameState.traces.scarf_completed.connect(_guide.set_process.bind(false))
 	_on_chapter_changed(GameState.chapter)
 
 
@@ -137,8 +139,7 @@ func _on_market_hushed() -> void:
 	if _line != &"market_announcement":
 		return
 	_cue += 1
-	$CaptionTimer.stop()
-	$Subtitles.caption.hide()
+	$Subtitles.hush()
 
 
 func _on_rescue_started() -> void:
@@ -146,6 +147,19 @@ func _on_rescue_started() -> void:
 	_speaker.stop()
 	_mirror.haunted = false
 	night.give_lights_back()
+
+
+## The way out of the hidden room is the player's own door.
+func _on_rescue_over() -> void:
+	# The scarf is around her neck.
+	for id: StringName in GameState.traces.config.scarf_ids:
+		GameState.give(id)
+	var way: Way = Way.new()
+	way.dorm = get_parent()
+	way.player = player
+	add_child(way)
+	var home: Passage = way.join_home(_hidden.door, _hidden.defne.global_position)
+	home.entered.connect(returned.emit)
 
 
 func _is_roll_heard() -> bool:
@@ -182,7 +196,9 @@ func _caption(id: StringName, clarity: float, seconds: float = caption_seconds) 
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
 	if line == null or cue != _cue:
 		return
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.modulate.a = lerpf(0.55, 1.0, clarity)
-	$Subtitles.caption.show()
-	$CaptionTimer.start(seconds)
+	var from: Node3D = _whisper
+	if id == &"roll_call_answer":
+		from = null
+	elif id == &"market_announcement":
+		from = _market.speaker
+	$Subtitles.say(line, seconds, lerpf(0.55, 1.0, clarity), from)

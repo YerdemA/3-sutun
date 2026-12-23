@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/mirror/mirrors.gd" id="mirrors"]
+[ext_resource type="Script" path="res://scripts/loneliness/mirror.gd" id="mirror"]
+[ext_resource type="Script" path="res://scripts/loneliness/mirror_gaze.gd" id="gaze"]
+[ext_resource type="Shader" path="res://shaders/mirror.gdshader" id="glass"]
+[ext_resource type="Shader" path="res://shaders/mirror_figure.gdshader" id="figure"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/mirror_presence.ogg" id="presence"]
+
+[sub_resource type="ShaderMaterial" id="Glass"]
+resource_local_to_scene = true
+shader = ExtResource("glass")
+
+[sub_resource type="QuadMesh" id="Pane"]
+resource_local_to_scene = true
+material = SubResource("Glass")
+size = Vector2(0.782, 0.816)
+
+[sub_resource type="ShaderMaterial" id="Dark"]
+resource_local_to_scene = true
+shader = ExtResource("figure")
+
+[sub_resource type="QuadMesh" id="Body"]
+size = Vector2(1.3, 2.35)
+
+[node name="Mirrors" type="Node3D"]
+script = ExtResource("mirrors")
+
+[node name="Pane" type="MeshInstance3D" parent="." node_paths=PackedStringArray("gaze", "view", "eye")]
+mesh = SubResource("Pane")
+script = ExtResource("mirror")
+gaze = NodePath("Gaze")
+view = NodePath("View")
+eye = NodePath("View/Eye")
+
+[node name="Gaze" type="Node" parent="Pane"]
+script = ExtResource("gaze")
+
+[node name="View" type="SubViewport" parent="Pane"]
+size = Vector2i(100, 106)
+render_target_update_mode = 0
+
+[node name="Eye" type="Camera3D" parent="Pane/View"]
+current = true
+
+[node name="Figure" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource("Body")
+material_override = SubResource("Dark")
+
+[node name="Presence" type="AudioStreamPlayer3D" parent="Figure"]
+stream = ExtResource("presence")
+unit_size = 3.0

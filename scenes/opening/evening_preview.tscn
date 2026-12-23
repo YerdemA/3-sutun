@@ -4,6 +4,8 @@
 [ext_resource type="PackedScene" path="res://scenes/opening/evening_room.tscn" id="layer"]
 [ext_resource type="Environment" path="res://data/courtyard_dusk.tres" id="dusk"]
 
+[ext_resource type="PackedScene" path="res://scenes/room/digital_clock.tscn" id="clock"]
+
 [node name="EveningPreview" type="Node3D"]
 
 [node name="Interior" parent="." instance=ExtResource("unit")]
@@ -23,5 +25,8 @@ environment = ExtResource("dusk")
 position = Vector3(0.46, 1.6, -5.42)
 rotation_degrees = Vector3(-12, 170, 0)
 fov = 76.0
+
+[node name="Clock" parent="." instance=ExtResource("clock")]
+seconds = 71220.0
 
 [editable path="Interior"]

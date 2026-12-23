@@ -27,11 +27,12 @@ func test_areas_open_by_count_in_any_order() -> void:
 	assert_false(traces.is_area_open(&"girls_corridor"))
 	_collect(4, ids)
 	assert_true(traces.is_area_open(&"girls_corridor"))
-	assert_false(traces.is_area_open(&"upper_floors"))
-	_collect(8, ids)
-	assert_true(traces.is_area_open(&"upper_floors"))
-	assert_true(traces.is_area_open(&"cafeteria"))
-	assert_signal_emit_count(traces, "area_opened", 3)
+	assert_eq(traces.top_floor(), 2, "the floors open step by step")
+	_collect(5, ids)
+	assert_eq(traces.top_floor(), 6)
+	_collect(9, ids)
+	assert_eq(traces.top_floor(), -1, "no limit any more")
+	assert_signal_emit_count(traces, "area_opened", 1)
 
 
 func test_room_appears_only_with_all_six_pages() -> void:

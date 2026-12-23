@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cmeht50akmjpp"
+path="res://.godot/imported/findings.dialogue-a61f202a65d385280f22a9a3b512a2d6.tres"
+
+[deps]
+
+source_file="res://dialogue/findings.dialogue"
+dest_files=["res://.godot/imported/findings.dialogue-a61f202a65d385280f22a9a3b512a2d6.tres"]
+
+[params]
+
+defaults=true

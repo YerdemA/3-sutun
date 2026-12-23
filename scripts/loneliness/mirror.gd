@@ -19,10 +19,17 @@ var _surface: ShaderMaterial
 
 
 func _ready() -> void:
-	view.size = Vector2i(size * pixels_per_metre)
+	fit(size)
 	_surface = get_active_material(0)
 	_surface.set_shader_parameter("view", view.get_texture())
 	eye.cull_mask &= ~Arm.LAYER
+
+
+## Another piece of glass, as large as this.
+func fit(pane: Vector2) -> void:
+	size = pane
+	(mesh as QuadMesh).size = pane
+	view.size = Vector2i(size * pixels_per_metre)
 
 
 ## Called every frame with the camera of the player.

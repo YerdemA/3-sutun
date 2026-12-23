@@ -1,5 +1,10 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/room/follower.gd" id="follower"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_1.wav" id="snow1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_2.wav" id="snow2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_3.wav" id="snow3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/snow_4.wav" id="snow4"]
 [ext_resource type="Script" path="res://scripts/room/player.gd" id="1_player"]
 [ext_resource type="Resource" path="res://data/room_movement.tres" id="2_settings"]
 [ext_resource type="PackedScene" path="res://scenes/room/arm.tscn" id="arm"]
@@ -8,6 +13,12 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/step_2.wav" id="step2"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/step_3.wav" id="step3"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/step_4.wav" id="step4"]
+
+[ext_resource type="Script" path="res://scripts/room/pocket.gd" id="pocket"]
+[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
+[ext_resource type="Script" path="res://scripts/dialogue/inner_voice.gd" id="voice"]
+[ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
 
 [sub_resource type="CapsuleShape3D" id="Capsule"]
 radius = 0.32
@@ -25,16 +36,57 @@ settings = ExtResource("2_settings")
 position = Vector3(0, 0.9, 0)
 shape = SubResource("Capsule")
 
-[node name="Camera3D" type="Camera3D" parent="."]
+[node name="Camera3D" type="Camera3D" parent="." groups=["eyes"]]
 position = Vector3(0, 1.62, 0)
 rotation_degrees = Vector3(-7, 0, 0)
 current = true
 
 [node name="Arm" parent="Camera3D" instance=ExtResource("arm")]
 
+[node name="Pocket" type="Node3D" parent="." node_paths=PackedStringArray("player", "camera")]
+script = ExtResource("pocket")
+player = NodePath("..")
+camera = NodePath("../Camera3D")
+
+[node name="Hand" parent="Pocket" instance=ExtResource("hand")]
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="HandLight" type="OmniLight3D" parent="Pocket"]
+position = Vector3(0.05, 0.25, 0.35)
+light_color = Color(0.7, 0.78, 0.92, 1)
+light_energy = 0.07
+omni_range = 0.6
+light_cull_mask = 512
+
+[node name="Paper" type="AudioStreamPlayer" parent="Pocket"]
+stream = ExtResource("cloth")
+volume_db = -14.0
+pitch_scale = 1.7
+
+[node name="Cloth" type="AudioStreamPlayer" parent="Pocket"]
+stream = ExtResource("cloth")
+volume_db = -16.0
+
+[node name="InnerVoice" type="Node" parent="."]
+script = ExtResource("voice")
+
+[node name="Voice" type="AudioStreamPlayer" parent="InnerVoice"]
+volume_db = -8.0
+
+[node name="Subtitles" parent="InnerVoice" instance=ExtResource("subs")]
+layer = 3
+
 [node name="Footsteps" type="AudioStreamPlayer" parent="."]
 volume_db = -17.0
 script = ExtResource("footsteps")
+steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
+snow_steps = Array[AudioStream]([ExtResource("snow1"), ExtResource("snow2"), ExtResource("snow3"), ExtResource("snow4")])
+
+[node name="Follower" type="AudioStreamPlayer3D" parent="."]
+top_level = true
+volume_db = -7.0
+unit_size = 5.0
+script = ExtResource("follower")
 steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
 
 [node name="Focus" type="CanvasLayer" parent="."]

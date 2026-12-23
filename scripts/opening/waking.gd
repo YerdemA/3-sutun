@@ -5,6 +5,7 @@ extends Node3D
 
 const OpeningConfig = preload("res://scripts/opening/opening_config.gd")
 const Eyes = preload("res://scripts/ending/eyes.gd")
+const Eyelids = preload("res://scripts/opening/eyelids.gd")
 const RoomSigns = preload("res://scripts/story/room_signs.gd")
 const Arm = preload("res://scripts/room/arm.gd")
 const TEXT: Resource = preload("res://data/opening_text.tres")
@@ -12,6 +13,8 @@ const LINES: DialogueResource = preload("res://dialogue/opening.dialogue")
 const STAND: Vector3 = Vector3(0.3, 0.01, -0.35)
 ## The beds and desks of the friends, empty now.
 const EMPTY: Array[Vector3] = [Vector3(-1.6, 0.8, -3.4), Vector3(1.3, 1.1, -2.1)]
+## The lecture note on the desk is what the player sees first.
+const NOTE: Vector3 = Vector3(1.6, 0.8, -1.05)
 const PHONE_NEAR: Vector3 = Vector3(0.01, -0.015, -0.21)
 const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
@@ -21,7 +24,7 @@ const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
 @onready var eyes: Eyes = $Eyes
 @onready var _phone: Node3D = $Phone
-@onready var _shade: ColorRect = $Lids/Shade
+@onready var _lids: Eyelids = $Lids
 
 
 func _ready() -> void:
@@ -35,7 +38,7 @@ func begin() -> void:
 	GameState.came_from = &""
 	show()
 	_phone.hide()
-	_shade.color.a = 1.0
+	_lids.closed = 1.0
 	eyes.take(player)
 	_play.call_deferred()
 
@@ -48,9 +51,9 @@ func _play() -> void:
 	player.global_rotation.y = lying.global_rotation.y
 	eyes.camera.rotation.x = lying.global_rotation.x
 	await eyes.pause(config.dark_seconds)
-	var open: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	open.tween_property(_shade, "color:a", 0.0, config.eyes_open_seconds)
-	await open.finished
+	await _lids.move_to(0.55, config.eyes_open_seconds * 0.4)
+	await _lids.move_to(0.85, config.eyes_open_seconds * 0.2)
+	await _lids.move_to(0.0, config.eyes_open_seconds * 0.4)
 	# Up on the edge of the bed.
 	var stand: Vector3 = to_global(STAND)
 	var edge: Vector3 = low.lerp(stand, 0.45)
@@ -69,8 +72,10 @@ func _play() -> void:
 	$Cloth.play()
 	$Wallet.hide()
 	await eyes.pause(0.5)
-	await eyes.look(stand, stand + Vector3(0, eyes.camera.position.y, -2.0), config.glance_seconds)
+	await eyes.look(stand, to_global(NOTE), config.glance_seconds)
 	player.call("set_held", false)
+	GameState.keep(&"phone", false)
+	GameState.keep(&"wallet")
 	GameState.checkpoint_reached.emit()
 
 
@@ -87,9 +92,7 @@ func _call(from: Vector3, empty: Vector3) -> void:
 	$Ring.stop()
 	$Call.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line("call_unreachable")
-	$Subtitles.caption.text = line.text
-	$Subtitles.caption.show()
+	$Subtitles.say(line, config.call_seconds)
 	await eyes.pause(config.call_seconds)
-	$Subtitles.caption.hide()
 	await eyes.bring(_phone, eyes.before(PHONE_LOW), config.lift_seconds * 0.7)
 	_phone.hide()

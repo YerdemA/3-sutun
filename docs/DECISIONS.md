@@ -4,6 +4,20 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | T-050: the cafeteria lies behind the last door of floor 1 and is open during Bölüm 2. Its places fill only out of sight, once page 2 is taken. | Answers T-021 in QUESTIONS; shows the loneliness of Defne without any figure | Claude |
+| 2026-12-23 | Mirrors may show a dark figure that is not in the room. It exists only in the glass and does nothing. | Erdem, revision item 17. The rule "no visible beings" stays for everything else. | erdem, claude |
+| 2026-12-23 | The pouch is gone. The hair lies behind the clear window of the wallet. | Revision item 13, Erdem left the choice open. | claude |
+| 2026-12-23 | The whole game is one scene. Doors to other places are passages that show the other side. No black screens. | Revision items 6 and 7. | claude |
+| 2026-12-23 | Room doors are locked unless `data/rooms_config.tres` opens them for the chapter. Floors open with the number of traces (`floor_steps` in `data/trace_config.tres`). | Revision items 4, 5 and 8. | claude |
+| 2026-12-23 | No random corridor sounds that repeat. Each floor has one memory behind one locked door (`scenes/atmosphere/echoes.tscn`). It ends for good when the player reaches the door. | Revision items 14 and 20. | claude |
+| 2026-12-23 | The character speaks aloud in the evening of the opening. In the other layer he says one word only, "Buradayım". | The greeting in item 6 needs a voice, the roll call keeps its weight. | claude |
+| 2026-12-23 | Big revision after the first full playthrough by Erdem: 21 items, tasks T-045 to T-060, plan in docs/REVISION.md | Too short, too passive, cut into pieces | erdem |
+| 2026-12-23 | Something dark or huge may be seen, but only as a reflection in a mirror. Outside of mirrors the rule "no visible creatures" stays | Erdem asked for it (item 17) | erdem |
+| 2026-12-23 | The pouch is gone, the hair lies in the wallet | One thing less to explain. Erdem left the choice open (item 13) | claude |
+| 2026-12-23 | The game is one world. Chapters no longer change the scene behind a black screen: a door opens and the other place is behind it | Erdem wants one uncut experience (items 6, 7) | erdem |
+| 2026-12-23 | Tab goes through the things the character carries, G empties the hand | Item 2 | erdem |
+| 2026-12-23 | Nothing on the screen says what to do next. Light, sound and closed ways do: the floor is shut with grilles in Bölüm 1 and 3, lamps stay on over traces that are left, the washer runs until somebody comes, the lullaby plays behind the door that is next | Erdem got lost on ten empty floors, and AGENTS.md §3.8 forbids markers | claude |
+| 2026-12-23 | The seating plan lies on the first desk of the study hall and is read in the hand like the lecture note | It hung behind the player and was missed | claude |
 | 2026-12-23 | The game starts at the notice board of the garden gate and its papers are the menu. A save is only loaded by touching "Devam et", and it is deleted after SON | No menu window (AGENTS.md §3.8), and nobody continues a finished story | claude |
 | 2026-12-23 | The evening before is chapter INTRO of the dorm scene. Tests and direct runs of `dorm_room.tscn` still begin at 03:33, only the gate starts at INTRO | One room scene for evening, night and morning | claude |
 | 2026-12-23 | Bölüm 1 puzzles: the lecture note gives the exam day as n(n + 1), the calendar stops when it is touched on that day, and the seats 2, 6, 12 are taken in order. The door the player came through then leads to the exam | One pattern runs through note, seats and the exam questions, and all of it happens on objects. Numbers are in `data/stress_config.tres` | claude |

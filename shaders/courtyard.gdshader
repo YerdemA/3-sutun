@@ -23,7 +23,25 @@ void fragment() {
 	// Relative to the building, so its pattern is the same in every scene.
 	vec3 site = world - garden_origin;
 	vec2 wall = vec2(axis.x > 0.7 ? site.z : site.x, site.y);
-	if (finish == 1 && axis.y < 0.5) {
+	if (finish == 13 && axis.y < 0.5) {
+		// Painted plinth and a rolled edge on the blank approach side of the booth.
+		float y = site.y;
+		float joint = step(0.985, fract(wall.x * 1.8));
+		ALBEDO *= vec3(0.76, 0.81, 0.82) * (1.0 - joint * 0.25);
+		if (y < 0.9 || (y > 0.94 && y < 0.98) || y > 2.7) {
+			ALBEDO = vec3(0.043, 0.104, 0.114) * (1.0 - 0.24 * joint);
+		}
+	} else if (finish >= 11 && axis.y < 0.5) {
+		vec2 grid = wall / vec2(2.45, 2.9);
+		vec2 p = abs(fract(grid) - 0.5);
+		float seed = hash(floor(grid) + floor(site.x * axis.x + site.z * axis.z));
+		if (p.x < 0.285 && p.y < 0.24) {
+			ALBEDO = vec3(0.028,0.039,0.065);
+			if (seed > 0.47 && p.x > 0.018) {
+				EMISSION = mix(vec3(1.0,0.46,0.13),vec3(0.98,0.82,0.54),seed*seed) * (finish == 12 ? 1.6 : 0.85);
+			}
+		}
+	} else if (finish == 1 && axis.y < 0.5) {
 		// Keep each bay on a single plane, including distant curtains and mullions.
 		vec2 grid = (wall - vec2(0.0,1.2)) / vec2(3.3,3.6);
 		vec2 id = floor(grid);
@@ -59,6 +77,15 @@ void fragment() {
 		vec2 e = abs(fract(uv) - 0.5);
 		float seams = smoothstep(0.449,0.495,max(e.x,e.y));
 		ALBEDO *= (0.868+0.132*hash(floor(uv))) * (1.0 - 0.24*seams);
+		// Snow gathers beside the raised beds and in the joints, away from foot traffic.
+		if (site.z > 7.0 && site.z < 37.0 && axis.y > 0.85) {
+			float broken = hash(floor(site.xz * 1.8)) * 0.45 + hash(floor(site.xz * 9.0)) * 0.35;
+			float verge = smoothstep(4.5, 8.8, abs(site.x) + broken);
+			float crust = smoothstep(0.44, 0.86, broken + seams * 0.18);
+			float path = 9.4 - clamp((site.z - 8.8) / 17.4, 0.0, 1.0) * 3.8;
+			float cleared = smoothstep(0.18, 1.3, abs(site.x - path));
+			ALBEDO = mix(ALBEDO, vec3(0.63, 0.72, 0.87), verge * crust * cleared * 0.52);
+		}
 	} else if (finish == 3) {
 		// Irregular laid stone with mortar between the two closest cells.
 		vec2 uv = vec2(world.x + world.z,world.y) * vec2(2.65,3.84);
@@ -86,8 +113,8 @@ void fragment() {
 		float drift = hash(floor(world.xz*1.65)) + 0.44*hash(floor(world.xz*7.0));
 		ALBEDO = mix(ALBEDO,vec3(0.84,0.9,0.98),smoothstep(0.06,0.47,drift));
 	} else if (finish == 8) {
-		float snow = fract(world.y * 1.5 + 0.32*hash(floor(world.xz*6.0)) + 0.16*sin(world.x*4.0));
-		ALBEDO = mix(ALBEDO,vec3(0.72,0.81,0.95),smoothstep(0.5,0.72,snow));
+		float snow = fract(site.y * 1.18 + 0.21*hash(floor(site.xz*4.0)) + 0.12*sin(site.x*3.0+site.z));
+		ALBEDO = mix(ALBEDO,vec3(0.64,0.74,0.88),smoothstep(0.55,0.81,snow) * smoothstep(0.18,0.4,axis.y));
 	} else if (finish == 9 && axis.y > 0.8) {
 		ALBEDO = mix(ALBEDO,vec3(0.88,0.92,1.0),smoothstep(0.0,0.2,hash(floor(world.xz*9.0))));
 	} else if (finish == 5) {

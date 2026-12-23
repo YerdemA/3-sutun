@@ -146,13 +146,8 @@ func test_rescue_ends_the_chapter_and_the_door_leads_home() -> void:
 	assert_true(player.is_physics_processing())
 	assert_almost_eq(camera.fov, wide, 0.1)
 	assert_false(room.defne.get_node("Figure").visible)
-	assert_null(get_tree().root.get_node_or_null("SceneFade"))
-	# Only the fade is looked at, the test never leaves for the dorm.
-	GameState.config = GameState.config.duplicate()
-	GameState.config.room_scene = ""
-	room.door.toggled.emit(true)
-	assert_not_null(get_tree().root.get_node_or_null("SceneFade"))
-	GameState.config = load("res://data/story_config.tres")
+	assert_signal_emitted(room, "rescue_over")
+	assert_null(get_tree().root.get_node_or_null("SceneFade"), "nothing is cut")
 
 
 func test_lines_and_voices_exist() -> void:

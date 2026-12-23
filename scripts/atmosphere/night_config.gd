@@ -21,6 +21,8 @@ extends Resource
 ## Seconds between two changes. A change only happens behind the player.
 @export var change_seconds: Vector2 = Vector2(16, 34)
 @export var change_distance: float = 7.0
+## A lamp this close to something the player can find stays on.
+@export var keep_distance: float = 4.5
 @export var flicker_seconds: Vector2 = Vector2(3, 9)
 
 @export_group("Sound")

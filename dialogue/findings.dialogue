@@ -1,0 +1,181 @@
+~ note
+Bu formül de ne? Benim yazım değil. n kaçmış, orası yırtılmış. [ID:find_note]
+Köşede de bir oda numarası var. Cebimde dursun. [ID:find_note_hint]
+=> END
+
+~ plan
+Oturma düzeni... Masaların üstünde de numaralar var. [ID:find_plan]
+Bu sırayla oturmamı mı istiyor? [ID:find_plan_hint]
+=> END
+
+~ student_card
+Bir öğrenci kartı. Adı da yüzü de silinmiş. [ID:find_card]
+Geçen sene kaybolan... Bu onun muydu? [ID:find_card_hint]
+=> END
+
+~ wallet
+Saçın hâlâ burada anne. [ID:find_wallet]
+=> END
+
+~ page_1
+Çocuk yazısı bu. Erkek yurdunda ne işi var? [ID:find_page_1]
+Aynaya uzun bakma... Hangi aynaya? [ID:find_page_1_hint]
+=> END
+
+~ page_2
+Hangi anons? Bu saatte kim anons yapar? [ID:find_page_2]
+Duyarsam peşinden gitmem. [ID:find_page_2_hint]
+=> END
+
+~ page_3
+Yoklama... Koridorda adım okunursa ne yapacağım? [ID:find_page_3]
+Boşluğa doğru "buradayım" mı diyeceğim? [ID:find_page_3_hint]
+=> END
+
+~ page_4
+Sütunlar... Pencereden gördüğüm sütunlar. [ID:find_page_4]
+Kendi yükünü bırakınca... Benim yüküm ne ki? [ID:find_page_4_hint]
+=> END
+
+~ page_5
+Koca bir pazar yeri. Ortasında tek başına bir kız. [ID:find_page_5]
+Seni kimse aramadı mı? [ID:find_page_5_hint]
+=> END
+
+~ page_6
+Bunlar kim? Bastıra bastıra karalamış yüzlerini. [ID:find_page_6]
+Kâğıtların arkasında da çizgiler var... Birleşiyorlar. [ID:find_page_6_hint]
+=> END
+
+~ page_7
+Bir kapı. Numarası kazınmış, kolunda kırmızı bir ip. [ID:find_page_7]
+Böyle bir kapı görmedim. Demek ki şimdi görünecek. [ID:find_page_7_hint]
+=> END
+
+~ scarf_1
+Bir atkı parçası. Üstüne isim işlenmiş... Defne. [ID:find_scarf_1]
+=> END
+
+~ scarf_2
+Aynı kırmızı. Yırtılmış, devamı başka yerde olmalı. [ID:find_scarf_2]
+=> END
+
+~ scarf_3
+Kapı koluna bağlamış. Yolunu işaretlemiş sanki. [ID:find_scarf_3]
+=> END
+
+~ scarf_4
+Bir parça daha. Uçları birbirine uyuyor. [ID:find_scarf_4]
+=> END
+
+~ scarf_5
+Son parça. Bunu sahibine vermem lazım, üşümüştür. [ID:find_scarf_5]
+=> END
+
+~ writing_1
+Burası neresi... O da bilmiyormuş. [ID:find_writing_1]
+=> END
+
+~ writing_2
+On iki gün. Tek başına, burada. [ID:find_writing_2]
+=> END
+
+~ writing_3
+Okuyorum. Duyuyor musun? Okuyorum. [ID:find_writing_3]
+=> END
+
+~ writing_4
+Bu çizim silinmiş. Sanki kendisi de siliniyor. [ID:find_writing_4]
+=> END
+
+~ at_reader
+Şu parmağı okutup gireyim, dondum. [ID:think_reader]
+=> END
+
+~ at_door
+Yatak... Tek istediğim yatak. [ID:think_door]
+=> END
+
+~ at_lifts
+Merdiveni çekemem. Asansörle ikinci kata çıkarım. [ID:think_lifts]
+=> END
+
+~ way_opened
+Yukarıdan geldi. Demir bir kapı açıldı sanki. [ID:think_way_opened]
+=> END
+
+~ phone_home
+İyiyim diyor. Ben de hep öyle diyorum. [ID:think_phone_home]
+=> END
+
+~ steps_above
+Üst katta biri koşuyor. Hep aynı yerde duruyor. [ID:think_steps_above]
+=> END
+
+~ steps_below
+Şimdi de aşağıdan geliyor. Demin ben oradaydım. [ID:think_steps_below]
+=> END
+
+~ knocked
+İçeriden vurdu. Kilitli bir odadan. [ID:think_knocked]
+=> END
+
+~ lost_room
+Aynı formül. Yüzlerce kez... Hiçbiri doğru çıkmamış. [ID:think_lost_room]
+=> END
+
+~ canteen
+Bütün sandalyeler toplanmış. Bir kişilik yer bırakmışlar. [ID:think_canteen]
+=> END
+
+~ canteen_full
+Şimdi herkese yer var. Kimse yok. [ID:think_canteen_full]
+=> END
+
+~ tally
+Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu? [ID:think_tally]
+=> END
+
+~ tally_hint
+n, uykusuz geceler olmasın? [ID:think_tally_hint]
+=> END
+
+~ keep_2
+Fişi takılı değil. Az önce maç anlatıyordu. [ID:think_keep_2]
+=> END
+
+~ keep_3
+İki bardak çay. Hâlâ sıcak. [ID:think_keep_3]
+=> END
+
+~ keep_4
+Akordu bozulmamış. Son notayı neden hiç çalmadı? [ID:think_keep_4]
+=> END
+
+~ keep_5
+Terlikler ıslak. Çıkan yok, giren yok. [ID:think_keep_5]
+=> END
+
+~ keep_6
+Top seken yurtta uyunmaz derdim. Şimdi bir sekse... [ID:think_keep_6]
+=> END
+
+~ keep_back
+Ben bunu ileri itmiştim. [ID:think_keep_back]
+=> END
+
+~ keep_7
+Dört kişilik oyun. Biri taşını bekliyor. [ID:think_keep_7]
+=> END
+
+~ keep_8
+Yaylar daha yeni inmiş. Bu yataktan biri kalktı. [ID:think_keep_8]
+=> END
+
+~ keep_9
+Etiketi boş. Giden mi bırakmış, gelen mi? [ID:think_keep_9]
+=> END
+
+~ keep_10
+Kuş tüyü. Buradaki pencereler açılmıyor ki. [ID:think_keep_10]
+=> END

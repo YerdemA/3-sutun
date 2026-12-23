@@ -1,19 +1,23 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/stress/lost_room.tscn" id="lost"]
 [ext_resource type="Script" path="res://scripts/stress/stress_story.gd" id="story"]
 [ext_resource type="Script" path="res://scripts/stress/board.gd" id="board_script"]
 [ext_resource type="Script" path="res://scripts/stress/exam_calendar.gd" id="calendar"]
 [ext_resource type="Script" path="res://scripts/room/interactive_body.gd" id="interact"]
-[ext_resource type="Script" path="res://scripts/loneliness/held_page.gd" id="held"]
+[ext_resource type="Script" path="res://scripts/stress/stress_lead.gd" id="lead"]
+[ext_resource type="PackedScene" path="res://assets/models/evening_phone.glb" id="phone"]
 [ext_resource type="Resource" path="res://data/stress_config.tres" id="config"]
 [ext_resource type="PackedScene" path="res://assets/models/floor_board.glb" id="board"]
 [ext_resource type="PackedScene" path="res://assets/models/tearoff_calendar.glb" id="binding"]
-[ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
 [ext_resource type="PackedScene" path="res://scenes/stress/door_light.tscn" id="light"]
 [ext_resource type="PackedScene" path="res://scenes/dialogue/subtitles.tscn" id="subs"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="paper"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/clock_tock.wav" id="stop"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+[ext_resource type="Script" path="res://scripts/stress/exam_way.gd" id="way"]
+
+[ext_resource type="AudioStream" path="res://assets/audio/night/far_bell.ogg" id="bell"]
 
 [sub_resource type="StandardMaterial3D" id="Paper"]
 albedo_color = Color(0.72, 0.69, 0.58, 1)
@@ -28,6 +32,14 @@ size = Vector3(0.53, 0.6, 0.007)
 [sub_resource type="BoxMesh" id="Band"]
 material = SubResource("Red")
 size = Vector3(0.53, 0.09, 0.003)
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+shading_mode = 0
+albedo_color = Color(0.16, 0.27, 0.42, 1)
+
+[sub_resource type="PlaneMesh" id="Screen"]
+material = SubResource("Glass")
+size = Vector2(0.128, 0.064)
 
 [sub_resource type="BoxShape3D" id="Touch"]
 size = Vector3(0.62, 0.86, 0.16)
@@ -89,7 +101,7 @@ shape = SubResource("Touch")
 
 [node name="Tear" type="AudioStreamPlayer3D" parent="Board/Calendar"]
 stream = ExtResource("paper")
-volume_db = -8.0
+volume_db = 0.0
 pitch_scale = 1.9
 
 [node name="Stop" type="AudioStreamPlayer3D" parent="Board/Calendar"]
@@ -98,13 +110,41 @@ volume_db = 4.0
 pitch_scale = 0.6
 
 [node name="Note" type="StaticBody3D" parent="."]
-position = Vector3(1.66, 0.78, -1.14)
-rotation_degrees = Vector3(0, -78, 0)
+position = Vector3(1.6, 0.781, -0.36)
+rotation_degrees = Vector3(0, -98, 0)
 script = ExtResource("interact")
 
 [node name="Bounds" type="CollisionShape3D" parent="Note"]
 position = Vector3(0, 0.23, 0)
 shape = SubResource("Sheet")
+
+[node name="Lead" type="Node3D" parent="."]
+script = ExtResource("lead")
+config = ExtResource("config")
+
+[node name="Phone" type="Node3D" parent="Lead"]
+position = Vector3(1.5, 0.78, -0.86)
+rotation_degrees = Vector3(0, 14, 0)
+
+[node name="Body" parent="Lead/Phone" instance=ExtResource("phone")]
+
+[node name="Screen" type="MeshInstance3D" parent="Lead/Phone"]
+position = Vector3(0, 0.0135, 0)
+mesh = SubResource("Screen")
+
+[node name="Date" type="Label3D" parent="Lead/Phone"]
+position = Vector3(0, 0.0145, 0)
+rotation_degrees = Vector3(-90, -90, 0)
+pixel_size = 0.0004
+font_size = 80
+outline_size = 0
+line_spacing = -20.0
+
+[node name="Glow" type="OmniLight3D" parent="Lead/Phone"]
+position = Vector3(0, 0.3, 0)
+light_color = Color(0.62, 0.78, 1, 1)
+light_energy = 0.7
+omni_range = 1.7
 
 [node name="DoorLight" parent="." instance=ExtResource("light")]
 
@@ -113,20 +153,15 @@ position = Vector3(0.5, 1.1, 0)
 stream = ExtResource("creak")
 unit_size = 7.0
 
-[node name="HeldPage" type="Node3D" parent="."]
-script = ExtResource("held")
-shows_traces = false
-
-[node name="Hand" parent="HeldPage" instance=ExtResource("hand")]
-scale = Vector3(1.3, 1.3, 1.3)
-
-[node name="Paper" type="AudioStreamPlayer" parent="HeldPage"]
-stream = ExtResource("paper")
-volume_db = -14.0
-pitch_scale = 1.7
-
 [node name="Subtitles" parent="." instance=ExtResource("subs")]
 layer = 3
 
-[node name="CaptionTimer" type="Timer" parent="."]
-one_shot = true
+[node name="Way" type="Node3D" parent="."]
+script = ExtResource("way")
+
+[node name="Bell" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("bell")
+unit_size = 10.0
+max_distance = 60.0
+
+[node name="LostRoom" parent="." instance=ExtResource("lost")]

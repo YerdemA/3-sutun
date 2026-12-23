@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" path="res://scenes/longing/storage_corridor.tscn" id="space"]
 [ext_resource type="PackedScene" path="res://assets/models/mother.glb" id="mother"]
 [ext_resource type="PackedScene" path="res://assets/models/arm_hair.glb" id="hands"]
+[ext_resource type="PackedScene" path="res://assets/models/open_wallet.glb" id="wallet"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
@@ -45,6 +46,9 @@ let_go = NodePath("LetGo")
 cloth = NodePath("Cloth")
 
 [node name="Hands" parent="LeaveHair" instance=ExtResource("hands")]
+
+[node name="Wallet" parent="LeaveHair/Hands" instance=ExtResource("wallet")]
+position = Vector3(-0.11, -0.03, 0.02)
 
 [node name="LetGo" type="AudioStreamPlayer" parent="LeaveHair"]
 stream = ExtResource("let_go")

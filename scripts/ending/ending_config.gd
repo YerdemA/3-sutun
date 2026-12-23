@@ -22,7 +22,7 @@ extends Resource
 @export var lift_seconds: float = 1.5
 @export var look_seconds: float = 2.2
 @export var turn_seconds: float = 1.6
-## How far the empty pouch is turned over.
+## How far the empty wallet is turned over.
 @export var turn_degrees: float = 125.0
 @export var reach_seconds: float = 1.6
 @export var hair_seconds: float = 3.0

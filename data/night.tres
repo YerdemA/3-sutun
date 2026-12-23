@@ -5,10 +5,10 @@
 [ext_resource type="Environment" path="res://data/night_sky.tres" id="sky"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/far_pipe.ogg" id="pipe"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/far_door.ogg" id="door"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/far_water.ogg" id="water"]
 
 [resource]
 script = ExtResource("config")
 interior = ExtResource("interior")
 sky = ExtResource("sky")
-far_sounds = Array[AudioStream]([ExtResource("pipe"), ExtResource("door"), ExtResource("water")])
+far_sounds = Array[AudioStream]([ExtResource("pipe"), ExtResource("door")])
+far_seconds = Vector2(55, 120)

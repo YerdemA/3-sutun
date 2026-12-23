@@ -9,3 +9,19 @@ Yurttan kaçmıştır. [ID:passer_ran]
 ~ call_unreachable
 Aradığınız kişiye şu an ulaşılamıyor. [ID:call_unreachable]
 => END
+
+~ evening_hello
+Selam. [ID:evening_hello]
+=> END
+
+~ evening_welcome
+Oda arkadaşı: Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin? [ID:evening_welcome]
+=> END
+
+~ evening_other
+Oda arkadaşı: Yemeğe de inmedin yine. [ID:evening_other]
+=> END
+
+~ evening_tired
+İyiyim. Çok yorgunum sadece, biraz uzanacağım. [ID:evening_tired]
+=> END

@@ -74,12 +74,59 @@ func test_the_story_begins_on_the_evening_before() -> void:
 	assert_false(dorm.get_node("Waking").visible)
 
 
-func test_the_waking_plays_only_after_the_evening() -> void:
+func test_the_night_begins_in_the_same_place() -> void:
+	var opening: Node3D = await _open(OPENING)
+	GameState.begin_story()
+	var evening: Node3D = opening.get_node("Evening")
+	assert_true(evening.visible, "the friends are home before the player is")
+	assert_false(opening.get_node("Night").begun)
+	assert_false(opening.get_node("Loneliness/Mirror").visible)
+	GameState.fall_asleep()
+	evening.asleep.emit()
+	await wait_physics_frames(4)
+	assert_eq(GameState.chapter, GameState.Chapter.STRESS)
+	assert_true(opening.get_node("Night").begun)
+	assert_eq(opening.wear, 1.0)
+	assert_null(opening.get_node_or_null("Arrival"), "nobody is left in the garden")
+	assert_true(opening.get_node("Waking").visible)
+	assert_false(evening.visible)
+	assert_true(opening.get_node("Stress").calendar.running)
+	assert_eq(opening.get_node("ClosedWays").top, opening.get_node("Stress").config.study_floor)
+	assert_eq(opening.player.settings.walk_speed, 3.0, "no longer tired")
+	assert_null(get_tree().root.get_node_or_null("SceneFade"), "nothing is cut")
+
+
+func test_a_save_of_the_first_night_skips_the_waking() -> void:
 	GameState.begin_story()
 	GameState.fall_asleep()
-	assert_eq(GameState.chapter, GameState.Chapter.STRESS)
+	GameState.came_from = &""
 	var dorm: Node3D = await _open(DORM)
 	assert_true(dorm.get_node("Night").begun)
-	assert_true(dorm.get_node("Waking").visible)
-	assert_false(dorm.get_node("Evening").visible)
-	assert_eq(GameState.came_from, &"", "coming back later does not play it again")
+	assert_false(dorm.get_node("Waking").visible)
+
+
+func test_the_bed_waits_until_everyone_said_hello() -> void:
+	GameState.begin_story()
+	var evening: Node3D = (await _open(DORM)).get_node("Evening")
+	evening.config = evening.config.duplicate()
+	assert_true(evening.bed.get_child(0).disabled)
+	var player: CharacterBody3D = evening.player
+	evening.state = evening.State.FREE
+	evening._set_usable(evening.bed, true)
+	evening._set_usable(evening.table, true)
+	await wait_physics_frames(2)
+	player.global_position += Vector3(-0.6, 0, -0.2)
+	await wait_physics_frames(1)
+	for touch: Node3D in [evening.bed, evening.table]:
+		player.camera.look_at(touch.global_position + Vector3.UP * 0.2)
+		assert_eq(player._looked_at(), touch, touch.name)
+
+
+func test_the_finger_opens_the_garden() -> void:
+	var opening: Node3D = await _open(OPENING)
+	var reader: Node3D = opening.get_node("Arrival").reader
+	assert_false(reader.get_node("Check").disabled)
+	assert_eq(reader.hand, "press")
+	opening.player.global_position = reader.to_global(Vector3(0.5, 0.05, 1.0))
+	reader.interact(opening.player)
+	assert_true(reader.get_node("Check").disabled)

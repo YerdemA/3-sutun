@@ -9,7 +9,6 @@ final_scarf_id = &"scarf_5"
 page_ids = Array[StringName]([&"page_1", &"page_2", &"page_3", &"page_4", &"page_5", &"page_6"])
 writing_ids = Array[StringName]([&"writing_1", &"writing_2", &"writing_3", &"writing_4"])
 area_thresholds = Dictionary[StringName, int]({
-&"girls_corridor": 4,
-&"upper_floors": 8,
-&"cafeteria": 8
+&"girls_corridor": 4
 })
+floor_steps = Array[Vector2i]([Vector2i(0, 2), Vector2i(5, 6), Vector2i(9, -1)])

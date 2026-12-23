@@ -3,10 +3,13 @@ extends Node3D
 ## Turns the residence into the empty building the player wakes up in: most lamps are
 ## dead, the last ones hum, and the light changes only where nobody is looking.
 
+## The building is empty from now on.
+signal started
+
 const Sight = preload("res://scripts/atmosphere/sight.gd")
 const NightConfig = preload("res://scripts/atmosphere/night_config.gd")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
-const TEXT: Resource = preload("res://data/lobby_text.tres")
+const Nightfall = preload("res://scripts/atmosphere/nightfall.gd")
 const DEAD_TINT: Color = Color(0.3, 0.31, 0.3)
 
 @export var config: NightConfig
@@ -17,6 +20,8 @@ var corridors: Array[Array] = []
 
 ## Lamps that went out during the roll call and come back after it.
 var _taken: Array[OmniLight3D] = []
+## Lamps that have to stay on, by the thing they stand over.
+var _kept: Dictionary[StringName, OmniLight3D] = {}
 var _fixtures: Dictionary[OmniLight3D, MeshInstance3D] = {}
 var _dead: ShaderMaterial = _surface(DEAD_TINT, 0)
 var _glow: ShaderMaterial
@@ -44,11 +49,16 @@ func begin(residence: Node3D) -> void:
 	var sun: DirectionalLight3D = residence.get_node("Grounds/EveningSun")
 	sun.light_color = config.moon_color
 	sun.light_energy = config.moon_energy
-	_darken_room(residence.get_node("Interior"), true)
-	_moonbeam(residence.get_node("Interior"))
+	var fall: Nightfall = Nightfall.new(config, _dead)
+	fall.darken_room(residence.get_node("Interior"), true)
+	fall.moonbeam(residence.get_node("Interior"))
 	var block: Node3D = residence.get_node("Block")
 	for index: int in block.levels.size():
-		_darken_level(block.levels[index], index)
+		fall.darken_level(block.levels[index], index)
+	corridors = fall.corridors
+	_fixtures = fall.fixtures
+	for lamp: OmniLight3D in _fixtures:
+		_set_lit(lamp, lamp in fall.lit_lamps)
 	_unseen.begin(residence)
 	_tone.volume_db = config.tone_volume_db
 	_far.volume_db = config.far_volume_db
@@ -63,6 +73,7 @@ func begin(residence: Node3D) -> void:
 	_flicker_in = _between(config.flicker_seconds)
 	begun = true
 	set_process(true)
+	started.emit()
 
 
 func keep_shut(door: Node3D) -> void:
@@ -82,7 +93,8 @@ func move_light(camera: Camera3D) -> bool:
 	var dead: Array[OmniLight3D] = []
 	for lamp: OmniLight3D in _near_lamps(camera.global_position):
 		if Sight.is_behind(camera, lamp.global_position, config.change_distance):
-			(lit if is_lit(lamp) else dead).append(lamp)
+			if lamp not in _kept.values():
+				(lit if is_lit(lamp) else dead).append(lamp)
 	if lit.is_empty() or dead.is_empty():
 		return false
 	var old: OmniLight3D = lit.pick_random()
@@ -91,6 +103,44 @@ func move_light(camera: Camera3D) -> bool:
 	_click.global_position = old.global_position
 	_click.play()
 	return true
+
+
+## Keeps the corridor lamp next to `spot` on, and puts out another one of that floor.
+## Does nothing when no lamp is near.
+func hold_light(key: StringName, spot: Vector3) -> void:
+	var nearest: OmniLight3D = null
+	var closest: float = config.keep_distance
+	var spare: Array[OmniLight3D] = []
+	for lamp: OmniLight3D in _near_lamps(spot - Vector3.UP):
+		var away: Vector3 = lamp.global_position - spot
+		away.y = 0.0
+		if away.length() < closest:
+			closest = away.length()
+			nearest = lamp
+		if is_lit(lamp) and lamp not in _kept.values():
+			spare.append(lamp)
+	if nearest == null:
+		return
+	_kept[key] = nearest
+	if is_lit(nearest):
+		return
+	_set_lit(nearest, true)
+	if not spare.is_empty():
+		_set_lit(spare.pick_random(), false)
+
+
+## Puts a lamp that is held out, or on again.
+func set_held_light(key: StringName, lit: bool) -> void:
+	if not _kept.has(key) or is_lit(_kept[key]) == lit:
+		return
+	_set_lit(_kept[key], lit)
+	_click.global_position = _kept[key].global_position
+	_click.play()
+
+
+## The lamp stays as it is, but may go out later.
+func release_light(key: StringName) -> void:
+	_kept.erase(key)
 
 
 ## Wakes lamps behind the player until `count` of this floor are lit. False when it has
@@ -206,78 +256,6 @@ func _play_far(camera: Camera3D) -> void:
 	_far.play()
 
 
-func _darken_level(level: Node3D, index: int) -> void:
-	var corridor: Array[OmniLight3D] = []
-	var meshes: Array[MeshInstance3D] = []
-	for mesh: MeshInstance3D in level.find_children("*", "MeshInstance3D", true, false):
-		if mesh.mesh.get_surface_count() == 1 and _is_fixture(mesh, 0):
-			meshes.append(mesh)
-			mesh.set_surface_override_material(0, _dead)
-	for room: Node in level.get_children():
-		if room.has_node("Contents"):
-			_darken_room(room, false)
-	for lamp: OmniLight3D in level.find_children("*", "OmniLight3D", true, false):
-		var path: String = String(level.get_path_to(lamp))
-		if "Contents" in path:
-			continue
-		_fixtures[lamp] = _closest_mesh(lamp, meshes)
-		var lit: bool
-		if lamp.get_parent().get_parent() == level and "hall" in path.to_lower():
-			lit = corridor.size() % config.lit_every == (index + 1) % config.lit_every
-			corridor.append(lamp)
-		else:
-			# One lamp at the lifts and one on the way up keep the stairs walkable.
-			# The far corner of the laundry keeps its own.
-			lit = (
-				path.ends_with("t/Lamp9")
-				or path.ends_with("stair_turn/Lamp3")
-				or path == "Laundry/Lamp10"
-			)
-		lamp.light_color = config.lamp_color
-		lamp.light_energy = config.lamp_energy
-		_set_lit(lamp, lit)
-	corridors.append(corridor)
-	for label: Label3D in level.find_children("*", "Label3D", true, false):
-		if label.text != String(TEXT.get_meta("exit")):
-			label.shaded = true
-			continue
-		var glow: OmniLight3D = OmniLight3D.new()
-		glow.light_color = config.exit_color
-		glow.light_energy = config.exit_energy
-		glow.omni_range = 4.0
-		glow.position = label.position + Vector3(0, -0.1, 0.5)
-		level.add_child(glow)
-
-
-func _darken_room(room: Node3D, own: bool) -> void:
-	for mesh: MeshInstance3D in room.find_children("*", "MeshInstance3D", true, false):
-		for surface: int in mesh.mesh.get_surface_count():
-			if _is_fixture(mesh, surface):
-				mesh.set_surface_override_material(surface, _dead)
-	for lamp: OmniLight3D in room.find_children("*", "OmniLight3D", true, false):
-		if lamp.name == &"WindowLight":
-			lamp.light_color = config.moon_color
-			lamp.light_energy = config.window_energy
-			lamp.position += Vector3(0, -0.7, -1.2)
-		elif own and lamp.name == &"BathLight":
-			lamp.light_energy = config.bathroom_energy
-		else:
-			lamp.hide()
-
-
-## Falls through the window of the player's room onto the floor between the beds.
-func _moonbeam(room: Node3D) -> void:
-	var beam: SpotLight3D = SpotLight3D.new()
-	beam.light_color = config.moon_color
-	beam.light_energy = config.beam_energy
-	beam.spot_range = 11.0
-	beam.spot_angle = 24.0
-	beam.shadow_enabled = true
-	room.add_child(beam)
-	beam.position = Vector3(-0.7, 3.4, -8.6)
-	beam.look_at(room.to_global(Vector3(0.35, 0.0, -3.4)))
-
-
 func _set_lit(lamp: OmniLight3D, lit: bool) -> void:
 	if lamp == _flickering:
 		_steady()
@@ -315,22 +293,6 @@ func _nearest_lit(from: Vector3) -> OmniLight3D:
 		):
 			best = lamp
 	return best
-
-
-func _closest_mesh(lamp: OmniLight3D, meshes: Array[MeshInstance3D]) -> MeshInstance3D:
-	var best: MeshInstance3D = null
-	var closest: float = 1.6
-	for mesh: MeshInstance3D in meshes:
-		var center: Vector3 = mesh.global_transform * mesh.mesh.get_aabb().get_center()
-		var distance: float = center.distance_to(lamp.global_position)
-		if distance < closest:
-			closest = distance
-			best = mesh
-	return best
-
-
-func _is_fixture(mesh: MeshInstance3D, surface: int) -> bool:
-	return mesh.mesh.surface_get_material(surface).resource_name == "fixture"
 
 
 static func _surface(tint: Color, finish: int) -> ShaderMaterial:

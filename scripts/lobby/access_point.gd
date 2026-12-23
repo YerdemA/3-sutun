@@ -1,10 +1,17 @@
 extends StaticBody3D
 
 const SETTINGS: Resource = preload("res://data/lobby_text.tres")
+## The glass for the finger.
+const GLASS: Vector3 = Vector3(0.86, 1.36, 0.12)
+
+## The arm reaches for `touch`, see InteractiveBody.
+var hand: String = "press"
+var touch: Marker3D = Marker3D.new()
 
 
 func _ready() -> void:
-	$Title.text = SETTINGS.get_meta("missing_title")
+	touch.position = GLASS
+	add_child(touch)
 
 
 func interact(actor: CharacterBody3D) -> void:

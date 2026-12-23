@@ -158,6 +158,9 @@ func _corridor() -> Endless:
 	hair.set_script(LeaveHair)
 	hair.hands = load("res://assets/models/arm_hair.glb").instantiate()
 	hair.add_child(hair.hands)
+	var wallet: Node3D = load("res://assets/models/open_wallet.glb").instantiate()
+	wallet.name = "Wallet"
+	hair.hands.add_child(wallet)
 	hair.let_go = AudioStreamPlayer.new()
 	hair.add_child(hair.let_go)
 	hair.cloth = AudioStreamPlayer.new()
@@ -252,45 +255,69 @@ func _dorm() -> Node3D:
 	return dorm
 
 
-func test_light_leaks_from_the_school_door_first() -> void:
+func test_the_lullaby_leads_up_from_door_to_door() -> void:
 	var dorm: Node3D = await _dorm()
 	var story: Node = dorm.get_node("Longing")
+	var ways: Node = dorm.get_node("ClosedWays")
 	assert_true(story.get_node("DoorLight").visible)
 	assert_true(story.get_node("DoorLight/Lullaby").playing)
-	assert_eq(
-		story.get_node("DoorLight").global_position,
-		story.school_door.global_position,
-		"at the door"
-	)
 	assert_true(story._storage_door().locked)
+	for index: int in [1, 2, 3]:
+		assert_eq(ways.top, int(story.config.class_doors[index - 1].y))
+		var passage: Passage = story.get_node("Way").get_children().back()
+		assert_same(passage.near_door, story.class_doors[index - 1])
+		assert_same(
+			passage.far_door,
+			story.get_node("Way").school.get_node("School/Classroom%d/Door" % index)
+		)
+		var door: Vector3 = passage.near_door.closed_transform() * Vector3(0.5, 1.2, 0)
+		assert_lt(story.get_node("DoorLight/Lullaby").global_position.distance_to(door), 1.6)
+		GameState.see_memory(index)
+		if index == 3:
+			GameState.hear_call()
+		story.get_node("Way").story.went_on.emit()
+		assert_true(passage.done)
+		assert_false(passage.finished, "the way back stays open")
+		passage.finish()
+		await wait_physics_frames(2)
+	assert_false(story._storage_door().locked)
+	assert_eq(ways.top, ways.OPEN)
+	var last: Passage = story.get_node("Way").get_children().back()
+	assert_same(last.near_door, story._storage_door())
 
 
-func test_an_open_school_door_closes_before_the_light_comes() -> void:
+func test_an_open_door_closes_before_the_light_comes() -> void:
 	GameState.chapter = GameState.Chapter.LONELINESS
 	GameState.fallen_pillars = 1
 	var dorm: Node3D = await _dorm()
 	var story: Node = dorm.get_node("Longing")
-	var shut: Transform3D = story.school_door.global_transform
-	story.school_door.set_ajar(30.0)
+	var door: Node3D = story.class_doors[0]
+	var shut: Transform3D = door.global_transform
+	door.set_ajar(30.0)
 	GameState.finish_chapter(GameState.Chapter.LONELINESS)
 	GameState.confirm_pillar_fall(2)
-	assert_true(story.get_node("DoorLight").global_transform.is_equal_approx(shut))
+	assert_true(story.get_node("DoorLight").visible)
 	await wait_seconds(0.8)
-	assert_true(story.school_door.global_transform.is_equal_approx(shut))
+	assert_true(door.global_transform.is_equal_approx(shut))
 
 
-func test_after_the_call_only_the_storage_is_open() -> void:
+func test_the_corridor_waits_for_the_player() -> void:
 	for index: int in [1, 2, 3]:
 		GameState.see_memory(index)
 	GameState.hear_call()
-	GameState.came_from = &"school"
 	var dorm: Node3D = await _dorm()
-	var story: Node = dorm.get_node("Longing")
 	var player: Node3D = dorm.get_node("%Player")
-	assert_false(story._storage_door().locked)
-	assert_false(story.get_node("DoorLight/Lullaby").playing, "she is silent now")
-	assert_lt(player.global_position.distance_to(story.school_door.global_position), 1.5)
-	assert_eq(GameState.came_from, &"")
+	var way: Node = dorm.get_node("Longing/Way")
+	var passage: Passage = way.get_children().back()
+	assert_eq(way.corridor.endless.deepest, 0.0)
+	passage.near_door.toggle()
+	for depth: float in [0.6, 0.2, -0.05]:
+		player.global_position = passage._near * Vector3(0.0, 0.01, depth)
+		player.global_rotation.y = passage._near.basis.get_euler().y
+		await wait_physics_frames(2)
+	assert_true(passage.inside)
+	assert_true(way.corridor.endless.is_physics_processing())
+	assert_almost_eq(way.corridor.endless.deepest, 0.05, 0.1)
 
 
 func test_other_chapters_keep_both_ways_shut() -> void:

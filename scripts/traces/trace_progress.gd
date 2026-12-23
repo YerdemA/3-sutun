@@ -47,6 +47,15 @@ func is_area_open(area: StringName) -> bool:
 	return config.area_thresholds.has(area) and total() >= config.area_thresholds[area]
 
 
+## The highest floor the stairs lead to, -1 for all of them.
+func top_floor() -> int:
+	var top: int = -1
+	for step: Vector2i in config.floor_steps:
+		if total() >= step.x:
+			top = step.y
+	return top
+
+
 func is_room_revealed() -> bool:
 	return not config.page_ids.is_empty() and config.page_ids.all(has)
 

@@ -8,8 +8,11 @@ const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
 const HALL: PackedScene = preload("res://scenes/exam_hall/exam_hall.tscn")
 const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
 const CORRIDOR: PackedScene = preload("res://scenes/exam_hall/final_corridor.tscn")
+const CANTEEN: PackedScene = preload("res://scenes/loneliness/canteen.tscn")
 ## Only seen once Defne holds it in her outstretched hand.
 const IN_HAND: String = "Figure/Pencil"
+## Stands far beside the building and has its own test.
+const PLACES: String = "Canteen/"
 ## Floors 4 to 9 repeat floor 3, and most rooms repeat the first ones.
 const FLOORS: String = "Level[4-9]/|Stop[4-9]/|Mullions"
 const ROOMS: String = "Level(2|3|10)/(Interior[2-9]|Interior1\\d|Plate)"
@@ -44,7 +47,7 @@ func _scan(place: Node3D, skip: String, least: int) -> void:
 
 func test_nothing_floats_in_the_dorm() -> void:
 	GameState.chapter = GameState.Chapter.LONELINESS
-	await _check(DORM, "|".join([FLOORS, ROOMS, IN_HAND]), 1000)
+	await _check(DORM, "|".join([FLOORS, ROOMS, IN_HAND, PLACES]), 1000)
 
 
 func test_nothing_floats_in_the_exam_hall() -> void:
@@ -53,6 +56,10 @@ func test_nothing_floats_in_the_exam_hall() -> void:
 
 func test_nothing_floats_in_the_study_hall() -> void:
 	await _check(STUDY, "", 100)
+
+
+func test_nothing_floats_in_the_cafeteria() -> void:
+	await _check(CANTEEN, "", 8)
 
 
 func test_nothing_floats_in_the_final_corridor() -> void:
@@ -108,13 +115,18 @@ func test_the_crack_is_supported_by_the_middle_pillar() -> void:
 	await _scan(pillar, "", count)
 
 
-func test_the_pinned_menu_is_attached_to_the_gate() -> void:
+func test_the_hill_and_pinned_menu_have_supports() -> void:
 	await _check(preload("res://scenes/opening/board_preview.tscn"), "Mullions", 100)
 
 
 func test_garden_students_and_guard_have_supports() -> void:
-	await _check(preload("res://scenes/opening/garden_preview.tscn"), "Mullions", 100)
+	# The dribbled ball is checked in motion in test_revision_places.
+	await _check(preload("res://scenes/opening/garden_preview.tscn"), "Mullions|Dribble/Ball/", 100)
 
 
 func test_the_evening_room_has_no_floating_parts() -> void:
 	await _check(preload("res://scenes/opening/evening_preview.tscn"), "", 100)
+
+
+func test_open_wallet_and_window_rest_in_the_hand() -> void:
+	await _check(preload("res://assets/models/open_wallet.glb"), "", 5)

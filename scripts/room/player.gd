@@ -112,7 +112,8 @@ func interact() -> void:
 	target.call("interact", self)
 	var hand: Variant = target.get("hand") if is_instance_valid(target) else null
 	if hand is String and hand != "none":
-		_arm.call("use", target, hand)
+		var touch: Variant = target.get("touch")
+		_arm.call("use", touch if touch is Node3D else target, hand)
 
 
 ## `at_once` skips the movement, for scenes that begin on a chair.
@@ -140,6 +141,11 @@ func set_held(held: bool) -> void:
 	set_physics_process(not held)
 	set_process_unhandled_input(not held)
 	$Focus.visible = not held
+
+
+## Bent over the table.
+func is_leaning() -> bool:
+	return _lean > 0.0
 
 
 func stand_up() -> void:

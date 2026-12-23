@@ -1,0 +1,11 @@
+# Dial faces Godot +Z. Origin at the centre of the feet.
+case = box(.228,.081,.108,at=(0,0,.061)) | bevel(all,.009,segs=2) | mat("charcoal",color=(.154,.166,.184))
+trim = box(.215,.007,.096,at=(0,-.041,.061)) | bevel(all,.003,segs=2) | mat("rim",color=(.49,.46,.405))
+glass = box(.209,.004,.09,at=(0,-.045,.061)) | bevel(all,.0016) | mat("smoked",color=(.044,.032,.032))
+left_pad = box(.036,.064,.009,at=(-.078,0,.0045)) | mat("rubber",color=(.067,.062,.064))
+right_pad = box(.036,.064,.009,at=(.078,0,.0045)) | mat("rubber",color=(.067,.062,.064))
+snooze = box(.066,.027,.009,at=(-.026,0,.117)) | bevel(all,.002) | mat("key",color=(.38,.36,.345))
+switch1 = cyl(.007,.007,segs=10,at=(.052,0,.117)) | mat("key",color=(.38,.36,.345))
+switch2 = cyl(.007,.007,segs=10,at=(.073,0,.117)) | mat("key",color=(.38,.36,.345))
+dot_top = cyl(.0038,.0016,axis=y,segs=8,at=(0,-.047,.074)) | mat("led",color=(.91,.24,.05),emissive=(1,.045,.004))
+dot_bottom = cyl(.0038,.0016,axis=y,segs=8,at=(0,-.047,.048)) | mat("led",color=(.91,.24,.05),emissive=(1,.045,.004))

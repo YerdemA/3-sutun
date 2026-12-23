@@ -13,11 +13,6 @@ func _ray(node: Node3D, start: Vector3, end: Vector3) -> Object:
 	return node.get_world_3d().direct_space_state.intersect_ray(query).get("collider")
 
 
-func _key(cabin: Node3D, index: int) -> Object:
-	var key: Node3D = cabin.get_node("Floor%d" % index)
-	return _ray(cabin, key.to_global(Vector3(0, 0, .6)), key.global_position)
-
-
 func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 	GameState.reset()
 	var dorm: Node3D = add_child_autofree(DORM.instantiate())
@@ -28,12 +23,17 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 	await wait_physics_frames(3)
 	var player: CharacterBody3D = dorm.get_node("%Player")
 	var cabin: Node3D = dorm.get_node("Block/WestNear/Cabin")
-	var gates: Array[Node] = dorm.find_children("UpperGate*", "", true, false)
-	assert_eq(gates.size(), 8)
-	for gate: AreaGate in gates:
-		assert_eq(gate.area, &"upper_floors")
-	assert_eq(_key(cabin, 2), cabin.get_node("Floor2"))
-	assert_ne(_key(cabin, 3), cabin.get_node("Floor3"))
+	var ways: Node = dorm.get_node("ClosedWays")
+	assert_eq(ways.top, 2)
+	assert_true(cabin.get_parent()._works(2))
+	assert_false(cabin.get_parent()._works(3))
+	# The finds that have to be earned.
+	dorm.find_child("SteamMirror", true, false).written.emit()
+	dorm.find_child("PhoneRoom", true, false).bath_door.locked = false
+	var dark: TracePickup = dorm.find_child("writing_2", true, false)
+	assert_false(dark.visible, "only shows without light")
+	dark.refresh()
+	await wait_physics_frames(2)
 	var traces: TraceProgress = GameState.traces
 	var found: Dictionary[StringName, TracePickup] = {}
 	for item: StaticBody3D in dorm.find_children("*", "StaticBody3D", true, false):
@@ -46,20 +46,22 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 	var order: Array[StringName] = [
 		&"scarf_1",
 		&"scarf_2",
-		&"scarf_3",
 		&"writing_1",
-		&"writing_2",
-		&"writing_3",
 		&"page_1",
 		&"page_2",
-		&"page_3",
 		&"page_5",
+		&"page_3",
+		&"scarf_3",
+		&"writing_2",
 		&"scarf_4",
+		&"writing_3",
 		&"writing_4",
 		&"page_4",
 		&"page_6",
 		&"scarf_5"
 	]
+	watch_signals(ways)
+	var openings: int = 0
 	for id: StringName in order:
 		var item: TracePickup = found[id]
 		if id == traces.config.final_scarf_id:
@@ -79,45 +81,45 @@ func test_chapter_places_reachable_traces_and_unlocks_all_routes() -> void:
 		var target: Vector3 = hit.global_position
 		assert_false(hit.disabled, String(id))
 		assert_eq(_ray(item, target + direction * .45, target), item, String(id))
+		var below: int = ways.top
 		item.interact(player)
+		if ways.top != below:
+			openings += 1
+		assert_signal_emit_count(ways, "opened", openings, "heard after %s" % id)
 		assert_true(traces.has(id))
 		assert_eq(item.visible, id in traces.config.writing_ids)
 		await wait_physics_frames(2)
 		assert_true(hit.disabled)
-		if traces.total() == traces.config.area_thresholds[&"upper_floors"]:
-			assert_eq(_key(cabin, 3), cabin.get_node("Floor3"))
-			assert_eq(dorm.find_children("UpperGate*", "", true, false).size(), 0)
+		assert_eq(ways.top, traces.top_floor())
+		if ways.top != -1:
+			var next: StringName = order[order.find(id) + 1]
+			var storey: float = (
+				dorm.get_node("Block").to_local(found[next].global_position).y / 3.18
+			)
+			assert_lte(floori(storey + 0.2) + 1, ways.top, "%s can be reached" % next)
 	GameState.chapter = GameState.Chapter.LONGING
 	GameState.chapter_changed.emit(GameState.chapter)
 	await wait_physics_frames(2)
 	assert_null(dorm.find_child("page_1", true, false))
 
 
-func test_found_pages_are_read_in_the_hand() -> void:
+func test_small_prints_lead_out_to_the_bench_and_not_back() -> void:
 	GameState.reset()
 	GameState.chapter = GameState.Chapter.LONELINESS
-	GameState.fallen_pillars = 1
 	var dorm: Node3D = add_child_autofree(DORM.instantiate())
-	await wait_physics_frames(3)
-	var held: Node3D = dorm.get_node("Loneliness/HeldPage")
-	held.config = held.config.duplicate()
-	held.config.page_seconds = 0.2
-	held.config.last_page_seconds = 0.6
-	held.config.page_lift_seconds = 0.05
-	GameState.traces.collect(&"scarf_1")
-	await wait_process_frames(2)
-	assert_false(held.visible)
-	for id: StringName in GameState.traces.config.page_ids.slice(0, 5):
-		GameState.traces.collect(id)
-	await wait_seconds(0.15)
-	assert_eq(held.shown, 5, "the newest page")
-	assert_true(held.visible)
-	await wait_seconds(0.4)
-	assert_false(held.visible)
-	GameState.traces.collect(&"page_6")
-	await wait_seconds(0.15)
-	assert_eq(held.shown, 6)
-	await wait_seconds(0.4)
-	assert_eq(held.shown, 7, "the door they make together")
-	await wait_seconds(0.8)
-	assert_false(held.visible)
+	await wait_physics_frames(8)
+	var story: Node3D = dorm.find_child("SmallSteps", true, false)
+	var page: Node3D = dorm.find_child("page_5", true, false)
+	var player: CharacterBody3D = dorm.get_node("%Player")
+	player.set_physics_process(false)
+	assert_eq(story.shown, 0, "nobody is near")
+	assert_gt(story._prints.size(), 60)
+	var last: Transform3D = story._prints.back()
+	assert_lt(story.to_global(last.origin).distance_to(page.global_position), 1.6)
+	for index: int in story._prints.size() - 1:
+		var step: float = story._prints[index + 1].origin.y - story._prints[index].origin.y
+		assert_between(step, -0.4, 0.05, "on the ground")
+	player.global_position = story.to_global(story._prints[0].origin)
+	for index: int in 40:
+		story._physics_process(0.2)
+	assert_between(story.shown, 5, 20, "only a few steps ahead")

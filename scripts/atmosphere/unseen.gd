@@ -70,6 +70,9 @@ func open_door(camera: Camera3D) -> bool:
 	if _opened >= most_doors:
 		return false
 	for door: Node3D in _doors:
+		# A door that stands ajar promises something, so the locked ones stay shut.
+		if door.locked:
+			continue
 		var away: Vector3 = door.global_position - camera.global_position
 		if absf(away.y + 1.6) > 0.8 or away.length() > door_distance.y:
 			continue

@@ -97,7 +97,7 @@ func test_looking_at_the_paper_does_not_count_as_writing() -> void:
 	assert_eq(exam.state, ExamLoop.State.PASSED)
 	assert_false(hall.has_node("Building"))
 	await wait_seconds(.2)
-	assert_false(hall.get_node("Subtitles").caption.text.is_empty())
+	assert_false(hall.get_node("Subtitles").words.is_empty())
 
 
 func test_a_wrong_mark_can_be_moved_and_a_new_round_brings_clean_paper() -> void:

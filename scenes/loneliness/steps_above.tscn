@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/steps_above.gd" id="steps"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_1.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_2.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_3.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/step_4.wav" id="s4"]
+
+[node name="StepsAbove" type="AudioStreamPlayer3D"]
+unit_size = 5.0
+max_distance = 40.0
+pitch_scale = 0.8
+attenuation_filter_cutoff_hz = 700.0
+script = ExtResource("steps")
+steps = Array[AudioStream]([ExtResource("s1"), ExtResource("s2"), ExtResource("s3"), ExtResource("s4")])

@@ -62,8 +62,6 @@ extends Resource
 @export var white_seconds: float = 4.0
 
 @export_group("Residence")
-## The door on this floor closest to this spot leads to the school.
-@export var school_floor: int = 2
-@export var school_door: Vector3 = Vector3(7.4, 0, -8)
+## The doors that lead to the three classrooms: x and z on the floor, y is the floor.
+@export var class_doors: Array[Vector3] = []
 @export var haze_energy: float = 0.5
-@export var haze_open: float = 1.6

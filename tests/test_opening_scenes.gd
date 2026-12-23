@@ -14,7 +14,7 @@ func test_the_whole_menu_fits_the_view_from_the_gate() -> void:
 	assert_true(eye.global_position.is_equal_approx(spot.global_position + Vector3.UP * 1.6))
 	for key: String in ["TitlePaper", "PaperContinue", "PaperNew", "PaperQuit", "MissingNotice"]:
 		var paper: Node3D = menu.get_node(key)
-		assert_true(paper.global_basis.z.is_equal_approx(Vector3.BACK))
+		assert_true(paper.global_basis.z.is_equal_approx(menu.global_basis.z))
 		var size: Vector2 = paper.get_meta("paper_size")
 		for corner: Vector2 in [Vector2.ONE, Vector2(-1, 1), Vector2(1, -1), -Vector2.ONE]:
 			var edge: Vector2 = size * corner * .5

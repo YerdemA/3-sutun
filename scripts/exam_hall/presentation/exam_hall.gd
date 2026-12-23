@@ -6,10 +6,15 @@ const LINES: DialogueResource = preload("res://dialogue/exam.dialogue")
 const INNER: DialogueResource = preload("res://dialogue/intro.dialogue")
 
 @export var auto_start: bool = true
+@export var player: CharacterBody3D
+## Part of the dorm. The exam begins when the player sits down.
+@export var hosted: bool = false
 @export var slide_seconds: float = 2.4
 @export var minimum_light: float = .28
 @export var fade_seconds: float = .65
 @export var lamp_energy: float = .62
+## Until the player has found the seat, only its corner of the hall is bright.
+@export var waiting_light: float = .5
 ## Lamps further than this from the player's desk fade faster.
 @export var near_light: float = 5.0
 @export var dark_reach: float = .35
@@ -32,19 +37,35 @@ func _ready() -> void:
 	_paper.attach(exam)
 	_paper.pencil_taken.connect($Desks/Desk18/Pencil.hide)
 	_paper.interacted.connect(%Seat.interact)
-	%Player.sat_down.connect(_on_sat_down)
-	%Player.stood_up.connect(_paper.set_writing.bind(false))
-	$CaptionTimer.timeout.connect($Subtitles.caption.hide)
+	player.connect("sat_down", _on_sat_down)
+	player.connect("stood_up", _paper.set_writing.bind(false))
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
-	$Sounds.attach(exam)
 	bind_loop(exam)
+	if hosted:
+		_fade_lights(waiting_light)
+	else:
+		arrive()
+		_start()
+		player.call("sit", %Seat, true)
+
+
+## The player is in the hall now.
+func arrive() -> void:
+	$Sounds.attach($ExamLoop)
+
+
+func _start() -> void:
+	var exam: ExamLoop = $ExamLoop
 	exam.start_exam()
 	show_time(exam.remaining, 1)
-	%Player.sit(%Seat, true)
 
 
-func _on_sat_down(_seat: Node3D) -> void:
+func _on_sat_down(seat: Node3D) -> void:
+	if seat != %Seat:
+		return
+	if $ExamLoop.state == ExamLoop.State.IDLE:
+		_start()
 	_paper.set_writing(true)
 
 
@@ -59,9 +80,7 @@ func _caption(id: StringName) -> void:
 	while line and intro and line.static_id != String(id):
 		line = await source.get_next_dialogue_line(line.next_id)
 	if line and cue == _cue:
-		$Subtitles.caption.text = line.text
-		$Subtitles.caption.show()
-		$CaptionTimer.start(STYLE.get_meta("caption_seconds"))
+		$Subtitles.say(line, STYLE.get_meta("caption_seconds"))
 
 
 func bind_loop(source: Node) -> void:

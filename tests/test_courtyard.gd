@@ -42,7 +42,8 @@ func test_pavilion_entry_and_raised_borders() -> void:
 	assert_true(_blocked(7.5, 13.25, Vector3(4.5, 0, 1.75)))
 	assert_true(_blocked(0.0, 21.0, Vector3.LEFT * 10.0))
 	assert_true(_blocked(0.0, 30.0, Vector3.RIGHT * 11.0))
-	assert_true(_blocked(0.0, 41.15, Vector3.BACK * 3.0))
+	# The road goes on down the hill.
+	assert_false(_blocked(0.0, 41.15, Vector3.BACK * 1.0))
 
 
 func _blocked(x: float, z: float, motion: Vector3) -> bool:

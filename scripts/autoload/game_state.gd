@@ -5,10 +5,15 @@ extends Node
 signal chapter_changed(chapter: Chapter)
 ## Emitted when progress is worth saving.
 signal checkpoint_reached
+## The player has something new. `is_seen` is false for what goes straight into the pocket.
+signal item_kept(id: StringName, is_seen: bool)
+signal item_given(id: StringName)
 
 enum Chapter { INTRO, STRESS, LONELINESS, LONGING, ENDING }
 
 const MEMORIES: int = 3
+## The door that the six torn pages make together.
+const DOOR_PAGE: StringName = &"page_7"
 const StoryConfig = preload("res://scripts/story/story_config.gd")
 
 var config: StoryConfig = preload("res://data/story_config.tres")
@@ -22,11 +27,14 @@ var memories_seen: int = 0
 ## The figure in the last classroom has asked for the hair.
 var mother_called: bool = false
 var traces: TraceProgress = TraceProgress.new()
+## Everything the player carries, in the order it was found.
+var belongings: Array[StringName] = []
 ## Set by a place on its way out, so the next one knows where the player comes in. Not saved.
 var came_from: StringName
 
 
 func _ready() -> void:
+	traces.trace_found.connect(_on_trace_found)
 	reset()
 
 
@@ -39,6 +47,7 @@ func reset() -> void:
 	mother_called = false
 	came_from = &""
 	traces.from_save([])
+	belongings.clear()
 
 
 ## A new game begins at the garden gate, on the evening before.
@@ -80,6 +89,35 @@ func find_student_card() -> void:
 		checkpoint_reached.emit()
 
 
+func keep(id: StringName, is_seen: bool = true) -> void:
+	if has_item(id):
+		return
+	belongings.append(id)
+	item_kept.emit(id, is_seen)
+	checkpoint_reached.emit()
+
+
+func has_item(id: StringName) -> bool:
+	return id in belongings
+
+
+## Something is handed over or left behind.
+func give(id: StringName) -> void:
+	if has_item(id):
+		belongings.erase(id)
+		item_given.emit(id)
+		checkpoint_reached.emit()
+
+
+## Writing stays on its wall, everything else is taken along.
+func _on_trace_found(id: StringName, _total: int) -> void:
+	if id in traces.config.writing_ids:
+		return
+	keep(id)
+	if id in traces.config.page_ids and traces.is_room_revealed():
+		keep(DOOR_PAGE)
+
+
 ## The videos only count in their order.
 func see_memory(index: int) -> void:
 	if chapter == Chapter.LONGING and index == memories_seen + 1 and index <= MEMORIES:
@@ -102,6 +140,7 @@ func to_save() -> Dictionary:
 		"memories_seen": memories_seen,
 		"mother_called": mother_called,
 		"traces": traces.to_save(),
+		"belongings": belongings.map(func(id: StringName) -> String: return String(id)),
 	}
 
 
@@ -127,4 +166,8 @@ func from_save(data: Dictionary) -> bool:
 	mother_called = memories_seen == MEMORIES and bool(data.get("mother_called", false))
 	var found: Variant = data.get("traces", [])
 	traces.from_save(found if found is Array else [])
+	var carried: Variant = data.get("belongings", [])
+	belongings.clear()
+	for id: Variant in carried if carried is Array else []:
+		belongings.append(StringName(str(id)))
 	return true
