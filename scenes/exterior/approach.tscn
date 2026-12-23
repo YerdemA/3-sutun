@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/lobby/access_point.tscn" id="reader"]
 
-[ext_resource type="PackedScene" path="res://assets/models/garden_gate.glb" id="garden_gate"]
+[ext_resource type="PackedScene" path="res://assets/models/opening_gate.glb" id="garden_gate"]
 [ext_resource type="PackedScene" path="res://assets/models/blue_entry_steps.glb" id="blue_entry_steps"]
 
 [sub_resource type="BoxShape3D" id="Booth"]

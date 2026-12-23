@@ -1,0 +1,5 @@
+# Handset rests on the back. Screen is a separate quad in evening_room.
+rim = box(0.152,0.075,0.012,at=(0,0,0.006)) | bevel(vertical,0.008,segs=3) | mat("phone_rim",color=(0.235,0.247,0.258))
+bezel = box(0.15,0.073,0.002,at=(0,0,0.012)) | bevel(vertical,0.007,segs=3) | mat("phone_black",color=(0.071,0.074,0.081))
+receiver = box(0.0017,0.016,0.001,at=(-0.071,0,0.0133)) | mat("speaker",color=(0.246,0.247,0.266))
+key = box(0.017,0.002,0.003,at=(-0.027,0.0375,0.006)) | mat("phone_rim",color=(0.235,0.247,0.258))

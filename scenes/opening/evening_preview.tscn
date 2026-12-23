@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/room/unit.tscn" id="unit"]
+[ext_resource type="PackedScene" path="res://scenes/opening/evening_room.tscn" id="layer"]
+[ext_resource type="Environment" path="res://data/courtyard_dusk.tres" id="dusk"]
+
+[node name="EveningPreview" type="Node3D"]
+
+[node name="Interior" parent="." instance=ExtResource("unit")]
+
+[node name="WindowLight" parent="Interior" index="70"]
+visible = false
+
+[node name="AisleLight" parent="Interior" index="71"]
+visible = false
+
+[node name="Evening" parent="." instance=ExtResource("layer")]
+
+[node name="Dusk" type="WorldEnvironment" parent="."]
+environment = ExtResource("dusk")
+
+[node name="Eye" type="Camera3D" parent="."]
+position = Vector3(0.46, 1.6, -5.42)
+rotation_degrees = Vector3(-12, 170, 0)
+fov = 76.0
+
+[editable path="Interior"]

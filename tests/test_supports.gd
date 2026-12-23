@@ -106,3 +106,15 @@ func test_the_crack_is_supported_by_the_middle_pillar() -> void:
 	var count: int = pillar.find_children("*", "MeshInstance3D", true, false).size()
 	assert_gt(count, 5)
 	await _scan(pillar, "", count)
+
+
+func test_the_pinned_menu_is_attached_to_the_gate() -> void:
+	await _check(preload("res://scenes/opening/board_preview.tscn"), "Mullions", 100)
+
+
+func test_garden_students_and_guard_have_supports() -> void:
+	await _check(preload("res://scenes/opening/garden_preview.tscn"), "Mullions", 100)
+
+
+func test_the_evening_room_has_no_floating_parts() -> void:
+	await _check(preload("res://scenes/opening/evening_preview.tscn"), "", 100)
