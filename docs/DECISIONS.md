@@ -4,6 +4,7 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | T-050: the cafeteria lies behind the last door of floor 1 and is open during Bölüm 2. Its places fill only out of sight, once page 2 is taken. | Answers T-021 in QUESTIONS; shows the loneliness of Defne without any figure | Claude |
 | 2026-12-23 | Mirrors may show a dark figure that is not in the room. It exists only in the glass and does nothing. | Erdem, revision item 17. The rule "no visible beings" stays for everything else. | erdem, claude |
 | 2026-12-23 | The pouch is gone. The hair lies behind the clear window of the wallet. | Revision item 13, Erdem left the choice open. | claude |
 | 2026-12-23 | The whole game is one scene. Doors to other places are passages that show the other side. No black screens. | Revision items 6 and 7. | claude |

@@ -188,6 +188,7 @@ Neyden kaçtığı hiçbir zaman görünmez. Uzaktan adım sesi sanılan şey bi
 
 Her katta DEFNE’nin yükünü anlatan bir an vardır:
 
+- **Yemekhane.** Giriş katının ucundaki kapı yemekhaneye açılır. Sandalyeler masaların üstündedir, yalnız bir kişilik yer hazırdır; tepsinin yanında defterden bir sayfa durur. KARAKTER sayfayı alınca kapalı mutfaktan gelen bulaşık sesi kesilir. Arkasını döndüğünde ışıklar yanmış, herkes için yer hazırlanmıştır. Kimse yoktur.
 - **Bahçe.** Giriş koridorunda küçük, çıplak ayak izleri belirir; KARAKTER yürüdükçe önünden dışarı ilerler. Karların içindeki bir bankta biter, geri dönen iz yoktur. Bankta defterden bir sayfa durur.
 - **Dördüncü kat.** Koridorun lambası söner. Duvarda, yalnızca karanlıkta görünen bir yazı parlar: “12. gün”.
 - **Beşinci kat.** Boş bir odada telefon çalar. KARAKTER yaklaşınca susar, DEFNE’nin annesiyle konuşması duyulur. DEFNE hep iyi olduğunu söyler. Banyonun kapısı açılır, atkının bir parçası lavabonun kenarındadır.

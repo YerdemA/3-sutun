@@ -124,6 +124,14 @@ Yukarıdan geldi. Demir bir kapı açıldı sanki. [ID:think_way_opened]
 Aynı formül. Yüzlerce kez... Hiçbiri doğru çıkmamış. [ID:think_lost_room]
 => END
 
+~ canteen
+Bütün sandalyeler toplanmış. Bir kişilik yer bırakmışlar. [ID:think_canteen]
+=> END
+
+~ canteen_full
+Şimdi herkese yer var. Kimse yok. [ID:think_canteen_full]
+=> END
+
 ~ tally
 Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu? [ID:think_tally]
 => END

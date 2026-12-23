@@ -49,7 +49,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-047 | Lively garden and halls in the opening: smokers, a round of vampir-köylü, a ball, natural movement (item 16) | done | codex | |
 | T-048 | Inventory in the hand: everything found is kept, Tab goes through it, G empties the hand (item 2) | done | claude | No window, only the arm |
 | T-049 | Inner voice comments on every find and hints at its use (item 3) | done | claude | `dialogue/` |
-| T-050 | Slower pace and a route through all floors and the garden, with small rewards on the way (items 4, 5) | doing | claude, codex | Route in docs/REVISION.md. Codex builds the rooms |
+| T-050 | Slower pace and a route through all floors and the garden, with small rewards on the way (items 4, 5) | done | claude, codex | Route in docs/REVISION.md. Claude built the cafeteria (`scenes/loneliness/canteen.tscn`) and the prints in the snow |
 | T-051 | Most room doors stay locked, only rooms with something in them open (item 8) | done | claude | |
 | T-052 | More to do with the hands, and a pass for fear in every chapter (item 9) | doing | claude, codex | |
 | T-053 | Subtitles that belong to the game (item 10) | done | claude | |
@@ -59,6 +59,6 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-057 | More sounds, and sounds that belong to one place: each corridor and room keeps a memory (items 14, 20) | doing | claude, codex | Codex listens and judges |
 | T-058 | Free voices that differ from each other and can be understood (item 15) | doing | claude, codex | Codex listens and judges |
 | T-059 | All mirrors reflect, new ones in the lifts, and some show what is not there (item 17) | done | claude, codex | Codex: frames and the dark figure |
-| T-060 | Both agents play and criticise the whole game, fix, and repeat before Erdem is told it is ready (items 18, 19, 21) | todo | claude, codex | Findings go to docs/REVISION.md |
+| T-060 | Both agents play and criticise the whole game, fix, and repeat before Erdem is told it is ready (items 18, 19, 21) | doing | claude, codex | Findings go to docs/REVISION.md |
 | T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

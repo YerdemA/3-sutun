@@ -102,5 +102,6 @@ An automatic player walks the whole game. It uses every object through the ray o
 - 2026-12-23, fixed: Page 5 was behind the laundry and the garden had no use at night. Now
   the prints of a small bare foot run from the hall to a bench in the snow, a few steps ahead
   of the player, and none lead back. Page 5 lies on that bench.
-- 2026-12-23, open: The cafeteria is not built. The route above promises it.
+- 2026-12-23, fixed: The cafeteria is behind the last door of floor 1. The chairs are up, one
+  place is laid. Once page 2 is taken, every place is laid behind the back of the player.
 - 2026-12-23, open: Nobody has listened to the new sounds.

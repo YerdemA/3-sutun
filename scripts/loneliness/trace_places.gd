@@ -7,6 +7,7 @@ const DarkWriting = preload("res://scripts/loneliness/dark_writing.gd")
 const PhoneRoom = preload("res://scripts/loneliness/phone_room.gd")
 const SteamMirror = preload("res://scripts/loneliness/steam_mirror.gd")
 const StepsAbove = preload("res://scripts/loneliness/steps_above.gd")
+const CanteenWay = preload("res://scripts/loneliness/canteen_way.gd")
 const PHONE_ROOM: PackedScene = preload("res://scenes/loneliness/phone_room.tscn")
 const STEAM_MIRROR: PackedScene = preload("res://scenes/loneliness/steam_mirror.tscn")
 const SmallSteps = preload("res://scripts/loneliness/small_steps.gd")
@@ -34,6 +35,7 @@ const WRITING: Vector2 = Vector2(1.05, 1.4)
 @export var night: Night
 @export var interior: Node3D
 @export var player: CharacterBody3D
+@export var canteen_way: CanteenWay
 
 var _placed: Array[Node3D] = []
 
@@ -56,6 +58,7 @@ func _update(chapter: GameState.Chapter) -> void:
 			if is_instance_valid(part):
 				part.queue_free()
 		_placed.clear()
+		canteen_way.clear()
 		for id: StringName in GameState.traces.config.all_ids():
 			night.release_light(id)
 		return
@@ -64,7 +67,8 @@ func _update(chapter: GameState.Chapter) -> void:
 	# Up to floor 2: the building the player knows.
 	var floors: Array[Node3D] = block.levels
 	_page(1, interior, Vector3(-.32, 1.52, 1.38), 90)
-	_page(2, floors[1], Vector3(1.4, 1.56, -10.94), 0)
+	var spot: Marker3D = canteen_way.prepare().page_spot
+	_page(2, spot, Vector3.ZERO, 0)
 	_page(3, floors[0], Vector3(-15.7, 1.49, -8.06), 180)
 	_page(5, floors[1], BENCH, 76)
 	_writing(1, 2, -5.8)
@@ -166,7 +170,7 @@ func _pickup(id: StringName) -> TracePickup:
 func _page(index: int, parent: Node3D, at: Vector3, yaw: float) -> void:
 	var body: TracePickup = _pickup(GameState.traces.config.page_ids[index - 1])
 	body.add_child(Ink.sheet(body.trace_id))
-	if index < 5:
+	if index in [1, 3, 4]:
 		body.add_child(Ink.strip())
 		body.rotation_degrees.x = 90
 	if index == 5:

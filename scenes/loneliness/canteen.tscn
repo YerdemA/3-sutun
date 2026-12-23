@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/loneliness/canteen.gd" id="story"]
+[ext_resource type="PackedScene" path="res://assets/models/canteen.glb" id="hall"]
+[ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/far_kitchen.ogg" id="kitchen"]
+
+[sub_resource type="BoxShape3D" id="S0"]
+size = Vector3(12.4, 0.2, 9.4)
+
+[sub_resource type="BoxShape3D" id="S1"]
+size = Vector3(0.12, 3, 9.24)
+
+[sub_resource type="BoxShape3D" id="S2"]
+size = Vector3(0.12, 3, 9.24)
+
+[sub_resource type="BoxShape3D" id="S3"]
+size = Vector3(12.24, 3, 0.12)
+
+[sub_resource type="BoxShape3D" id="S4"]
+size = Vector3(10.12, 3, 0.12)
+
+[sub_resource type="BoxShape3D" id="S5"]
+size = Vector3(1.12, 3, 0.12)
+
+[sub_resource type="BoxShape3D" id="S6"]
+size = Vector3(1.0, 0.86, 0.12)
+
+[sub_resource type="BoxShape3D" id="S7"]
+size = Vector3(7.26, 1.43, 1.65)
+
+[sub_resource type="BoxShape3D" id="S8"]
+size = Vector3(0.96, 1.7, 0.56)
+
+[node name="Canteen" type="StaticBody3D"]
+script = ExtResource("story")
+
+[node name="Hall" parent="." instance=ExtResource("hall")]
+
+[node name="Floor" type="CollisionShape3D" parent="."]
+position = Vector3(0, -0.1, 0)
+shape = SubResource("S0")
+
+[node name="West" type="CollisionShape3D" parent="."]
+position = Vector3(-6.06, 1.5, 0)
+shape = SubResource("S1")
+
+[node name="East" type="CollisionShape3D" parent="."]
+position = Vector3(6.06, 1.5, 0)
+shape = SubResource("S2")
+
+[node name="North" type="CollisionShape3D" parent="."]
+position = Vector3(0, 1.5, -4.56)
+shape = SubResource("S3")
+
+[node name="SouthLeft" type="CollisionShape3D" parent="."]
+position = Vector3(-1.06, 1.5, 4.56)
+shape = SubResource("S4")
+
+[node name="SouthRight" type="CollisionShape3D" parent="."]
+position = Vector3(5.56, 1.5, 4.56)
+shape = SubResource("S5")
+
+[node name="Lintel" type="CollisionShape3D" parent="."]
+position = Vector3(4.5, 2.57, 4.56)
+shape = SubResource("S6")
+
+[node name="CounterBody" type="CollisionShape3D" parent="."]
+position = Vector3(-1.0, 0.715, -3.675)
+shape = SubResource("S7")
+
+[node name="Rack" type="CollisionShape3D" parent="."]
+position = Vector3(3.77, 0.85, -4.09)
+shape = SubResource("S8")
+
+[node name="Door" parent="." instance=ExtResource("door")]
+position = Vector3(4.0, 0, 4.56)
+
+[node name="PageSpot" type="Marker3D" parent="."]
+position = Vector3(-3.6, 0.752, -0.99)
+rotation_degrees = Vector3(0, -9, 0)
+
+[node name="LaidLamp" type="OmniLight3D" parent="."]
+position = Vector3(-4.0, 2.75, -1.2)
+light_color = Color(1, 0.83, 0.58, 1)
+light_energy = 1.5
+omni_range = 4.4
+shadow_enabled = true
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Lamp2" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-0.9, 2.75, -1.2)
+light_color = Color(0.86, 0.95, 0.88, 1)
+light_energy = 0.0
+omni_range = 4.6
+
+[node name="Lamp3" type="OmniLight3D" parent="Lamps"]
+position = Vector3(2.2, 2.75, -1.2)
+light_color = Color(0.86, 0.95, 0.88, 1)
+light_energy = 0.0
+omni_range = 4.6
+
+[node name="Lamp4" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-4, 2.75, 2.1)
+light_color = Color(0.86, 0.95, 0.88, 1)
+light_energy = 0.0
+omni_range = 4.6
+
+[node name="Lamp5" type="OmniLight3D" parent="Lamps"]
+position = Vector3(-0.9, 2.75, 2.1)
+light_color = Color(0.86, 0.95, 0.88, 1)
+light_energy = 0.0
+omni_range = 4.6
+
+[node name="Lamp6" type="OmniLight3D" parent="Lamps"]
+position = Vector3(2.2, 2.75, 2.1)
+light_color = Color(0.86, 0.95, 0.88, 1)
+light_energy = 0.18
+omni_range = 4.6
+
+[node name="Kitchen" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-1.0, 1.4, -4.7)
+stream = ExtResource("kitchen")
+volume_db = -6.0
+unit_size = 3.0

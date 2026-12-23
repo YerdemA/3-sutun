@@ -25,6 +25,7 @@
 [ext_resource type="PackedScene" path="res://scenes/room/room_signs.tscn" id="signs"]
 
 [ext_resource type="Script" path="res://scripts/loneliness/trace_places.gd" id="places"]
+[ext_resource type="Script" path="res://scripts/loneliness/canteen_way.gd" id="canteen_way"]
 [ext_resource type="Script" path="res://scripts/story/closed_ways.gd" id="ways"]
 [ext_resource type="Script" path="res://scripts/loneliness/washer_call.gd" id="washer"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/washer_run.ogg" id="washer_run"]
@@ -125,12 +126,19 @@ player = NodePath("../PS1View/World/Player")
 signs = NodePath("../Signs")
 window = NodePath("../WindowView")
 
-[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior", "player")]
+[node name="CanteenWay" type="Node3D" parent="." node_paths=PackedStringArray("night", "block", "visitor")]
+script = ExtResource("canteen_way")
+night = NodePath("../Night")
+block = NodePath("../Block")
+visitor = NodePath("../PS1View/World/Player")
+
+[node name="TracePlaces" type="Node" parent="." node_paths=PackedStringArray("block", "night", "interior", "player", "canteen_way")]
 script = ExtResource("places")
 block = NodePath("../Block")
 night = NodePath("../Night")
 interior = NodePath("../Interior")
 player = NodePath("../PS1View/World/Player")
+canteen_way = NodePath("../CanteenWay")
 
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
 [connection signal="returned" from="Loneliness" to="Story" method="show_pending"]
