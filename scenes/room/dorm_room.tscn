@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/rendering/thrift.gd" id="thrift"]
 [ext_resource type="PackedScene" path="res://scenes/atmosphere/echoes.tscn" id="echoes"]
 [ext_resource type="PackedScene" path="res://scenes/mirror/mirrors.tscn" id="mirrors"]
 [ext_resource type="PackedScene" path="res://scenes/story/locked_rooms.tscn" id="locked"]
@@ -163,6 +164,12 @@ night = NodePath("../Night")
 interior = NodePath("../Interior")
 player = NodePath("../PS1View/World/Player")
 canteen_way = NodePath("../CanteenWay")
+
+[node name="Thrift" type="Node" parent="." node_paths=PackedStringArray("block", "world", "fronts")]
+script = ExtResource("thrift")
+block = NodePath("../Block")
+world = NodePath("../PS1View/World")
+fronts = [NodePath("../Grounds/Building/Facade"), NodePath("../Grounds/Building/Mullions")]
 
 [connection signal="returned" from="Stress" to="Story" method="show_pending"]
 [connection signal="returned" from="Loneliness" to="Story" method="show_pending"]

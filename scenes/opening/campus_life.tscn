@@ -248,6 +248,7 @@ seated = false
 [node name="Model" parent="Waiting" instance=ExtResource("student")]
 
 [node name="EastEntrance" type="Node3D" parent="."]
+indoors = true
 position = Vector3(9.3, 1.2, -5.65)
 rotation_degrees = Vector3(0, 181, 0)
 script = ExtResource("actor")
@@ -261,6 +262,7 @@ seated = false
 [node name="Model" parent="EastEntrance" instance=ExtResource("student")]
 
 [node name="EastLift" type="Node3D" parent="."]
+indoors = true
 position = Vector3(8.24, 1.2, -18.48)
 rotation_degrees = Vector3(0, 90, 0)
 script = ExtResource("actor")

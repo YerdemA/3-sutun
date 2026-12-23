@@ -9,6 +9,8 @@ const DEAD: Color = Color(0.13, 0.12, 0.12)
 const KEY: PackedScene = preload("res://scenes/lobby/lift_key.tscn")
 
 var _state: State = State.CLOSED
+var _casts: bool = true
+var _casters: Array[MeshInstance3D] = []
 var _floor: int = 1
 var _target: int = 1
 var _landings: Array[StaticBody3D] = []
@@ -23,6 +25,9 @@ var _highest: int = _stops.size() - 1
 
 
 func _ready() -> void:
+	for part: MeshInstance3D in cabin.find_children("*", "MeshInstance3D", true, false):
+		if part.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON:
+			_casters.append(part)
 	var height: float = SETTINGS.get_meta("storey")
 	for index: int in _stops.size():
 		var landing: StaticBody3D = LANDING.instantiate()
@@ -125,6 +130,8 @@ func _physics_process(delta: float) -> void:
 		return
 	_elapsed += delta
 	var moving: bool = _state == State.TRAVELLING
+	if moving == _casts:
+		_cast_shadows(not moving)
 	var duration: float = SETTINGS.get_meta("travel_seconds" if moving else "slide_seconds")
 	if moving:
 		duration *= abs(_target - _floor)
@@ -150,6 +157,17 @@ func _physics_process(delta: float) -> void:
 		State.OPENING:
 			_set_barriers(false)
 			_state = State.OPEN
+
+
+## Behind closed doors nobody sees its shadow, but every lamp it passes would draw it.
+func _cast_shadows(on: bool) -> void:
+	_casts = on
+	for part: MeshInstance3D in _casters:
+		part.cast_shadow = (
+			GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+			if on
+			else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		)
 
 
 func _set_barriers(closed: bool) -> void:

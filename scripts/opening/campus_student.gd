@@ -1,5 +1,10 @@
 extends Node3D
 
+## Closer than this somebody could still stand at the edge of the view.
+const NEAR: float = 1.8
+## Cosine of the angle to the corner of the widest view.
+const SIDE: float = 0.4
+
 ## Feet and wrists constrain two-link limbs. All targets are in the student's space.
 @export var action: StringName
 @export var coat: Color
@@ -7,6 +12,8 @@ extends Node3D
 @export_range(0, 1) var offset: float
 @export var lane: float
 @export var seated: bool
+## Under many lamps no shadow is made out, but each of them would have to draw it.
+@export var indoors: bool
 
 var viewer: Camera3D
 var _origin: Vector3
@@ -25,6 +32,8 @@ func _ready() -> void:
 	_time = offset * period
 	for part: MeshInstance3D in $Model.get_children():
 		_bones[part.name] = part
+		if indoors:
+			part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for i: int in part.mesh.get_surface_count():
 			var cloth: StandardMaterial3D = part.get_active_material(i)
 			if cloth.resource_name in ["sea", "coal", "slate", "warm"]:
@@ -44,10 +53,21 @@ func _ready() -> void:
 	_process(0)
 
 
+func _is_in_sight() -> bool:
+	var eye: Camera3D = viewer if viewer else get_viewport().get_camera_3d()
+	if eye == null:
+		return true
+	var to: Vector3 = global_position + Vector3.UP - eye.global_position
+	return to.length() < NEAR or to.normalized().dot(-eye.global_basis.z) > SIDE
+
+
 func _process(delta: float) -> void:
 	_time = fposmod(_time + delta, period)
 	var t: float = TAU * _time / period
 	_move(t)
+	# Every limb that moves makes the lamps around it draw their shadows again.
+	if delta > 0.0 and not _is_in_sight():
+		return
 	var beat: float = smoothstep(.15, .92, sin(t * 2 + .26 * sin(t * 3)))
 	var laugh: float = beat * sin(t * 18) if action == &"laugh" else 0.0
 	var stature: float = 1.0 if seated else .91 + .18 * offset
