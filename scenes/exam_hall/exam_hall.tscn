@@ -351,6 +351,9 @@ stream = ExtResource("bell")
 volume_db = -9.0
 unit_size = 9.0
 
+[node name="Speaker" type="AudioStreamPlayer" parent="Sounds"]
+volume_db = -4.0
+
 [node name="Tone" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("tone")
 volume_db = -20.0

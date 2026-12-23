@@ -4,6 +4,7 @@ Usage: python tools/build_sounds.py [name ...]   (needs numpy and ffmpeg)
 With names, only those files are written.
 """
 
+import json
 import subprocess
 import sys
 import wave
@@ -14,6 +15,8 @@ import numpy as np
 RATE = 22050
 OUT = Path(__file__).resolve().parent.parent / "assets" / "audio" / "night"
 VO = OUT.parent / "vo"
+CAST = json.loads((Path(__file__).parent / "voice_cast.json").read_text(encoding="utf8"))
+SPOKEN = [k for k, v in CAST["lines"].items() if not CAST["people"][v["who"]].get("waiting")]
 rng = np.random.default_rng(333)
 
 
@@ -59,6 +62,8 @@ def place(length, events):
 def save(name, x, peak, ogg=True, folder=OUT):
     if len(sys.argv) > 1 and name not in sys.argv[1:]:
         return
+    if folder == VO and name not in sys.argv[1:] and name in SPOKEN:
+        return  # tools/build_voices.py has a real voice for it.
     x = x - x.mean()
     x = x / np.abs(x).max() * 10 ** (peak / 20)
     path = folder / f"{name}.wav"

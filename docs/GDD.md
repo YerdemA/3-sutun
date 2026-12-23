@@ -263,7 +263,7 @@ Defterdeki her kuralın oyunda kısa bir anı vardır. Bunlar isteğe bağlıdı
 - **Üç anı:** Akıllı tahtalarda sırayla oynar, annenin yüzü hiçbirinde seçilmez.
   - *Bebeklik:* Beşiğin içinden yukarı bakış. Anne ışığa ters eğilir, saçları kadraja dökülür. Mırıldandığı ninni, koridorlarda duyulan mırıldanmadır.
   - *Mutfak masası:* Çocuk ödevine eğilmiştir, annenin yalnızca elleri görünür. Kalemi yavaşça alır: “Bitmese de olur oğlum. Hadi, sofraya.” Bölüm 1’in çözümüyle yankılanır.
-  - *Pencere önü:* Anne sırtı dönük saçını tarar, çocuk taraktaki teli alır: “Ne yapacaksın onu? Al, sende kalsın.” Saç telinin nereden geldiği böylece öğrenilir.
+  - *Pencere önü:* Anne sırtı dönük saçını tarar, çocuk taraktaki teli alır: “Ne yapacaksın onu? Al bunu, sende kalsın.” Saç telinin nereden geldiği böylece öğrenilir.
 - **Çağrının yeri:** Üçüncü anının oynadığı son sınıf. Tahta kararır, silüet önünde belirir. Gerçek anne teli vermiştir; yansıma onu geri ister.
 - **Koridorun girişi:** Bodrumda, çamaşırhanenin karşı kanadındaki deponun kapısı.
 - **Kayıp 1’in hatırası:** Bir fotoğraf. Yüz, yıllarca parmakların altında kalmaktan silinmiştir; kim olduğu anlaşılmaz.
@@ -311,6 +311,7 @@ Gerilimin tamamı ortamdan, sesten ve oyuncunun kendi hayal gücünden gelir; ek
 - Hedef tam seslendirmedir. Maliyet, girişteki 5-10 replik yerel ve açık kaynak bir Türkçe TTS ile seslendirilerek test edilecek.
 - Maliyet yüksek çıkarsa: iç ses altyazı olarak verilir, altında karakterin mırıldanma sesi olur.
 - Teknik karar: Bütün diyaloglar tek bir dosyadan okunur. Böylece sesler ileride kodu bozmadan eklenebilir.
+- Durum (2026-12-23): Defne, anne, telefon, pazar ve sınav anonsları ile yoldan geçen iki öğrenci yerel ve ücretsiz bir Türkçe modelle seslendirildi. Ana karakter ve oda arkadaşları için inandırıcı bir erkek sesi aranıyor; o zamana kadar düşünceler altyazıyla okunur.
 
 **Müzik**
 
