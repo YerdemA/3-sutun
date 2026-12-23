@@ -44,5 +44,21 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-042 | Opening: the way home, the missing notice, falling asleep at 19:47 and waking at 03:33 (Sahne 1 to 4) | done | claude, codex | `arrival.gd`, `evening.gd`, `waking.gd` in `scripts/opening/`, places and models by codex |
 | T-044 | Guidance inside the world: what to do next in every chapter | done | claude | Phone and torn leaves lead to the calendar, stairs and lifts are closed while the story stays on one floor, lamps stay on over traces, the washer and the lullaby call |
 | T-043 | Bölüm 1: from the room to the exam, with the running calendar and the study hall (Sahne 5 to 7) | done | claude | `scenes/stress/`: note on desk 1, calendar on the floor board, numbered seats in the study hall |
+| T-045 | Seamless passages: doors open straight into the study hall, exam hall, classrooms and corridor, no fade, one world (item 7) | doing | claude | `scripts/story/passage.gd`. See docs/REVISION.md |
+| T-046 | Opening without a cut: hill road, finger reader, garden, stairs, lift to floor 2, greeting, lying down, eyes closing (item 6) | todo | codex, claude | Codex: hill, campus, view. Claude: the walk and the lines |
+| T-047 | Lively garden and halls in the opening: smokers, a round of vampir-köylü, a ball, natural movement (item 16) | todo | codex | |
+| T-048 | Inventory in the hand: everything found is kept, Tab goes through it, G empties the hand (item 2) | todo | claude | No window, only the arm |
+| T-049 | Inner voice comments on every find and hints at its use (item 3) | todo | claude | `dialogue/` |
+| T-050 | Slower pace and a route through all floors and the garden, with small rewards on the way (items 4, 5) | todo | claude, codex | Route in docs/REVISION.md. Codex builds the rooms |
+| T-051 | Most room doors stay locked, only rooms with something in them open (item 8) | todo | claude | |
+| T-052 | More to do with the hands, and a pass for fear in every chapter (item 9) | todo | claude, codex | |
+| T-053 | Subtitles that belong to the game (item 10) | todo | claude | |
+| T-054 | Handwriting and drawings that look made by a person. Three different hands: lecture notes, Defne, the lost student of 2013. New, frightening drawings (items 11, 12) | todo | codex | |
+| T-055 | The hair lies in the wallet, the pouch is gone (item 13) | todo | codex, claude | |
+| T-056 | Digital clock on the desk of the character instead of the wall clock in the room (item 1) | todo | codex, claude | |
+| T-057 | More sounds, and sounds that belong to one place: each corridor and room keeps a memory (items 14, 20) | todo | claude, codex | Codex listens and judges |
+| T-058 | Free voices that differ from each other and can be understood (item 15) | todo | claude, codex | Codex listens and judges |
+| T-059 | All mirrors reflect, new ones in the lifts, and some show what is not there (item 17) | todo | claude, codex | Codex: frames and the dark figure |
+| T-060 | Both agents play and criticise the whole game, fix, and repeat before Erdem is told it is ready (items 18, 19, 21) | todo | claude, codex | Findings go to docs/REVISION.md |
 | T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

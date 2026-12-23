@@ -4,6 +4,11 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-23 | Big revision after the first full playthrough by Erdem: 21 items, tasks T-045 to T-060, plan in docs/REVISION.md | Too short, too passive, cut into pieces | erdem |
+| 2026-12-23 | Something dark or huge may be seen, but only as a reflection in a mirror. Outside of mirrors the rule "no visible creatures" stays | Erdem asked for it (item 17) | erdem |
+| 2026-12-23 | The pouch is gone, the hair lies in the wallet | One thing less to explain. Erdem left the choice open (item 13) | claude |
+| 2026-12-23 | The game is one world. Chapters no longer change the scene behind a black screen: a door opens and the other place is behind it | Erdem wants one uncut experience (items 6, 7) | erdem |
+| 2026-12-23 | Tab goes through the things the character carries, G empties the hand | Item 2 | erdem |
 | 2026-12-23 | Nothing on the screen says what to do next. Light, sound and closed ways do: the floor is shut with grilles in Bölüm 1 and 3, lamps stay on over traces that are left, the washer runs until somebody comes, the lullaby plays behind the door that is next | Erdem got lost on ten empty floors, and AGENTS.md §3.8 forbids markers | claude |
 | 2026-12-23 | The seating plan lies on the first desk of the study hall and is read in the hand like the lecture note | It hung behind the player and was missed | claude |
 | 2026-12-23 | The game starts at the notice board of the garden gate and its papers are the menu. A save is only loaded by touching "Devam et", and it is deleted after SON | No menu window (AGENTS.md §3.8), and nobody continues a finished story | claude |

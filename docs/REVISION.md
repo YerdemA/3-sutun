@@ -1,0 +1,70 @@
+# Revision after the first full playthrough (2026-12-23)
+
+Erdem finished the game and was disappointed: too short, too passive, cut into pieces, and it
+felt as if we had saved ourselves work. This file is the plan. His 21 items are the measure.
+
+## His items
+
+| # | Item | Task |
+| --- | --- | --- |
+| 1 | No analog clock in the room, a digital clock on the desk of the character | T-056 |
+| 2 | Finds are kept. Tab goes through them, G empties the hand | T-048 |
+| 3 | The inner voice comments on every find and gives a hint | T-049 |
+| 4 | The game runs too fast, slow it down | T-050 |
+| 5 | Use all floors, maybe the garden, with small hints and rewards | T-050 |
+| 6 | Opening without a cut: a hill of 10 to 15 s with the rumour and a view, finger reader, garden, stairs, lift, room, greeting, tired, lying down, eyes closing slowly | T-046 |
+| 7 | No black screens between places | T-045 |
+| 8 | Not every door has to open | T-051 |
+| 9 | More interaction, more fear | T-052 |
+| 10 | Subtitles designed for this game | T-053 |
+| 11 | Writing and drawings that look made by hand. The drawings of Defne must frighten | T-054 |
+| 12 | The hand of the puzzles is not the hand of Defne | T-054 |
+| 13 | Wallet or pouch, not both. Decided: wallet | T-055 |
+| 14 | More sound effects | T-057 |
+| 15 | Free voices: different people, easy to understand. Codex can listen | T-058 |
+| 16 | The opening is full of life: smokers, vampir-köylü, a ball. Natural, not robotic | T-047 |
+| 17 | All mirrors work, more of them, and some show something that is not there | T-059 |
+| 18 | New ideas are welcome | all |
+| 19 | Both of us judge the whole game before we call it ready | T-060 |
+| 20 | Sounds belong to places, each corridor and room holds a memory | T-057 |
+| 21 | Criticise each other and ourselves | T-060 |
+
+## One world (T-045)
+
+Everything stands in one scene. Places that do not fit into the building stand far away from it.
+A **passage** joins two doorways: through the open door the other place is seen, and walking
+through moves the player without any cut. A door that leads to the wrong place is a rule of this
+world (GDD, "Öteki katmanın kuralları"). Only the walk into the white light at the very end may
+whiten the screen, it is part of the story.
+
+## Route (T-050)
+
+Every floor has a reason to go there, one room that opens, and one sound of its own.
+
+| Chapter | Floor | What is there |
+| --- | --- | --- |
+| 1 | 2 | Lecture note with the formula n(n + 1), but n is torn off. Running calendar |
+| 1 | 3 | The room of the student lost in 2025: the light is on, walls and desk full of sums, tally marks of nights without sleep. They are n |
+| 1 | 2 | The calendar stops on the right day. A bell rings two floors up |
+| 1 | 4 | Study hall behind a door that was locked. Seats, student card. Its door opens into the exam hall |
+| 1 | 2 | The exam hall opens into the own room. First pillar |
+| 2 | B | Washing machine, first piece of the scarf, later the corridor of the girls' dorm |
+| 2 | 1 | Entrance hall, cafeteria with one laid place, and the garden: a page on a bench in the snow |
+| 2 | 3 to 7 | One trace on each floor, each in or near a room that tells something about Defne |
+| 2 | 10 | The last page, at the window from which the girls' dorm can be seen |
+| 2 | 2 | The door with the drawn number, the rescue. Second pillar |
+| 3 | 5, 7, 9 | One classroom and one memory on each of these floors, found by the lullaby. On the way more and more pieces of home |
+| 3 | B | Storage, endless corridor, third pillar |
+
+Ways open step by step, so nobody searches ten empty floors. A closed way is a grille, a dark
+lift key or a locked door, never a message.
+
+## Who does what
+
+Codex: places, models, figures, movement, light, drawings, and listening to all sounds.
+Claude: passages, story logic, inventory, texts, subtitles, sounds, voices.
+Both write tests and look at every place through the eyes of the player.
+
+## Findings of our own playthroughs (T-060)
+
+None yet.

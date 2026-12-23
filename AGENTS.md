@@ -24,6 +24,7 @@ paid service, paid asset or paid API.
 
 1. **No visible creatures, monsters or enemies. Ever.** Fear comes from sound, light,
    space and traces (drawings, writing, whispers). Nothing can hurt the player.
+   Only exception: a **mirror** may show a dark figure that is not there (Erdem, 2026-12-23).
 2. **No jump scares.** No sudden loud stingers paired with something popping on screen.
 3. The main character has **no name**. Never add one in text, UI, files or comments.
 4. The mother's face is **never** clearly visible.
