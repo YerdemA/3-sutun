@@ -52,8 +52,9 @@ material = SubResource("Ink")
 [sub_resource type="BoxShape3D" id="PaperBounds"]
 size = Vector3(0.28, 0.016, 0.39)
 
-[node name="ExamHall" type="Node3D"]
+[node name="ExamHall" type="Node3D" node_paths=PackedStringArray("player")]
 script = ExtResource("script")
+player = NodePath("PS1View/World/Player")
 
 [node name="Hall" parent="." instance=ExtResource("hall")]
 position = Vector3(0, 0, 0)

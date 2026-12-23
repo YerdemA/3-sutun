@@ -46,6 +46,17 @@ func closed_transform() -> Transform3D:
 	return (get_parent() as Node3D).global_transform * _closed
 
 
+func is_open() -> bool:
+	return _opening
+
+
+func shut_at_once() -> void:
+	_opening = false
+	_angle = 0.0
+	transform = _closed
+	set_physics_process(false)
+
+
 ## Leaves the door standing partly open at once. The next use opens it fully.
 func set_ajar(degrees: float) -> void:
 	_opening = false
