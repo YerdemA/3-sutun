@@ -7,7 +7,21 @@
 [ext_resource type="PackedScene" path="res://assets/models/menu_quit.glb" id="menu_quit"]
 [ext_resource type="PackedScene" path="res://assets/models/menu_missing.glb" id="menu_missing"]
 
+[ext_resource type="PackedScene" path="res://assets/models/lobby_board.glb" id="lobby_board"]
+
+[sub_resource type="BoxShape3D" id="Box6"]
+size = Vector3(2.64, 2.3, 0.16)
+
 [node name="MenuBoard" type="Node3D"]
+
+[node name="Board" parent="." instance=ExtResource("lobby_board")]
+position = Vector3(2.55, 0, 1.92)
+
+[node name="BoardBody" type="StaticBody3D" parent="."]
+
+[node name="Box6" type="CollisionShape3D" parent="BoardBody"]
+position = Vector3(2.55, 1.14, 1.92)
+shape = SubResource("Box6")
 
 [node name="Lining" parent="." instance=ExtResource("cork")]
 position = Vector3(2.55, 1.66, 2.046)

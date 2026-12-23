@@ -11,7 +11,8 @@
 [node name="GardenLife" parent="." instance=ExtResource("life")]
 
 [node name="MenuBoard" parent="." instance=ExtResource("board")]
-position = Vector3(0, 0, 38)
+position = Vector3(5.32, -2.72, 63.05)
+rotation_degrees = Vector3(0, -90, 0)
 
 [node name="Eye" type="Camera3D" parent="."]
 position = Vector3(0.1, 1.6, 42.1)

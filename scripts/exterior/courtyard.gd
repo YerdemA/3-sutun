@@ -4,6 +4,8 @@ const TEXT: Resource = preload("res://data/exterior_text.tres")
 const SURFACE: Shader = preload("res://shaders/courtyard.gdshader")
 const FINISHES: Dictionary[String, int] = {
 	"facade": 1,
+	"campus": 11,
+	"valley": 12,
 	"tower": 1,
 	"asphalt": 2,
 	"pave": 2,

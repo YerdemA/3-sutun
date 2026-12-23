@@ -108,7 +108,7 @@ func test_the_crack_is_supported_by_the_middle_pillar() -> void:
 	await _scan(pillar, "", count)
 
 
-func test_the_pinned_menu_is_attached_to_the_gate() -> void:
+func test_the_hill_and_pinned_menu_have_supports() -> void:
 	await _check(preload("res://scenes/opening/board_preview.tscn"), "Mullions", 100)
 
 

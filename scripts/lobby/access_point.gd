@@ -3,10 +3,6 @@ extends StaticBody3D
 const SETTINGS: Resource = preload("res://data/lobby_text.tres")
 
 
-func _ready() -> void:
-	$Title.text = SETTINGS.get_meta("missing_title")
-
-
 func interact(actor: CharacterBody3D) -> void:
 	scan(actor)
 
