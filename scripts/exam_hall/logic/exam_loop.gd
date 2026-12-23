@@ -41,6 +41,7 @@ var _touched: bool = false
 var _bonus_given: bool = false
 var _pending_cut: float = 0.0
 var _outburst_round: int = 0
+var _untouched: float = 0.0
 
 
 func _process(delta: float) -> void:
@@ -59,6 +60,7 @@ func start_exam() -> void:
 func touch_paper() -> void:
 	if not paper_available:
 		return
+	_untouched = 0.0
 	if state == State.RUNNING:
 		_touched = true
 	elif state == State.OVERTIME:
@@ -81,6 +83,8 @@ func submit_answer(question_id: int, answer: int) -> bool:
 	question.solved = correct
 	if correct:
 		_apply_time_effect()
+		if _is_done():
+			_pending_cut = maxf(remaining - config.solved_seconds, 0.0)
 	answer_checked.emit(question_id, correct)
 	return correct
 
@@ -88,6 +92,25 @@ func submit_answer(question_id: int, answer: int) -> bool:
 ## 0 in the first round, 1 from `full_pressure_round` on.
 func pressure() -> float:
 	return clampf(float(round_index - 1) / float(maxi(config.full_pressure_round - 1, 1)), 0.0, 1.0)
+
+
+## Rises from 0 to 1 while the paper is left alone. The hall answers to it.
+func calm() -> float:
+	if state == State.PASSED:
+		return 1.0
+	return smoothstep(config.calm_after_seconds, config.calm_full_seconds, _untouched)
+
+
+## 0 for a clean paper, 1 for one that is hardly a paper any more.
+func damage() -> float:
+	return clampf(float(round_index - 1) / maxi(config.ruined_round - 1, 1), 0.0, 1.0)
+
+
+## Nothing is left on the paper that could be solved.
+func _is_done() -> bool:
+	return questions.all(
+		func(question: ExamQuestion) -> bool: return question.solved or not question.solvable
+	)
 
 
 func advance(delta: float) -> void:
@@ -101,6 +124,7 @@ func advance(delta: float) -> void:
 
 
 func _tick(delta: float) -> void:
+	_untouched += delta
 	var rate: float = 1.0
 	var elapsed: float = delta
 	if _pending_cut > 0.0:
@@ -132,8 +156,9 @@ func _start_round() -> void:
 	state = State.RUNNING
 	remaining = config.duration_seconds
 	_touched = false
+	_untouched = 0.0
 	_pending_cut = 0.0
-	questions = _bank.create_paper(round_index)
+	questions = _bank.create_paper(round_index, maxi(round_index - config.clean_rounds, 0))
 	round_started.emit(round_index)
 	_give_hint(round_index - 1)
 

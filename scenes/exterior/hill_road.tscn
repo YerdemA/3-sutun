@@ -111,3 +111,83 @@ scale = Vector3(0.26, 0.26, 0.26)
 
 [node name="East5" parent="." instance=ExtResource("lamp")]
 position = Vector3(2.86, -2.4605, 62.850)
+
+[node name="LowerLamp0" parent="." instance=ExtResource("lamp")]
+position = Vector3(-3.42, -2.97, 73.8)
+
+[node name="LowerLamp1" parent="." instance=ExtResource("lamp")]
+position = Vector3(3.41, -3.78, 80.6)
+
+[node name="LowerLamp2" parent="." instance=ExtResource("lamp")]
+position = Vector3(-1.42, -4.06, 89.45)
+
+[node name="LowerLamp3" parent="." instance=ExtResource("lamp")]
+position = Vector3(10, -4.06, 94.44)
+
+[node name="LowerFir0" parent="." instance=ExtResource("fir")]
+position = Vector3(-3.55, -3.59, 79)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="LowerFir1" parent="." instance=ExtResource("fir")]
+position = Vector3(3.52, -3.07, 74.7)
+scale = Vector3(0.69, 0.69, 0.69)
+
+[node name="LowerFir2" parent="." instance=ExtResource("fir")]
+position = Vector3(6, -0.56, 72.9)
+scale = Vector3(1.05, 1.05, 1.05)
+
+[node name="LowerFir3" parent="." instance=ExtResource("fir")]
+position = Vector3(7.8, -0.56, 75)
+scale = Vector3(1.45, 1.45, 1.45)
+
+[node name="LowerFir4" parent="." instance=ExtResource("fir")]
+position = Vector3(5.9, -0.56, 78)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="LowerFir5" parent="." instance=ExtResource("fir")]
+position = Vector3(7, -0.56, 81)
+scale = Vector3(1.17, 1.17, 1.17)
+
+[node name="LowerFir6" parent="." instance=ExtResource("fir")]
+position = Vector3(5.8, -0.56, 84)
+scale = Vector3(0.63, 0.63, 0.63)
+
+[node name="LowerFir7" parent="." instance=ExtResource("fir")]
+position = Vector3(-6, -4.27, 74)
+scale = Vector3(1.27, 1.27, 1.27)
+
+[node name="LowerFir8" parent="." instance=ExtResource("fir")]
+position = Vector3(-8.3, -4.27, 79.5)
+scale = Vector3(0.91, 0.91, 0.91)
+
+[node name="LowerFir9" parent="." instance=ExtResource("fir")]
+position = Vector3(-5.65, -4.27, 85.8)
+scale = Vector3(1.07, 1.07, 1.07)
+
+[node name="LowerFir10" parent="." instance=ExtResource("fir")]
+position = Vector3(-9.5, -4.27, 89)
+scale = Vector3(1.65, 1.65, 1.65)
+
+[node name="LowerFir11" parent="." instance=ExtResource("fir")]
+position = Vector3(-5, -4.89, 93)
+scale = Vector3(0.79, 0.79, 0.79)
+
+[node name="LowerFir12" parent="." instance=ExtResource("fir")]
+position = Vector3(-2, -6.11, 97)
+scale = Vector3(1.15, 1.15, 1.15)
+
+[node name="LowerFir13" parent="." instance=ExtResource("fir")]
+position = Vector3(1.5, -6.11, 98)
+scale = Vector3(0.74, 0.74, 0.74)
+
+[node name="LowerFir14" parent="." instance=ExtResource("fir")]
+position = Vector3(4, -6.11, 99)
+scale = Vector3(1.54, 1.54, 1.54)
+
+[node name="LowerFir15" parent="." instance=ExtResource("fir")]
+position = Vector3(9.3, -6.11, 98)
+scale = Vector3(1.16, 1.16, 1.16)
+
+[node name="LowerFir16" parent="." instance=ExtResource("fir")]
+position = Vector3(16, -6.11, 99)
+scale = Vector3(1.7, 1.7, 1.7)

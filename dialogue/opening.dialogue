@@ -1,27 +1,27 @@
 ~ passer_missing
-Geçen sene biri kaybolmuş. [ID:passer_missing]
+Yoldaki öğrenci: Geçen sene biri kaybolmuş. [ID:passer_missing]
 => END
 
 ~ passer_ran
-Yurttan kaçmıştır. [ID:passer_ran]
+Diğer öğrenci: Yurttan kaçmıştır. [ID:passer_ran]
 => END
 
 ~ call_unreachable
-Aradığınız kişiye şu an ulaşılamıyor. [ID:call_unreachable]
+Telefon: Aradığınız kişiye şu an ulaşılamıyor. [ID:call_unreachable]
 => END
 
 ~ evening_hello
-Selam. [ID:evening_hello]
+Ben: Selam. [ID:evening_hello]
 => END
 
 ~ evening_welcome
-Oda arkadaşı: Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin? [ID:evening_welcome]
+Musti Kusti: Oo, hoş geldin. Yüzün bembeyaz senin, iyi misin? [ID:evening_welcome]
 => END
 
 ~ evening_other
-Oda arkadaşı: Yemeğe de inmedin yine. [ID:evening_other]
+Bişare Çeto: Yemeğe de inmedin yine. [ID:evening_other]
 => END
 
 ~ evening_tired
-İyiyim. Çok yorgunum sadece, biraz uzanacağım. [ID:evening_tired]
+Ben: İyiyim. Çok yorgunum sadece, biraz uzanacağım. [ID:evening_tired]
 => END

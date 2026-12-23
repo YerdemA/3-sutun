@@ -34,7 +34,6 @@ var _hidden: HiddenRoom
 @onready var _guide: WhisperGuide = $WhisperGuide
 @onready var _speaker: AudioStreamPlayer3D = $Speaker
 @onready var _whisper: AudioStreamPlayer3D = $Whisper
-@onready var _own: AudioStreamPlayer = $Own
 
 
 func _ready() -> void:
@@ -52,7 +51,6 @@ func _ready() -> void:
 
 
 func _begin() -> void:
-	_mirror.show()
 	_market = get_parent().find_child("MarketCorridor", true, false)
 	_market.whispered.connect(_on_voice_requested)
 	_market.announced.connect(_on_announced)
@@ -69,7 +67,8 @@ func _begin() -> void:
 
 
 func _process(delta: float) -> void:
-	_mirror.follow(_camera, delta)
+	if _mirror.visible:
+		_mirror.follow(_camera, delta)
 	if _market:
 		_market.follow(_camera.global_position, delta, _is_roll_heard())
 	if _hidden:
@@ -96,12 +95,20 @@ func _on_player_used(target: PhysicsBody3D) -> void:
 		_roll.answer()
 
 
+## Outside of this chapter the glass belongs to the mirrors of the whole house.
+func _set_mirror(haunted: bool) -> void:
+	_mirror.haunted = haunted
+	_mirror.visible = haunted
+	if not haunted:
+		_mirror.view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+
+
 func _on_chapter_changed(chapter: GameState.Chapter) -> void:
 	# After the rescue the chapter only waits for the fall of the pillar.
 	var active: bool = (
 		chapter == GameState.Chapter.LONELINESS and GameState.pending_pillar == 0 and night.begun
 	)
-	_mirror.haunted = active
+	_set_mirror(active)
 	if _market:
 		_market.haunted = active
 	# Whoever holds the whole scarf stands at her door. She is silent now.
@@ -123,10 +130,8 @@ func _on_name_read(index: int) -> void:
 
 
 func _on_voice_requested(id: StringName) -> void:
-	if id == &"roll_call_answer":
-		_own.stream = voices.get(id)
-		_own.play()
-	else:
+	# The own answer is only the whisper of the subtitles.
+	if id != &"roll_call_answer":
 		_play_whisper(id, 1.0)
 	_caption(id, 1.0)
 
@@ -145,7 +150,7 @@ func _on_market_hushed() -> void:
 func _on_rescue_started() -> void:
 	_roll.stop()
 	_speaker.stop()
-	_mirror.haunted = false
+	_set_mirror(false)
 	night.give_lights_back()
 
 
@@ -196,9 +201,4 @@ func _caption(id: StringName, clarity: float, seconds: float = caption_seconds) 
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
 	if line == null or cue != _cue:
 		return
-	var from: Node3D = _whisper
-	if id == &"roll_call_answer":
-		from = null
-	elif id == &"market_announcement":
-		from = _market.speaker
-	$Subtitles.say(line, seconds, lerpf(0.55, 1.0, clarity), from)
+	$Subtitles.say(line, seconds, lerpf(0.55, 1.0, clarity))

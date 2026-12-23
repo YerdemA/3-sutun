@@ -13,6 +13,8 @@
 [ext_resource type="AudioStream" path="res://assets/audio/vo/passer_ran.ogg" id="ran"]
 
 [ext_resource type="PackedScene" path="res://scenes/opening/campus_life.tscn" id="campus"]
+[ext_resource type="Script" path="res://scripts/opening/homeward.gd" id="homeward"]
+[ext_resource type="Script" path="res://scripts/opening/stroll.gd" id="stroll"]
 
 [node name="Opening" instance=ExtResource("yard")]
 
@@ -45,7 +47,25 @@ position = Vector3(-1.9, 0.02, 42.9)
 position = Vector3(-1.9, -2.72, 64)
 
 [node name="P3" type="Marker3D" parent="Arrival/PasserWay"]
-position = Vector3(-3, -2.72, 69.6)
+position = Vector3(-1.9, -2.72, 71)
+
+[node name="P4" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(-1.9, -4.16, 83)
+
+[node name="P5" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(-1.15, -4.16, 86.79)
+
+[node name="P6" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(1, -4.16, 90)
+
+[node name="P7" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(4.21, -4.16, 92.15)
+
+[node name="P8" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(8, -4.16, 92.9)
+
+[node name="P9" type="Marker3D" parent="Arrival/PasserWay"]
+position = Vector3(19, -4.16, 92.9)
 
 [node name="Voice" type="AudioStreamPlayer3D" parent="Arrival"]
 unit_size = 5.0
@@ -64,3 +84,14 @@ layer = 3
 
 [node name="CampusLife" parent="Arrival" node_paths=PackedStringArray("viewer") instance=ExtResource("campus")]
 viewer = NodePath("../../PS1View/World/Player/Camera3D")
+
+[node name="Homeward" type="Node" parent="Arrival" node_paths=PackedStringArray("eyes", "reader", "block", "door")]
+script = ExtResource("homeward")
+config = ExtResource("config")
+eyes = NodePath("../Eyes")
+reader = NodePath("../../Grounds/Approach/Access")
+block = NodePath("../../Block")
+door = NodePath("../../Interior/HallDoor")
+
+[node name="Stroll" type="Node" parent="Arrival/Homeward"]
+script = ExtResource("stroll")

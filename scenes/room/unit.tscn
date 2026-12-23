@@ -142,11 +142,11 @@ position = Vector3(1.789, 0.61, -4.72)
 shape = SubResource("Desk4")
 
 [node name="Chair4" parent="." instance=ExtResource("wood_chair")]
-position = Vector3(1.22, 0, -4.72)
+position = Vector3(1.32, 0, -4.72)
 rotation_degrees = Vector3(0, 3, 0)
 
 [node name="Chair4Collision" type="CollisionShape3D" parent="."]
-position = Vector3(1.22, 0.45, -4.72)
+position = Vector3(1.32, 0.45, -4.72)
 shape = SubResource("Chair4")
 
 [node name="Books4" parent="." instance=ExtResource("study_items")]
@@ -200,11 +200,11 @@ position = Vector3(1.789, 0.61, -3.4)
 shape = SubResource("Desk4")
 
 [node name="Chair3" parent="." instance=ExtResource("wood_chair")]
-position = Vector3(1.06, 0, -3.4)
-rotation_degrees = Vector3(0, 24, 0)
+position = Vector3(1.33, 0, -3.4)
+rotation_degrees = Vector3(0, 6, 0)
 
 [node name="Chair3Collision" type="CollisionShape3D" parent="."]
-position = Vector3(1.06, 0.45, -3.4)
+position = Vector3(1.33, 0.45, -3.4)
 shape = SubResource("Chair4")
 
 [node name="Books3" parent="." instance=ExtResource("study_items")]
@@ -306,11 +306,11 @@ position = Vector3(1.789, 0.61, -0.76)
 shape = SubResource("Desk4")
 
 [node name="Chair1" parent="." instance=ExtResource("wood_chair")]
-position = Vector3(1.15, 0, -0.76)
-rotation_degrees = Vector3(0, -14, 0)
+position = Vector3(1.32, 0, -0.76)
+rotation_degrees = Vector3(0, -5, 0)
 
 [node name="Chair1Collision" type="CollisionShape3D" parent="."]
-position = Vector3(1.15, 0.45, -0.76)
+position = Vector3(1.32, 0.45, -0.76)
 shape = SubResource("Chair4")
 
 [node name="Books1" parent="." instance=ExtResource("study_items")]

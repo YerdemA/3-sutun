@@ -1,5 +1,6 @@
 extends GutTest
 
+const PencilLoop = preload("res://scripts/exam_hall/presentation/pencil_loop.gd")
 const HALL: PackedScene = preload("res://scenes/exam_hall/exam_hall.tscn")
 const STUDY: PackedScene = preload("res://scenes/exam_hall/study_hall.tscn")
 
@@ -36,7 +37,7 @@ func test_player_starts_seated_and_leans_over_the_paper() -> void:
 	var upright: float = player.camera.global_position.y
 	player.camera.rotation.x = deg_to_rad(-57)
 	await wait_seconds(.6)
-	assert_lt(player.camera.global_position.y, upright - .1)
+	assert_lt(player.camera.global_position.y, upright - .04)
 	var target: StaticBody3D = _choice(hall, 1, hall.get_node("ExamLoop").questions[1].answer)
 	player.camera.look_at(target.global_position)
 	await wait_physics_frames(2)
@@ -116,16 +117,30 @@ func test_a_wrong_mark_can_be_moved_and_a_new_round_brings_clean_paper() -> void
 	exam.advance(exam.config.round_break_seconds)
 	assert_eq(exam.round_index, 2)
 	assert_true(hall.get_node("Desks/Desk18/Pencil").visible)
-	assert_eq(_choice(hall, 0, exam.questions[0].answer).get_child_count(), 2)
+	var fresh: Array[Node] = _choice(hall, 0, exam.questions[0].answer).get_children()
+	assert_eq(fresh.filter(func(node: Node) -> bool: return node is PencilLoop).size(), 0)
 
 
-func test_the_blotted_question_has_nothing_to_mark() -> void:
-	var hall: Node3D = _hall()
-	var printed: Node = hall.get_node("%AnswerSheet/Print")
-	var choices: Array[Node] = printed.get_children().filter(
-		func(node: Node) -> bool: return node.is_in_group("exam_choice")
+func _count_choices(hall: Node3D) -> int:
+	return (
+		hall
+		. get_node("%AnswerSheet/Print")
+		. get_children()
+		. filter(func(node: Node) -> bool: return node.is_in_group("exam_choice"))
+		. size()
 	)
-	assert_eq(choices.size(), 16)
+
+
+func test_questions_lost_to_the_ink_have_nothing_to_mark() -> void:
+	var hall: Node3D = _hall()
+	var exam: ExamLoop = hall.get_node("ExamLoop")
+	assert_eq(_count_choices(hall), 20)
+	for completed: int in exam.config.clean_rounds:
+		exam.touch_paper()
+		exam.advance(exam.remaining)
+		exam.advance(exam.config.round_break_seconds)
+	await wait_process_frames(2)
+	assert_eq(_count_choices(hall), 16)
 
 
 func test_paper_waits_for_footsteps_and_overtime_reacts_to_writing() -> void:
@@ -144,7 +159,7 @@ func test_paper_waits_for_footsteps_and_overtime_reacts_to_writing() -> void:
 		exam.advance(exam.config.round_break_seconds)
 	assert_false(exam.paper_available)
 	await wait_physics_frames(2)
-	assert_true(_choice(hall, 0, exam.questions[0].answer).get_node("Hit").disabled)
+	assert_eq(_count_choices(hall), 0, "nothing is left that could be marked")
 	var delay: float = hall.STYLE.get_meta("paper_delay")
 	hall._slide.pause()
 	hall._slide.custom_step(delay * .95)

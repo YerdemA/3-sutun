@@ -15,6 +15,7 @@ var _glance: float
 var _pace: float
 var _rise: float
 var _tilt: float
+var _roll: float
 var _bones: Dictionary[String, Node3D] = {}
 var _dyes: Array[StandardMaterial3D] = []
 
@@ -127,15 +128,55 @@ func _move(t: float) -> void:
 			rotation.y = PI - t
 			travel = t * lane
 		&"downhill":
-			var distance: float = 10.0 * (1 - cos(t))
-			position = _origin + Vector3(lane * sin(t), -.13 * distance, distance)
-			rotation.y = atan2(-lane * cos(t), -10 * sin(t))
-			_tilt = .129 * cos(rotation.y)
-			travel = 10.0 * (1 - cos(t)) if t < PI else 30.0 + 10 * cos(t)
+			travel = _walk_road(t / TAU)
 		_:
 			return
 	_pace = travel * TAU
 	_rise = .025 * absf(sin(_pace))
+
+
+## Two concentric lanes meet at a hairpin under the gate and one behind the bank.
+func _walk_road(phase: float) -> float:
+	var straight: float = 83.0 - _origin.z
+	var outward: float = straight + (8.0 - lane) * PI / 2.0 + 13.0
+	var back: float = straight + (8.0 + lane) * PI / 2.0 + 13.0
+	var turn: float = PI * lane
+	var length: float = outward + back + 2.0 * turn
+	var d: float = phase * length
+	if d < outward:
+		_on_bend(d, lane)
+	elif d < outward + turn:
+		var angle: float = (d - outward) / lane
+		position = Vector3(21.0 + lane * sin(angle), 0, 91.0 - lane * cos(angle))
+		rotation.y = -PI / 2.0 - angle
+	elif d < length - turn:
+		_on_bend(length - turn - d, -lane)
+		rotation.y += PI
+	else:
+		var angle: float = (length - d) / lane
+		position = Vector3(lane * cos(angle), 0, _origin.z - lane * sin(angle))
+		rotation.y = PI - angle
+	position.y = _road_height(position.z)
+	var grade: float = (_road_height(position.z - .15) - _road_height(position.z + .15)) / .3
+	_tilt = atan(grade) * cos(rotation.y)
+	_roll = atan(grade) * sin(rotation.y)
+	return phase * roundf(length)
+
+
+func _on_bend(d: float, side: float) -> void:
+	var radius: float = 8.0 - side
+	var beyond: float = d - (83.0 - _origin.z)
+	var angle: float = clampf(beyond / radius, 0, PI / 2.0)
+	position = Vector3(
+		8.0 - radius * cos(angle) + maxf(0, beyond - radius * PI / 2.0),
+		0,
+		83.0 + radius * sin(angle) + minf(0, beyond)
+	)
+	rotation.y = PI + angle
+
+
+func _road_height(z: float) -> float:
+	return -2.72 + .13 * maxf(0, 64.0 - z) - .12 * clampf(z - 71.0, 0, 12)
 
 
 func _leg(hip: Vector3, side: String, q: int) -> void:
@@ -145,12 +186,10 @@ func _leg(hip: Vector3, side: String, q: int) -> void:
 		foot.z = step - .25 if step < .5 else .25 * cos((step - .5) * TAU)
 		foot.y += maxf(0, -sin(step * TAU)) * .115
 		if action == &"downhill":
-			foot.y += .13 * sin(rotation.y) * foot.x - _tilt * foot.z
+			foot.y += _road_height((transform * foot).z) - position.y
 	var boot: Node3D = _bones["Boot" + side]
 	boot.position = foot
-	boot.rotation = (
-		Vector3(_tilt, 0, .129 * sin(rotation.y)) if action == &"downhill" else Vector3.ZERO
-	)
+	boot.rotation = (Vector3(_tilt, 0, _roll) if action == &"downhill" else Vector3.ZERO)
 	_joint(
 		"Thigh" + side, "Shin" + side, hip + Vector3(.105 * q, 0, 0), foot, Vector3(0, 0, -1), .422
 	)

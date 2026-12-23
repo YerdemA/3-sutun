@@ -1,8 +1,11 @@
 shader_type spatial;
 render_mode unshaded, fog_disabled, shadows_disabled, cull_disabled;
 
-// Somebody tall and dark who is only there on the other side of the glass. No face.
+// Somebody dark who is only there on the other side of the glass. No face, and never the
+// same shape twice in a row.
 uniform float presence : hint_range(0.0, 1.0) = 0.0;
+// 0 tall, 1 on all fours, 2 from the ceiling, 3 the long neck, 4 too many arms
+uniform int form = 0;
 uniform vec3 tint : source_color = vec3(0.004, 0.004, 0.007);
 
 float hash(vec2 p) {
@@ -19,19 +22,90 @@ float grain(vec2 p) {
 	);
 }
 
-void fragment() {
-	vec2 at = vec2((UV.x - 0.5) * 1.3, UV.y * 2.35);
-	at.x += (grain(vec2(at.y * 7.0, TIME * 1.3)) - 0.5) * 0.05;
+float ball(vec2 at, vec2 middle, vec2 size) {
+	return length((at - middle) / size) - 1.0;
+}
+
+// A limb from one point to another, thinner towards its end.
+float limb(vec2 at, vec2 from, vec2 to, float thick) {
+	vec2 way = to - from;
+	float share = clamp(dot(at - from, way) / dot(way, way), 0.0, 1.0);
+	return (length(at - from - way * share) - thick * mix(1.0, 0.55, share)) / 0.3;
+}
+
+float tall(vec2 at) {
 	// The head hangs a little to one side.
-	float head = length((at - vec2(0.03, 0.2)) / vec2(0.125, 0.18)) - 1.0;
+	float head = ball(at, vec2(0.03, 0.2), vec2(0.125, 0.18));
 	float slope = smoothstep(0.3, 0.62, at.y);
 	float wide = mix(0.055, 0.36, slope) - 0.11 * smoothstep(0.7, 2.3, at.y);
 	float body = max((abs(at.x) - wide) / 0.3, (0.3 - at.y) * 4.0);
 	// Arms that are too long.
 	float hand = abs(abs(at.x) - 0.37 - 0.03 * sin(at.y * 2.0)) - 0.045;
-	float arm = max(hand / 0.3, max(0.62 - at.y, at.y - 1.72) * 4.0);
-	float edge = min(min(head, body), arm);
+	return min(min(head, body), max(hand / 0.3, max(0.62 - at.y, at.y - 1.72) * 4.0));
+}
+
+float crawling(vec2 at) {
+	float head = ball(at, vec2(-0.1, 1.42), vec2(0.13, 0.17));
+	float back = ball(at, vec2(0.06, 1.42), vec2(0.4, 0.2));
+	float edge = min(head, back);
+	edge = min(edge, limb(at, vec2(-0.3, 1.42), vec2(-0.52, 1.05), 0.07));
+	edge = min(edge, limb(at, vec2(-0.52, 1.05), vec2(-0.46, 2.3), 0.055));
+	edge = min(edge, limb(at, vec2(0.34, 1.42), vec2(0.58, 1.1), 0.07));
+	edge = min(edge, limb(at, vec2(0.58, 1.1), vec2(0.5, 2.3), 0.055));
+	edge = min(edge, limb(at, vec2(-0.12, 1.5), vec2(-0.2, 2.3), 0.05));
+	return min(edge, limb(at, vec2(0.2, 1.5), vec2(0.24, 2.3), 0.05));
+}
+
+float hanging(vec2 at) {
+	float head = ball(at, vec2(-0.02, 1.02), vec2(0.12, 0.17));
+	float slope = 1.0 - smoothstep(0.5, 0.86, at.y);
+	float body = max((abs(at.x) - mix(0.05, 0.26, slope)) / 0.3, (at.y - 0.92) * 4.0);
+	float edge = min(head, body);
+	edge = min(edge, limb(at, vec2(-0.24, 0.66), vec2(-0.33, 1.5), 0.05));
+	return min(edge, limb(at, vec2(0.24, 0.66), vec2(0.29, 1.62), 0.05));
+}
+
+float long_neck(vec2 at) {
+	float sway = 0.16 * sin(at.y * 2.6 + 0.5);
+	// The head has sunk forward on it, longer than wide.
+	float head = ball(mat2(vec2(0.8, 0.6), vec2(-0.6, 0.8)) * (at - vec2(0.1, 0.3)), vec2(0.0), vec2(0.1, 0.17));
+	float thick = mix(0.045, 0.09, smoothstep(0.75, 1.1, at.y));
+	float neck = max((abs(at.x - sway) - thick) / 0.3, max(0.3 - at.y, at.y - 1.1) * 4.0);
+	float wide = mix(0.05, 0.25, smoothstep(0.92, 1.2, at.y));
+	float body = max((abs(at.x - 0.02) - wide) / 0.3, (0.94 - at.y) * 4.0);
+	return min(min(head, neck), body);
+}
+
+float many_arms(vec2 at) {
+	float head = ball(at, vec2(0.0, 0.62), vec2(0.13, 0.17));
+	float wide = 0.23 - 0.06 * smoothstep(1.1, 2.3, at.y);
+	float edge = min(head, max((abs(at.x) - wide) / 0.3, (0.74 - at.y) * 4.0));
+	vec2 side = vec2(abs(at.x), at.y);
+	for (int i = 0; i < 3; i++) {
+		float n = float(i);
+		vec2 elbow = vec2(0.44 + 0.05 * n, 0.72 + 0.34 * n);
+		edge = min(edge, limb(side, vec2(0.16, 0.9 + 0.16 * n), elbow, 0.05));
+		edge = min(edge, limb(side, elbow, vec2(0.5 - 0.1 * n, 0.22 + 0.42 * n), 0.042));
+	}
+	return edge;
+}
+
+void fragment() {
+	vec2 at = vec2((UV.x - 0.5) * 1.3, UV.y * 2.35);
+	at.x += (grain(vec2(at.y * 7.0, TIME * 1.3)) - 0.5) * 0.05;
+	float edge = tall(at);
+	if (form == 1) {
+		edge = crawling(at);
+	} else if (form == 2) {
+		edge = hanging(at);
+	} else if (form == 3) {
+		edge = long_neck(at);
+	} else if (form == 4) {
+		edge = many_arms(at);
+	}
 	float fray = 0.10 + 0.14 * grain(at * 9.0 + vec2(0.0, -TIME * 0.5));
+	float border = 1.0 - smoothstep(0.55, 0.65, abs(UV.x - 0.5) * 1.3);
+	float low = form == 2 ? smoothstep(0.05, 0.6, at.y) : 1.0 - 0.75 * smoothstep(2.0, 2.35, at.y);
 	ALBEDO = tint;
-	ALPHA = presence * (1.0 - smoothstep(0.0, fray, edge)) * (1.0 - 0.75 * smoothstep(2.0, 2.35, at.y));
+	ALPHA = presence * (1.0 - smoothstep(0.0, fray, edge)) * border * low;
 }

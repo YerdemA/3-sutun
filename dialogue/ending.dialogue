@@ -1,9 +1,9 @@
 ~ roommate_what
-Oda arkadaşı: Ne oldu sana? [ID:roommate_what]
+Musti Kusti: Ne oldu sana? [ID:roommate_what]
 => END
 
 ~ roommate_slept
-Oda arkadaşı: Okuldan geldin, yattın, sabaha kadar uyudun. [ID:roommate_slept]
+Musti Kusti: Okuldan geldin, yattın, sabaha kadar uyudun. [ID:roommate_slept]
 => END
 
 ~ the_end

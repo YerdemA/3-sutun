@@ -1,0 +1,7 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/title = "[%s]"
+metadata/line = "“%s”"
+metadata/thought = "İç Ses"
+metadata/voice = "Ses"

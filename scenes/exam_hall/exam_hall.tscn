@@ -24,9 +24,17 @@
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/wall_clock.tscn" id="clock"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/clock_tick.wav" id="tick"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/clock_tock.wav" id="tock"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/heel_1.wav" id="heel1"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/heel_2.wav" id="heel2"]
-[ext_resource type="AudioStream" path="res://assets/audio/night/heel_3.wav" id="heel3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/beast_step_1.wav" id="paw1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/beast_step_2.wav" id="paw2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/beast_step_3.wav" id="paw3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/beast_step_4.wav" id="paw4"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/beast_breath.ogg" id="breath"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/sheet_fall.ogg" id="rustle"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/invigilator.gd" id="invigilator"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/footprints.gd" id="prints"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/falling_sheets.gd" id="sheets"]
+[ext_resource type="PackedScene" path="res://assets/models/exam_hall/invigilator_legs.glb" id="legs"]
+[ext_resource type="Texture2D" path="res://assets/textures/exam_hall/invigilator_print.png" id="print"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/far_bell.ogg" id="bell"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/room_tone.ogg" id="tone"]
 [ext_resource type="Script" path="res://scripts/exam_hall/presentation/exam_sounds.gd" id="sounds"]
@@ -42,17 +50,17 @@ size = Vector3(1.04, 1.12, 0.7)
 [sub_resource type="BoxShape3D" id="ChairBounds"]
 size = Vector3(0.52, 0.9, 0.52)
 
-[sub_resource type="StandardMaterial3D" id="Ink"]
-albedo_color = Color(0.045, 0.05, 0.085, 1)
-roughness = 0.7
+[sub_resource type="CapsuleShape3D" id="Bulk"]
+radius = 0.36
+height = 2.2
 
-[sub_resource type="CylinderMesh" id="Drop"]
-top_radius = 0.5
-bottom_radius = 0.5
-height = 0.001
-radial_segments = 9
-rings = 0
-material = SubResource("Ink")
+[sub_resource type="StandardMaterial3D" id="Print"]
+transparency = 1
+albedo_color = Color(0.32, 0.26, 0.25, 1)
+albedo_texture = ExtResource("print")
+roughness = 0.3
+texture_filter = 0
+cull_mode = 2
 
 [sub_resource type="BoxShape3D" id="PaperBounds"]
 size = Vector3(0.28, 0.016, 0.39)
@@ -197,25 +205,6 @@ shape = SubResource("PaperBounds")
 
 [node name="Print" type="Node3D" parent="Desks/Desk18/AnswerSheet"]
 
-[node name="Blot" type="Node3D" parent="Desks/Desk18/AnswerSheet"]
-visible = false
-
-[node name="Pool" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
-transform = Transform3D(0.17, 0, 0.012, 0, 1, 0, -0.02, 0, 0.046, 0.005, 0, 0.004)
-mesh = SubResource("Drop")
-
-[node name="Run" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
-transform = Transform3D(0.09, 0, 0, 0, 1, 0, 0.01, 0, 0.038, -0.075, 0, 0.012)
-mesh = SubResource("Drop")
-
-[node name="Tail" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
-transform = Transform3D(0.06, 0, 0, 0, 1, 0, 0, 0, 0.05, 0.075, 0, -0.008)
-mesh = SubResource("Drop")
-
-[node name="Spot" type="MeshInstance3D" parent="Desks/Desk18/AnswerSheet/Blot"]
-transform = Transform3D(0.011, 0, 0, 0, 1, 0, 0, 0, 0.009, 0.103, 0, 0.024)
-mesh = SubResource("Drop")
-
 [node name="Seat" type="StaticBody3D" parent="Desks/Desk18" node_paths=PackedStringArray("eyes", "lean", "exit")]
 unique_name_in_owner = true
 position = Vector3(0, 0, 0.55)
@@ -232,7 +221,7 @@ shape = SubResource("ChairBounds")
 position = Vector3(0, 1.22, -0.12)
 
 [node name="Lean" type="Marker3D" parent="Desks/Desk18/Seat"]
-position = Vector3(0, 1.08, -0.34)
+position = Vector3(0, 1.17, -0.22)
 
 [node name="Exit" type="Marker3D" parent="Desks/Desk18/Seat"]
 position = Vector3(0, 0.01, 0.68)
@@ -285,7 +274,7 @@ rotation_degrees = Vector3(0, 90, 0)
 [node name="Footsteps" type="Node3D" parent="."]
 
 [node name="Step1" type="Marker3D" parent="Footsteps"]
-position = Vector3(-3.3, 0.02, -3.4)
+position = Vector3(-3.3, 0.02, -5.0)
 
 [node name="Step2" type="Marker3D" parent="Footsteps"]
 position = Vector3(-3.3, 0.02, 1.8)
@@ -301,6 +290,12 @@ position = Vector3(1.1, 0.02, -2.5)
 
 [node name="Step6" type="Marker3D" parent="Footsteps"]
 position = Vector3(1.1, 0.02, 3.9)
+
+[node name="Step7" type="Marker3D" parent="Footsteps"]
+position = Vector3(3.3, 0.02, 3.9)
+
+[node name="Step8" type="Marker3D" parent="Footsteps"]
+position = Vector3(3.3, 0.02, -5.0)
 
 [node name="ExamLoop" type="Node" parent="."]
 script = ExtResource("loop")
@@ -328,22 +323,15 @@ light = NodePath("../WayLight")
 stream = ExtResource("creak")
 unit_size = 7.0
 
-[node name="Sounds" type="Node3D" parent="." node_paths=PackedStringArray("route")]
+[node name="Sounds" type="Node3D" parent="."]
 script = ExtResource("sounds")
 ticks = Array[AudioStream]([ExtResource("tick"), ExtResource("tock")])
-heels = Array[AudioStream]([ExtResource("heel1"), ExtResource("heel2"), ExtResource("heel3")])
-route = NodePath("../Footsteps")
 
 [node name="Clock" type="AudioStreamPlayer3D" parent="Sounds"]
 position = Vector3(4.48, 2.96, -5.8)
 volume_db = -6.0
 unit_size = 8.0
 max_polyphony = 3
-
-[node name="Shoes" type="AudioStreamPlayer3D" parent="Sounds"]
-volume_db = -8.0
-unit_size = 3.0
-max_polyphony = 2
 
 [node name="Bell" type="AudioStreamPlayer3D" parent="Sounds"]
 position = Vector3(-6, 3, 7)
@@ -357,3 +345,68 @@ volume_db = -4.0
 [node name="Tone" type="AudioStreamPlayer" parent="Sounds"]
 stream = ExtResource("tone")
 volume_db = -20.0
+
+[node name="Invigilator" type="StaticBody3D" parent="." node_paths=PackedStringArray("route", "spots", "paper", "way_out", "player")]
+script = ExtResource("invigilator")
+steps = Array[AudioStream]([ExtResource("paw1"), ExtResource("paw2"), ExtResource("paw3"), ExtResource("paw4")])
+route = NodePath("../Footsteps")
+spots = NodePath("../BesideDesk")
+paper = NodePath("../Desks/Desk18/AnswerSheet")
+way_out = NodePath("../WayOut")
+player = NodePath("../PS1View/World/Player")
+
+[node name="Shape" type="CollisionShape3D" parent="Invigilator"]
+position = Vector3(0, 1.1, 0)
+shape = SubResource("Bulk")
+
+[node name="Legs" parent="Invigilator" instance=ExtResource("legs")]
+
+[node name="Prints" type="Node3D" parent="Invigilator"]
+script = ExtResource("prints")
+look = SubResource("Print")
+
+[node name="Feet" type="AudioStreamPlayer3D" parent="Invigilator"]
+position = Vector3(0, 0.1, 0)
+volume_db = -3.0
+unit_size = 2.6
+max_polyphony = 2
+panning_strength = 1.6
+
+[node name="Breath" type="AudioStreamPlayer3D" parent="Invigilator"]
+position = Vector3(0, 1.9, 0)
+stream = ExtResource("breath")
+volume_db = -9.0
+unit_size = 1.6
+panning_strength = 1.6
+
+[node name="BesideDesk" type="Node3D" parent="."]
+
+[node name="Left" type="Marker3D" parent="BesideDesk"]
+position = Vector3(-0.86, 0, 2.02)
+metadata/stop = 2
+
+[node name="Right" type="Marker3D" parent="BesideDesk"]
+position = Vector3(0.86, 0, 2.02)
+metadata/stop = 5
+
+[node name="FrontLeft" type="Marker3D" parent="BesideDesk"]
+position = Vector3(-0.5, 0, 1.9)
+metadata/stop = 2
+
+[node name="FrontRight" type="Marker3D" parent="BesideDesk"]
+position = Vector3(0.46, 0, 1.92)
+metadata/stop = 5
+
+[node name="Front" type="Marker3D" parent="BesideDesk"]
+position = Vector3(-0.04, 0, 1.84)
+metadata/stop = 2
+
+[node name="FallingSheets" type="Node" parent="." node_paths=PackedStringArray("desks", "own_desk")]
+script = ExtResource("sheets")
+desks = NodePath("../Desks")
+own_desk = NodePath("../Desks/Desk18")
+
+[node name="Rustle" type="AudioStreamPlayer3D" parent="FallingSheets"]
+stream = ExtResource("rustle")
+volume_db = -9.0
+unit_size = 4.0

@@ -6,7 +6,7 @@ var terms: Array[int] = []
 var answer: int = 0
 ## Options printed under the row, in paper order. Includes the answer.
 var choices: Array[int] = []
-## False for the torn or ink-stained last question. It has no accepted answer.
+## False once ink and tears have taken the question. It has no accepted answer.
 var solvable: bool = true
 var solved: bool = false
 

@@ -4,16 +4,21 @@
 
 [resource]
 script = ExtResource("1_config")
-duration_seconds = 120
-min_cut_seconds = 25
-max_cut_seconds = 50
+duration_seconds = 60
+min_cut_seconds = 10
+max_cut_seconds = 20
 first_round_first_correct_bonus_seconds = 10
 extra_time_seconds = 30
 cut_clock_rate = 4.0
 round_break_seconds = 6.0
+solved_seconds = 4.0
+clean_rounds = 2
+ruined_round = 7
+calm_after_seconds = 8.0
+calm_full_seconds = 30.0
 outburst_min_round = 3
 outburst_max_round = 4
-full_pressure_round = 8
-desk_hint_after_round = 5
-inner_voice_hint_after_round = 7
-paper_removal_after_round = 10
+full_pressure_round = 6
+desk_hint_after_round = 4
+inner_voice_hint_after_round = 5
+paper_removal_after_round = 7

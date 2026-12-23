@@ -78,7 +78,7 @@ func test_sample_events_drive_pressure_and_paper_without_collapsing_pillars() ->
 	loop.exam_passed.emit()
 	assert_true(timer.is_stopped())
 	assert_false(hall.has_node("Building"))
-	assert_eq(hall.get_node("Footsteps").get_child_count(), 6)
+	assert_eq(hall.get_node("Footsteps").get_child_count(), 8)
 
 
 func test_window_chapters_restore_only_previous_pillars() -> void:

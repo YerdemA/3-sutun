@@ -70,9 +70,6 @@ volume_db = -16.0
 [node name="InnerVoice" type="Node" parent="."]
 script = ExtResource("voice")
 
-[node name="Voice" type="AudioStreamPlayer" parent="InnerVoice"]
-volume_db = -8.0
-
 [node name="Subtitles" parent="InnerVoice" instance=ExtResource("subs")]
 layer = 3
 

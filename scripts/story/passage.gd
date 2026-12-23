@@ -9,6 +9,7 @@ signal returned
 ## The door has shut behind the player. The other place is all there is now.
 signal closed
 
+const GROUP: StringName = &"passages"
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 const Sight = preload("res://scripts/atmosphere/sight.gd")
 const SHADER: Shader = preload("res://shaders/passage.gdshader")
@@ -82,6 +83,7 @@ func _init() -> void:
 
 
 func _ready() -> void:
+	add_to_group(GROUP)
 	_camera = player.get_node("Camera3D")
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	_view.size = Vector2i(_size * pixels_per_metre)

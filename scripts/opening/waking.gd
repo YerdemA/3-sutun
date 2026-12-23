@@ -10,12 +10,18 @@ const RoomSigns = preload("res://scripts/story/room_signs.gd")
 const Arm = preload("res://scripts/room/arm.gd")
 const TEXT: Resource = preload("res://data/opening_text.tres")
 const LINES: DialogueResource = preload("res://dialogue/opening.dialogue")
+## The friends look the same as in the evening, see tools/render_avatars.gd.
+const PICTURES: Dictionary[StringName, Texture2D] = {
+	&"friend_bed": preload("res://assets/textures/opening/avatar_bed.png"),
+	&"friend_desk": preload("res://assets/textures/opening/avatar_desk.png"),
+}
+const DOT_SECONDS: float = 0.42
 const STAND: Vector3 = Vector3(0.3, 0.01, -0.35)
 ## The beds and desks of the friends, empty now.
 const EMPTY: Array[Vector3] = [Vector3(-1.6, 0.8, -3.4), Vector3(1.3, 1.1, -2.1)]
 ## The lecture note on the desk is what the player sees first.
 const NOTE: Vector3 = Vector3(1.6, 0.8, -1.05)
-const PHONE_NEAR: Vector3 = Vector3(0.01, -0.015, -0.21)
+const PHONE_NEAR: Vector3 = Vector3(0.004, -0.004, -0.14)
 const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
 @export var config: OpeningConfig
@@ -24,6 +30,7 @@ const PHONE_LOW: Vector3 = Vector3(0.05, -0.35, -0.16)
 
 @onready var eyes: Eyes = $Eyes
 @onready var _phone: Node3D = $Phone
+@onready var _words: Label3D = $Phone/Screen/Words
 @onready var _lids: Eyelids = $Lids
 
 
@@ -31,7 +38,6 @@ func _ready() -> void:
 	hide()
 	for part: MeshInstance3D in _phone.find_children("*", "MeshInstance3D", true, false):
 		part.layers = Arm.LAYER
-	$Phone/Screen/Words.text = TEXT.get_meta("calling")
 
 
 func begin() -> void:
@@ -60,10 +66,10 @@ func _play() -> void:
 	edge.y = lerpf(low.y, stand.y, 0.55)
 	await eyes.look(edge, to_global(EMPTY[0]), config.rise_seconds)
 	await eyes.pause(config.hold_seconds)
-	await _call(edge, EMPTY[0])
+	await _call(edge, EMPTY[0], &"friend_bed")
 	await eyes.look(edge, to_global(EMPTY[1]), config.glance_seconds)
 	await eyes.pause(config.hold_seconds * 0.5)
-	await _call(edge, EMPTY[1])
+	await _call(edge, EMPTY[1], &"friend_desk")
 	await eyes.look(edge, signs.clock.global_position, config.glance_seconds, config.clock_fov)
 	await eyes.pause(config.hold_seconds)
 	await eyes.look(stand, $Wallet.global_position, config.rise_seconds)
@@ -80,7 +86,8 @@ func _play() -> void:
 
 
 ## The same announcement for each of them.
-func _call(from: Vector3, empty: Vector3) -> void:
+func _call(from: Vector3, empty: Vector3, friend: StringName) -> void:
+	_show_friend(friend)
 	$OnTable.hide()
 	_phone.global_transform = eyes.before(PHONE_LOW)
 	_phone.show()
@@ -88,11 +95,31 @@ func _call(from: Vector3, empty: Vector3) -> void:
 	await eyes.look(from, to_global(empty) + Vector3.UP * 0.35, 0.3)
 	await eyes.bring(_phone, eyes.before(PHONE_NEAR, 0.0, 1.0), config.lift_seconds)
 	$Ring.play()
-	await eyes.pause(config.ring_seconds)
+	await _wait_for_answer()
 	$Ring.stop()
+	_words.text = TEXT.get_meta("unreachable")
 	$Call.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line("call_unreachable")
 	$Subtitles.say(line, config.call_seconds)
 	await eyes.pause(config.call_seconds)
 	await eyes.bring(_phone, eyes.before(PHONE_LOW), config.lift_seconds * 0.7)
 	_phone.hide()
+
+
+func _show_friend(friend: StringName) -> void:
+	$Phone/Screen/Name.text = TEXT.get_meta(friend)
+	var picture: MeshInstance3D = $Phone/Screen/Picture
+	(picture.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter(
+		"picture", PICTURES[friend]
+	)
+	picture.show()
+	$Phone/Screen/End.show()
+	_words.text = TEXT.get_meta("calling") + "..."
+
+
+## The dots come and go while it rings.
+func _wait_for_answer() -> void:
+	var calling: String = TEXT.get_meta("calling")
+	for tick: int in roundi(config.ring_seconds / DOT_SECONDS):
+		_words.text = calling + ".".repeat(1 + (tick + 2) % 3)
+		await eyes.pause(DOT_SECONDS)

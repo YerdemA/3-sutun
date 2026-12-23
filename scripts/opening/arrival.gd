@@ -1,7 +1,8 @@
 extends Node3D
 
 ## Start of the game. The menu is the board at the garden gate. A new game goes on from
-## there without a cut: the notice, the climb, two students in passing, the finger reader.
+## there without a cut: the notice, two students in passing, the way home. Until the
+## character is asleep the player only looks round.
 
 enum State { MENU, SCENE, GONE }
 
@@ -110,6 +111,7 @@ func _on_new(_actor: CharacterBody3D) -> void:
 	state = State.SCENE
 	GameState.begin_story()
 	await eyes.pause(0.5)
+	player.set_held(true, true)
 	$Wind.play()
 	for paper: String in ["TitlePaper", "PaperContinue", "PaperNew", "PaperQuit"]:
 		var touch: MenuPaper = _board.get_node(paper).get_node("Touch")
@@ -119,19 +121,16 @@ func _on_new(_actor: CharacterBody3D) -> void:
 	await _meet_passers()
 
 
-## A short look, then the feet are free.
+## A short look, then the feet set off by themselves.
 func _read_notice() -> void:
-	player.set_held(true)
 	var notice: Vector3 = _board.get_node("MissingNotice").global_position
 	var here: Vector3 = player.global_position
 	await eyes.look(here, notice, config.turn_seconds, config.notice_fov)
 	await eyes.pause(config.notice_seconds)
 	await eyes.look(here, here + Vector3(-1.2, 1.9, -6.0), config.turn_seconds)
 	player.rooted = false
-	player.settings = player.settings.duplicate()
-	player.settings.walk_speed = config.walk_speed
-	player.set_held(false)
 	set_process(true)
+	$Homeward.go(player)
 
 
 ## Two students come down the road and go past the player.
@@ -180,7 +179,7 @@ func _say(id: StringName, who: Node3D) -> void:
 	_voice.stream = voices.get(id)
 	_voice.play()
 	var line: DialogueLine = await LINES.get_next_dialogue_line(String(id))
-	$Subtitles.say(line, config.line_seconds, 1.0, who)
+	$Subtitles.say(line, config.line_seconds)
 	await eyes.pause(config.line_seconds + config.line_pause)
 
 

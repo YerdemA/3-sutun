@@ -122,7 +122,7 @@ func test_the_market_yields_to_the_roll_call_and_takes_its_caption_along() -> vo
 		GameState.traces.collect(id)
 	var market: Node3D = story._market
 	var eyes: Vector3 = market.bends[0].global_position - Vector3(0, 1.2, 0)
-	var caption: CanvasItem = story.get_node("Subtitles").caption
+	var caption: CanvasItem = story.get_node("Subtitles").box
 	story.set_process(false)
 	market.follow(eyes, 0.1)
 	await wait_process_frames(2)

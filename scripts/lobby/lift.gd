@@ -98,6 +98,11 @@ func _release_key() -> void:
 		_selected = null
 
 
+## The cabin stands at `index` with its doors wide open.
+func waits_at(index: int) -> bool:
+	return _floor == index and _state == State.OPEN
+
+
 func _select(index: int, actor: CharacterBody3D) -> void:
 	if index == _floor:
 		if _state == State.CLOSED:

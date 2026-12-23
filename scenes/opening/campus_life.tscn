@@ -170,40 +170,40 @@ seated = false
 rotation_degrees = Vector3(0,0,90)
 
 [node name="DownA" type="Node3D" parent="."]
-position = Vector3(0.2, -0.055, 43.5)
+position = Vector3(0.42, -0.25, 45)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
 coat = Color(0.2706,0.3765,0.3451,1)
-period = 45.5
-offset = 0.14
-lane = 0.4
+period = 101.2
+offset = 0.043
+lane = 0.42
 seated = false
 
 [node name="Model" parent="DownA" instance=ExtResource("student")]
 
 [node name="DownB" type="Node3D" parent="."]
-position = Vector3(1.05, -0.055, 43.5)
+position = Vector3(1.08, -0.25, 45)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
 coat = Color(0.2078,0.1765,0.2118,1)
-period = 46.3
-offset = 0.15
-lane = 0.32
+period = 104.7
+offset = 0.052
+lane = 1.08
 seated = false
 
 [node name="Model" parent="DownB" instance=ExtResource("student")]
 
 [node name="DownC" type="Node3D" parent="."]
-position = Vector3(1.9, -0.055, 43.5)
+position = Vector3(1.76, -0.25, 45)
 rotation_degrees = Vector3(0, 180, 0)
 script = ExtResource("actor")
 action = &"downhill"
 coat = Color(0.5294,0.4588,0.3882,1)
-period = 45.8
-offset = 0.118
-lane = 0.37
+period = 107.8
+offset = 0.035
+lane = 1.76
 seated = false
 
 [node name="Model" parent="DownC" instance=ExtResource("student")]
