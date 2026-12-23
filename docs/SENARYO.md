@@ -188,6 +188,7 @@ Neyden kaçtığı hiçbir zaman görünmez. Uzaktan adım sesi sanılan şey bi
 
 Her katta DEFNE’nin yükünü anlatan bir an vardır:
 
+- **Katlarda kalanlar.** 2’den 10’a her katta, sesin geldiği kapının yanında, yanan bir lambanın altında tek bir eşya durur: radyo, iki bardak sıcak çay, saz, ıslak terlikler, top, yarım kalmış okey masası, demir yatak, etiketsiz bavul, kuş tüyleri. KARAKTER dokununca biri tıkırdar, biri tıngırdar. İtilen top, bakmadığı bir anda eski yerine dönmüştür.
 - **Yemekhane.** Giriş katının ucundaki kapı yemekhaneye açılır. Sandalyeler masaların üstündedir, yalnız bir kişilik yer hazırdır; tepsinin yanında defterden bir sayfa durur. KARAKTER sayfayı alınca kapalı mutfaktan gelen bulaşık sesi kesilir. Arkasını döndüğünde ışıklar yanmış, herkes için yer hazırlanmıştır. Kimse yoktur.
 - **Bahçe.** Giriş koridorunda küçük, çıplak ayak izleri belirir; KARAKTER yürüdükçe önünden dışarı ilerler. Karların içindeki bir bankta biter, geri dönen iz yoktur. Bankta defterden bir sayfa durur.
 - **Dördüncü kat.** Koridorun lambası söner. Duvarda, yalnızca karanlıkta görünen bir yazı parlar: “12. gün”.

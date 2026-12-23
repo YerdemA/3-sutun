@@ -139,3 +139,43 @@ Uyumadığı geceleri saymış. Geçen sene kaybolan... burada mı kalıyordu? [
 ~ tally_hint
 n, uykusuz geceler olmasın? [ID:think_tally_hint]
 => END
+
+~ keep_2
+Fişi takılı değil. Az önce maç anlatıyordu. [ID:think_keep_2]
+=> END
+
+~ keep_3
+İki bardak çay. Hâlâ sıcak. [ID:think_keep_3]
+=> END
+
+~ keep_4
+Akordu bozulmamış. Son notayı neden hiç çalmadı? [ID:think_keep_4]
+=> END
+
+~ keep_5
+Terlikler ıslak. Çıkan yok, giren yok. [ID:think_keep_5]
+=> END
+
+~ keep_6
+Top seken yurtta uyunmaz derdim. Şimdi bir sekse... [ID:think_keep_6]
+=> END
+
+~ keep_back
+Ben bunu ileri itmiştim. [ID:think_keep_back]
+=> END
+
+~ keep_7
+Dört kişilik oyun. Biri taşını bekliyor. [ID:think_keep_7]
+=> END
+
+~ keep_8
+Yaylar daha yeni inmiş. Bu yataktan biri kalktı. [ID:think_keep_8]
+=> END
+
+~ keep_9
+Etiketi boş. Giden mi bırakmış, gelen mi? [ID:think_keep_9]
+=> END
+
+~ keep_10
+Kuş tüyü. Buradaki pencereler açılmıyor ki. [ID:think_keep_10]
+=> END

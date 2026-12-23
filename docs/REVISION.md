@@ -104,4 +104,8 @@ An automatic player walks the whole game. It uses every object through the ray o
   of the player, and none lead back. Page 5 lies on that bench.
 - 2026-12-23, fixed: The cafeteria is behind the last door of floor 1. The chairs are up, one
   place is laid. Once page 2 is taken, every place is laid behind the back of the player.
+- 2026-12-23, fixed: At night floors 3 to 10 looked the same. Now one thing lies under a lamp
+  beside the door each floor hears its sound from: radio, tea, saz, slippers, ball, game
+  table, bed, suitcase, feathers. Each can be touched. The ball rolls away and is back once
+  nobody looks.
 - 2026-12-23, open: Nobody has listened to the new sounds.

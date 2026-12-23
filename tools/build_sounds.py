@@ -562,3 +562,15 @@ for i in range(4):
     grains = band(rng.standard_normal(m), 700, 5200) * (rng.random(m) < 0.25)
     shape = np.interp(np.arange(m) / m, (0, 0.06, 0.35, 0.5, 1), (0, 1, 0.35, 0.7, 0))
     save(f"snow_{i + 1}", band(grains, 500, 6000) * shape + 0.05 * band(rng.standard_normal(m), 90, 260) * shape, -13, False)
+
+# What was left beside the doors answers when it is touched.
+save("keep_2", hall(place(0.9, [(0, 0.5 * clink(900, 60)), (0.12, 0.22 * band(noise(0.5), 500, 2800) * np.linspace(1, 0, int(0.5 * RATE)) ** 2)]), 0.8, 0.25), -16, False)
+save("keep_3", hall(place(0.9, [(0, clink(2450, 12)), (0.13, 0.4 * clink(2050, 15))]), 0.9, 0.3), -17, False)
+save("keep_4", hall(place(3.0, [(0, string(146.8, 2.6)), (0.05, 0.8 * string(220.0, 2.6)), (0.1, 0.7 * string(293.7, 2.6))]), 1.4, 0.35), -14, False)
+wet_step = band(noise(0.22), 250, 2200) * np.hanning(int(0.22 * RATE))
+save("keep_5", hall(place(0.8, [(0, wet_step), (0.24, 0.6 * wet_step)]), 0.7, 0.3), -17, False)
+save("keep_6", hall(place(0.6, [(0, thump(150, 24, 0.4))]), 1.2, 0.4), -13, False)
+save("keep_7", hall(place(0.7, [(0, clink(1450, 50)), (0.1, 0.6 * clink(1320, 55)), (0.17, 0.4 * clink(1600, 60))]), 0.7, 0.25), -15, False)
+save("keep_8", hall(band(spring(0.9, 260, 390), 200, 2600), 1.2, 0.4), -17, False)
+save("keep_9", hall(place(0.6, [(0, clink(1100, 45)), (0.02, thump(210, 40, 0.2)), (0.2, 0.7 * clink(980, 50))]), 0.8, 0.25), -15, False)
+save("keep_10", hall(0.6 * band(noise(0.7), 1200, 6000) * np.hanning(int(0.7 * RATE)), 0.8, 0.3), -24, False)
