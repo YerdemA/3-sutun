@@ -6,6 +6,8 @@ extends Node3D
 ## The player stands at the bed and lets go.
 signal hair_given
 signal pillar_fallen
+## The player went past a bed without touching it, for the nth time.
+signal bed_passed(times: int)
 signal left
 
 enum State { WALKING, GIVING, GIVEN, OPEN }
@@ -33,6 +35,8 @@ var deepest: float = 0.0
 var _placed: Dictionary[int, Node3D] = {}
 var _end: int = -1
 var _bed: int = -1
+var _passed: int = 0
+var _last_passed: int = -1
 var _air: Environment
 var _entrance_air: float
 
@@ -69,6 +73,7 @@ func _physics_process(delta: float) -> void:
 	match state:
 		State.WALKING:
 			_move_figure()
+			_count_beds(floori(walked / config.segment_length) - 1)
 		State.GIVEN:
 			var away: Vector3 = figure.global_position - player.global_position
 			if Vector2(away.x, away.z).length() < config.figure_goodbye:
@@ -85,11 +90,21 @@ func kind(index: int) -> StringName:
 	return config.order[last] if (index - last) % config.bed_every == 0 else &"Bare"
 
 
+## The bed comes back until somebody stops at it. Going back and forth does not count.
+func _count_beds(behind: int) -> void:
+	if behind > _last_passed and behind >= 0 and kind(behind) == &"Bed":
+		_last_passed = behind
+		_passed += 1
+		bed_passed.emit(_passed)
+
+
 ## Share of the light that is left at `index`.
 func light_at(index: int) -> float:
 	if state == State.OPEN:
 		return 1.0
-	return lerpf(1.0, config.darkest, clampf(float(index) / (config.order.size() - 1), 0.0, 1.0))
+	var depth: float = clampf(float(index) / (config.order.size() - 1), 0.0, 1.0)
+	var share: float = lerpf(1.0, config.darkest, depth)
+	return maxf(share, config.bed_light) if kind(index) == &"Bed" else share
 
 
 func segment(index: int) -> Node3D:
@@ -146,8 +161,12 @@ func _follow_air(walked: float, delta: float) -> void:
 
 
 func _move_figure() -> void:
-	figure.position = Vector3(0, 0, -(deepest + config.figure_ahead))
-	figure.face(player.global_position)
+	var ahead: float = deepest + config.figure_ahead
+	figure.position = Vector3(0, 0, -ahead)
+	# Going past a bed she looks at it instead of the player.
+	var here: Node3D = segment(floori(ahead / config.segment_length))
+	var bed: Node3D = here.get_node_or_null("HairSpot") if here else null
+	figure.face(bed.global_position if bed else player.global_position)
 
 
 func _close_door() -> void:

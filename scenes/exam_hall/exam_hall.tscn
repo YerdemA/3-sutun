@@ -45,6 +45,7 @@
 [ext_resource type="PackedScene" path="res://scenes/room/hinged_door.tscn" id="door"]
 [ext_resource type="PackedScene" path="res://scenes/stress/door_light.tscn" id="light"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/door_creak.ogg" id="creak"]
+[ext_resource type="Script" path="res://scripts/exam_hall/presentation/seat_cards.gd" id="seat_cards"]
 
 [sub_resource type="BoxShape3D" id="Podium"]
 size = Vector3(1.04, 1.12, 0.7)
@@ -412,6 +413,11 @@ own_desk = NodePath("../Desks/Desk18")
 stream = ExtResource("rustle")
 volume_db = -9.0
 unit_size = 4.0
+
+[node name="SeatCards" type="Node" parent="." node_paths=PackedStringArray("desks", "own_seat")]
+script = ExtResource("seat_cards")
+desks = NodePath("../Desks")
+own_seat = NodePath("../Desks/Desk18/Seat")
 
 [node name="FaultyLamps" type="Node" parent="." node_paths=PackedStringArray("lights", "hall")]
 script = ExtResource("faulty")

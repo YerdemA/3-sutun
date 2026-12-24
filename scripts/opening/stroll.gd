@@ -18,6 +18,8 @@ const STUCK_SECONDS: float = 2.5
 @export var hurry: float = 3.0
 
 var speed: float = 2.2
+## How often the way was blocked.
+var jumps: int = 0
 
 var _player: CharacterBody3D
 var _camera: Camera3D
@@ -101,6 +103,7 @@ func _check(before: Vector3, delta: float) -> void:
 	left.y = 0.0
 	_stuck = 0.0 if before.length() - left.length() > speed * delta * 0.1 else _stuck + delta
 	if _stuck > STUCK_SECONDS:
+		jumps += 1
 		push_warning("The way home is blocked at %s" % _player.global_position)
 		_player.global_position = Vector3(_goal.x, _player.global_position.y + 0.02, _goal.z)
 		left = Vector3.ZERO

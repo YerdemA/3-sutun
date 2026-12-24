@@ -1,8 +1,15 @@
 extends Resource
 
-## When a mirror shows somebody who is not there. Looks are counted over the whole night.
+## When a mirror shows somebody who is not there.
 
-@export var haunted_looks: Array[int] = [2, 4, 7, 10, 13, 17, 21, 26]
+## How likely a look into any mirror is not a lonely one.
+@export_range(0, 1) var chance: float = 0.6
+## After so many empty looks in a row somebody is there for sure.
+@export var most_misses: int = 1
+## Whoever keeps looking tries again after so long.
+@export var again_seconds: float = 5.0
+## 1 is straight at the glass, 0 is beside it. In a lift it stands at the edge of the eye.
+@export_range(0, 1) var look_share: float = 0.5
 ## A look counts after so long, and is over after so long without one.
 @export var look_seconds: float = 0.6
 @export var away_seconds: float = 0.8

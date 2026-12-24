@@ -28,6 +28,8 @@ class Glass:
 	var size: Vector2
 	## How far somebody can stand from it.
 	var depth: float
+	## Has a glass of its own, only the figure is ours.
+	var is_own: bool = false
 
 
 @export var config: MirrorConfig = preload("res://data/mirror_config.tres")
@@ -43,7 +45,9 @@ var looks: int = 0
 var manner: Manner = Manner.BEHIND
 var form: int = -1
 
-var _looked: float = 0.0
+## Until the next moment in which somebody may be there.
+var _until: float = 0.0
+var _misses: int = 0
 var _away: float = INF
 var _present: float = 0.0
 ## What is still to come before a manner is repeated.
@@ -74,6 +78,7 @@ func _begin() -> void:
 			if room.has_node("Contents"):
 				_add(room, BATH_GLASS, Vector3.BACK, BATH_SIZE, 2.3)
 	_add(own_mirror.get_parent(), BATH_GLASS, Vector3.BACK, BATH_SIZE, 2.3)
+	glasses.back().is_own = true
 
 
 func _add(parent: Node3D, at: Vector3, out: Vector3, size: Vector2, depth: float) -> void:
@@ -90,11 +95,12 @@ func _process(delta: float) -> void:
 	var nearest: Glass = _nearest()
 	if nearest != current:
 		current = nearest
-		_looked = 0.0
+		_begin_look()
 		_vanish()
 		if current:
 			_pane.fit(current.size)
-	_pane.visible = current != null
+	var is_drawn: bool = current != null and not (current.is_own and own_mirror.visible)
+	_pane.visible = is_drawn
 	if current == null:
 		return
 	# Many rooms are mirrored themselves, so the glass gets a frame of its own.
@@ -102,7 +108,8 @@ func _process(delta: float) -> void:
 	_pane.global_transform = Transform3D(
 		Basis(Vector3.UP.cross(out), Vector3.UP, out), current.parent.to_global(current.at)
 	)
-	_pane.follow(_camera, delta)
+	if is_drawn:
+		_pane.follow(_camera, delta)
 	_watch(delta)
 
 
@@ -116,21 +123,17 @@ func _nearest() -> Glass:
 		var out: Vector3 = glass.parent.global_basis * glass.out
 		if out.dot(_camera.global_position - at) <= 0.0:
 			continue
-		if away < closest and not (own_mirror.visible and _is_own(at)):
+		if away < closest:
 			closest = away
 			best = glass
 	return best
-
-
-func _is_own(at: Vector3) -> bool:
-	return at.distance_to(own_mirror.global_position) < 0.1
 
 
 func _is_looking() -> bool:
 	var to: Vector3 = _pane.global_position - _camera.global_position
 	return (
 		_pane.to_local(_camera.global_position).z > 0.1
-		and to.normalized().dot(-_camera.global_basis.z) > 0.72
+		and to.normalized().dot(-_camera.global_basis.z) > config.look_share
 	)
 
 
@@ -140,18 +143,31 @@ func _watch(delta: float) -> void:
 	if not _is_looking():
 		_away += delta
 		if _away > config.away_seconds:
-			_looked = 0.0
+			_begin_look()
 			_vanish()
 		return
 	_away = 0.0
-	var before: float = _looked
-	_looked += delta
-	if before < config.look_seconds and _looked >= config.look_seconds:
-		looks += 1
-		if looks in config.haunted_looks:
-			_appear()
 	if _figure.visible:
 		_stand(delta)
+		return
+	_until -= delta
+	if _until <= 0.0:
+		_until = config.again_seconds
+		looks += 1
+		_try()
+
+
+func _begin_look() -> void:
+	_until = config.look_seconds
+
+
+func _try() -> void:
+	if _misses >= config.most_misses or randf() < config.chance:
+		_misses = 0
+		_appear()
+		_stand(0.0)
+	else:
+		_misses += 1
 
 
 ## Never the same shape twice in a row, and every manner once before one comes again.

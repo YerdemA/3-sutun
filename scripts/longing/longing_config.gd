@@ -30,6 +30,8 @@ extends Resource
 @export var order: Array[StringName] = []
 ## After the last of `order`, the bed stands in every nth segment.
 @export var bed_every: int = 4
+## The lamp above a bed never gets darker than this share, so that nobody misses it.
+@export_range(0, 1) var bed_light: float = 0.6
 ## The door behind the player closes unseen after this many meters.
 @export var door_closes_at: float = 15.0
 ## How far ahead the figure of the mother stays.

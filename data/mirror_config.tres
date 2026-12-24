@@ -4,4 +4,3 @@
 
 [resource]
 script = ExtResource("1_config")
-haunted_looks = Array[int]([2, 4, 7, 10, 13, 17, 21, 26])

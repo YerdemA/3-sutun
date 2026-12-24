@@ -26,9 +26,9 @@ func after_each() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
-func _wait_until_free() -> void:
-	for i: int in 600:
-		if morning.state == Morning.State.FREE:
+func _wait_for(done: Callable, frames: int = 1500) -> void:
+	for i: int in frames:
+		if done.call():
 			return
 		await wait_process_frames(1)
 
@@ -50,40 +50,27 @@ func test_the_clock_runs() -> void:
 	assert_gt(signs._time, before)
 
 
-func test_waking_gives_the_controls_back() -> void:
+func test_the_morning_plays_by_itself_to_the_end() -> void:
 	assert_eq(morning.state, Morning.State.WAKING)
-	await _wait_until_free()
-	assert_eq(morning.state, Morning.State.FREE)
-	assert_true(morning.player.is_physics_processing())
-	assert_almost_eq(morning.player.global_position.y, 0.0, 0.1, "on the feet")
-
-
-func test_both_proofs_come_before_the_last_picture() -> void:
-	await _wait_until_free()
-	morning.player.set_physics_process(false)
-	morning.player.global_position = dorm.to_global(Vector3(0.1, 0.01, -5.6))
-	morning.player.rotation.y = 0.0
-	await wait_seconds(0.3)
-	assert_eq(morning.state, Morning.State.FREE, "nothing happens at the window yet")
-	morning.take_hair()
-	await _wait_until_free()
-	assert_true(morning.hair_taken)
-	assert_false(morning.is_processing())
-	morning.open_wallet()
-	await _wait_until_free()
-	assert_true(morning.wallet_seen)
-	assert_true(morning.wallet.visible, "it is put back")
-	# The same place one floor higher is not the window of this room.
-	morning.player.global_position.y += 3.6
-	morning.config.window_hold = 0.05
-	await wait_seconds(0.3)
-	assert_eq(morning.state, Morning.State.FREE)
-	morning.player.global_position.y -= 3.6
 	morning.over.disconnect(dorm._on_story_over)
 	watch_signals(morning)
-	morning.player.rotation.y = 0.0
-	morning.eyes.camera.rotation.x = 0.0
-	await wait_for_signal(morning.over, 8.0)
+	var order: Array[String] = []
+	await _wait_for(func() -> bool: return morning.state == Morning.State.WALKING)
+	assert_eq(morning.state, Morning.State.WALKING)
+	assert_almost_eq(morning.player.global_position.y, 0.0, 0.1, "on the feet")
+	assert_true(morning.player.is_processing_unhandled_input(), "the head stays free")
+	assert_false(morning.player.is_physics_processing(), "the feet do not")
+	await _wait_for(func() -> bool: return morning.wallet_seen)
+	order.append("wallet" if not morning.hair_taken else "hair")
+	assert_true(morning.wallet.visible, "it is put back")
+	await _wait_for(func() -> bool: return morning.hair_taken)
+	order.append("hair")
+	assert_eq(order, ["wallet", "hair"] as Array[String])
+	assert_eq(morning.stroll.jumps, 0, "no chair in the way")
+	await _wait_for(func() -> bool: return morning.state == Morning.State.LAST)
+	var spot: Vector3 = morning.to_global(morning.config.window_spot)
+	assert_lt(morning.player.global_position.distance_to(spot), 0.7, "before the window")
+	await wait_for_signal(morning.over, 10.0)
 	assert_signal_emitted(morning, "over")
 
 
@@ -92,14 +79,3 @@ func test_the_lines_exist() -> void:
 		assert_not_null(await morning.LINES.get_next_dialogue_line(id), id)
 	for id: StringName in [&"roommate_what", &"roommate_slept"]:
 		assert_not_null(morning.voices.get(id))
-
-
-func test_the_wallet_is_in_reach_from_beside_the_beds() -> void:
-	await _wait_until_free()
-	morning.player.set_physics_process(false)
-	morning.player.global_position = dorm.to_global(Vector3(0.26, 0.01, -0.85))
-	var camera: Camera3D = morning.player.get_node("Camera3D")
-	morning.player.look_at(Vector3(-5, 0.01, -0.85))
-	await wait_physics_frames(2)
-	camera.look_at(morning.wallet.global_position)
-	assert_eq(morning.player._looked_at(), morning.wallet.get_node("Reach"))

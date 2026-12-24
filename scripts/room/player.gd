@@ -6,6 +6,8 @@ signal focus_changed(target: PhysicsBody3D)
 signal used(target: PhysicsBody3D)
 signal sat_down(seat: Seat)
 signal stood_up
+## The player wants to get up from a chair that does not let go.
+signal held_back
 
 const GROUND_LAYER: int = 1
 const MovementSettings = preload("res://scripts/room/movement_settings.gd")
@@ -90,7 +92,7 @@ func _physics_process(delta: float) -> void:
 		if direction == Vector3.ZERO:
 			_may_stand = true
 		elif _may_stand:
-			stand_up()
+			try_to_stand()
 		_update_focus()
 		return
 	var walk: Vector3 = basis * direction.normalized() * settings.walk_speed
@@ -147,6 +149,15 @@ func set_held(held: bool, may_look: bool = false) -> void:
 ## Bent over the table.
 func is_leaning() -> bool:
 	return _lean > 0.0
+
+
+func try_to_stand() -> void:
+	if seat and seat.holds:
+		# Once for every press of a key.
+		_may_stand = false
+		held_back.emit()
+	else:
+		stand_up()
 
 
 func stand_up() -> void:
