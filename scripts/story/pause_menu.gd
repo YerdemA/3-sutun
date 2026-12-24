@@ -53,20 +53,29 @@ func _input(event: InputEvent) -> void:
 
 
 func open() -> void:
-	if is_open or get_tree().root.has_node("SceneFade"):
+	if is_open:
+		return
+	# Between two scenes the press waits until the picture is back.
+	var fade: Node = get_tree().root.get_node_or_null("SceneFade")
+	if fade != null:
+		if not fade.tree_exited.is_connected(_open_later):
+			fade.tree_exited.connect(_open_later)
 		return
 	is_open = true
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_is_sure = false
 	_write("Save", "save")
-	_write("New", "new")
 	_note.hide()
 	words.get_node("Save").visible = not is_at_board
 	words.get_node("New").visible = not is_at_board
 	show()
 	_show_page(false)
 	$Rustle.play()
+
+
+func _open_later() -> void:
+	if is_inside_tree():
+		open.call_deferred()
 
 
 func close() -> void:
@@ -89,6 +98,8 @@ func _write(node: String, word: String) -> void:
 func _show_page(is_shown: bool) -> void:
 	if page.visible != is_shown:
 		$Rustle.play()
+	_is_sure = false
+	_write("New", "new")
 	page.visible = is_shown
 	sheet.visible = not is_shown
 	var first: Control = $Page/Back if is_shown else words.get_node("Resume")
@@ -102,13 +113,16 @@ func _on_save() -> void:
 	$Pen.play()
 
 
-## The second press means it.
+## The second press means it. The old scene stays stopped until it is gone, so that nothing in
+## it can write into the new game.
 func _on_new() -> void:
 	if not _is_sure:
 		_is_sure = true
 		_write("New", "new_sure")
 		return
-	close()
+	set_process_input(false)
+	hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	GameState.reset()
 	GameState.came_from = GameState.NEW_GAME
 	SceneFade.change_to(get_tree(), ProjectSettings.get_setting(MAIN))

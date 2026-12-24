@@ -174,6 +174,8 @@ func _meet_passers() -> void:
 		)
 	):
 		await get_tree().process_frame
+		if not is_inside_tree():
+			return
 	await _say(&"passer_missing", _passers[0])
 	await _say(&"passer_ran", _passers[1])
 

@@ -172,4 +172,6 @@ func from_save(data: Dictionary) -> bool:
 	belongings.clear()
 	for id: Variant in carried if carried is Array else []:
 		belongings.append(StringName(str(id)))
+	# Saved before the phone and the wallet were taken: the night starts with waking up.
+	came_from = &"sleep" if chapter == Chapter.STRESS and belongings.is_empty() else &""
 	return true

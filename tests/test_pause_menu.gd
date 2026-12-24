@@ -79,10 +79,58 @@ func test_a_new_game_is_asked_twice() -> void:
 	menu.words.get_node("New").pressed.emit()
 	assert_true(menu.is_open, "the first press only asks")
 	assert_eq(GameState.chapter, GameState.Chapter.LONELINESS)
+	menu.words.get_node("Story").pressed.emit()
+	assert_false(menu._is_sure, "asked anew after something else")
 	menu.close()
+
+
+func test_the_world_stays_stopped_until_the_new_game() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	GameState.fallen_pillars = 1
+	SaveSystem.save_game()
+	var menu: PauseMenu = await _open(DORM)
+	# A fade that is already there keeps the test runner in its own scene.
+	var fade: Node = Node.new()
+	fade.name = "SceneFade"
 	menu.open()
-	assert_false(menu._is_sure, "asked anew the next time")
+	get_tree().root.add_child(fade)
+	menu.words.get_node("New").pressed.emit()
+	menu.words.get_node("New").pressed.emit()
+	assert_eq(GameState.came_from, GameState.NEW_GAME)
+	assert_eq(GameState.fallen_pillars, 0)
+	assert_true(get_tree().paused)
+	assert_false(menu.visible)
+	assert_true(SaveSystem.has_save(), "the old save stays until the new game reaches a checkpoint")
+	fade.free()
+	menu.get_parent().free()
+	assert_false(get_tree().paused, "the next scene runs")
+
+
+func test_escape_during_a_fade_opens_the_menu_afterwards() -> void:
+	GameState.chapter = GameState.Chapter.STRESS
+	var menu: PauseMenu = await _open(DORM)
+	var fade: Node = Node.new()
+	fade.name = "SceneFade"
+	get_tree().root.add_child(fade)
+	_press_escape(menu)
+	assert_false(menu.is_open)
+	fade.free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	assert_true(menu.is_open)
 	menu.close()
+
+
+func test_a_save_from_the_waking_scene_wakes_up_again() -> void:
+	GameState.fall_asleep()
+	SaveSystem.save_game()
+	GameState.reset()
+	assert_true(SaveSystem.load_game())
+	assert_eq(GameState.came_from, &"sleep", "without it phone and wallet would be lost")
+	GameState.keep(&"phone")
+	GameState.came_from = &""
+	assert_true(SaveSystem.load_game())
+	assert_eq(GameState.came_from, &"")
 
 
 func test_nothing_can_be_saved_at_the_board() -> void:
