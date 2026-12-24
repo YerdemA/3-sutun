@@ -110,7 +110,7 @@ Bir sıranın altında, fotoğrafı silinmiş bir öğrenci kartı bulur. 2025�
 
 ### Sahne 8 · İç. Sınav salonu.
 
-Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. KARAKTER’in önünde beş soruluk bir kâğıt vardır. Salon loştur. İki lamba yanmaz, birkaçı kendi kendine sönüp yeniden yanar. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan adımlar duyulur. Her adım yerde ıslak bir iz bırakır. İzler bir insana ait değildir. KARAKTER izlerin üstünden geçemez, görünmeyen bir gövdeye takılır.
+Etüt salonunun kapısı sınav salonuna açılır. Okul yurdun içine sızmıştır. Her sıranın üstünde numaralı bir kart durur. Yalnız birinin numarası kırmızı kalemle daire içine alınmıştır: 306, ders notundaki gibi. KARAKTER oraya oturur ve sınav bitene kadar kalkamaz. Önünde beş soruluk bir kâğıt vardır. Salon loştur. İki lamba yanmaz, birkaçı kendi kendine sönüp yeniden yanar. Uzaktaki duvar saati işler. Kürsü boştur ama sıraların arasında ağır ağır dolaşan adımlar duyulur. Her adım yerde ıslak bir iz bırakır. İzler bir insana ait değildir. KARAKTER izlerin üstünden geçemez, görünmeyen bir gövdeye takılır.
 
 Kâğıda eğildiğinde gözünün ucunda, sıranın yanında kıllı iki bacak durur. Başını kaldırdığı anda orada kimse yoktur. Her seferinde başka bir yerde durur. Gözetmen odur.
 
@@ -333,7 +333,7 @@ Daha ileride 1998’de kaybolan öğrencinin kalıntıları vardır. Bir fotoğr
 
 ### Sahne 25 · İç. Koridorun en karanlık noktası.
 
-Tek başına bir yatak belirir. Üzerinde belirgin bir “4” vardır. Odadaki boş yatağın aynısıdır, 1998’de kaybolan öğrencinin yatağıdır. Yorganı açıktır.
+Tek başına bir yatak belirir. İlk kez yolun başlarında görünür, sonra belli aralıklarla geri gelir, ta ki KARAKTER durup ona dokunana kadar. ANNE’nin silüeti yanından geçerken başını yatağa çevirir. Üzerinde belirgin bir “4” vardır. Odadaki boş yatağın aynısıdır, 1998’de kaybolan öğrencinin yatağıdır. Yorganı açıktır.
 
 KARAKTER yatağa yatmaz. Annesinin saç telini cüzdanından çıkarır ve oraya bırakır. En eski kaybın yapamadığını yapar.
 
@@ -359,9 +359,11 @@ KARAKTER yatağında uyanır. Oda aydınlıktır, masadaki saat işler. İki ark
 
 KARAKTER rahatlar. Hepsi bir rüyadır.
 
+Uyanıştan sona kadar her şeyi kendiliğinden yapar, oyuncu yalnızca başını çevirebilir. Giriş nasıl oynandıysa final de öyle oynanır.
+
 ### Sahne 28 · İç. Oda. Sabah, devamı.
 
-Cüzdanı komodindedir, akşam bıraktığı yerde. Hiç yerinden oynamamış gibidir. Açar. Şeffaf gözü boştur.
+Cüzdanı komodindedir, akşam bıraktığı yerde. Hiç yerinden oynamamış gibidir. Açar. Parmakları şeffaf gözün üstünde gezinir, arkası boştur. Başını masadaki saate çevirir: saat işliyordur.
 
 4 numaralı yatak yine çıplak bir şiltedir. Saç teli üzerindedir. Onu oraya gerçekte hiç koymamıştır. Öteki katmanda bıraktığı hatıra ona geri verilmiştir. Annesi teli ona ikinci kez vermiş gibidir: sende kalsın. Kaybını kabullenmiştir ama annesini taşımaya devam edecektir.
 

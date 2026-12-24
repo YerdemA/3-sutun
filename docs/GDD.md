@@ -109,7 +109,7 @@ Oyun kurgusal Yüksektepe Erkek Öğrenci Yurdu’nda geçer. Mimari ve hissiyat
 - Mekânlar birbirine sızar: okulun sınav salonu, karşıdaki Yüksektepe Kız Öğrenci Yurdu’nun koridorları ve annenin evinin parçaları yurdun içinde belirir.
 - Koridorlarda kimse yoktur, ama sesler vardır. Her katın kendi hatırası vardır, bir kapının ardından gelir ve o kapıya varınca bir daha dönmemek üzere kesilir.
 - Bütün mekânlar tek bir dünyadır. Bir kapı başka bir yere açılıyorsa orası kapıdan görünür ve yürüyerek geçilir, ekran kararmaz. Yalnızca oyunun sonundaki ışık ekranı kaplar.
-- Aynalar yansıtır. Bazıları orada olmayan karanlık birini gösterir. O yalnızca aynadadır ve hiçbir şey yapmaz. Beş ayrı şekli vardır ve üç türlü görünür: hemen arkada, sabit bir köşede ya da geçerken. Aynı şekil art arda gelmez. “Hiçbir varlık görünmez” kuralının iki istisnası aynalar ve sınavdaki gözetmenin bacaklarıdır.
+- Aynalar yansıtır. Bazıları orada olmayan karanlık birini gösterir. O yalnızca aynadadır ve hiçbir şey yapmaz. Sekiz ayrı şekli vardır ve üç türlü görünür: hemen arkada, sabit bir köşede ya da geçerken. Aynı şekil art arda gelmez. “Hiçbir varlık görünmez” kuralının iki istisnası aynalar ve sınavdaki gözetmenin bacaklarıdır.
 
 **Fotoğraf referansı kuralları**
 
@@ -140,7 +140,7 @@ Karakterin odası bölümler arasındaki duraktır. Her bölümün sonunda açı
 | Uyanış | Saat 03:33’te durmuş; 4 numaralı yatağın çarşafları serili | Kapalı kapılar, akan takvim |
 | Bölüm 1 sonu | Birinci sütun çöker; saatin iki noktası bir kez yanıp söner; 4 numaralı yastıkta bir baş izi | Merdiven boşluğundan gelen çamaşır makinesi sesi |
 | Bölüm 2 sonu | İkinci sütun çöker; iki nokta bir kez daha yanar; 4 numaralı yatağın yorganı kenarından açılmış | Bir kapının altından sızan ekran ışığı ve bir mırıldanma |
-| Bölüm 3 sonu | Odaya dönülmez. Üçüncü sütun koridorun sonundaki camlı kapıdan görülür; kapıdan geçen karakter sabah yatağında uyanır | Saat yeniden işler |
+| Bölüm 3 sonu | 4 numaralı yatak, oyuncu dokunana kadar koridorda belli aralıklarla geri gelir. Odaya dönülmez. Üçüncü sütun koridorun sonundaki camlı kapıdan görülür; kapıdan geçen karakter sabah yatağında uyanır | Saat yeniden işler |
 
 4 numaralı yatağın adım adım hazırlanması, yurdun karakteri dördüncü kayıp yapmak istediğini yazı göstermeden anlatır.
 
@@ -276,7 +276,7 @@ Defterdeki her kuralın oyunda kısa bir anı vardır. Bunlar isteğe bağlıdı
 
 Final önce her şeyin bir rüya olduğunu düşündürür, sonra yaşananların gerçek olduğunu dört kanıtla tescil eder.
 
-1. **Sabah.** Saat 07:40, oda aydınlık. İki arkadaş da odadadır ve hiçbir yere gitmediklerini söylerler: “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
+1. **Sabah.** Uyanıştan sona kadar oyun giriş gibi kendi oynar, yalnız baş serbesttir. Saat 07:40, oda aydınlık. İki arkadaş da odadadır ve hiçbir yere gitmediklerini söylerler: “Ne oldu sana? Okuldan geldin, yattın, sabaha kadar uyudun.”
 2. **Rahatlama.** Karakter ve oyuncu her şeyin bir rüyadan ibaret olduğunu sanar.
 3. **Kanıtlar.**
    - Cüzdan akşam bırakıldığı gibi komodindedir ama saç telinin durduğu şeffaf gözü boştur.
