@@ -42,6 +42,9 @@ func _ready() -> void:
 
 
 func _exit_tree() -> void:
+	# The window can be closed while the settings are open.
+	if settings.visible:
+		GameSettings.save()
 	if is_open:
 		get_tree().paused = false
 

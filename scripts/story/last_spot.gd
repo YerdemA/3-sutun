@@ -31,6 +31,9 @@ func _physics_process(delta: float) -> void:
 
 
 func remember() -> void:
+	# Between two chapters the story decides where the player is.
+	if GameState.pending_pillar != 0:
+		return
 	if OWN_ROOM.has_point(get_parent().to_local(player.global_position)):
 		GameState.spot.clear()
 		return
@@ -46,7 +49,7 @@ func remember() -> void:
 
 ## Stays in the own room if the way there is closed by now.
 func return_there() -> void:
-	if GameState.spot.is_empty():
+	if GameState.spot.is_empty() or GameState.pending_pillar != 0:
 		return
 	var spot: Array[float] = GameState.spot.duplicate()
 	set_physics_process(false)
@@ -67,7 +70,7 @@ func return_there() -> void:
 	var there: Transform3D = Transform3D(
 		Basis(Vector3.UP, spot[3]), level.to_global(Vector3(spot[1], 0.05, spot[2]))
 	)
-	if player.test_move(there, Vector3.UP * 0.02):
+	if player.test_move(there, Vector3.UP * 0.02, null, 0.001, true):
 		return
 	player.global_transform = there
 	player.reset_physics_interpolation()

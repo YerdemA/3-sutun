@@ -12,6 +12,10 @@ var seconds: float = 0.0
 var is_over: bool = false
 
 
+func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+
+
 func _process(delta: float) -> void:
 	seconds += delta
 	if seconds > most_seconds:
@@ -26,7 +30,8 @@ func _input(event: InputEvent) -> void:
 
 
 func leave() -> void:
-	if is_over:
+	# While the page still fades in, no other fade can begin.
+	if is_over or get_tree().root.has_node("SceneFade"):
 		return
 	is_over = true
 	SceneFade.change_to(get_tree(), ProjectSettings.get_setting(MAIN))

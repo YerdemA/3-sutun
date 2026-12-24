@@ -129,5 +129,8 @@ func test_the_credits_wait_for_a_new_key() -> void:
 	assert_false(credits.is_over, "not in the first moment")
 	credits.seconds = 5.0
 	credits._input(key)
-	assert_true(credits.is_over)
+	assert_false(credits.is_over, "the page still fades in")
 	fade.free()
+	credits._input(key)
+	assert_true(credits.is_over)
+	get_tree().root.get_node("SceneFade").free()
