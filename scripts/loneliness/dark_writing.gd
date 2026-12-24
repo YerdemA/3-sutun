@@ -33,9 +33,9 @@ func _physics_process(_delta: float) -> void:
 	if gap.length() > NEAR or absf(gap.y) > SAME_FLOOR:
 		return
 	set_physics_process(false)
-	await get_tree().create_timer(0.8).timeout
+	await get_tree().create_timer(0.8, false).timeout
 	night.set_held_light(writing.trace_id, false)
-	await get_tree().create_timer(1.4).timeout
+	await get_tree().create_timer(1.4, false).timeout
 	# Chalk that kept some of the light.
 	_ink.albedo_color = Color(1, 1, 1, 0)
 	_ink.emission_enabled = true

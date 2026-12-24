@@ -120,7 +120,7 @@ func _ring() -> void:
 	bell.global_position = study_door.global_position + Vector3.UP * 2.4
 	while is_processing() and player.global_position.distance_to(bell.global_position) > 5.0:
 		bell.play()
-		await get_tree().create_timer(config.bell_seconds).timeout
+		await get_tree().create_timer(config.bell_seconds, false).timeout
 
 
 func _on_came_home() -> void:

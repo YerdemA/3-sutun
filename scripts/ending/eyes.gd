@@ -49,7 +49,7 @@ func bring(part: Node3D, goal: Transform3D, seconds: float) -> void:
 
 
 func pause(seconds: float) -> void:
-	await get_tree().create_timer(seconds).timeout
+	await get_tree().create_timer(seconds, false).timeout
 
 
 ## Someone else looks up into these eyes. The face of the model points along +X.

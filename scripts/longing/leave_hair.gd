@@ -64,7 +64,7 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	hands.show()
 	cloth.play()
 	await _reach(config.hair_lift_seconds)
-	await get_tree().create_timer(config.hair_look_seconds).timeout
+	await get_tree().create_timer(config.hair_look_seconds, false).timeout
 	# Down to the sheet, where it stays.
 	# The arms come from above, so they stay clear of the bed.
 	_from = _to
@@ -79,7 +79,7 @@ func play(player: CharacterBody3D, spot: Marker3D) -> void:
 	_lay_down(spot)
 	let_go.play()
 	laid.emit()
-	await get_tree().create_timer(config.hair_look_seconds).timeout
+	await get_tree().create_timer(config.hair_look_seconds, false).timeout
 	_from = _to
 	_to = Transform3D(_from.basis, _from.origin - _camera.global_basis.y * 0.8)
 	await _reach(config.hair_lift_seconds)

@@ -70,12 +70,12 @@ func _answer(door: HingedDoor, kind: Answer) -> void:
 	if kind == Answer.LIGHT:
 		# It has been on all the time, and goes out now that somebody is outside.
 		_light.shine(door, player.global_position, config.light_energy)
-		await get_tree().create_timer(config.light_seconds).timeout
+		await get_tree().create_timer(config.light_seconds, false).timeout
 		_light.hide()
 		return
 	await (
 		get_tree()
-		. create_timer(randf_range(config.answer_seconds.x, config.answer_seconds.y))
+		. create_timer(randf_range(config.answer_seconds.x, config.answer_seconds.y), false)
 		. timeout
 	)
 	if kind == Answer.HANDLE:

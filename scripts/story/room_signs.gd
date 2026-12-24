@@ -80,7 +80,7 @@ func _on_chapter_changed(_chapter: GameState.Chapter) -> void:
 func _try_to_go_on(minutes: int) -> void:
 	$Tick.play()
 	clock.set_time_of_day(STOPPED_AT + minutes * MINUTE)
-	await get_tree().create_timer(TRY_SECONDS).timeout
+	await get_tree().create_timer(TRY_SECONDS, false).timeout
 	if _second == null:
 		clock.set_time_of_day(STOPPED_AT)
 		$Tick.play()

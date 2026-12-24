@@ -4,6 +4,10 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-24 | Esc stops the game and shows a sheet of the character's notebook: go on, save, story, new game, quit (`scenes/story/pause_menu.tscn`). This is the one menu on the screen. Its words are baked by `tools/build_pause_paper.py` from `data/pause_text.tres`. | Asked for by Erdem. A sheet in his own handwriting keeps it close to rule 8 | erdem, claude |
+| 2026-12-24 | A save keeps the progress, not the place: "Devam et" starts in the own room. Timers in scripts always pass `false`, so that they stop with the game. | Same behaviour as the automatic save | claude |
+| 2026-12-24 | One lit sign for the canteen, over its door. The signs on the ceiling are gone. | Erdem found them too much | erdem |
+| 2026-12-24 | The men speak with VoxCPM2 (Apache 2.0) on this computer, each after one fixed sample of his voice (`tools/voice_men.py`). | Erdem allowed the download; FreyaTTS only has women | erdem, claude |
 | 2026-12-24 | The last morning plays by itself from waking to the crack, like the opening (`Morning._live`, route in `ending_config.gd`). | Erdem, fourth round, note 5 | erdem |
 | 2026-12-24 | In the exam the chair holds the player until the exam is over (`Seat.holds`). The own desk is found by the circled seat number 306. | Notes 1 and 2 | erdem, claude |
 | 2026-12-24 | Bed four stands in every fourth part of the endless corridor from early on, until somebody touches it. The remains of the student from 1998 lie before the first one, so nobody can miss them. Its lamp never gets as dark as the rest. | Note 3 | erdem |

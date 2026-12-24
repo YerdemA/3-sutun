@@ -76,6 +76,19 @@ Z 00600969
 - 0565
 + 0565/3238
 = 0464/0767
+h 0009/0624445669
+f 51302129/0454
+j 242b1c0b/2122
+ç 64442405082969/3a2c
+ş 642405173658493909/393a4b3c2c
+ğ 644424050719495864695b3c1b/11223251
+ö 442415072949675534/1112/5152
+C 6150200207295968
+Ç 6150200207295968/3a2c
+H 0009/6069/0565
+Ö 3020110206284968575120/2x2y/4x4y
+Ş 615010022447583909/393a4b3c2c
+, 191a0b
 ( 4012074a
 ) 0042470a
 """.strip().splitlines())
@@ -128,7 +141,7 @@ def script(text,y,size,style,decay=0,middle=192,broad=1):
     pigment = BIRO if school else BLUE if old else INK
     for row, sentence in enumerate(text.split("\n")):
         # Words on a wall need more room between them than on ruled paper.
-        advances = [(6.5 if style=="graphite" else 5) if c==" " else 4 if c in "ıi.l·" else 9.6 for c in sentence]
+        advances = [(6.5 if style=="graphite" else 5) if c==" " else 4 if c in "ıi.l·," else 9.6 for c in sentence]
         unit = min(size,336/max(1,sum(advances)))
         left = middle-unit*sum(advances)*.5+rand(-6,5)
         slant = .41 if old else .17 if school else -.035
@@ -141,7 +154,7 @@ def script(text,y,size,style,decay=0,middle=192,broad=1):
                     path = [(coord(x),coord(h)) for x,h in zip(path[::2],path[1::2])]
                     if not school:
                         path = smooth(smooth(path))
-                    elif char in "SGÜOUD26n":
+                    elif char in "SGÜOUD26nçÇCÖöğ":
                         path = smooth(path)
                     else:
                         path = [pt for a,b in zip(path,path[1:]) for pt in (a,((a[0]+b[0])/2+rand(-.18,.18),(a[1]+b[1])/2+rand(-.15,.15)))]+[path[-1]]

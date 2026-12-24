@@ -1,0 +1,16 @@
+[gd_resource type="Resource" format=3]
+
+[resource]
+metadata/title = "3 Sütun"
+metadata/resume = "Devam et"
+metadata/save = "Oyunu kaydet"
+metadata/saved = "Kaydedildi"
+metadata/save_failed = "Kaydedilemedi"
+metadata/saved_note = "Dönünce odandan devam edersin."
+metadata/story = "Hikaye"
+metadata/new = "Yeni oyun"
+metadata/new_sure = "Baştan mı?"
+metadata/quit = "Çıkış"
+metadata/back = "Geri dön"
+metadata/story_left = "Yüksektepe Erkek\nÖğrenci Yurdu.\n\nGirişinde üç eski sütun var.\nHer akşam aralarından geçerim,\nbir kez bile dönüp bakmam.\n\nSınav haftası. Yorgunum.\nKonuşacak gücüm yok.\nOdada herkes kendi köşesinde.\n\nBiraz uyusam geçer sanıyorum."
+metadata/story_right = "Gözümü açtığımda saat 03.33.\nYataklar boş. Koridor sessiz.\n\nAynı yurt, ama sanki yıllardır\nkimse yaşamamış.\n\nYanımda ne taşıdıysam\nburada beni bekliyor."

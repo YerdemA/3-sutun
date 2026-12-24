@@ -83,7 +83,7 @@ func _hold() -> void:
 		$Shut.play()
 	$Groan.global_position = window.global_position + Vector3(0.0, 2.0, -7.0)
 	$Groan/Pause.start(GameState.config.groan_seconds)
-	await get_tree().create_timer(GameState.config.first_groan_seconds).timeout
+	await get_tree().create_timer(GameState.config.first_groan_seconds, false).timeout
 	if holding:
 		$Groan.play()
 		_thoughts.think("cracking")

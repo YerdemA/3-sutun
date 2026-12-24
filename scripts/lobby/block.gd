@@ -14,7 +14,6 @@ const TURN: PackedScene = preload("res://scenes/lobby/stair_turn.tscn")
 const DOOR: PackedScene = preload("res://scenes/lobby/fire_door.tscn")
 const RoomFactory = preload("res://scripts/room/room_factory.gd")
 const DIRECTORY: Resource = preload("res://data/room_directory.tres")
-const CANTEEN_GUIDE: PackedScene = preload("res://scenes/lobby/canteen_guide.tscn")
 const CANTEEN_SIGN: PackedScene = preload("res://scenes/lobby/canteen_sign.tscn")
 const PLAQUE: PackedScene = preload("res://assets/models/door_plaque.glb")
 const FOUNDATION: PackedScene = preload("res://assets/models/stair_foundation.glb")
@@ -147,17 +146,9 @@ func _number_doors(level: Node3D, index: int) -> void:
 		if index == 0:
 			_label(plate, DIRECTORY.get_meta("storage" if i == 0 else "office"), 0, .32, .04)
 		elif index == 1 and entry.x > 20.0 and direction > 0:
-			_show_canteen(level, plate)
+			var board: Node3D = _place(plate, CANTEEN_SIGN, 0, 0)
+			board.get_node("Door").text = DIRECTORY.get_meta("canteen")
 	_doors.clear()
-
-
-func _show_canteen(level: Node3D, plate: Node3D) -> void:
-	var boards: Array[Node3D] = [_place(plate, CANTEEN_SIGN, 0, 0)]
-	for approach: float in [6.1, 15.0]:
-		boards.append(_place(level, CANTEEN_GUIDE, approach, -9.5, 2.66))
-	for board: Node3D in boards:
-		for face: Label3D in board.find_children("*", "Label3D", false, false):
-			face.text = DIRECTORY.get_meta("canteen")
 
 
 func _units(level: Node3D, side: int, index: int) -> void:

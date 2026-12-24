@@ -155,7 +155,7 @@ func _draw_heart() -> void:
 	look.tween_property(_body, "blend_shapes/Smile", 1.0, seconds * 0.9).set_delay(seconds * 0.6)
 	await look.finished
 	spoken.emit(&"rescue_heart")
-	await get_tree().create_timer(config.line_seconds).timeout
+	await get_tree().create_timer(config.line_seconds, false).timeout
 
 
 ## The character lifts the hand and looks at what she drew.
@@ -174,7 +174,7 @@ func _show_heart() -> void:
 	)
 	_look_at(lift, stand.global_position, near, config.lift_seconds, config.heart_fov)
 	await lift.finished
-	await get_tree().create_timer(config.heart_seconds).timeout
+	await get_tree().create_timer(config.heart_seconds, false).timeout
 	_palm_from = Transform3D(level, near - level.y * 0.7)
 
 

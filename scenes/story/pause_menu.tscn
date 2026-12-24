@@ -1,0 +1,211 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/pause_menu.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/sheet.png" id="sheet"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/story_page.png" id="page"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/underline.png" id="line"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_saved_note.png" id="note"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_back.png" id="back"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/sheet_fall.ogg" id="rustle"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/pencil_paper.ogg" id="pen"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_resume.png" id="resume"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_save.png" id="save"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_story.png" id="story"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_new.png" id="new"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_quit.png" id="quit"]
+
+[node name="PauseMenu" type="CanvasLayer"]
+process_mode = 3
+layer = 60
+visible = false
+script = ExtResource("script")
+
+[node name="Shade" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.012, 0.014, 0.02, 0.74)
+
+[node name="Sheet" type="TextureRect" parent="."]
+modulate = Color(0.8, 0.78, 0.74, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -300.0
+offset_right = 225.0
+offset_bottom = 300.0
+rotation = -0.024
+pivot_offset = Vector2(225, 300)
+texture = ExtResource("sheet")
+expand_mode = 1
+
+[node name="Words" type="VBoxContainer" parent="Sheet"]
+layout_mode = 0
+offset_left = 62.0
+offset_top = 122.0
+offset_right = 422.0
+offset_bottom = 430.0
+theme_override_constants/separation = 13
+
+[node name="Resume" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("resume")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/Resume"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="Save" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("save")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/Save"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="Story" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("story")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/Story"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="New" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("new")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/New"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="Quit" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("quit")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/Quit"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="Note" type="TextureRect" parent="Sheet"]
+visible = false
+layout_mode = 0
+offset_left = 62.0
+offset_top = 412.0
+offset_right = 422.0
+offset_bottom = 436.0
+mouse_filter = 2
+texture = ExtResource("note")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Page" type="TextureRect" parent="."]
+modulate = Color(0.8, 0.78, 0.74, 1)
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -465.0
+offset_top = -310.0
+offset_right = 465.0
+offset_bottom = 310.0
+rotation = 0.008
+pivot_offset = Vector2(465, 310)
+texture = ExtResource("page")
+expand_mode = 1
+
+[node name="Back" type="TextureButton" parent="Page"]
+layout_mode = 0
+offset_left = 690.0
+offset_top = 574.0
+offset_right = 930.0
+offset_bottom = 606.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("back")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Page/Back"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
+[node name="Rustle" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("rustle")
+volume_db = -14.0
+
+[node name="Pen" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("pen")
+volume_db = -10.0

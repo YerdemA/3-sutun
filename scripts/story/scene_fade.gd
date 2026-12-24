@@ -23,6 +23,7 @@ static func change_to(
 
 
 func _init() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	layer = 100
 	_shade.color = Color(0, 0, 0, 0)
 	_shade.set_anchors_preset(Control.PRESET_FULL_RECT)

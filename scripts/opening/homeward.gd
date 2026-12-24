@@ -64,6 +64,9 @@ func _press_until(
 			left = config.press_again_seconds
 		stroll.watch(cabin.to_global(sight))
 		await get_tree().physics_frame
+		# This signal also comes while the game is stopped.
+		if get_tree().paused:
+			continue
 		left -= get_physics_process_delta_time()
 
 
