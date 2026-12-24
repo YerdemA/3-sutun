@@ -63,7 +63,8 @@ def lines():
             match = re.match(r"\s*(?:- )?(.*?)\s*\[ID:(\w+)\]", row)
             if match:
                 text = re.sub(r"\[[^\]]*\]", "", match.group(1))
-                found[match.group(2)] = re.sub(r"^(Oda arkadaşı|Defne|Anne|Anons): ", "", text)
+                # Whoever speaks stands before the first colon, as in Dialogue Manager.
+                found[match.group(2)] = re.sub(r"^[^:]*:\s*", "", text)
     return found
 
 
@@ -195,6 +196,8 @@ def main():
         if who.get("waiting"):
             continue  # Nobody has been found for this role yet.
         text = line.get("say", texts[name])
+        if ":" in text:
+            sys.exit(f"{name}: a name would be spoken: {text}")
         seed = line.get("seed", who["seed"])
         if "sample" in who:
             men = models.get("men") or models.setdefault("men", voice_men.load())
