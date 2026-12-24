@@ -6,6 +6,7 @@ Usage, with the Python of the model folder:
     python tools/build_voices.py audition 0 24        one sentence by each of these seeds
     python tools/build_voices.py                      every line of the cast
     python tools/build_voices.py find_note mother_call   only these lines
+Then run tools/check_voices.py: it tells what the files really say.
 The folder of the model is D:/Yazilim/Tools/freyatts, or FREYA_DIR.
 """
 
@@ -128,6 +129,11 @@ def spoken(x):
 
 def whispered(x):
     return room(whisper(x) + 0.12 * band(x, 200, 5000), 0.9, 0.16, 2600)
+
+
+def hushed(x):
+    """For one or two words, which a real whisper would swallow: a quiet voice with some breath."""
+    return room(band(x, 180, 6500) + 0.35 * whisper(x), 0.5, 0.08, 3000)
 
 
 def phone(x):
