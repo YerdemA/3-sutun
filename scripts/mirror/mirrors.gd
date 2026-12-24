@@ -93,6 +93,7 @@ func _add(parent: Node3D, at: Vector3, out: Vector3, size: Vector2, depth: float
 
 
 func _process(delta: float) -> void:
+	_rest = maxf(_rest - delta, 0.0)
 	var nearest: Glass = _nearest()
 	if nearest != current:
 		current = nearest
@@ -102,6 +103,8 @@ func _process(delta: float) -> void:
 			_pane.fit(current.size)
 	var is_drawn: bool = current != null and not (current.is_own and own_mirror.visible)
 	_pane.visible = is_drawn
+	if not is_drawn:
+		_pane.view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	if current == null:
 		return
 	# Many rooms are mirrored themselves, so the glass gets a frame of its own.
@@ -145,7 +148,6 @@ func _is_looking() -> bool:
 func _watch(delta: float) -> void:
 	if not night.begun:
 		return
-	_rest = maxf(_rest - delta, 0.0)
 	if not _is_looking():
 		_away += delta
 		if _away > config.away_seconds:

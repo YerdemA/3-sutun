@@ -162,3 +162,11 @@ func test_nobody_appears_behind_a_wall() -> void:
 	await wait_physics_frames(2)
 	mirrors._process(1.0)
 	assert_false(mirrors.get_node("Figure").visible)
+
+
+func test_the_rest_goes_on_far_from_every_mirror() -> void:
+	mirrors._rest = 14.0
+	player.global_position = dorm.global_position + Vector3(0, 400, 0)
+	mirrors._process(20.0)
+	assert_null(mirrors.current)
+	assert_eq(mirrors._rest, 0.0)

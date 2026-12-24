@@ -147,14 +147,17 @@ func _number_doors(level: Node3D, index: int) -> void:
 		if index == 0:
 			_label(plate, DIRECTORY.get_meta("storage" if i == 0 else "office"), 0, .32, .04)
 		elif index == 1 and entry.x > 20.0 and direction > 0:
-			var sign_box: Node3D = CANTEEN_SIGN.instantiate()
-			for face: Label3D in sign_box.find_children("*", "Label3D", false, false):
-				face.text = DIRECTORY.get_meta("canteen")
-			plate.add_child(sign_box)
-			for approach: float in [6.1, 15.0]:
-				var guide: Node3D = _place(level, CANTEEN_GUIDE, approach, -9.5, 2.66)
-				guide.get_node("Hall").text = DIRECTORY.get_meta("canteen")
+			_show_canteen(level, plate)
 	_doors.clear()
+
+
+func _show_canteen(level: Node3D, plate: Node3D) -> void:
+	var boards: Array[Node3D] = [_place(plate, CANTEEN_SIGN, 0, 0)]
+	for approach: float in [6.1, 15.0]:
+		boards.append(_place(level, CANTEEN_GUIDE, approach, -9.5, 2.66))
+	for board: Node3D in boards:
+		for face: Label3D in board.find_children("*", "Label3D", false, false):
+			face.text = DIRECTORY.get_meta("canteen")
 
 
 func _units(level: Node3D, side: int, index: int) -> void:

@@ -264,6 +264,8 @@ func test_leaving_the_hair_ends_the_corridor() -> void:
 	assert_null(corridor.segment(bed + config.end_after_bed + 1), "nothing behind the glass")
 	var lamp: Light3D = corridor.segment(bed + 1).get_node("Lamps").get_child(0)
 	assert_almost_eq(lamp.light_energy, config.lamp_energy, 0.01, "the light is back")
+	if lamp is OmniLight3D:
+		assert_almost_eq(lamp.get("omni_range"), lamp.get_meta(&"reach"), 0.01)
 	var way_out: Node3D = corridor.segment(bed + config.end_after_bed)
 	await _walk(corridor, 6)
 	await _walk(corridor, bed * config.segment_length)

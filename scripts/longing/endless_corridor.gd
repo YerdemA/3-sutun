@@ -140,7 +140,8 @@ func _place(index: int) -> void:
 	if lamps:
 		for lamp: Light3D in lamps.find_children("*", "Light3D", true, false):
 			lamp.light_energy = config.lamp_energy * light_at(index)
-			if lamp is OmniLight3D and kind(index) != &"Bed":
+			lamp.set_meta(&"reach", lamp.get("omni_range"))
+			if state != State.OPEN and lamp is OmniLight3D and kind(index) != &"Bed":
 				var depth: float = clampf(float(index) / (config.order.size() - 1), 0.0, 1.0)
 				lamp.omni_range *= lerpf(1.0, config.narrowest, depth)
 	if kind(index) == &"Bed":
@@ -231,6 +232,9 @@ func _open_end() -> void:
 			back.parallel().tween_property(
 				lamp, "light_energy", config.lamp_energy, config.lamp_gap
 			)
+			if lamp is OmniLight3D:
+				var reach: float = lamp.get_meta(&"reach")
+				back.parallel().tween_property(lamp, "omni_range", reach, config.lamp_gap)
 
 
 func _find_view(end: Node3D) -> PillarView:
