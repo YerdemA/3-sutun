@@ -33,6 +33,9 @@ var traces: TraceProgress = TraceProgress.new()
 var belongings: Array[StringName] = []
 ## Set by a place on its way out, so the next one knows where the player comes in. Not saved.
 var came_from: StringName
+## The last corridor the player walked in: floor, x, z and the turn of the body. Empty means
+## the own room.
+var spot: Array[float] = []
 
 
 func _ready() -> void:
@@ -48,6 +51,7 @@ func reset() -> void:
 	memories_seen = 0
 	mother_called = false
 	came_from = &""
+	spot.clear()
 	traces.from_save([])
 	belongings.clear()
 
@@ -71,6 +75,8 @@ func finish_chapter(finished: Chapter) -> bool:
 	if chapter < Chapter.STRESS or chapter > Chapter.LONGING:
 		return false
 	pending_pillar = chapter
+	# A chapter that is over goes on in the own room.
+	spot.clear()
 	checkpoint_reached.emit()
 	return true
 
@@ -143,6 +149,7 @@ func to_save() -> Dictionary:
 		"mother_called": mother_called,
 		"traces": traces.to_save(),
 		"belongings": belongings.map(func(id: StringName) -> String: return String(id)),
+		"spot": spot.duplicate(),
 	}
 
 
@@ -172,6 +179,11 @@ func from_save(data: Dictionary) -> bool:
 	belongings.clear()
 	for id: Variant in carried if carried is Array else []:
 		belongings.append(StringName(str(id)))
+	spot.clear()
+	var last: Variant = data.get("spot", [])
+	if last is Array and last.size() == 4:
+		if last.all(func(part: Variant) -> bool: return part is float and is_finite(part)):
+			spot.assign(last)
 	# Saved before the phone and the wallet were taken: the night starts with waking up.
 	came_from = &"sleep" if chapter == Chapter.STRESS and belongings.is_empty() else &""
 	return true

@@ -62,7 +62,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		else:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	elif event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		var look: Vector2 = event.screen_relative * settings.radians_per_pixel * camera.fov / _fov
+		var speed: float = settings.radians_per_pixel * GameSettings.mouse
+		var look: Vector2 = event.screen_relative * speed * camera.fov / _fov
 		var limit: float = deg_to_rad(settings.pitch_limit_degrees)
 		if _turn == null or not _turn.is_running():
 			rotate_y(-look.x)

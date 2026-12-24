@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://scripts/room/dorm_room.gd" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/room/player.tscn" id="player"]
 [ext_resource type="PackedScene" path="res://scenes/story/pause_menu.tscn" id="pause"]
+[ext_resource type="Script" path="res://scripts/story/last_spot.gd" id="last_spot"]
 [ext_resource type="PackedScene" path="res://scenes/rendering/ps1_view.tscn" id="view"]
 [ext_resource type="PackedScene" path="res://scenes/exterior/grounds.tscn" id="grounds"]
 
@@ -184,3 +185,10 @@ config = ExtResource("night_config")
 sounds = [NodePath("../Echoes/Voice"), NodePath("../Night/Far"), NodePath("../Night/Unseen/Creak"), NodePath("../Loneliness/Whisper")]
 
 [node name="PauseMenu" parent="." instance=ExtResource("pause")]
+
+[node name="LastSpot" type="Node" parent="." node_paths=PackedStringArray("night", "block", "ways", "player")]
+script = ExtResource("last_spot")
+night = NodePath("../Night")
+block = NodePath("../Block")
+ways = NodePath("../ClosedWays")
+player = NodePath("../PS1View/World/Player")

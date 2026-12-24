@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/story/credits.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/credits_page.png" id="page"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/gate_wind.ogg" id="wind"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("script")
+
+[node name="Dark" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.012, 0.014, 0.02, 1)
+
+[node name="Page" type="TextureRect" parent="."]
+modulate = Color(0.8, 0.78, 0.74, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -465.0
+offset_top = -310.0
+offset_right = 465.0
+offset_bottom = 310.0
+rotation = -0.006
+pivot_offset = Vector2(465, 310)
+mouse_filter = 2
+texture = ExtResource("page")
+expand_mode = 1
+
+[node name="Wind" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("wind")
+volume_db = -14.0
+autoplay = true

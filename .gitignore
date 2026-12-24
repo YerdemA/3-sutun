@@ -11,11 +11,6 @@ build/
 *.blend1
 *.blend2
 
-# Personal agent settings (never commit)
-.claude/settings.local.json
-CLAUDE.local.md
-.claude/worktrees/
-
 # Secrets
 .env
 .env.*
