@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/canteen_sign.glb" id="case"]
+
+[node name="CanteenSign" type="Node3D"]
+
+[node name="Case" parent="." instance=ExtResource("case")]
+
+[node name="Spill" type="SpotLight3D" parent="."]
+position = Vector3(0.81, 0.055, 0.95)
+rotation_degrees = Vector3(-53, 39, 0)
+light_color = Color(1, 0.815, 0.56, 1)
+light_energy = 1.55
+spot_range = 3.2
+spot_angle = 44.0
+distance_fade_enabled = true
+distance_fade_begin = 18.0
+distance_fade_length = 5.0
+
+[node name="Hall" type="Label3D" parent="."]
+position = Vector3(0.725, 0.325, 1.135)
+rotation_degrees = Vector3(0, -90, 0)
+font_size = 100
+scale = Vector3(0.83, 1, 1)
+pixel_size = 0.0043
+modulate = Color(0.04, 0.095, 0.084, 1)
+outline_modulate = Color(0.04, 0.095, 0.084, 1)
+outline_size = 3
+double_sided = false
+
+[node name="End" type="Label3D" parent="."]
+position = Vector3(0.895, 0.325, 1.135)
+rotation_degrees = Vector3(0, 90, 0)
+font_size = 100
+scale = Vector3(0.83, 1, 1)
+pixel_size = 0.0043
+modulate = Color(0.04, 0.095, 0.084, 1)
+outline_modulate = Color(0.04, 0.095, 0.084, 1)
+outline_size = 3
+double_sided = false
+
+[node name="Door" type="Label3D" parent="."]
+position = Vector3(0, 0.345, 0.054)
+font_size = 100
+pixel_size = 0.00205
+modulate = Color(0.04, 0.095, 0.084, 1)
+outline_modulate = Color(0.04, 0.095, 0.084, 1)
+outline_size = 3
+double_sided = false

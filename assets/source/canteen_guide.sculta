@@ -1,0 +1,8 @@
+# First-floor direction sign, facing the centre of the hall.
+guide_frame = box(0.105,2.56,0.63) | mat("enamelRim",color=(0.12,0.22,0.2))
+guide_panel = box(0.012,2.49,0.56,at=(-0.058,0,0)) | mat("ledgreen",color=(0.98,0.86,0.62))
+guide_postA = box(0.045,0.045,0.22,at=(0,0.94,0.42)) | mat("enamelRim",color=(0.12,0.22,0.2))
+guide_postB = box(0.045,0.045,0.22,at=(0,-0.94,0.42)) | mat("enamelRim",color=(0.12,0.22,0.2))
+guide_arrow = box(0.01,0.055,0.315,at=(-0.068,-1.02,-0.005)) | mat("enamelRim",color=(0.12,0.22,0.2))
+guide_left = box(0.01,0.06,0.208,at=(-0.068,-0.956,0.095),rot=(45,0,0)) | mat("enamelRim",color=(0.12,0.22,0.2))
+guide_right = box(0.01,0.06,0.208,at=(-0.068,-1.084,0.095),rot=(-45,0,0)) | mat("enamelRim",color=(0.12,0.22,0.2))
