@@ -85,10 +85,13 @@ func _on_sat_down(seat: Node3D) -> void:
 
 
 func _on_held_back() -> void:
-	if _told_to_stay or Subtitles.is_someone_speaking(get_tree()):
+	if _told_to_stay:
 		return
 	_told_to_stay = true
-	_caption(&"exam_stay")
+	while Subtitles.is_someone_speaking(get_tree()):
+		await get_tree().create_timer(0.3).timeout
+	if %Seat.holds:
+		_caption(&"exam_stay")
 
 
 func _caption(id: StringName) -> void:

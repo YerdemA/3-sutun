@@ -154,10 +154,12 @@ func _live() -> void:
 	stroll.begin(player, config.walk_speed)
 	await _go(config.way_to_wallet, wallet.global_position)
 	await open_wallet()
-	# The hands of the clock move again.
-	state = State.WALKING
-	stroll.watch(signs.get_node("Clock").global_position)
+	# The clock runs again, and nobody may miss it.
+	var clock: Vector3 = signs.get_node("Clock").global_position
+	_take_over()
+	await eyes.look(player.global_position, clock, config.turn_seconds)
 	await eyes.pause(config.clock_seconds)
+	_let_go()
 	await _go(config.way_to_hair, _strand.global_position)
 	await take_hair()
 	state = State.WALKING

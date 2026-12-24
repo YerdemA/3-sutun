@@ -242,3 +242,5 @@ not measurements of the in-game mix. Filenames are relative to assets/audio/nigh
 | 5 · The end plays by itself | From waking to the crack, only the head is free |
 | 6 · Men's voices | VoxCPM2 may be downloaded |
 | 7 · More figures in the mirrors | Six of ten looks, three more shapes (Codex), own bathroom included |
+
+Codex read this work critically. Fixed after that: the remains of 1998 come before the first bed, a key that is still held gets the player up when the exam ends, the thought about the exam waits for its turn, the seat cards are folded and stand by themselves, no figure behind a closed door, a rest after each figure, the look at the running clock cannot be missed, and the test follows the last walk to its end. Extra: the light of the endless corridor gets narrower and weaker in places, the fingers feel the empty window of the wallet, and the receding figure turns its head to the bed.

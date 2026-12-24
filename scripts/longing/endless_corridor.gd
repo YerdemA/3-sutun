@@ -104,7 +104,9 @@ func light_at(index: int) -> float:
 		return 1.0
 	var depth: float = clampf(float(index) / (config.order.size() - 1), 0.0, 1.0)
 	var share: float = lerpf(1.0, config.darkest, depth)
-	return maxf(share, config.bed_light) if kind(index) == &"Bed" else share
+	if kind(index) == &"Bed":
+		return maxf(share, config.bed_light)
+	return share * config.weak_light if index > 0 and index % config.weak_every == 0 else share
 
 
 func segment(index: int) -> Node3D:
@@ -138,6 +140,9 @@ func _place(index: int) -> void:
 	if lamps:
 		for lamp: Light3D in lamps.find_children("*", "Light3D", true, false):
 			lamp.light_energy = config.lamp_energy * light_at(index)
+			if lamp is OmniLight3D and kind(index) != &"Bed":
+				var depth: float = clampf(float(index) / (config.order.size() - 1), 0.0, 1.0)
+				lamp.omni_range *= lerpf(1.0, config.narrowest, depth)
 	if kind(index) == &"Bed":
 		var spot: Marker3D = part.get_node("HairSpot")
 		var reach: PhysicsBody3D = hair.make_reach()

@@ -2,9 +2,16 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/canteen_guide.glb" id="case"]
 
+[sub_resource type="StandardMaterial3D" id="dim"]
+resource_name = "leddim"
+albedo_color = Color(0.56, 0.47, 0.31, 1)
+
 [node name="CanteenGuide" type="Node3D"]
 
 [node name="Case" parent="." instance=ExtResource("case")]
+
+[node name="guide_panel" parent="Case" index="1"]
+surface_material_override/0 = SubResource("dim")
 
 [node name="Hall" type="Label3D" parent="."]
 position = Vector3(-0.069, 0, -0.19)
@@ -16,3 +23,5 @@ modulate = Color(0.04, 0.095, 0.084, 1)
 outline_modulate = Color(0.04, 0.095, 0.084, 1)
 outline_size = 3
 double_sided = false
+
+[editable path="Case"]

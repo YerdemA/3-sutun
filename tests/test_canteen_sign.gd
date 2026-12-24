@@ -37,3 +37,7 @@ func test_only_the_canteen_has_a_lit_sign_when_the_hall_goes_dark() -> void:
 		var face: Label3D = guide.get_node("Hall")
 		assert_eq(face.text, DIRECTORY.get_meta("canteen"))
 		assert_lt(face.global_basis.z.x, -0.99)
+		var dim: ShaderMaterial = guide.get_node("Case/guide_panel").get_active_material(0)
+		var tint: Color = dim.get_shader_parameter("tint")
+		assert_eq(dim.get_shader_parameter("finish"), 13)
+		assert_lt(tint.v, panel.get_shader_parameter("tint").v, "the door stays the brightest")

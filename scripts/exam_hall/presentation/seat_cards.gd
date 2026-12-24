@@ -38,7 +38,6 @@ func _card(number: int, paper: Material) -> MeshInstance3D:
 	card.mesh = box
 	card.material_override = paper
 	card.rotation.x = TILT
-	# Leans back on its lower edge.
 	card.position = SPOT + Vector3.UP * (CARD.y * cos(TILT) / 2.0)
 	var label: Label3D = Label3D.new()
 	label.name = "Number"
@@ -50,6 +49,15 @@ func _card(number: int, paper: Material) -> MeshInstance3D:
 	label.modulate = Ink.INK
 	label.position.z = CARD.z / 2.0 + 0.001
 	card.add_child(label)
+	# The back half of the folded card, so that it stands by itself.
+	var back: MeshInstance3D = MeshInstance3D.new()
+	back.name = "Back"
+	back.mesh = box
+	back.material_override = paper
+	back.rotation.x = -2.0 * TILT
+	var fold: Vector3 = Vector3(0, CARD.y / 2.0, 0)
+	back.position = fold - Basis(Vector3.RIGHT, -2.0 * TILT) * fold
+	card.add_child(back)
 	return card
 
 

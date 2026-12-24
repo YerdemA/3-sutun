@@ -27,6 +27,7 @@ var _glide_from: Vector3
 var _turn: Tween
 ## Keys held while sitting down must be let go before they stand the player up.
 var _may_stand: bool = false
+var _was_held: bool = false
 
 @onready var camera: Camera3D = $Camera3D
 @onready var _dot: Control = $Focus/Dot
@@ -91,6 +92,7 @@ func _physics_process(delta: float) -> void:
 	if seat:
 		if direction == Vector3.ZERO:
 			_may_stand = true
+			_was_held = false
 		elif _may_stand:
 			try_to_stand()
 		_update_focus()
@@ -153,9 +155,10 @@ func is_leaning() -> bool:
 
 func try_to_stand() -> void:
 	if seat and seat.holds:
-		# Once for every press of a key.
-		_may_stand = false
-		held_back.emit()
+		# Once for every press. Whoever still holds the key gets up when the chair lets go.
+		if not _was_held:
+			_was_held = true
+			held_back.emit()
 	else:
 		stand_up()
 

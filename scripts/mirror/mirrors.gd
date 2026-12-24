@@ -48,6 +48,7 @@ var form: int = -1
 ## Until the next moment in which somebody may be there.
 var _until: float = 0.0
 var _misses: int = 0
+var _rest: float = 0.0
 var _away: float = INF
 var _present: float = 0.0
 ## What is still to come before a manner is repeated.
@@ -130,6 +131,10 @@ func _nearest() -> Glass:
 
 
 func _is_looking() -> bool:
+	# The glass knows whether a wall or a closed door is in front of it.
+	var pane: Mirror = _pane if _pane.visible else own_mirror as Mirror
+	if pane.view.render_target_update_mode != SubViewport.UPDATE_ALWAYS:
+		return false
 	var to: Vector3 = _pane.global_position - _camera.global_position
 	return (
 		_pane.to_local(_camera.global_position).z > 0.1
@@ -140,6 +145,7 @@ func _is_looking() -> bool:
 func _watch(delta: float) -> void:
 	if not night.begun:
 		return
+	_rest = maxf(_rest - delta, 0.0)
 	if not _is_looking():
 		_away += delta
 		if _away > config.away_seconds:
@@ -151,7 +157,7 @@ func _watch(delta: float) -> void:
 		_stand(delta)
 		return
 	_until -= delta
-	if _until <= 0.0:
+	if _until <= 0.0 and _rest <= 0.0:
 		_until = config.again_seconds
 		looks += 1
 		_try()
@@ -217,6 +223,8 @@ func _stand(delta: float) -> void:
 
 
 func _vanish() -> void:
+	if _figure.visible:
+		_rest = config.rest_seconds
 	_present = 0.0
 	_figure.hide()
 	_shape.set_shader_parameter("presence", 0.0)

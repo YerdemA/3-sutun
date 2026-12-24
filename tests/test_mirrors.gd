@@ -16,6 +16,7 @@ func before_each() -> void:
 	mirrors.set_process(false)
 	mirrors.config = mirrors.config.duplicate()
 	mirrors.config.chance = 0.0
+	mirrors.config.rest_seconds = 0.0
 	player = dorm.get_node("%Player")
 	player.set_physics_process(false)
 
@@ -130,3 +131,34 @@ func test_no_mirror_stays_empty_for_long() -> void:
 			mirrors._process(mirrors.config.again_seconds)
 		assert_true(mirrors.get_node("Figure").visible, lift)
 		mirrors._vanish()
+
+
+func test_the_mirrors_rest_after_somebody_was_there() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	mirrors.config.chance = 1.0
+	mirrors.config.rest_seconds = 14.0
+	for turn: int in 3:
+		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+		mirrors._process(0.01)
+		mirrors._process(1.0 if turn < 2 else 14.0)
+		assert_eq(mirrors.get_node("Figure").visible, turn != 1)
+		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), Vector3(2, 1.6, -1.1))
+		mirrors._process(1.0)
+
+
+func test_nobody_appears_behind_a_wall() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	mirrors.config.chance = 1.0
+	_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+	mirrors._process(0.01)
+	var wall: StaticBody3D = StaticBody3D.new()
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(0.05, 3, 3)
+	shape.shape = box
+	wall.add_child(shape)
+	cabin.add_child(wall)
+	wall.position = Vector3(-0.5, 1.5, -1.1)
+	await wait_physics_frames(2)
+	mirrors._process(1.0)
+	assert_false(mirrors.get_node("Figure").visible)

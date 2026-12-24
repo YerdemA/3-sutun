@@ -32,6 +32,10 @@ extends Resource
 @export var bed_every: int = 4
 ## The lamp above a bed never gets darker than this share, so that nobody misses it.
 @export_range(0, 1) var bed_light: float = 0.6
+## Deep in the corridor the lamps reach less far, and every nth one is nearly out.
+@export_range(0, 1) var narrowest: float = 0.68
+@export var weak_every: int = 3
+@export_range(0, 1) var weak_light: float = 0.3
 ## The door behind the player closes unseen after this many meters.
 @export var door_closes_at: float = 15.0
 ## How far ahead the figure of the mother stays.

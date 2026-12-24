@@ -8,6 +8,8 @@ extends Resource
 @export var most_misses: int = 1
 ## Whoever keeps looking tries again after so long.
 @export var again_seconds: float = 5.0
+## After somebody was there, the mirrors are empty for so long.
+@export var rest_seconds: float = 14.0
 ## 1 is straight at the glass, 0 is beside it. In a lift it stands at the edge of the eye.
 @export_range(0, 1) var look_share: float = 0.5
 ## A look counts after so long, and is over after so long without one.

@@ -224,6 +224,7 @@ func test_the_bed_comes_back_until_somebody_stops() -> void:
 			beds.append(index)
 			assert_gte(corridor.light_at(index), config.bed_light)
 	assert_lt(beds[0], 8, "the first one is not far")
+	assert_lt(config.order.find(&"Remains"), beds[0], "nobody can miss the oldest loss")
 	for i: int in range(1, beds.size()):
 		assert_eq(beds[i] - beds[i - 1], config.bed_every)
 	watch_signals(corridor)
