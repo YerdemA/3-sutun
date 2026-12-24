@@ -13,6 +13,24 @@
 [ext_resource type="Texture2D" path="res://assets/textures/pause/word_story.png" id="story"]
 [ext_resource type="Texture2D" path="res://assets/textures/pause/word_new.png" id="new"]
 [ext_resource type="Texture2D" path="res://assets/textures/pause/word_quit.png" id="quit"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_settings.png" id="settings"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_volume.png" id="volume"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_mouse.png" id="mouse"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/word_fullscreen.png" id="fullscreen"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/knob.png" id="knob"]
+[ext_resource type="Texture2D" path="res://assets/textures/pause/box.png" id="box"]
+
+[sub_resource type="StyleBoxTexture" id="InkLine"]
+texture = ExtResource("line")
+region_rect = Rect2(188, 0, 396, 28)
+content_margin_top = 7.0
+content_margin_bottom = 7.0
+
+[sub_resource type="StyleBoxEmpty" id="Nothing"]
+
+[sub_resource type="AtlasTexture" id="ShortLine"]
+atlas = ExtResource("line")
+region = Rect2(188, 0, 396, 28)
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -48,7 +66,7 @@ offset_left = 62.0
 offset_top = 122.0
 offset_right = 422.0
 offset_bottom = 430.0
-theme_override_constants/separation = 13
+theme_override_constants/separation = 5
 
 [node name="Resume" type="TextureButton" parent="Sheet/Words"]
 custom_minimum_size = Vector2(0, 44)
@@ -110,6 +128,26 @@ mouse_filter = 2
 texture = ExtResource("line")
 expand_mode = 1
 
+[node name="Settings" type="TextureButton" parent="Sheet/Words"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("settings")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Words/Settings"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
 [node name="New" type="TextureButton" parent="Sheet/Words"]
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
@@ -150,13 +188,158 @@ mouse_filter = 2
 texture = ExtResource("line")
 expand_mode = 1
 
+[node name="Settings" type="VBoxContainer" parent="Sheet"]
+visible = false
+layout_mode = 0
+offset_left = 62.0
+offset_top = 132.0
+offset_right = 422.0
+offset_bottom = 420.0
+theme_override_constants/separation = 24
+
+[node name="Volume" type="HBoxContainer" parent="Sheet/Settings"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Word" type="TextureRect" parent="Sheet/Settings/Volume"]
+custom_minimum_size = Vector2(178, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("volume")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Line" type="TextureRect" parent="Sheet/Settings/Volume/Word"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = SubResource("ShortLine")
+expand_mode = 1
+
+[node name="Slider" type="HSlider" parent="Sheet/Settings/Volume"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_constants/center_grabber = 1
+theme_override_icons/grabber = ExtResource("knob")
+theme_override_icons/grabber_highlight = ExtResource("knob")
+theme_override_styles/slider = SubResource("InkLine")
+theme_override_styles/grabber_area = SubResource("Nothing")
+theme_override_styles/grabber_area_highlight = SubResource("Nothing")
+min_value = 0.0
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="Mouse" type="HBoxContainer" parent="Sheet/Settings"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Word" type="TextureRect" parent="Sheet/Settings/Mouse"]
+custom_minimum_size = Vector2(178, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("mouse")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Line" type="TextureRect" parent="Sheet/Settings/Mouse/Word"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = SubResource("ShortLine")
+expand_mode = 1
+
+[node name="Slider" type="HSlider" parent="Sheet/Settings/Mouse"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+theme_override_constants/center_grabber = 1
+theme_override_icons/grabber = ExtResource("knob")
+theme_override_icons/grabber_highlight = ExtResource("knob")
+theme_override_styles/slider = SubResource("InkLine")
+theme_override_styles/grabber_area = SubResource("Nothing")
+theme_override_styles/grabber_area_highlight = SubResource("Nothing")
+min_value = 0.2
+max_value = 2.0
+step = 0.05
+value = 1.0
+
+[node name="Fullscreen" type="HBoxContainer" parent="Sheet/Settings"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Word" type="TextureRect" parent="Sheet/Settings/Fullscreen"]
+custom_minimum_size = Vector2(178, 0)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("fullscreen")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="Line" type="TextureRect" parent="Sheet/Settings/Fullscreen/Word"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 0.8
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = SubResource("ShortLine")
+expand_mode = 1
+
+[node name="Box" type="TextureButton" parent="Sheet/Settings/Fullscreen"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("box")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Back" type="TextureButton" parent="Sheet/Settings"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("back")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Line" type="TextureRect" parent="Sheet/Settings/Back"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -9.0
+offset_bottom = 6.0
+mouse_filter = 2
+texture = ExtResource("line")
+expand_mode = 1
+
 [node name="Note" type="TextureRect" parent="Sheet"]
 visible = false
 layout_mode = 0
 offset_left = 62.0
-offset_top = 412.0
+offset_top = 420.0
 offset_right = 422.0
-offset_bottom = 436.0
+offset_bottom = 443.0
 mouse_filter = 2
 texture = ExtResource("note")
 expand_mode = 1

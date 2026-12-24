@@ -5,6 +5,7 @@ const NUMBERS: Resource = preload("res://data/dorm_numbers.tres")
 const SURFACE: Shader = preload("res://shaders/ps1_surface.gdshader")
 const INTERIOR: Environment = preload("res://data/ps1_environment.tres")
 const MOVEMENT: Resource = preload("res://data/room_movement.tres")
+const CREDITS: String = "res://scenes/story/credits.tscn"
 const GLASS: Material = preload("res://data/lobby_glass.tres")
 const FINISHES: Dictionary[String, int] = {
 	"ceramic": 1,
@@ -79,6 +80,8 @@ func _ready() -> void:
 		_begin_night()
 		if GameState.came_from == &"sleep":
 			$Waking.begin()
+		else:
+			$LastSpot.return_there()
 	$Grounds/Sky.environment = lighting
 	_update_lighting()
 	for label: Label3D in find_children("*", "Label3D", true, false):
@@ -119,7 +122,7 @@ func _physics_process(_delta: float) -> void:
 func _on_story_over() -> void:
 	GameState.reset()
 	SaveSystem.clear()
-	SceneFade.change_to(get_tree(), ProjectSettings.get_setting("application/run/main_scene"))
+	SceneFade.change_to(get_tree(), CREDITS)
 
 
 ## Shows the building around `spot`, although the player is far away from it.

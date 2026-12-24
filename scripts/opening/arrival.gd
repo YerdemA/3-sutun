@@ -12,6 +12,7 @@ const Eyes = preload("res://scripts/ending/eyes.gd")
 const TEXT: Resource = preload("res://data/opening_text.tres")
 const LINES: DialogueResource = preload("res://dialogue/opening.dialogue")
 const ROOM: String = "res://scenes/room/dorm_room.tscn"
+const LOGO: Texture2D = preload("res://assets/textures/logo/printed.png")
 const FADED: Color = Color(0.36, 0.2, 0.17)
 
 @export var config: OpeningConfig
@@ -38,6 +39,7 @@ func _ready() -> void:
 	_pin(&"continue", "PaperContinue", 0.55).interacted.connect(_on_continue)
 	_pin(&"new", "PaperNew", 0.55).interacted.connect(_on_new)
 	_pin(&"quit", "PaperQuit", 0.55).interacted.connect(_on_quit)
+	_print_logo()
 	# The title only looks back.
 	papers[&"title"].collision_layer = 0
 	_board.get_node("PaperContinue").visible = SaveSystem.has_save()
@@ -59,17 +61,32 @@ func _ready() -> void:
 		_on_new.call_deferred(null)
 
 
+func _print_logo() -> void:
+	var logo: Sprite3D = Sprite3D.new()
+	logo.name = "Logo"
+	logo.texture = LOGO
+	logo.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	logo.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	logo.pixel_size = (
+		_board.get_node("TitlePaper").get_meta("paper_size").x * 0.88 / LOGO.get_width()
+	)
+	logo.position.z = 0.008
+	for words: Node in papers[&"title"].find_children("*", "Label3D", true, false):
+		(words as Label3D).hide()
+	papers[&"title"].add_child(logo)
+
+
 ## Somebody has noted how the hands work.
 func _write_keys() -> void:
-	var at: float = 0.24
-	for id: String in ["key_use", "key_pocket", "key_empty"]:
-		var key: Label3D = MenuPaper.label(TEXT.get_meta(id), 0.1, Color(0.13, 0.11, 0.15))
+	var at: float = 0.25
+	for id: String in ["key_use", "key_pocket", "key_empty", "key_pause"]:
+		var key: Label3D = MenuPaper.label(TEXT.get_meta(id), 0.085, Color(0.13, 0.11, 0.15))
 		key.position.y = at
-		var means: Label3D = MenuPaper.label(TEXT.get_meta(id + "_means"), 0.066, FADED)
-		means.position.y = at - 0.085
+		var means: Label3D = MenuPaper.label(TEXT.get_meta(id + "_means"), 0.062, FADED)
+		means.position.y = at - 0.07
 		_board.get_node("KeysNote").add_child(key)
 		_board.get_node("KeysNote").add_child(means)
-		at -= 0.2
+		at -= 0.158
 
 
 func _pin(id: StringName, paper: String, share: float) -> MenuPaper:

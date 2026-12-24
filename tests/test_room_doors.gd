@@ -9,6 +9,8 @@ var room: Node3D
 
 
 func before_each() -> void:
+	# The spot of a walk into the corridor must not reach the next room.
+	GameState.reset()
 	room = ROOM.instantiate()
 	add_child_autofree(room)
 	player = room.get_node("%Player")

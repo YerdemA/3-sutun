@@ -6,6 +6,8 @@ extends CanvasLayer
 
 const PAPERS: String = "res://assets/textures/pause/word_%s.png"
 const MAIN: String = "application/run/main_scene"
+const BOX: Texture2D = preload("res://assets/textures/pause/box.png")
+const TICKED: Texture2D = preload("res://assets/textures/pause/box_on.png")
 
 ## At the gate the board is the menu: nothing can be saved, and new games start there.
 var is_at_board: bool = false
@@ -16,11 +18,13 @@ var _is_sure: bool = false
 @onready var sheet: Control = $Sheet
 @onready var page: Control = $Page
 @onready var words: VBoxContainer = $Sheet/Words
+@onready var settings: VBoxContainer = $Sheet/Settings
 @onready var _note: TextureRect = $Sheet/Note
 
 
 func _ready() -> void:
 	hide()
+	GameSettings.start()
 	for word: TextureButton in _all_words():
 		var line: TextureRect = word.get_node("Line")
 		line.hide()
@@ -30,12 +34,17 @@ func _ready() -> void:
 	words.get_node("Resume").pressed.connect(close)
 	words.get_node("Save").pressed.connect(_on_save)
 	words.get_node("Story").pressed.connect(_show_page.bind(true))
+	words.get_node("Settings").pressed.connect(_show_settings.bind(true))
 	words.get_node("New").pressed.connect(_on_new)
 	words.get_node("Quit").pressed.connect(func() -> void: get_tree().quit())
 	$Page/Back.pressed.connect(_show_page.bind(false))
+	_connect_settings()
 
 
 func _exit_tree() -> void:
+	# The window can be closed while the settings are open.
+	if settings.visible:
+		GameSettings.save()
 	if is_open:
 		get_tree().paused = false
 
@@ -46,6 +55,8 @@ func _input(event: InputEvent) -> void:
 	get_viewport().set_input_as_handled()
 	if not is_open:
 		open()
+	elif settings.visible:
+		_show_settings(false)
 	elif page.visible:
 		_show_page(false)
 	else:
@@ -69,6 +80,8 @@ func open() -> void:
 	words.get_node("Save").visible = not is_at_board
 	words.get_node("New").visible = not is_at_board
 	show()
+	settings.hide()
+	words.show()
 	_show_page(false)
 	$Rustle.play()
 
@@ -88,7 +101,7 @@ func close() -> void:
 
 
 func _all_words() -> Array[Node]:
-	return words.get_children() + [$Page/Back]
+	return words.get_children() + [$Page/Back, settings.get_node("Back")]
 
 
 func _write(node: String, word: String) -> void:
@@ -104,6 +117,50 @@ func _show_page(is_shown: bool) -> void:
 	sheet.visible = not is_shown
 	var first: Control = $Page/Back if is_shown else words.get_node("Resume")
 	first.grab_focus()
+
+
+func _connect_settings() -> void:
+	var sound: HSlider = settings.get_node("Volume/Slider")
+	var mouse: HSlider = settings.get_node("Mouse/Slider")
+	var full: TextureButton = settings.get_node("Fullscreen/Box")
+	for control: Control in [sound, mouse, full]:
+		var line: TextureRect = control.get_node("../Word/Line")
+		line.hide()
+		control.mouse_entered.connect(control.grab_focus)
+		control.focus_entered.connect(line.show)
+		control.focus_exited.connect(line.hide)
+	sound.value_changed.connect(
+		func(value: float) -> void:
+			GameSettings.volume = value
+			GameSettings.apply_volume()
+			if not $Pen.playing:
+				$Pen.play()
+	)
+	mouse.value_changed.connect(func(value: float) -> void: GameSettings.mouse = value)
+	full.pressed.connect(
+		func() -> void:
+			GameSettings.is_fullscreen = not GameSettings.is_fullscreen
+			GameSettings.apply_window()
+			full.texture_normal = TICKED if GameSettings.is_fullscreen else BOX
+			$Pen.play()
+	)
+	settings.get_node("Back").pressed.connect(_show_settings.bind(false))
+
+
+func _show_settings(is_shown: bool) -> void:
+	$Rustle.play()
+	_note.hide()
+	settings.visible = is_shown
+	words.visible = not is_shown
+	if is_shown:
+		settings.get_node("Volume/Slider").set_value_no_signal(GameSettings.volume)
+		settings.get_node("Mouse/Slider").set_value_no_signal(GameSettings.mouse)
+		var box: Texture2D = TICKED if GameSettings.is_fullscreen else BOX
+		settings.get_node("Fullscreen/Box").texture_normal = box
+		settings.get_node("Volume/Slider").grab_focus()
+	else:
+		GameSettings.save()
+		words.get_node("Settings").grab_focus()
 
 
 func _on_save() -> void:

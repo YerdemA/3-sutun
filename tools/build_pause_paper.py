@@ -10,10 +10,13 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "assets" / "textures" / "pause"
 WIDE, HIGH = 384, 512
 RULE = 29
+# These stand in front of a slider, without room beside them.
+LABELS = ("volume", "mouse", "fullscreen")
 pen.S = 6
 # The words of the menu, with the height of a letter.
 WORDS = {"resume": 2.5, "save": 2.5, "saved": 2.5, "save_failed": 2.5, "story": 2.5, "new": 2.5}
-WORDS |= {"new_sure": 2.5, "quit": 2.5, "back": 1.9, "saved_note": 1.25}
+WORDS |= {"new_sure": 2.5, "quit": 2.5, "back": 1.9, "saved_note": 1.2}
+WORDS |= {"settings": 2.5, "volume": 2.0, "mouse": 2.0, "fullscreen": 2.0}
 
 
 def texts():
@@ -81,6 +84,43 @@ def ink(image):
     return word
 
 
+def spread(name, said, is_drawn):
+    """Two pages of the open notebook."""
+    left = page(True)
+    write(said[name + "_left"], 1, 24, 1.27)
+    right = page()
+    write(said[name + "_right"], 1, 44, 1.27)
+    if is_drawn:
+        pillars(150, 340, 112)
+    both = Image.new("RGB", (WIDE * 4, HIGH * 2))
+    both.paste(small(left), (0, 0))
+    both.paste(small(right), (WIDE * 2, 0))
+    fold = ImageDraw.Draw(both, "RGBA")
+    for k in range(34):
+        for side in (-1, 1):
+            at = WIDE * 2 + side * k
+            fold.line([(at, 0), (at, HIGH * 2)], (40, 28, 18, int(96 * (1 - k / 34) ** 2)))
+    return aged(both)
+
+
+def marks():
+    """The knob of a slider and the box to tick, in ink."""
+    for name in ("knob", "box", "box_on"):
+        size = 13 if name == "knob" else 18
+        image = Image.new("RGB", (size * pen.S, size * pen.S), "white")
+        pen.draw = ImageDraw.Draw(image, "RGBA")
+        if name == "knob":
+            for _ in range(9):
+                pen.line(pen.curve(6.5, 6.5, pen.rand(0.5, 4), pen.rand(1, 4.5)), pen.BIRO, 1.6, 190, 0.5)
+        else:
+            for _ in range(2):
+                pen.line([(3, 3), (15, 3), (15, 15), (3, 15), (3, 3)], pen.BIRO, 1.3, 170, 0.6)
+        if name == "box_on":
+            for _ in range(3):
+                pen.line([(4, 8), (8, 13), (17, 1)], pen.BIRO, 1.8, 190, 0.6)
+        ink(small(image)).save(OUT / f"{name}.png")
+
+
 def bake():
     OUT.mkdir(parents=True, exist_ok=True)
     said = texts()
@@ -89,25 +129,18 @@ def bake():
     pillars(142, 398, 66)
     aged(small(sheet)).save(OUT / "sheet.png")
 
-    left = page(True)
-    write(said["story_left"], 1, 24, 1.27)
-    right = page()
-    write(said["story_right"], 1, 44, 1.27)
-    pillars(150, 340, 112)
-    spread = Image.new("RGB", (WIDE * 4, HIGH * 2))
-    spread.paste(small(left), (0, 0))
-    spread.paste(small(right), (WIDE * 2, 0))
-    fold = ImageDraw.Draw(spread, "RGBA")
-    for k in range(34):
-        for side in (-1, 1):
-            fold.line([(WIDE * 2 + side * k, 0), (WIDE * 2 + side * k, HIGH * 2)], (40, 28, 18, int(96 * (1 - k / 34) ** 2)))
-    aged(spread).save(OUT / "story_page.png")
-
+    spread("story", said, True).save(OUT / "story_page.png")
+    spread("credits", said, False).save(OUT / "credits_page.png")
+    marks()
     for name, size in WORDS.items():
         high = round(size * 14 + 6)
         image = canvas(high)
         pen.script(said[name], 3 + size, size, "biro")
-        ink(small(image)).save(OUT / f"word_{name}.png")
+        word = ink(small(image))
+        if name in LABELS:
+            left, _, right, _ = word.getbbox()
+            word = word.crop((left - 4, 0, right + 4, word.height))
+        word.save(OUT / f"word_{name}.png")
     image = canvas(14)
     for _ in range(3):
         pen.line([(96, pen.rand(5, 8)), (170, pen.rand(5, 9)), (290, pen.rand(4, 8))], pen.BIRO, 1.4, 170, 1)
