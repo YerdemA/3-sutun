@@ -1,5 +1,7 @@
 """Speaks the lines of the dialogue files with FreyaTTS (Apache 2.0), on this computer.
 
+The men speak with VoxCPM2 (tools/voice_men.py), always after the same sample of their voice.
+
 Usage, with the Python of the model folder:
     python tools/build_voices.py audition 0 24        one sentence by each of these seeds
     python tools/build_voices.py                      every line of the cast
@@ -16,6 +18,7 @@ import types
 from pathlib import Path
 
 import numpy as np
+import voice_men
 from scipy.signal import butter, fftconvolve, resample_poly, sosfiltfilt
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -90,15 +93,6 @@ def pitch(x, steps):
     if not steps:
         return x
     return resample_poly(x, 1000, round(1000 * 2 ** (steps / 12)))
-
-
-def deepen(x, cords, body):
-    """A man out of a woman's voice: lower vocal cords, then a slightly larger body. Good from afar."""
-    chain = f"rubberband=pitch={cords}:formant=preserved,rubberband=pitch={body}:formant=shifted"
-    raw = ["-f", "f32le", "-ar", str(RATE), "-ac", "1"]
-    command = ["ffmpeg", "-v", "error", *raw, "-i", "-", "-af", chain, *raw, "-"]
-    done = subprocess.run(command, input=x.astype("<f4").tobytes(), capture_output=True, check=True)
-    return np.frombuffer(done.stdout, "<f4").astype(float)
 
 
 def whisper(x):
@@ -194,18 +188,23 @@ def main():
         return
     texts = lines()
     wanted = sys.argv[1:] or [name for name in texts if name in CAST["lines"] or name.startswith(tuple(CAST["thoughts"]))]
-    tts = load_model()
+    models = {}
     for name in wanted:
         line = CAST["lines"].get(name, {"who": "self", "how": "thought"})
         who = CAST["people"][line["who"]]
         if who.get("waiting"):
             continue  # Nobody has been found for this role yet.
         text = line.get("say", texts[name])
-        x = trim(tts.synthesize(text, seed=line.get("seed", who["seed"])))
-        x = deepen(x, *who["deep"]) if "deep" in who else pitch(x, who.get("pitch", 0))
+        seed = line.get("seed", who["seed"])
+        if "sample" in who:
+            men = models.get("men") or models.setdefault("men", voice_men.load())
+            x = trim(voice_men.speak(men, text, seed, line.get("manner", ""), FREYA / "men" / who["sample"]))
+        else:
+            tts = models.get("freya") or models.setdefault("freya", load_model())
+            x = pitch(trim(tts.synthesize(text, seed=seed)), who.get("pitch", 0))
         x = globals()[line["how"]](x)
         save(OUT / f"{name}.ogg", x, line.get("peak", -9))
-        print(f"{name} {len(x) / RATE:.1f} s", flush=True)
+        print(f"{name} {len(x) / RATE:.1f} s {tone_of(x):.0f} Hz", flush=True)
 
 
 if __name__ == "__main__":

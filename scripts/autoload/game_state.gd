@@ -14,6 +14,8 @@ enum Chapter { INTRO, STRESS, LONELINESS, LONGING, ENDING }
 const MEMORIES: int = 3
 ## The door that the six torn pages make together.
 const DOOR_PAGE: StringName = &"page_7"
+## `came_from` when the pause menu asks for a new game: the board is skipped.
+const NEW_GAME: StringName = &"new_game"
 const StoryConfig = preload("res://scripts/story/story_config.gd")
 
 var config: StoryConfig = preload("res://data/story_config.tres")

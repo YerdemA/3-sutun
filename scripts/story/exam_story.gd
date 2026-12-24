@@ -21,7 +21,7 @@ func _ready() -> void:
 func _on_exam_passed() -> void:
 	if not GameState.finish_chapter(GameState.Chapter.STRESS):
 		return
-	await get_tree().create_timer(GameState.config.exam_exit_delay).timeout
+	await get_tree().create_timer(GameState.config.exam_exit_delay, false).timeout
 	door.locked = false
 	light.shine(door, player.global_position, config.spill_energy)
 	$Creak.global_position = door.global_position

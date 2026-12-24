@@ -238,9 +238,11 @@ not measurements of the in-game mix. Filenames are relative to assets/audio/nigh
 | 1 · No getting up during the exam | The chair holds until the exam is over. The first try brings a thought |
 | 2 · Which desk is mine | Every desk has a number, 306 is circled in red |
 | 3 · Bed four keeps coming back | Every 24 m from the start of the corridor on, with thoughts that lead to the hair |
-| 4 · Lit sign of the cafeteria | A light box over the door and two signs on the way (Codex) |
+| 4 · Lit sign of the cafeteria | A light box over the door (Codex). The two signs on the way were too much and are gone again |
 | 5 · The end plays by itself | From waking to the crack, only the head is free |
-| 6 · Men's voices | VoxCPM2 may be downloaded |
+| 6 · Men's voices | The two roommates and the two students in the garden have men's voices from VoxCPM2 |
 | 7 · More figures in the mirrors | Six of ten looks, three more shapes (Codex), own bathroom included |
 
 Codex read this work critically. Fixed after that: the remains of 1998 come before the first bed, a key that is still held gets the player up when the exam ends, the thought about the exam waits for its turn, the seat cards are folded and stand by themselves, no figure behind a closed door, a rest after each figure, the look at the running clock cannot be missed, and the test follows the last walk to its end. Extra: the light of the endless corridor gets narrower and weaker in places, the fingers feel the empty window of the wallet, and the receding figure turns its head to the bed.
+
+Later the same day: one canteen sign instead of three, Esc stops the game with a menu, and a page tells what the story is about without giving anything away.

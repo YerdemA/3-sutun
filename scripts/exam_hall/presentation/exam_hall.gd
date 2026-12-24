@@ -89,7 +89,7 @@ func _on_held_back() -> void:
 		return
 	_told_to_stay = true
 	while Subtitles.is_someone_speaking(get_tree()):
-		await get_tree().create_timer(0.3).timeout
+		await get_tree().create_timer(0.3, false).timeout
 	if %Seat.holds:
 		_caption(&"exam_stay")
 

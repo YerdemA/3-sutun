@@ -13,7 +13,6 @@ const FINISHES: Dictionary[String, int] = {
 	"brushed": 12,
 	"steel": 12,
 	"ledgreen": 13,
-	"leddim": 13,
 	"carpet": 14,
 	"oak": 2,
 	"ash": 2,

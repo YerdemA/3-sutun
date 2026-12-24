@@ -27,6 +27,7 @@ var _hints: Array[StringName] = [&"at_reader", &"at_door", &"at_lifts"]
 
 @onready var eyes: Eyes = $Eyes
 @onready var _board: Node3D = $MenuBoard
+@onready var _pause_menu: PauseMenu = $"../PauseMenu"
 @onready var _voice: AudioStreamPlayer3D = $Voice
 @onready var _life: Node3D = $GardenLife
 @onready var _passers: Array[Node3D] = [_life.get_node("PasserA"), _life.get_node("PasserB")]
@@ -52,7 +53,10 @@ func _ready() -> void:
 	for passer: Node3D in _passers:
 		passer.hide()
 	set_process(false)
+	_pause_menu.is_at_board = true
 	_stand.call_deferred()
+	if GameState.came_from == GameState.NEW_GAME:
+		_on_new.call_deferred(null)
 
 
 ## Somebody has noted how the hands work.
@@ -109,6 +113,7 @@ func _on_new(_actor: CharacterBody3D) -> void:
 	if state != State.MENU:
 		return
 	state = State.SCENE
+	_pause_menu.is_at_board = false
 	GameState.begin_story()
 	await eyes.pause(0.5)
 	player.set_held(true, true)

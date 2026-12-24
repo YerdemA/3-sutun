@@ -78,13 +78,13 @@ func call_for_hair() -> void:
 	calling = true
 	_dim(GameState.MEMORIES, config.call_light)
 	figure.global_position = _room(GameState.MEMORIES).get_node("Figure").global_position
-	await get_tree().create_timer(config.figure_delay).timeout
+	await get_tree().create_timer(config.figure_delay, false).timeout
 	figure.face(player.global_position)
 	await figure.fade_to(1.0, config.figure_seconds)
 	_voice.global_position = figure.global_position + Vector3.UP * 1.5
 	_voice.play()
 	_caption(&"mother_call", config.figure_stays)
-	await get_tree().create_timer(config.figure_stays).timeout
+	await get_tree().create_timer(config.figure_stays, false).timeout
 	await figure.fade_to(0.0, config.figure_seconds)
 	GameState.hear_call()
 	calling = false
