@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ending/morning.gd" id="morning"]
 [ext_resource type="Script" path="res://scripts/ending/eyes.gd" id="eyes"]
+[ext_resource type="Script" path="res://scripts/opening/stroll.gd" id="stroll"]
 [ext_resource type="PackedScene" path="res://scenes/ending/morning_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/ending/pillar_crack.tscn" id="crack"]
 [ext_resource type="PackedScene" path="res://scenes/exam_hall/pillar_backdrop.tscn" id="facade"]
@@ -30,6 +31,9 @@ voices = Dictionary[StringName, AudioStream]({
 
 [node name="Eyes" type="Node" parent="."]
 script = ExtResource("eyes")
+
+[node name="Stroll" type="Node" parent="."]
+script = ExtResource("stroll")
 
 [node name="Room" parent="." instance=ExtResource("room")]
 

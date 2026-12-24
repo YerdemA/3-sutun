@@ -5,6 +5,7 @@ render_mode unshaded, fog_disabled, shadows_disabled, cull_disabled;
 // same shape twice in a row.
 uniform float presence : hint_range(0.0, 1.0) = 0.0;
 // 0 tall, 1 on all fours, 2 from the ceiling, 3 the long neck, 4 too many arms
+// 5 folded over, 6 trailing veil, 7 two heads sharing a shoulder
 uniform int form = 0;
 uniform vec3 tint : source_color = vec3(0.004, 0.004, 0.007);
 
@@ -90,6 +91,38 @@ float many_arms(vec2 at) {
 	return edge;
 }
 
+// A high spine, with the head hanging below the elbow.
+float folded(vec2 at) {
+	float edge = limb(at, vec2(-0.21, 1.4), vec2(-0.19, 0.54), 0.16);
+	edge = min(edge, limb(at, vec2(-0.19, 0.54), vec2(0.22, 0.73), 0.125));
+	edge = min(edge, limb(at, vec2(0.22, 0.73), vec2(0.31, 1.02), 0.078));
+	edge = min(edge, ball(at, vec2(0.32, 1.14), vec2(0.125, 0.18)));
+	edge = min(edge, limb(at, vec2(0.14, 0.68), vec2(0.05, 1.66), 0.047));
+	edge = min(edge, limb(at, vec2(-0.27, 1.29), vec2(-0.4, 2.35), 0.094));
+	return min(edge, limb(at, vec2(-0.14, 1.28), vec2(-0.04, 2.35), 0.074));
+}
+
+// A narrow crown under cloth that splits into strips as it falls.
+float veil(vec2 at) {
+	float x = at.x + 0.06 * sin(at.y * 3.0);
+	float edge = ball(vec2(x, at.y), vec2(0.0, 0.36), vec2(0.14, 0.21));
+	float width = 0.13 + 0.38 * smoothstep(0.35, 1.95, at.y);
+	float hem = 1.84 + 0.31 * sin(x * 47.0) + 0.22 * cos(x * 19.0);
+	float cloth = max(abs(x) - width, max(0.34 - at.y, at.y - hem));
+	return min(edge, min(cloth / 0.3, limb(at, vec2(0.02, 1.35), vec2(0.06, 2.35), 0.13)));
+}
+
+// One body, two necks of different lengths, leaning apart.
+float joined(vec2 at) {
+	float edge = ball(at, vec2(-0.22, 0.31), vec2(0.115, 0.17));
+	edge = min(edge, ball(at, vec2(0.29, 0.58), vec2(0.14, 0.18)));
+	edge = min(edge, limb(at, vec2(-0.12, 0.91), vec2(-0.22, 0.34), 0.09));
+	edge = min(edge, limb(at, vec2(0.08, 0.98), vec2(0.28, 0.63), 0.105));
+	edge = min(edge, limb(at, vec2(-0.24, 0.92), vec2(0.28, 1.01), 0.145));
+	edge = min(edge, limb(at, vec2(-0.31, 0.92), vec2(-0.47, 1.99), 0.066));
+	return min(edge, limb(at, vec2(0.0, 1.13), vec2(0.09, 2.35), 0.32));
+}
+
 void fragment() {
 	vec2 at = vec2((UV.x - 0.5) * 1.3, UV.y * 2.35);
 	at.x += (grain(vec2(at.y * 7.0, TIME * 1.3)) - 0.5) * 0.05;
@@ -102,6 +135,12 @@ void fragment() {
 		edge = long_neck(at);
 	} else if (form == 4) {
 		edge = many_arms(at);
+	} else if (form == 5) {
+		edge = folded(at);
+	} else if (form == 6) {
+		edge = veil(at);
+	} else if (form == 7) {
+		edge = joined(at);
 	}
 	float fray = 0.10 + 0.14 * grain(at * 9.0 + vec2(0.0, -TIME * 0.5));
 	float border = 1.0 - smoothstep(0.55, 0.65, abs(UV.x - 0.5) * 1.3);

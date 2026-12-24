@@ -5,10 +5,11 @@ extends Node3D
 
 signal over
 
-enum State { ASLEEP, WAKING, FREE, BUSY, LAST }
+enum State { ASLEEP, WAKING, WALKING, BUSY, LAST }
 
 const EndingConfig = preload("res://scripts/ending/ending_config.gd")
 const Eyes = preload("res://scripts/ending/eyes.gd")
+const Stroll = preload("res://scripts/opening/stroll.gd")
 const RoomSigns = preload("res://scripts/story/room_signs.gd")
 const LINES: DialogueResource = preload("res://dialogue/ending.dialogue")
 ## See FINISHES in `dorm_room.gd`.
@@ -18,6 +19,9 @@ const LAMP_OFF: Color = Color(0.62, 0.63, 0.62)
 const CRACK: Vector3 = Vector3(0.2, 3.6, 2.4)
 const LOW: Vector3 = Vector3(0.0, -0.75, -0.25)
 const WALLET_NEAR: Vector3 = Vector3(0.05, 0.05, -0.46)
+## Two places on the empty window for the fingers, as steps of the right hand.
+const FEEL_TOP: Vector3 = Vector3(-0.055, 0.035, 0.0)
+const FEEL_LOW: Vector3 = Vector3(-0.045, -0.01, 0.0)
 const HAIR_NEAR: Vector3 = Vector3(0.02, -0.03, -0.36)
 const PALM_NEAR: Vector3 = Vector3(0.02, -0.07, -0.42)
 const PALM_TILT: float = 0.95
@@ -40,10 +44,10 @@ var state: State = State.ASLEEP
 var wallet_seen: bool = false
 var hair_taken: bool = false
 
-var _looked: float = 0.0
 var _outside: Node3D
 
 @onready var eyes: Eyes = $Eyes
+@onready var stroll: Stroll = $Stroll
 @onready var room: Node3D = $Room
 @onready var wallet: Node3D = $Room/Wallet
 @onready var _wallet_hands: Node3D = $WalletHands
@@ -60,7 +64,6 @@ func _ready() -> void:
 		hands.hide()
 	# This hand only holds the hair, the wallet stays where it is.
 	_pinch.get_node("Left").hide()
-	set_process(false)
 
 
 func begin(residence: Node3D) -> void:
@@ -75,8 +78,6 @@ func begin(residence: Node3D) -> void:
 	_build_outside()
 	signs.run_from.call_deferred(config.clock_starts_at)
 	_lay_hair()
-	# Reaches out between the beds, so that nobody has to squeeze in.
-	_add_reach(wallet, Vector3(0.8, 0.2, 0.4), open_wallet, Vector3(0.28, 0.02, 0))
 	($Birds.stream as AudioStreamOggVorbis).loop = true
 	$Birds.play()
 	eyes.take(player)
@@ -112,24 +113,6 @@ func _lay_hair() -> void:
 	_strand.reparent(spot)
 	_strand.position = Vector3(0, 0.006, 0.06)
 	_strand.rotation = Vector3(PI / 2, 0.5, 0)
-	_add_reach(spot, Vector3(0.5, 0.12, 0.5), take_hair)
-
-
-func _add_reach(
-	parent: Node3D, size: Vector3, action: Callable, ahead: Vector3 = Vector3.ZERO
-) -> void:
-	var body: StaticBody3D = StaticBody3D.new()
-	body.name = "Reach"
-	body.set_script(InteractiveBody)
-	var shape: CollisionShape3D = CollisionShape3D.new()
-	var box: BoxShape3D = BoxShape3D.new()
-	box.size = size
-	shape.shape = box
-	body.add_child(shape)
-	body.position = ahead
-	parent.add_child(body)
-	player.add_collision_exception_with(body)
-	body.connect("interacted", func(_actor: CharacterBody3D) -> void: action.call())
 
 
 func wake() -> void:
@@ -153,7 +136,7 @@ func wake() -> void:
 	await _say(&"roommate_what")
 	await _say(&"roommate_slept")
 	create_tween().tween_property(friend, "basis", before, config.neck_seconds)
-	_set_free()
+	await _live()
 
 
 func _say(id: StringName) -> void:
@@ -166,18 +149,54 @@ func _say(id: StringName) -> void:
 	await eyes.pause(config.line_seconds)
 
 
-func _set_free() -> void:
-	state = State.FREE
-	player.call("set_held", false)
-	set_process(wallet_seen and hair_taken)
+## From here to the end the character does everything by himself, only the head is free.
+func _live() -> void:
+	stroll.begin(player, config.walk_speed)
+	await _go(config.way_to_wallet, wallet.global_position)
+	await open_wallet()
+	# The clock runs again, and nobody may miss it.
+	var clock: Vector3 = signs.get_node("Clock").global_position
+	_take_over()
+	await eyes.look(player.global_position, clock, config.turn_seconds)
+	await eyes.pause(config.clock_seconds)
+	_let_go()
+	await _go(config.way_to_hair, _strand.global_position)
+	await take_hair()
+	state = State.WALKING
+	await stroll.along(_points(config.way_to_window))
+	stroll.end()
+	await _show_crack()
+
+
+func _go(way: Array[Vector3], sight: Vector3) -> void:
+	state = State.WALKING
+	await stroll.along(_points(way))
+	stroll.watch(sight)
+	await eyes.pause(config.breath_seconds)
+
+
+func _points(way: Array[Vector3]) -> Array[Vector3]:
+	var points: Array[Vector3] = []
+	for spot: Vector3 in way:
+		points.append(to_global(spot))
+	return points
+
+
+## The hands need the eyes for themselves.
+func _take_over() -> void:
+	state = State.BUSY
+	stroll.hold(true)
+	player.call("set_held", true)
+
+
+func _let_go() -> void:
+	player.call("set_held", true, true)
+	stroll.hold(false)
 
 
 ## The wallet lies where it was put last night. There is nothing behind its window.
 func open_wallet() -> void:
-	if state != State.FREE:
-		return
-	state = State.BUSY
-	player.call("set_held", true)
+	_take_over()
 	await eyes.look(player.global_position, wallet.global_position, 0.8, config.near_fov)
 	$Cloth.play()
 	wallet.hide()
@@ -188,14 +207,12 @@ func open_wallet() -> void:
 	_wallet_hands.show()
 	await eyes.bring(_wallet_hands, eyes.before(WALLET_NEAR, 0.0, 0.6), config.lift_seconds)
 	await eyes.pause(config.look_seconds * 0.5)
-	var turned: float = deg_to_rad(config.turn_degrees)
+	# The fingers feel along the window. There is nothing behind it.
 	var tip: Tween = create_tween().set_trans(Tween.TRANS_SINE)
-	tip.tween_property(_right, "position", Vector3(-0.03, 0.03, 0.0), config.turn_seconds * 0.5)
-	tip.tween_property(_right, "rotation:z", turned, config.turn_seconds)
-	# Nothing falls out.
-	tip.tween_interval(config.look_seconds)
-	tip.tween_property(_right, "rotation:z", 0.0, config.turn_seconds * 0.7)
-	tip.tween_property(_right, "position", Vector3.ZERO, config.turn_seconds * 0.4)
+	tip.tween_property(_right, "position", FEEL_TOP, config.turn_seconds * 0.6)
+	tip.tween_property(_right, "position", FEEL_LOW, config.turn_seconds)
+	tip.tween_interval(config.look_seconds * 0.4)
+	tip.tween_property(_right, "position", Vector3.ZERO, config.turn_seconds * 0.6)
 	await tip.finished
 	await eyes.bring(_wallet_hands, home, config.lift_seconds * 0.8)
 	_wallet_hands.hide()
@@ -203,17 +220,15 @@ func open_wallet() -> void:
 	$Cloth.play()
 	await eyes.look(player.global_position, _ahead(), 0.8)
 	wallet_seen = true
-	_set_free()
+	_let_go()
 
 
 ## She gives it to him a second time. The hand that takes it wears the heart.
 func take_hair() -> void:
-	if state != State.FREE or hair_taken:
-		return
-	state = State.BUSY
-	player.call("set_held", true)
+	_take_over()
 	var at: Vector3 = _strand.global_position
-	await eyes.look(player.global_position, at, 1.0, config.near_fov)
+	var feet: Vector3 = player.global_position
+	await eyes.look(at + config.hair_lean, at, config.lean_seconds, config.near_fov)
 	_pinch.global_transform = eyes.before(LOW, 0.0, 1.0)
 	_pinch.show()
 	var touch: Transform3D = eyes.before(Vector3.ZERO, 0.0, 1.0)
@@ -227,11 +242,11 @@ func take_hair() -> void:
 	await eyes.pause(config.hair_seconds)
 	await eyes.bring(_pinch, eyes.before(LOW), config.lift_seconds)
 	_pinch.hide()
+	await eyes.look(feet, at, config.lean_seconds)
 	await _show_heart()
 	await eyes.look(player.global_position, _ahead(), 0.8)
 	hair_taken = true
-	room.get_node("HairSpot/Reach").queue_free()
-	_set_free()
+	_let_go()
 
 
 func _show_heart() -> void:
@@ -250,23 +265,9 @@ func _ahead() -> Vector3:
 	return player.global_position + Vector3.UP * eyes.camera.position.y + forward * 2.0
 
 
-## With both proofs seen, a look out of the window ends the game.
-func _process(delta: float) -> void:
-	if state != State.FREE:
-		return
-	var local: Vector3 = window.to_local(eyes.camera.global_position)
-	var ahead: float = (-eyes.camera.global_basis.z).dot(-window.global_basis.z)
-	var near: bool = local.z > 0.0 and local.z < config.window_distance
-	near = near and absf(local.x) < config.window_side and absf(local.y - 1.6) < 0.8
-	var there: bool = near and ahead > 0.8
-	_looked = _looked + delta if there else 0.0
-	if _looked >= config.window_hold:
-		_show_crack()
-
-
+## The last look out of the window ends the game.
 func _show_crack() -> void:
 	state = State.LAST
-	set_process(false)
 	player.call("set_held", true)
 	var pillar: Node3D = _outside.get_node("Building/Pillar2")
 	var target: Vector3 = pillar.to_global(CRACK)

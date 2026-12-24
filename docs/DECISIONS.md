@@ -4,6 +4,10 @@ Newest first. One line each: date · decision · reason · owner.
 
 | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- |
+| 2026-12-24 | The last morning plays by itself from waking to the crack, like the opening (`Morning._live`, route in `ending_config.gd`). | Erdem, fourth round, note 5 | erdem |
+| 2026-12-24 | In the exam the chair holds the player until the exam is over (`Seat.holds`). The own desk is found by the circled seat number 306. | Notes 1 and 2 | erdem, claude |
+| 2026-12-24 | Bed four stands in every fourth part of the endless corridor from early on, until somebody touches it. The remains of the student from 1998 lie before the first one, so nobody can miss them. Its lamp never gets as dark as the rest. | Note 3 | erdem |
+| 2026-12-24 | A mirror shows somebody in six of ten looks and never stays empty twice in a row (`data/mirror_config.tres`). After somebody was there, all mirrors rest for 14 seconds, so that it stays strange. This holds for every glass, lifts and the own bathroom included. | Note 7 | erdem |
 | 2026-12-23 | Sounds from afar run on the bus `FromAfar`, made at runtime by `scripts/atmosphere/hush.gd`. It goes silent while anything in the group `talk` speaks. New corridor sounds belong into its list. | Erdem: a whisper from the corridor cut into the phone call | erdem, claude |
 | 2026-12-23 | From "Yeni Oyun" until sleep the opening plays by itself, only the mouse is free (`scripts/opening/stroll.gd`, route in `scripts/opening/opening_config.gd`). | Erdem, second playthrough, note 1 | erdem |
 | 2026-12-23 | The invigilator is an invisible body with prints that are not human. Its legs show only while the eyes rest on the paper. | Notes 5 and 6; second exception to "no visible beings" | erdem |

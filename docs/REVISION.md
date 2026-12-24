@@ -230,3 +230,17 @@ not measurements of the in-game mix. Filenames are relative to assets/audio/nigh
 | Inner voice sounds bad | Open: short whispers and reactions from ElevenLabs, waits for Erdem |
 | Cellar under water | The snowy ground of the garden ran through it at 2.15 m. A pit was cut into `hill_court.sculta` |
 | Corridor sounds cut into talks | They fade out while somebody talks or thinks aloud |
+
+## Fourth round of notes by Erdem (2026-12-24)
+
+| Note | What changed |
+| --- | --- |
+| 1 · No getting up during the exam | The chair holds until the exam is over. The first try brings a thought |
+| 2 · Which desk is mine | Every desk has a number, 306 is circled in red |
+| 3 · Bed four keeps coming back | Every 24 m from the start of the corridor on, with thoughts that lead to the hair |
+| 4 · Lit sign of the cafeteria | A light box over the door and two signs on the way (Codex) |
+| 5 · The end plays by itself | From waking to the crack, only the head is free |
+| 6 · Men's voices | VoxCPM2 may be downloaded |
+| 7 · More figures in the mirrors | Six of ten looks, three more shapes (Codex), own bathroom included |
+
+Codex read this work critically. Fixed after that: the remains of 1998 come before the first bed, a key that is still held gets the player up when the exam ends, the thought about the exam waits for its turn, the seat cards are folded and stand by themselves, no figure behind a closed door, a rest after each figure, the look at the running clock cannot be missed, and the test follows the last walk to its end. Extra: the light of the endless corridor gets narrower and weaker in places, the fingers feel the empty window of the wallet, and the receding figure turns its head to the bed.

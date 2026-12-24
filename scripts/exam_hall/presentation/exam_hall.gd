@@ -30,6 +30,7 @@ var _cue: int = 0
 var _level: float = 1.0
 var _pressure: float = 0.0
 var _calm: float = 0.0
+var _told_to_stay: bool = false
 
 @onready var _paper: Node3D = %AnswerSheet
 @onready var _origin: Transform3D = _paper.transform
@@ -47,6 +48,8 @@ func _ready() -> void:
 	_paper.interacted.connect(%Seat.interact)
 	player.connect("sat_down", _on_sat_down)
 	player.connect("stood_up", _paper.set_writing.bind(false))
+	player.connect("held_back", _on_held_back)
+	exam.exam_passed.connect(%Seat.set.bind("holds", false))
 	exam.voice_requested.connect(_caption)
 	exam.overtime_started.connect(_caption.bind(&"exam_overtime"))
 	bind_loop(exam)
@@ -76,7 +79,19 @@ func _on_sat_down(seat: Node3D) -> void:
 		return
 	if $ExamLoop.state == ExamLoop.State.IDLE:
 		_start()
+	# The chair lets go when the exam is over.
+	%Seat.holds = $ExamLoop.state != ExamLoop.State.PASSED
 	_paper.set_writing(true)
+
+
+func _on_held_back() -> void:
+	if _told_to_stay:
+		return
+	_told_to_stay = true
+	while Subtitles.is_someone_speaking(get_tree()):
+		await get_tree().create_timer(0.3).timeout
+	if %Seat.holds:
+		_caption(&"exam_stay")
 
 
 func _caption(id: StringName) -> void:
@@ -129,6 +144,7 @@ func show_round(pressure: float) -> void:
 	if _slide:
 		_slide.kill()
 	_paper.transform = _origin
+	_told_to_stay = false
 	$Desks/Desk18/Pencil.show()
 	$WallClock.reset_face()
 	_pressure = clampf(pressure, 0, 1)

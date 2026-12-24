@@ -21,6 +21,7 @@ func _ready() -> void:
 	endless.hair_given.connect(_on_hair_given)
 	endless.pillar_fallen.connect(_on_pillar_fallen)
 	endless.left.connect(_on_left)
+	endless.bed_passed.connect(_on_bed_passed)
 	$Tick.timeout.connect(_clock.play)
 	if hosted:
 		endless.use_air(get_meta("air"))
@@ -37,6 +38,10 @@ func _ready() -> void:
 func arrive() -> void:
 	_tone.play()
 	endless.set_physics_process(true)
+
+
+func _on_bed_passed(times: int) -> void:
+	player.get_node("InnerVoice").think("bed_passed_%d" % times)
 
 
 func _on_hair_given() -> void:

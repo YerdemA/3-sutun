@@ -9,3 +9,7 @@ Bitirmeye çalışma. [ID:exam_desk]
 ~ exam_overtime
 Anons: 30 saniye ek süre verilmiştir. [ID:exam_overtime]
 => END
+
+~ exam_stay
+Süre bitmeden kimse kalkamaz. [ID:exam_stay]
+=> END

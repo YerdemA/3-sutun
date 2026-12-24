@@ -59,6 +59,7 @@ Take only `todo` tasks with no owner. One agent per task.
 | T-057 | More sounds, and sounds that belong to one place: each corridor and room keeps a memory (items 14, 20) | doing | claude, codex | Codex listens and judges |
 | T-058 | Free voices that differ from each other and can be understood (item 15) | doing | claude, codex | Women, announcements and passers done, Codex listened. The main character and the roommates need a model with men's voices |
 | T-059 | All mirrors reflect, new ones in the lifts, and some show what is not there (item 17) | done | claude, codex | Codex: frames and the dark figure |
-| T-060 | Both agents play and criticise the whole game, fix, and repeat before Erdem is told it is ready (items 18, 19, 21) | doing | claude, codex | Findings go to docs/REVISION.md |
+| T-060 | Both agents play and criticise the whole game, fix, and repeat before Erdem is told it is ready (items 18, 19, 21) | done | claude, codex | Findings go to docs/REVISION.md |
+| T-061 | Fourth round of notes by Erdem: exam seat, bed four, canteen sign, last morning, mirrors, men's voices | doing | claude, codex | Only the men's voices are left. They wait for the VoxCPM2 download |
 | T-041 | Full playthrough, sound balance and the Windows build | todo | claude, codex | The human listens and plays |
 | T-036 | Close the open surfaces of the building: ground floor glass, transoms over both entrances, side walls | done | claude | The glass was lost because two parts in `courtyard_front.sculta` shared a name. `tests/test_model_sources.gd` guards this |

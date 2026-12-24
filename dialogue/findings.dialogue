@@ -186,3 +186,15 @@ Etiketi boş. Giden mi bırakmış, gelen mi? [ID:think_keep_9]
 ~ keep_10
 Kuş tüyü. Buradaki pencereler açılmıyor ki. [ID:think_keep_10]
 => END
+
+~ bed_passed_2
+Bu yatağın yanından az önce geçtim. [ID:think_bed_again]
+=> END
+
+~ bed_passed_3
+Annemin saçı hâlâ cüzdanımda. [ID:think_bed_hair]
+=> END
+
+~ bed_passed_5
+Beni bekleyen o değil. Bu yatak. [ID:think_bed_waits]
+=> END

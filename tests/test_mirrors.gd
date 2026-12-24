@@ -15,7 +15,8 @@ func before_each() -> void:
 	mirrors = dorm.get_node("Mirrors")
 	mirrors.set_process(false)
 	mirrors.config = mirrors.config.duplicate()
-	mirrors.config.haunted_looks = [2] as Array[int]
+	mirrors.config.chance = 0.0
+	mirrors.config.rest_seconds = 0.0
 	player = dorm.get_node("%Player")
 	player.set_physics_process(false)
 
@@ -53,6 +54,7 @@ func test_somebody_stands_there_on_some_looks_and_only_in_the_glass() -> void:
 	var figure: MeshInstance3D = mirrors.get_node("Figure")
 	assert_eq(player.camera.cull_mask & figure.layers, 0, "never seen with own eyes")
 	assert_ne(mirrors.get_node("Pane").eye.cull_mask & figure.layers, 0)
+	mirrors.config.chance = 0.0
 	for turn: int in 2:
 		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
 		mirrors._process(1.0)
@@ -76,7 +78,12 @@ func test_the_own_bathroom_is_only_left_alone_during_loneliness() -> void:
 	dorm.get_node("Loneliness")._on_chapter_changed(GameState.chapter)
 	mirrors._process(0.01)
 	assert_true(own.visible)
-	assert_true(mirrors.current == null or mirrors.current.parent != own.get_parent())
+	assert_eq(mirrors.current.parent, own.get_parent())
+	assert_false(mirrors.get_node("Pane").visible, "never two panes in one frame")
+	mirrors._appear()
+	mirrors._stand(1.0)
+	assert_true(mirrors.get_node("Figure").visible, "somebody may stand there as well")
+	assert_ne(own.eye.cull_mask & mirrors.get_node("Figure").layers, 0)
 
 
 func test_the_shape_and_the_manner_always_change() -> void:
@@ -108,3 +115,58 @@ func test_whoever_passes_by_is_gone_again() -> void:
 	assert_true(mirrors.get_node("Figure").visible)
 	mirrors._stand(mirrors.config.passing_seconds)
 	assert_false(mirrors.get_node("Figure").visible)
+
+
+func test_no_mirror_stays_empty_for_long() -> void:
+	var block: Node3D = dorm.get_node("Block")
+	mirrors.config.chance = 0.0
+	mirrors.config.most_misses = 1
+	for lift: String in mirrors.LIFTS:
+		var cabin: Node3D = block.get_node(lift).cabin
+		# The glass is only at the edge of the eye.
+		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), Vector3(-0.94, 1.6, -0.2))
+		mirrors._process(0.01)
+		mirrors._process(mirrors.config.look_seconds)
+		if not mirrors.get_node("Figure").visible:
+			mirrors._process(mirrors.config.again_seconds)
+		assert_true(mirrors.get_node("Figure").visible, lift)
+		mirrors._vanish()
+
+
+func test_the_mirrors_rest_after_somebody_was_there() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	mirrors.config.chance = 1.0
+	mirrors.config.rest_seconds = 14.0
+	for turn: int in 3:
+		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+		mirrors._process(0.01)
+		mirrors._process(1.0 if turn < 2 else 14.0)
+		assert_eq(mirrors.get_node("Figure").visible, turn != 1)
+		_stand_before(cabin, Vector3(0.2, 0.03, -1.1), Vector3(2, 1.6, -1.1))
+		mirrors._process(1.0)
+
+
+func test_nobody_appears_behind_a_wall() -> void:
+	var cabin: Node3D = dorm.get_node("Block/WestNear").cabin
+	mirrors.config.chance = 1.0
+	_stand_before(cabin, Vector3(0.2, 0.03, -1.1), mirrors.LIFT_GLASS)
+	mirrors._process(0.01)
+	var wall: StaticBody3D = StaticBody3D.new()
+	var shape: CollisionShape3D = CollisionShape3D.new()
+	var box: BoxShape3D = BoxShape3D.new()
+	box.size = Vector3(0.05, 3, 3)
+	shape.shape = box
+	wall.add_child(shape)
+	cabin.add_child(wall)
+	wall.position = Vector3(-0.5, 1.5, -1.1)
+	await wait_physics_frames(2)
+	mirrors._process(1.0)
+	assert_false(mirrors.get_node("Figure").visible)
+
+
+func test_the_rest_goes_on_far_from_every_mirror() -> void:
+	mirrors._rest = 14.0
+	player.global_position = dorm.global_position + Vector3(0, 400, 0)
+	mirrors._process(20.0)
+	assert_null(mirrors.current)
+	assert_eq(mirrors._rest, 0.0)

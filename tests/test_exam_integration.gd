@@ -185,3 +185,27 @@ func test_card_can_be_targeted_under_the_desk() -> void:
 	card.interact(player)
 	assert_signal_emitted_with_parameters(card, "interacted", [player])
 	assert_true(GameState.student_card_found)
+
+
+func test_the_chair_holds_until_the_exam_is_over() -> void:
+	var hall: Node3D = _hall()
+	var player: CharacterBody3D = hall.get_node("%Player")
+	await wait_physics_frames(2)
+	watch_signals(player)
+	player.try_to_stand()
+	assert_eq(player.seat, hall.get_node("%Seat"))
+	assert_signal_emit_count(player, "held_back", 1)
+	await wait_process_frames(3)
+	assert_true(hall.get_node("Subtitles").box.visible, "he knows why")
+	hall.get_node("ExamLoop").exam_passed.emit()
+	player.try_to_stand()
+	assert_null(player.seat)
+
+
+func test_only_the_own_desk_carries_the_circled_number() -> void:
+	var hall: Node3D = _hall()
+	var circled: Array[Node] = hall.get_node("Desks").find_children("Ring", "", true, false)
+	assert_eq(circled.size(), 1)
+	var card: Node3D = circled[0].get_parent()
+	assert_eq(card.get_node("Number").text, "306", "the number on the lecture note")
+	assert_true(hall.get_node("Desks/Desk18").is_ancestor_of(card))

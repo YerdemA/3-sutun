@@ -18,23 +18,30 @@ extends Resource
 ## The lamps of the room are off. Only this share of their light is left as daylight.
 @export_range(0, 1) var lamp_share: float = 0.0
 
+@export_group("Walking")
+@export var walk_speed: float = 1.15
+## Each way ends where the hands have something to do. Chairs and beds leave a narrow aisle.
+@export var way_to_wallet: Array[Vector3] = [Vector3(0.4, 0.01, -0.85)]
+@export var way_to_hair: Array[Vector3] = [Vector3(0.42, 0.01, -4.3), Vector3(0.28, 0.01, -4.75)]
+@export var way_to_window: Array[Vector3] = [Vector3(0.2, 0.01, -5.25)]
+## Bent over the bed, seen from the hair. The feet stay in the aisle.
+@export var hair_lean: Vector3 = Vector3(0.62, -0.95, 0.12)
+@export var lean_seconds: float = 1.6
+## He stands for a moment before the hands move.
+@export var breath_seconds: float = 1.1
+## How long he looks at the clock that runs again.
+@export var clock_seconds: float = 3.2
+
 @export_group("Proofs")
 @export var lift_seconds: float = 1.5
 @export var look_seconds: float = 2.2
 @export var turn_seconds: float = 1.6
-## How far the empty wallet is turned over.
-@export var turn_degrees: float = 125.0
 @export var reach_seconds: float = 1.6
 @export var hair_seconds: float = 3.0
 @export var heart_seconds: float = 4.0
 @export var near_fov: float = 50.0
 
 @export_group("Last picture")
-## The window has to be this close, and looked at.
-@export var window_distance: float = 1.7
-## To the left and right of the middle of the window.
-@export var window_side: float = 1.2
-@export var window_hold: float = 0.8
 @export var window_spot: Vector3 = Vector3(0.12, 0.01, -5.72)
 @export var glide_seconds: float = 5.0
 @export var crack_seconds: float = 7.0

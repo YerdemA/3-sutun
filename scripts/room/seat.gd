@@ -7,6 +7,8 @@ extends InteractiveBody
 ## Where the head goes when the player looks down at the table. Optional.
 @export var lean: Marker3D
 @export var exit: Marker3D
+## Nobody gets up from here for now.
+@export var holds: bool = false
 
 
 func interact(actor: CharacterBody3D) -> void:

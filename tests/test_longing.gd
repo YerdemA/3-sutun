@@ -216,6 +216,33 @@ func test_the_corridor_goes_on_past_the_bed() -> void:
 	assert_eq(corridor.kind(bed + config.bed_every), &"Bed")
 
 
+func test_the_bed_comes_back_until_somebody_stops() -> void:
+	var corridor: Endless = _corridor()
+	var beds: Array[int] = []
+	for index: int in 40:
+		if corridor.kind(index) == &"Bed":
+			beds.append(index)
+			assert_gte(corridor.light_at(index), config.bed_light)
+	assert_lt(beds[0], 8, "the first one is not far")
+	assert_lt(config.order.find(&"Remains"), beds[0], "nobody can miss the oldest loss")
+	for i: int in range(1, beds.size()):
+		assert_eq(beds[i] - beds[i - 1], config.bed_every)
+	watch_signals(corridor)
+	for index: int in 3:
+		await _walk(corridor, (beds[index] + 1.5) * config.segment_length)
+	await _walk(corridor, beds[1] * config.segment_length)
+	await _walk(corridor, (beds[2] + 1.5) * config.segment_length)
+	assert_signal_emit_count(corridor, "bed_passed", 3, "going back does not count")
+	corridor.deepest = (beds[3] + 0.3) * config.segment_length - config.figure_ahead
+	await _walk(corridor, corridor.deepest)
+	var spot: Vector3 = corridor.segment(beds[3]).get_node("HairSpot").global_position
+	var way: Vector3 = (spot - corridor.figure.global_position) * Vector3(1, 0, 1)
+	assert_gt(corridor.figure.global_basis.z.dot(way.normalized()), 0.95, "she looks at the bed")
+	var line: DialogueResource = load("res://dialogue/findings.dialogue")
+	for times: int in [2, 3, 5]:
+		assert_has(line.get_cues(), "bed_passed_%d" % times)
+
+
 func test_leaving_the_hair_ends_the_corridor() -> void:
 	var corridor: Endless = _corridor()
 	var bed: int = config.order.size() - 1
@@ -237,6 +264,8 @@ func test_leaving_the_hair_ends_the_corridor() -> void:
 	assert_null(corridor.segment(bed + config.end_after_bed + 1), "nothing behind the glass")
 	var lamp: Light3D = corridor.segment(bed + 1).get_node("Lamps").get_child(0)
 	assert_almost_eq(lamp.light_energy, config.lamp_energy, 0.01, "the light is back")
+	if lamp is OmniLight3D:
+		assert_almost_eq(lamp.get("omni_range"), lamp.get_meta(&"reach"), 0.01)
 	var way_out: Node3D = corridor.segment(bed + config.end_after_bed)
 	await _walk(corridor, 6)
 	await _walk(corridor, bed * config.segment_length)

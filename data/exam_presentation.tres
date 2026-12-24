@@ -2,6 +2,7 @@
 
 [resource]
 metadata/paper_delay = 2.5
+metadata/first_seat = 289
 metadata/caption_seconds = 3.5
 metadata/title = "Sınav kâğıdı"
 metadata/instructions = "Sıradaki sayıyı işaretle."
