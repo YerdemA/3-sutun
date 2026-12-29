@@ -28,6 +28,7 @@ var door: HingedDoor
 var player: CharacterBody3D
 
 var _active: bool = false
+var _was_opened: bool = false
 var _entered: bool = false
 var _watched: float = 0.0
 var _noticed: bool = false
@@ -75,6 +76,7 @@ func set_active(active: bool) -> void:
 	_set_lamp(active)
 	_pencil.stop()
 	if active:
+		_was_opened = false
 		_pencil.play()
 		var corridor: Vector3 = door.global_position - global_basis.z * -2.0
 		$DoorLight.shine(door, corridor, spill_energy)
@@ -83,7 +85,8 @@ func set_active(active: bool) -> void:
 
 
 func _process(delta: float) -> void:
-	if _pencil.playing and not door.closed_transform().is_equal_approx(door.global_transform):
+	if not _was_opened and not door.closed_transform().is_equal_approx(door.global_transform):
+		_was_opened = true
 		_pencil.stop()
 		$DoorLight.hide()
 		# Whatever was writing holds its breath, and the building with it.

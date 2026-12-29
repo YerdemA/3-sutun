@@ -25,6 +25,8 @@ static func bus() -> int:
 		var echo: AudioEffectReverb = AudioEffectReverb.new()
 		echo.wet = 0.0
 		echo.hipass = 0.12
+		# The same everywhere, moving it while something sounds clicks.
+		echo.predelay_msec = 30.0
 		AudioServer.add_bus_effect(index, echo)
 	return index
 
@@ -42,7 +44,8 @@ func _exit_tree() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var ground: Node = player.get_node("Footsteps").ground
+	# The place it belonged to may be gone already.
+	var ground: Variant = player.get_node("Footsteps").ground
 	if is_instance_valid(ground):
 		var next: StringName = table.echo_of(ground)
 		if table.looks.has(next):
@@ -50,13 +53,10 @@ func _physics_process(delta: float) -> void:
 	_turn_to(table.looks[place], minf(delta / table.change_seconds, 1.0))
 
 
-func _turn_to(look: Vector4, share: float) -> void:
+func _turn_to(look: Vector3, share: float) -> void:
 	_echo.room_size = lerpf(_echo.room_size, look.x, share)
 	_echo.damping = lerpf(_echo.damping, look.y, share)
 	_echo.wet = lerpf(_echo.wet, look.z, share)
-	# Moving this one clicks, so it only changes while the echo is hardly there.
-	if not is_equal_approx(_echo.predelay_msec, look.w) and _echo.wet < 0.4:
-		_echo.predelay_msec = look.w
 
 
 ## Sounds that already have a way of their own keep it.

@@ -44,7 +44,7 @@ func test_every_place_has_its_own_echo() -> void:
 		await _stand(spot[0], spot[1])
 		assert_eq(air.place, spot[2], str(spot))
 	var looks: Array = TABLE.looks.values()
-	for look: Vector4 in looks:
+	for look: Vector3 in looks:
 		assert_eq(looks.count(look), 1, "no two places sound the same")
 
 
@@ -108,3 +108,21 @@ func test_the_breath_grows_short_on_a_long_way() -> void:
 	steps.phase = 0.0
 	gait._process(gait.config.rest_seconds)
 	assert_eq(gait.effort, 0.0)
+
+
+func test_a_held_body_does_not_walk_on() -> void:
+	player.velocity = -player.global_basis.z * 2.0
+	player.move_and_slide()
+	player.set_held(true)
+	await wait_physics_frames(10)
+	assert_eq(steps.phase, 0.0)
+
+
+func test_a_place_that_is_gone_leaves_its_echo() -> void:
+	var air: Node = dorm.get_node("Acoustics")
+	steps.set_physics_process(false)
+	var floor_of_before: StaticBody3D = StaticBody3D.new()
+	steps.ground = floor_of_before
+	floor_of_before.free()
+	air._physics_process(0.1)
+	assert_eq(air.place, &"room")

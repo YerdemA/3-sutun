@@ -13,9 +13,8 @@ extends Resource
 ## Parts of a floor that differ from the rest of it, on x and z of that scene.
 @export var wet_patches: Dictionary[String, Rect2] = {}
 @export var carpet_patches: Dictionary[String, Rect2] = {}
-## For each echo: size of the room, how much the walls swallow, how loud it is, and the time
-## until it comes back in milliseconds.
-@export var looks: Dictionary[StringName, Vector4] = {}
+## For each echo: size of the room, how much the walls swallow, and how loud it is.
+@export var looks: Dictionary[StringName, Vector3] = {}
 ## How fast one echo turns into the next.
 @export var change_seconds: float = 0.5
 

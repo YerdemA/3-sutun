@@ -64,6 +64,8 @@ func _speak() -> void:
 			var line: DialogueLine = await LINES.get_next_dialogue_line(cue)
 			if line == null:
 				break
+			if Subtitles.is_scene(get_tree()):
+				remove_from_group(Subtitles.TALK)
 			await _wait_for_silence()
 			add_to_group(Subtitles.TALK)
 			var reading: float = line.text.length() * seconds_per_letter

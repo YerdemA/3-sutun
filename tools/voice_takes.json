@@ -1,0 +1,13 @@
+{
+  "source": "ElevenLabs, model eleven_v4, flow jYquAWHD3AutLZ2LJmu1",
+  "files": {
+    "self": {"voice": "Can, Calm Warm (YOHTabH6yOAMGPK6xUNM)", "how": "ear", "peak": -9, "takes": ["UOPHIXKvcFCYhoz0KQrJ", "G1U3tqFBc0fcRB5CFXWT"], "lines": ["find_note", "find_note_hint", "exam_calendar", "exam_outburst", "exam_acceptance", "roll_call_answer"]},
+    "girl": {"voice": "Gözde Arıkan (aEJD8mYP0nuof1XHShVY)", "takes": ["QGSTsHF5iURiSLdHcJXb", "eNgyKp9QfTbfiicqI5xt"], "lines": ["whisper_leave_me", "whisper_is_it_gone", "whisper_anyone", "whisper_market", "roll_call_reply", "rescue_heart", "phone_home_1", "phone_home_2", "phone_home_3", "phone_home_4"]},
+    "mother": {"voice": "Perihan (EVZ9Mv5NEajeG0B2GSD5)", "takes": ["CqNAabOhRbCZRuTWgStn", "gA4poaYcghazwodgCed9"], "lines": ["memory_table", "memory_window", "mother_call"]},
+    "friend": {"voice": "Göko Kara (YyfU5liA0MicoiX60r8T)", "takes": ["xGc5yyI1de7zeiLaAp1T", "Ad4ptKmi8cNKkr8vgAYi"], "lines": ["evening_welcome", "roommate_what", "roommate_slept"]},
+    "announcer": {"voice": "Leal (ziMAY4m8ZekRpg0ZskkJ)", "takes": ["ZSRrMj7WSsy70qKSR4eQ", "6ztxyBw3lwhdYCZVauze"], "lines": ["exam_overtime", "market_announcement", "call_unreachable"]},
+    "other": {"voice": "Barış (32QWzFeRNc1We22vaf76)", "takes": ["ZusrwxZgifPe1witp4D9", "HYjSChhGZblICyggLPUb"], "lines": ["evening_other", ""]},
+    "passer_b": {"voice": "Alperen (c1K4Vqhlq5DR2YaZh4Ei)", "takes": ["6YEqbgCA9lhjnZYUh5Hq", "7DeZUyhpIzL6EtSAUrG6"], "lines": ["passer_ran", ""]},
+    "passer_a": {"voice": "Atakan (gsJ9nrlXYbPztJxC4fwc)", "takes": ["W6bYVbbcneM1FVsKoSnE", "dcxtBaioJ12jaMrKYHeS"], "lines": ["passer_missing"]}
+  }
+}

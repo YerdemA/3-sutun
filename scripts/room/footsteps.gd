@@ -4,6 +4,8 @@ extends AudioStreamPlayer
 
 const GroundTable = preload("res://scripts/atmosphere/ground_table.gd")
 const LOOK_SECONDS: float = 0.12
+## Whoever is faster has been put somewhere else.
+const FASTEST: float = 12.0
 
 @export var table: GroundTable = preload("res://data/ground.tres")
 @export var steps: Array[AudioStream] = []
@@ -24,6 +26,7 @@ var taken: int = 0
 var _walked: float = 0.0
 var _look_in: float = 0.0
 var _last: int = -1
+var _before: Vector2 = Vector2.ZERO
 
 @onready var _body: CharacterBody3D = get_parent()
 
@@ -33,7 +36,12 @@ func _physics_process(delta: float) -> void:
 	if _look_in <= 0.0:
 		_look_in = LOOK_SECONDS
 		_notice_ground()
-	var speed: float = Vector2(_body.get_real_velocity().x, _body.get_real_velocity().z).length()
+	# What was really covered: a body that is held keeps its last velocity for ever.
+	var here: Vector2 = Vector2(_body.global_position.x, _body.global_position.z)
+	var speed: float = here.distance_to(_before) / delta
+	_before = here
+	if speed > FASTEST:
+		speed = 0.0
 	if _body.seat or speed < 0.4 or not _body.is_on_floor():
 		# The first step after standing still comes early.
 		_walked = stride * 0.6
