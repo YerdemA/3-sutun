@@ -88,3 +88,12 @@ func test_old_thoughts_are_let_go_after_a_big_scene() -> void:
 	await wait_seconds(0.4)
 	assert_true(Subtitles.is_someone_speaking(get_tree()))
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func test_a_recorded_line_of_the_character_is_whispered_word_for_word() -> void:
+	var ui: Subtitles = _open()
+	var line: DialogueLine = await DEFNE.get_next_dialogue_line("roll_call_answer")
+	ui.say(line, 0.1)
+	var whisper: AudioStreamPlayer = ui.get_node("Whisper")
+	assert_eq(whisper.stream.resource_path, Subtitles.VOICE % "roll_call_answer")
+	assert_gt(ui._left, whisper.stream.get_length(), "the words stay until they are said")

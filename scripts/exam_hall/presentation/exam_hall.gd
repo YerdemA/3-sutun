@@ -107,7 +107,8 @@ func _caption(id: StringName) -> void:
 	if line and cue == _cue:
 		var seconds: float = STYLE.get_meta("caption_seconds")
 		var file: String = VOICE % line.static_id
-		if ResourceLoader.exists(file):
+		# His own lines are whispered by the subtitles, never by the loudspeaker.
+		if line.character and ResourceLoader.exists(file):
 			$Sounds/Speaker.stream = load(file)
 			$Sounds/Speaker.play()
 			seconds = maxf(seconds, $Sounds/Speaker.stream.get_length())

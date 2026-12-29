@@ -66,7 +66,8 @@ func _speak() -> void:
 				break
 			await _wait_for_silence()
 			add_to_group(Subtitles.TALK)
-			var seconds: float = maxf(line.text.length() * seconds_per_letter, least_seconds)
+			var reading: float = line.text.length() * seconds_per_letter
+			var seconds: float = Subtitles.duration(line, maxf(reading, least_seconds))
 			$Subtitles.say(line, seconds)
 			await _pause(seconds + pause_seconds * 0.5)
 			cue = line.next_id

@@ -2,7 +2,8 @@ class_name Subtitles
 extends CanvasLayer
 
 ## What is said and thought, in a dark box at the lower edge: above it who speaks, below
-## the words. The thoughts of the character come with a whisper nobody can make out.
+## the words. The character is only ever heard whispering, right in the ear.
+## A line without a recording gets a whisper nobody can make out.
 
 const GROUP: StringName = &"subtitles"
 ## Whoever is in the middle of a conversation or a thought, pauses included.
@@ -13,6 +14,7 @@ const SCENE: StringName = &"big_scene"
 const EYES: StringName = &"eyes"
 const LetterEffect = preload("res://scripts/dialogue/letter_effect.gd")
 const VoiceLook = preload("res://scripts/dialogue/voice_look.gd")
+const VOICE: String = "res://assets/audio/vo/%s.ogg"
 const TEXT: Resource = preload("res://data/subtitle_text.tres")
 ## Share of the width of the screen.
 const WIDTH: float = 0.5
@@ -69,6 +71,14 @@ static func is_scene(tree: SceneTree) -> bool:
 	return tree.get_first_node_in_group(SCENE) != null
 
 
+## `seconds`, or longer if the recording of the line needs it.
+static func duration(line: DialogueLine, seconds: float) -> float:
+	var file: String = VOICE % line.static_id
+	if not ResourceLoader.exists(file):
+		return seconds
+	return maxf(seconds, (load(file) as AudioStream).get_length() + FADE_SECONDS)
+
+
 func _ready() -> void:
 	add_to_group(GROUP)
 	caption.install_effect(_effect)
@@ -95,7 +105,7 @@ func say(line: DialogueLine, seconds: float, clarity: float = 1.0) -> void:
 	get_tree().call_group(GROUP, "hush")
 	var look: VoiceLook = looks.get(line.character, other_look)
 	words = line.text.to_upper() if look.is_loud else line.text
-	_left = seconds
+	_left = duration(line, seconds) if look.is_whispered else seconds
 	_age = 0.0
 	_clarity = clarity
 	_is_aside = is_scene(get_tree())
@@ -108,11 +118,8 @@ func say(line: DialogueLine, seconds: float, clarity: float = 1.0) -> void:
 	box.show()
 	_place()
 	set_process(true)
-	if look.is_whispered and not whispers.is_empty():
-		_whisper.stream = whispers.pick_random()
-		_whisper.pitch_scale = randf_range(0.93, 1.05)
-		_whisper.volume_db = _loudness
-		_whisper.play(randf_range(0.0, 0.6))
+	if look.is_whispered:
+		_whisper_line(line)
 
 
 func hush() -> void:
@@ -120,6 +127,19 @@ func hush() -> void:
 	words = ""
 	_whisper.stop()
 	set_process(false)
+
+
+func _whisper_line(line: DialogueLine) -> void:
+	var file: String = VOICE % line.static_id
+	_whisper.volume_db = _loudness
+	_whisper.pitch_scale = 1.0
+	if ResourceLoader.exists(file):
+		_whisper.stream = load(file)
+		_whisper.play()
+	elif not whispers.is_empty():
+		_whisper.stream = whispers.pick_random()
+		_whisper.pitch_scale = randf_range(0.93, 1.05)
+		_whisper.play(randf_range(0.0, 0.6))
 
 
 func _name_of(line: DialogueLine, look: VoiceLook) -> String:
