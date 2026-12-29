@@ -11,12 +11,12 @@ OUT = ROOT / "assets" / "textures" / "pause"
 WIDE, HIGH = 384, 512
 RULE = 29
 # These stand in front of a slider, without room beside them.
-LABELS = ("volume", "mouse", "fullscreen")
+LABELS = ("volume", "mouse", "fullscreen", "light", "head")
 pen.S = 6
 # The words of the menu, with the height of a letter.
 WORDS = {"resume": 2.5, "save": 2.5, "saved": 2.5, "save_failed": 2.5, "story": 2.5, "new": 2.5}
 WORDS |= {"new_sure": 2.5, "quit": 2.5, "back": 1.9, "saved_note": 1.2}
-WORDS |= {"settings": 2.5, "volume": 2.0, "mouse": 2.0, "fullscreen": 2.0}
+WORDS |= {"settings": 2.5, "volume": 2.0, "mouse": 2.0, "fullscreen": 2.0, "light": 2.0, "head": 2.0}
 
 
 def texts():

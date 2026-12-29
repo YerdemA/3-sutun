@@ -94,13 +94,15 @@ func _greet() -> void:
 
 func _say(id: String, who: Node3D) -> void:
 	var line: DialogueLine = await LINES.get_next_dialogue_line(id)
-	$Subtitles.say(line, config.line_seconds)
+	var seconds: float = Subtitles.duration(line, config.line_seconds)
+	$Subtitles.say(line, seconds)
 	var voice: String = "res://assets/audio/vo/%s.ogg" % id
-	if ResourceLoader.exists(voice):
+	# The character himself is whispered by the subtitles.
+	if who and ResourceLoader.exists(voice):
 		$Voice.stream = load(voice)
-		$Voice.global_position = who.global_position if who else eyes.camera.global_position
+		$Voice.global_position = who.global_position
 		$Voice.play()
-	await eyes.pause(config.line_seconds + config.line_pause)
+	await eyes.pause(seconds + config.line_pause)
 
 
 ## Leans over the nightstand, so the hands never let go of anything out of reach.

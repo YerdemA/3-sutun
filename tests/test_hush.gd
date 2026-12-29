@@ -125,3 +125,31 @@ func test_defne_is_heard_while_the_building_is_silent() -> void:
 	story._on_rescue_started()
 	assert_true(Subtitles.is_talk(get_tree()))
 	assert_eq(story.get_node("Whisper").bus, &"Master")
+
+
+func test_the_whole_building_stops_and_comes_back() -> void:
+	var dorm: Node3D = add_child_autofree(DORM.instantiate())
+	await wait_physics_frames(2)
+	var hush: Hush = dorm.get_node("Hush")
+	var hum: int = AudioServer.get_bus_index(Hush.HUM)
+	assert_eq(dorm.get_node("Night/Tone").bus, Hush.HUM)
+	get_tree().call_group(Hush.GROUP, "fall_silent", 5.0)
+	hush._process(hush.config.hush_seconds)
+	assert_lt(AudioServer.get_bus_volume_db(hum), -60.0)
+	hush._process(5.0)
+	hush._process(hush.config.return_seconds)
+	assert_almost_eq(AudioServer.get_bus_volume_db(hum), 0.0, 0.01)
+
+
+func test_nothing_is_heard_until_the_fourth_name_is_answered() -> void:
+	GameState.chapter = GameState.Chapter.LONELINESS
+	var dorm: Node3D = add_child_autofree(DORM.instantiate())
+	await wait_physics_frames(6)
+	var hush: Hush = dorm.get_node("Hush")
+	var roll: RollCall = dorm.get_node("Loneliness/RollCall")
+	roll.answer_expected.emit()
+	hush._process(60.0)
+	assert_eq(hush.hum_level, 0.0)
+	roll.answered.emit()
+	hush._process(hush.config.return_seconds)
+	assert_eq(hush.hum_level, 1.0)

@@ -122,8 +122,10 @@ func _show_page(is_shown: bool) -> void:
 func _connect_settings() -> void:
 	var sound: HSlider = settings.get_node("Volume/Slider")
 	var mouse: HSlider = settings.get_node("Mouse/Slider")
+	var light: HSlider = settings.get_node("Light/Slider")
 	var full: TextureButton = settings.get_node("Fullscreen/Box")
-	for control: Control in [sound, mouse, full]:
+	var head: TextureButton = settings.get_node("Head/Box")
+	for control: Control in [sound, mouse, light, full, head]:
 		var line: TextureRect = control.get_node("../Word/Line")
 		line.hide()
 		control.mouse_entered.connect(control.grab_focus)
@@ -137,6 +139,13 @@ func _connect_settings() -> void:
 				$Pen.play()
 	)
 	mouse.value_changed.connect(func(value: float) -> void: GameSettings.mouse = value)
+	light.value_changed.connect(func(value: float) -> void: GameSettings.brightness = value)
+	head.pressed.connect(
+		func() -> void:
+			GameSettings.is_head_moving = not GameSettings.is_head_moving
+			_tick(head, GameSettings.is_head_moving)
+			$Pen.play()
+	)
 	full.pressed.connect(
 		func() -> void:
 			GameSettings.is_fullscreen = not GameSettings.is_fullscreen
@@ -155,12 +164,17 @@ func _show_settings(is_shown: bool) -> void:
 	if is_shown:
 		settings.get_node("Volume/Slider").set_value_no_signal(GameSettings.volume)
 		settings.get_node("Mouse/Slider").set_value_no_signal(GameSettings.mouse)
-		var box: Texture2D = TICKED if GameSettings.is_fullscreen else BOX
-		settings.get_node("Fullscreen/Box").texture_normal = box
+		settings.get_node("Light/Slider").set_value_no_signal(GameSettings.brightness)
+		_tick(settings.get_node("Fullscreen/Box"), GameSettings.is_fullscreen)
+		_tick(settings.get_node("Head/Box"), GameSettings.is_head_moving)
 		settings.get_node("Volume/Slider").grab_focus()
 	else:
 		GameSettings.save()
 		words.get_node("Settings").grab_focus()
+
+
+func _tick(box: TextureButton, is_on: bool) -> void:
+	box.texture_normal = TICKED if is_on else BOX
 
 
 func _on_save() -> void:

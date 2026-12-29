@@ -126,3 +126,24 @@ func test_the_pocket_is_saved() -> void:
 	assert_true(GameState.belongings.is_empty())
 	assert_true(GameState.from_save(data))
 	assert_eq(GameState.belongings, [&"wallet", &"note"] as Array[StringName])
+
+
+## Fingertips and thumb end here in the model of the hand.
+func test_the_hand_really_holds_everything() -> void:
+	for id: StringName in _everything():
+		var thing: Node3D = add_child_autofree(Belonging.build(id))
+		if thing.find_child("Hand", true, false):
+			continue
+		var low: float = INF
+		var high: float = -INF
+		for part: MeshInstance3D in thing.find_children("*", "MeshInstance3D", true, false):
+			var box: AABB = part.global_transform * part.get_aabb()
+			low = minf(low, box.position.y)
+			high = maxf(high, box.end.y)
+		assert_lt(low, 0.015, "%s hangs over the hand" % id)
+		assert_gt(high, 0.015, "%s hangs under the hand" % id)
+
+
+func test_a_torn_note_is_held_by_what_is_left_of_it() -> void:
+	assert_gt(Belonging._lower_edge(&"note"), -0.12, "its lower part is torn off")
+	assert_lt(Belonging._lower_edge(&"page_1"), -0.16)

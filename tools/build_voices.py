@@ -123,6 +123,16 @@ def thought(x):
     return room(band(x, 90, 6500), 0.25, 0.06, 1800)
 
 
+def ear(x):
+    """A real whisper, right behind the own ear: only the rumble goes, and hardly any room comes."""
+    return room(band(x, 110, 11000), 0.3, 0.05, 3000)
+
+
+def near(x):
+    """A recording that is a whisper already, somewhere in the dark."""
+    return room(band(x, 150, 9000), 0.9, 0.12, 2600)
+
+
 def spoken(x):
     return room(x, 0.5, 0.12, 3500)
 

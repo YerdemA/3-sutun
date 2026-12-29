@@ -16,6 +16,6 @@ func test_random_cut_bounds() -> void:
 
 
 func test_hints_follow_completed_rounds() -> void:
-	assert_eq(CONFIG.desk_hint_after_round, 4)
-	assert_eq(CONFIG.inner_voice_hint_after_round, 5)
-	assert_eq(CONFIG.paper_removal_after_round, 7)
+	assert_eq(CONFIG.desk_hint_after_round, 2)
+	assert_eq(CONFIG.inner_voice_hint_after_round, 3)
+	assert_eq(CONFIG.paper_removal_after_round, 4)

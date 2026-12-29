@@ -140,7 +140,7 @@ func _hold(id: StringName) -> void:
 	add_child(_thing)
 	_see_only_from_inside(_thing)
 	# Some things bring the hand that holds them.
-	$Hand.visible = not _thing.has_node("Hand")
+	$Hand.visible = _thing.find_child("Hand", true, false) == null
 	if PAPERS.any(String(id).begins_with):
 		$Paper.play()
 	else:

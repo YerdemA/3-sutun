@@ -29,7 +29,7 @@ func arm(index: int, observer: Camera3D) -> void:
 		backdrop.position = facade_offset
 		add_child(backdrop)
 		_building = backdrop.get_node("Building")
-		_building.collapse_finished.connect(collapse_finished.emit)
+		_building.collapse_finished.connect(_on_collapse_finished)
 	for earlier: int in range(1, index):
 		_building.collapse(earlier, true)
 	_index = index
@@ -43,11 +43,18 @@ func arm(index: int, observer: Camera3D) -> void:
 func _process(delta: float) -> void:
 	if not _can_see_pillar():
 		_held = 0
+		remove_from_group(Subtitles.SCENE)
 		return
+	add_to_group(Subtitles.SCENE)
 	_held += delta
 	if _held >= hold_seconds:
 		set_process(false)
 		_building.collapse(_index)
+
+
+func _on_collapse_finished(index: int) -> void:
+	remove_from_group(Subtitles.SCENE)
+	collapse_finished.emit(index)
 
 
 func _can_see_pillar() -> bool:

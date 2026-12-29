@@ -59,3 +59,41 @@ func test_the_box_stays_low_and_in_the_middle() -> void:
 	assert_almost_eq(ui.box.get_rect().get_center().x, screen.x / 2.0, 1.0)
 	assert_gt(ui.box.position.y, screen.y * 0.6)
 	assert_lt(ui.box.get_rect().end.y, screen.y)
+
+
+func test_the_box_makes_room_for_a_big_scene() -> void:
+	var ui: Subtitles = _open()
+	add_to_group(Subtitles.SCENE)
+	ui.say(await DEFNE.get_next_dialogue_line("rescue_heart"), 5.0)
+	remove_from_group(Subtitles.SCENE)
+	await wait_process_frames(3)
+	var screen: Vector2 = ui.get_viewport().get_visible_rect().size
+	assert_lt(ui.box.get_rect().end.x, screen.x * 0.36, "the middle stays free")
+	assert_lt(ui.box.get_rect().end.y, screen.y)
+
+
+func test_old_thoughts_are_let_go_after_a_big_scene() -> void:
+	var player: Node = add_child_autofree(preload("res://scenes/room/player.tscn").instantiate())
+	var voice: Node = player.get_node("InnerVoice")
+	voice.pause_seconds = 0.05
+	voice.stale_seconds = 0.4
+	add_to_group(Subtitles.SCENE)
+	voice.think("note")
+	await wait_seconds(0.7)
+	assert_false(Subtitles.is_someone_speaking(get_tree()), "nobody thinks into the scene")
+	remove_from_group(Subtitles.SCENE)
+	await wait_seconds(0.5)
+	assert_false(Subtitles.is_someone_speaking(get_tree()), "too late for this one")
+	voice.think("note")
+	await wait_seconds(0.4)
+	assert_true(Subtitles.is_someone_speaking(get_tree()))
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+
+func test_a_recorded_line_of_the_character_is_whispered_word_for_word() -> void:
+	var ui: Subtitles = _open()
+	var line: DialogueLine = await DEFNE.get_next_dialogue_line("roll_call_answer")
+	ui.say(line, 0.1)
+	var whisper: AudioStreamPlayer = ui.get_node("Whisper")
+	assert_eq(whisper.stream.resource_path, Subtitles.VOICE % "roll_call_answer")
+	assert_gt(ui._left, whisper.stream.get_length(), "the words stay until they are said")

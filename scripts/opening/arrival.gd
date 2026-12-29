@@ -52,6 +52,7 @@ func _ready() -> void:
 		text.position.y = size.y * words[1]
 		notice.add_child(text)
 	_write_keys()
+	_board.get_node("RedThread").visible = GameSettings.has_finished
 	for passer: Node3D in _passers:
 		passer.hide()
 	set_process(false)
