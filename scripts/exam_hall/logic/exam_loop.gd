@@ -106,6 +106,13 @@ func damage() -> float:
 	return clampf(float(round_index - 1) / maxi(config.ruined_round - 1, 1), 0.0, 1.0)
 
 
+## The ink takes more of the questions every round, and in the ruined round all of them.
+func _lost_questions() -> int:
+	if round_index <= config.clean_rounds:
+		return 0
+	return ceili(damage() * QuestionBank.QUESTION_COUNT)
+
+
 ## Nothing is left on the paper that could be solved.
 func _is_done() -> bool:
 	return questions.all(
@@ -158,7 +165,7 @@ func _start_round() -> void:
 	_touched = false
 	_untouched = 0.0
 	_pending_cut = 0.0
-	questions = _bank.create_paper(round_index, maxi(round_index - config.clean_rounds, 0))
+	questions = _bank.create_paper(round_index, _lost_questions())
 	round_started.emit(round_index)
 	_give_hint(round_index - 1)
 

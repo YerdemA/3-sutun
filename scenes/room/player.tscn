@@ -14,6 +14,22 @@
 [ext_resource type="AudioStream" path="res://assets/audio/night/step_3.wav" id="step3"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/step_4.wav" id="step4"]
 
+[ext_resource type="Script" path="res://scripts/room/gait.gd" id="gait"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/carpet_1.wav" id="carpet1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/carpet_2.wav" id="carpet2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/carpet_3.wav" id="carpet3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/carpet_4.wav" id="carpet4"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/concrete_1.wav" id="concrete1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/concrete_2.wav" id="concrete2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/concrete_3.wav" id="concrete3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/concrete_4.wav" id="concrete4"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/wet_1.wav" id="wet1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/wet_2.wav" id="wet2"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/wet_3.wav" id="wet3"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/wet_4.wav" id="wet4"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/breath_1.wav" id="breath1"]
+[ext_resource type="AudioStream" path="res://assets/audio/night/breath_2.wav" id="breath2"]
+
 [ext_resource type="Script" path="res://scripts/room/pocket.gd" id="pocket"]
 [ext_resource type="PackedScene" path="res://assets/models/arm_page.glb" id="hand"]
 [ext_resource type="AudioStream" path="res://assets/audio/night/scarf_cloth.ogg" id="cloth"]
@@ -78,6 +94,17 @@ volume_db = -17.0
 script = ExtResource("footsteps")
 steps = Array[AudioStream]([ExtResource("step1"), ExtResource("step2"), ExtResource("step3"), ExtResource("step4")])
 snow_steps = Array[AudioStream]([ExtResource("snow1"), ExtResource("snow2"), ExtResource("snow3"), ExtResource("snow4")])
+carpet_steps = Array[AudioStream]([ExtResource("carpet1"), ExtResource("carpet2"), ExtResource("carpet3"), ExtResource("carpet4")])
+concrete_steps = Array[AudioStream]([ExtResource("concrete1"), ExtResource("concrete2"), ExtResource("concrete3"), ExtResource("concrete4")])
+wet_steps = Array[AudioStream]([ExtResource("wet1"), ExtResource("wet2"), ExtResource("wet3"), ExtResource("wet4")])
+
+[node name="Gait" type="Node" parent="." node_paths=PackedStringArray("footsteps", "camera")]
+script = ExtResource("gait")
+footsteps = NodePath("../Footsteps")
+camera = NodePath("../Camera3D")
+breaths = Array[AudioStream]([ExtResource("breath1"), ExtResource("breath2")])
+
+[node name="Breath" type="AudioStreamPlayer" parent="Gait"]
 
 [node name="Follower" type="AudioStreamPlayer3D" parent="."]
 top_level = true

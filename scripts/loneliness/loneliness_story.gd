@@ -8,6 +8,7 @@ signal returned
 
 const LINES: DialogueResource = preload("res://dialogue/loneliness.dialogue")
 const Night = preload("res://scripts/atmosphere/night.gd")
+const Hush = preload("res://scripts/atmosphere/hush.gd")
 const Market = preload("res://scripts/loneliness/market.gd")
 const HiddenRoom = preload("res://scripts/loneliness/hidden_room.gd")
 const Mirror = preload("res://scripts/loneliness/mirror.gd")
@@ -40,6 +41,9 @@ func _ready() -> void:
 	_guide.listener = player
 	_guide.whispered.connect(_on_whispered)
 	_roll.name_read.connect(_on_name_read)
+	_roll.answer_expected.connect(_on_answer_expected)
+	_roll.unanswered.connect(_wake_building)
+	_roll.answered.connect(_wake_building)
 	_roll.unanswered.connect(night.give_lights_back)
 	_roll.answered.connect(night.give_lights_back)
 	_roll.voice_requested.connect(_on_voice_requested)
@@ -123,6 +127,7 @@ func _on_chapter_changed(chapter: GameState.Chapter) -> void:
 	_roll.set_process(active)
 	if not active:
 		night.give_lights_back()
+		_wake_building()
 
 
 ## With each of the three lost names a lamp goes out. The fourth is read in the dark.
@@ -134,6 +139,15 @@ func _on_name_read(index: int) -> void:
 		night.take_light(_camera.global_position)
 	_speaker.stream = names[(index - 1) % names.size()]
 	_speaker.play()
+
+
+## The fourth name is his. Nothing in the building makes a sound until he answers.
+func _on_answer_expected() -> void:
+	get_tree().call_group(Hush.GROUP, "fall_silent", INF)
+
+
+func _wake_building() -> void:
+	get_tree().call_group(Hush.GROUP, "wake")
 
 
 func _on_voice_requested(id: StringName) -> void:
@@ -157,8 +171,10 @@ func _on_market_hushed() -> void:
 func _on_rescue_started() -> void:
 	# Now she stands here, and nothing else is heard.
 	add_to_group(Subtitles.TALK)
+	add_to_group(Subtitles.SCENE)
 	_whisper.bus = &"Master"
 	_roll.stop()
+	_wake_building()
 	_speaker.stop()
 	_set_mirror(false)
 	night.give_lights_back()
@@ -167,6 +183,7 @@ func _on_rescue_started() -> void:
 ## The way out of the hidden room is the player's own door.
 func _on_rescue_over() -> void:
 	remove_from_group(Subtitles.TALK)
+	remove_from_group(Subtitles.SCENE)
 	# The scarf is around her neck.
 	for id: StringName in GameState.traces.config.scarf_ids:
 		GameState.give(id)

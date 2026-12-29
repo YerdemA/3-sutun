@@ -1,6 +1,8 @@
 extends GutTest
 
 const DORM: PackedScene = preload("res://scenes/room/dorm_room.tscn")
+const BOARD: PackedScene = preload("res://scenes/opening/menu_board.tscn")
+const OPENING: PackedScene = preload("res://scenes/opening/opening.tscn")
 const CREDITS: PackedScene = preload("res://scenes/story/credits.tscn")
 
 
@@ -13,6 +15,9 @@ func after_each() -> void:
 	GameState.reset()
 	GameSettings.volume = 1.0
 	GameSettings.mouse = 1.0
+	GameSettings.brightness = 1.0
+	GameSettings.is_head_moving = true
+	GameSettings.has_finished = false
 	GameSettings.apply_volume()
 	if FileAccess.file_exists(GameSettings.path):
 		DirAccess.remove_absolute(GameSettings.path)
@@ -134,3 +139,45 @@ func test_the_credits_wait_for_a_new_key() -> void:
 	credits._input(key)
 	assert_true(credits.is_over)
 	get_tree().root.get_node("SceneFade").free()
+
+
+func test_light_and_head_are_set_on_the_sheet_and_kept() -> void:
+	var dorm: Node3D = await _open_dorm(GameState.Chapter.STRESS)
+	var menu: PauseMenu = dorm.get_node("PauseMenu")
+	menu.open()
+	menu.words.get_node("Settings").pressed.emit()
+	menu.settings.get_node("Light/Slider").value = 1.4
+	menu.settings.get_node("Head/Box").pressed.emit()
+	assert_almost_eq(
+		float(GameSettings.PICTURE.get_shader_parameter("brightness")), 1.4, 0.001, "it is seen"
+	)
+	assert_false(GameSettings.is_head_moving)
+	menu.close()
+	GameSettings.save()
+	GameSettings.brightness = 1.0
+	GameSettings.is_head_moving = true
+	GameSettings.read()
+	assert_almost_eq(GameSettings.brightness, 1.4, 0.001)
+	assert_false(GameSettings.is_head_moving)
+
+
+func test_the_photograph_at_the_gate_lets_in_light() -> void:
+	var board: Node3D = add_child_autofree(BOARD.instantiate())
+	var photo: Node = board.get_node("LightNote/Touch")
+	var seen: Array[float] = []
+	for touch: int in photo.STEPS.size():
+		photo.interact(null)
+		seen.append(GameSettings.brightness)
+	seen.sort()
+	assert_eq(seen, photo.STEPS, "every step once, then from the start")
+
+
+func test_a_red_thread_hangs_at_the_gate_after_the_end() -> void:
+	for finished: bool in [false, true]:
+		GameSettings.has_finished = finished
+		var start: Node3D = OPENING.instantiate()
+		add_child(start)
+		await wait_physics_frames(2)
+		assert_eq(start.get_node("Arrival/MenuBoard/RedThread").visible, finished)
+		start.free()
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

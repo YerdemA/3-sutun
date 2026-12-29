@@ -4,6 +4,9 @@ extends Node3D
 ## stops as soon as it opens. The tally on the wall is the number torn off the note.
 
 const Ink = preload("res://scripts/loneliness/trace_ink.gd")
+const Hush = preload("res://scripts/atmosphere/hush.gd")
+const NightConfig = preload("res://scripts/atmosphere/night_config.gd")
+const NIGHT: NightConfig = preload("res://data/night.tres")
 const HingedDoor = preload("res://scripts/room/hinged_door.gd")
 
 ## The face of the wall behind the beds.
@@ -83,6 +86,8 @@ func _process(delta: float) -> void:
 	if _pencil.playing and not door.closed_transform().is_equal_approx(door.global_transform):
 		_pencil.stop()
 		$DoorLight.hide()
+		# Whatever was writing holds its breath, and the building with it.
+		get_tree().call_group(Hush.GROUP, "fall_silent", NIGHT.door_silence_seconds)
 	if not _entered and to_local(player.global_position).z < 1.0 and _is_inside():
 		_entered = true
 		player.get_node("InnerVoice").think("lost_room")

@@ -7,15 +7,20 @@ extends CanvasLayer
 const GROUP: StringName = &"subtitles"
 ## Whoever is in the middle of a conversation or a thought, pauses included.
 const TALK: StringName = &"talk"
+## Whatever has to be looked at now, right in the middle: the box makes room for it.
+const SCENE: StringName = &"big_scene"
 ## The camera of the player.
 const EYES: StringName = &"eyes"
 const LetterEffect = preload("res://scripts/dialogue/letter_effect.gd")
 const VoiceLook = preload("res://scripts/dialogue/voice_look.gd")
 const TEXT: Resource = preload("res://data/subtitle_text.tres")
 ## Share of the width of the screen.
-const WIDTH: float = 0.7
+const WIDTH: float = 0.5
+## In a big scene, where the box stands in the corner.
+const ASIDE_WIDTH: float = 0.3
+const SIDE: float = 34.0
 ## From the lower edge of the screen to the box.
-const BOTTOM: float = 34.0
+const BOTTOM: float = 26.0
 const FADE_IN_SECONDS: float = 0.18
 const FADE_SECONDS: float = 0.5
 
@@ -31,6 +36,8 @@ var words: String = ""
 var _left: float = 0.0
 var _age: float = 0.0
 var _clarity: float = 1.0
+## Settled when a line begins, so that no box jumps while it is read.
+var _is_aside: bool = false
 var _effect: LetterEffect = LetterEffect.new()
 
 @onready var box: PanelContainer = $Box
@@ -55,6 +62,11 @@ static func is_talk(tree: SceneTree) -> bool:
 		if (layer as Subtitles).box.visible and not (layer as Subtitles).from_afar:
 			return true
 	return false
+
+
+## True while something plays that nobody should miss.
+static func is_scene(tree: SceneTree) -> bool:
+	return tree.get_first_node_in_group(SCENE) != null
 
 
 func _ready() -> void:
@@ -86,6 +98,7 @@ func say(line: DialogueLine, seconds: float, clarity: float = 1.0) -> void:
 	_left = seconds
 	_age = 0.0
 	_clarity = clarity
+	_is_aside = is_scene(get_tree())
 	_effect.begin(look)
 	title.text = TEXT.get_meta("title") % _name_of(line, look)
 	caption.add_theme_font_size_override("normal_font_size", look.size)
@@ -115,11 +128,13 @@ func _name_of(line: DialogueLine, look: VoiceLook) -> String:
 	return line.character if line.character else TEXT.get_meta("voice")
 
 
-## The box is as high as its lines and stands in the middle.
+## The box is as high as its lines and stands in the middle, or in the corner of a scene.
 func _place() -> void:
 	var screen: Vector2 = _screen()
-	box.size = Vector2(screen.x * WIDTH, 0.0)
-	box.position = Vector2((screen.x - box.size.x) / 2.0, screen.y - box.size.y - BOTTOM)
+	var aside: bool = _is_aside
+	box.size = Vector2(screen.x * (ASIDE_WIDTH if aside else WIDTH), 0.0)
+	var left: float = SIDE if aside else (screen.x - box.size.x) / 2.0
+	box.position = Vector2(left, screen.y - box.size.y - BOTTOM)
 
 
 ## A control only knows the viewport it is a child of, not the one it is drawn in.

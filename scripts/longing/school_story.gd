@@ -59,6 +59,7 @@ func _process(_delta: float) -> void:
 		_far.stop()
 		_dim(next, config.film_light)
 		boards[next - 1].start()
+		add_to_group(Subtitles.SCENE)
 
 
 ## Doors and the humming follow the story. Only the next room is open.
@@ -76,6 +77,7 @@ func _refresh() -> void:
 
 func call_for_hair() -> void:
 	calling = true
+	add_to_group(Subtitles.SCENE)
 	_dim(GameState.MEMORIES, config.call_light)
 	figure.global_position = _room(GameState.MEMORIES).get_node("Figure").global_position
 	await get_tree().create_timer(config.figure_delay, false).timeout
@@ -88,11 +90,13 @@ func call_for_hair() -> void:
 	await figure.fade_to(0.0, config.figure_seconds)
 	GameState.hear_call()
 	calling = false
+	remove_from_group(Subtitles.SCENE)
 	_refresh()
 	went_on.emit()
 
 
 func _on_board_ended(index: int) -> void:
+	remove_from_group(Subtitles.SCENE)
 	GameState.see_memory(index)
 	_refresh()
 	went_on.emit()

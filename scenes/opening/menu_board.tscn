@@ -9,6 +9,9 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/lobby_board.glb" id="lobby_board"]
 
+[ext_resource type="Script" path="res://scripts/opening/light_note.gd" id="light_note"]
+[ext_resource type="Script" path="res://scripts/opening/red_thread.gd" id="red_thread"]
+
 [sub_resource type="BoxShape3D" id="Box6"]
 size = Vector3(2.64, 2.3, 0.16)
 
@@ -19,6 +22,10 @@ roughness = 1.0
 [sub_resource type="BoxMesh" id="NoteSheet"]
 material = SubResource("NotePaper")
 size = Vector3(0.28, 0.68, 0.004)
+
+[sub_resource type="BoxMesh" id="LightSheet"]
+material = SubResource("NotePaper")
+size = Vector3(0.21, 0.42, 0.004)
 
 [sub_resource type="StandardMaterial3D" id="PinRed"]
 albedo_color = Color(0.6, 0.12, 0.1, 1)
@@ -90,6 +97,26 @@ mesh = SubResource("NoteSheet")
 [node name="Pin" type="MeshInstance3D" parent="KeysNote"]
 position = Vector3(0, 0.315, 0.008)
 mesh = SubResource("PinHead")
+
+[node name="LightNote" type="Node3D" parent="."]
+position = Vector3(2.285, 1.5, 2.052)
+rotation_degrees = Vector3(0, 0, 2.2)
+metadata/paper_size = Vector2(0.21, 0.42)
+
+[node name="Sheet" type="MeshInstance3D" parent="LightNote"]
+mesh = SubResource("LightSheet")
+
+[node name="Pin" type="MeshInstance3D" parent="LightNote"]
+position = Vector3(0, 0.192, 0.008)
+mesh = SubResource("PinHead")
+
+[node name="Touch" type="StaticBody3D" parent="LightNote"]
+script = ExtResource("light_note")
+
+[node name="RedThread" type="Node3D" parent="."]
+visible = false
+position = Vector3(1.563, 2.08, 2.07)
+script = ExtResource("red_thread")
 
 [node name="StandSpot" type="Marker3D" parent="."]
 position = Vector3(2.55, 0, 3.235)

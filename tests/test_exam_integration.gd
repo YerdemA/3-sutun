@@ -140,7 +140,7 @@ func test_questions_lost_to_the_ink_have_nothing_to_mark() -> void:
 		exam.advance(exam.remaining)
 		exam.advance(exam.config.round_break_seconds)
 	await wait_process_frames(2)
-	assert_eq(_count_choices(hall), 16)
+	assert_eq(_count_choices(hall), 12)
 
 
 func test_paper_waits_for_footsteps_and_overtime_reacts_to_writing() -> void:

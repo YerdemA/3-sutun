@@ -67,6 +67,7 @@ func _ready() -> void:
 
 
 func begin(residence: Node3D) -> void:
+	add_to_group(Subtitles.SCENE)
 	show()
 	room.process_mode = Node.PROCESS_MODE_INHERIT
 	var sun: DirectionalLight3D = residence.get_node("Grounds/EveningSun")

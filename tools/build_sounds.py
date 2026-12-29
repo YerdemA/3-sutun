@@ -736,6 +736,28 @@ for i, (length, heel, toe, top) in enumerate(((0.42, 1.0, 0.45, 2600), (0.3, 0.7
     step = place(length, [(0, heel * 0.5 * thump(82 + 6 * i, 38, 0.2)), (0.02, 0.2 * grains / grains.std() * shape)])
     save(f"snow_{i + 1}", fade_out(step, 0.12), -13, False)
 
+# The same shoe on other floors: carpet swallows the heel, bare concrete has grit on it, and
+# a wet floor lets go of the sole with a small splash.
+for i in range(4):
+    soft = band(noise(0.26), 90, 620) * np.interp(np.arange(int(0.26 * RATE)) / RATE, (0, 0.02, 0.09, 0.26), (0, 1, 0.35, 0))
+    step = place(0.32, [(0, 0.6 * thump(82 + 6 * i, 62, 0.2)), (0.01 + 0.004 * i, 0.16 * soft / soft.std())])
+    save(f"carpet_{i + 1}", fade_out(step, 0.1), -15, False)
+    m = int(0.24 * RATE)
+    grit = band(rng.standard_normal(m) * (rng.random(m) < 0.05), 1100, 6500) * np.interp(np.arange(m) / m, (0, 0.06, 0.4, 1), (0, 1, 0.45, 0))
+    step = place(0.34, [(0, thump(94 + 7 * i, 55, 0.2)), (0.012, 0.075 * grit / grit.std())])
+    save(f"concrete_{i + 1}", fade_out(step, 0.08), -9, False)
+    splash = band(noise(0.2), 700, 4600) * np.interp(np.arange(int(0.2 * RATE)) / RATE, (0, 0.012, 0.05, 0.2), (0, 1, 0.3, 0))
+    drops = [(0.07 + 0.03 * k + 0.01 * i, rng.uniform(0.05, 0.12) * struck((rng.uniform(900, 1900),), 70, 0.08)) for k in range(4)]
+    step = place(0.42, [(0, 0.8 * thump(100 + 8 * i, 52, 0.2)), (0.006, 0.15 * splash / splash.std())] + drops)
+    save(f"wet_{i + 1}", fade_out(step, 0.1), -10, False)
+
+# The breath of the character, in and out, through a half open mouth.
+for i, (length, low, high, shape) in enumerate(((1.05, 700, 3400, (0, 0.55, 1, 0.75, 0)), (1.35, 380, 2300, (0, 1, 0.6, 0.25, 0)))):
+    air = band(noise(length), low, high)
+    air += 0.6 * band(noise(length), low * 1.3, low * 1.9)
+    air *= np.interp(np.arange(len(air)) / len(air), (0, 0.2, 0.45, 0.75, 1), shape) ** 1.4
+    save(f"breath_{i + 1}", air, -8, False)
+
 # What was left beside the doors answers when it is touched.
 switch = place(0.2, [(0, struck((900, 2100, 3300), 170, 0.1)), (0.03, 0.5 * struck((700, 1800), 150, 0.1))])
 static = band(noise(0.9), 500, 2600) * np.interp(np.arange(int(0.9 * RATE)) / RATE, (0, 0.05, 0.5, 0.9), (0, 1, 0.5, 0)) * (0.5 + rng.random(int(0.9 * RATE)))

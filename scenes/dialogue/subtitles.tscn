@@ -11,10 +11,10 @@
 variation_embolden = 0.75
 
 [sub_resource type="StyleBoxFlat" id="Dark"]
-content_margin_left = 30.0
-content_margin_top = 10.0
-content_margin_right = 30.0
-content_margin_bottom = 14.0
+content_margin_left = 20.0
+content_margin_top = 6.0
+content_margin_right = 20.0
+content_margin_bottom = 9.0
 bg_color = Color(0.028, 0.03, 0.036, 0.66)
 border_width_left = 1
 border_width_top = 1
@@ -31,7 +31,7 @@ script = ExtResource("look")
 title = &"thought"
 is_whispered = true
 color = Color(0.97, 0.97, 0.95, 1)
-size = 27
+size = 22
 letters_per_second = 60.0
 unrest = 0.0
 
@@ -39,14 +39,14 @@ unrest = 0.0
 script = ExtResource("look")
 is_whispered = true
 color = Color(0.97, 0.97, 0.95, 1)
-size = 27
+size = 22
 letters_per_second = 60.0
 unrest = 0.0
 
 [sub_resource type="Resource" id="Defne"]
 script = ExtResource("look")
 color = Color(0.97, 0.97, 0.95, 1)
-size = 27
+size = 22
 letters_per_second = 26.0
 shiver = 0.5
 unrest = 0.6
@@ -54,7 +54,7 @@ unrest = 0.6
 [sub_resource type="Resource" id="Speaker"]
 script = ExtResource("look")
 color = Color(0.97, 0.97, 0.95, 1)
-size = 25
+size = 20
 is_loud = true
 letters_per_second = 40.0
 unrest = 0.0
@@ -62,14 +62,14 @@ unrest = 0.0
 [sub_resource type="Resource" id="Mother"]
 script = ExtResource("look")
 color = Color(0.97, 0.97, 0.95, 1)
-size = 27
+size = 22
 letters_per_second = 30.0
 unrest = 0.0
 
 [sub_resource type="Resource" id="Other"]
 script = ExtResource("look")
 color = Color(0.97, 0.97, 0.95, 1)
-size = 27
+size = 22
 letters_per_second = 70.0
 unrest = 0.0
 
@@ -92,13 +92,13 @@ theme_override_styles/panel = SubResource("Dark")
 
 [node name="Lines" type="VBoxContainer" parent="Box"]
 mouse_filter = 2
-theme_override_constants/separation = 3
+theme_override_constants/separation = 1
 
 [node name="Title" type="Label" parent="Box/Lines"]
 theme_override_colors/font_color = Color(0.95, 0.78, 0.27, 1)
 theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
 theme_override_fonts/font = SubResource("Bold")
-theme_override_font_sizes/font_size = 19
+theme_override_font_sizes/font_size = 15
 horizontal_alignment = 1
 
 [node name="Caption" type="RichTextLabel" parent="Box/Lines"]

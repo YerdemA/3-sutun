@@ -77,12 +77,12 @@ func test_wrong_answer_changes_no_time_and_can_be_retried() -> void:
 	assert_false(_solve(0), "a solved question must not cut time twice")
 
 
-func test_the_first_papers_are_clean_and_later_ones_lose_a_question_each_round() -> void:
+func test_the_first_papers_are_clean_and_later_ones_lose_more_each_round() -> void:
 	assert_eq(exam.questions.size(), 5)
 	assert_eq(exam.damage(), 0.0)
 	var worn: float = 0.0
-	for completed: int in range(7):
-		var lost: int = clampi(completed + 1 - exam.config.clean_rounds, 0, 5)
+	for completed: int in exam.config.ruined_round:
+		var lost: int = [0, 2, 3, 4, 5][completed]
 		for slot: int in range(5):
 			assert_eq(exam.questions[slot].solvable, slot < 5 - lost, "round %d" % exam.round_index)
 		if completed > 0:
@@ -113,7 +113,7 @@ func test_the_hall_calms_down_only_while_the_paper_is_left_alone() -> void:
 func test_hints_arrive_only_after_their_round() -> void:
 	for completed: int in range(10):
 		_fail_current_round()
-		var expected: int = int(completed >= 3) + int(completed >= 4) + int(completed >= 6)
+		var expected: int = int(completed >= 1) + int(completed >= 2) + int(completed >= 3)
 		assert_signal_emit_count(exam, "hint_triggered", expected)
 	assert_false(exam.paper_available)
 	exam.touch_paper()
@@ -123,11 +123,9 @@ func test_hints_arrive_only_after_their_round() -> void:
 	assert_signal_emitted(exam, "exam_passed")
 
 
-func test_outburst_comes_once_in_round_three_or_four() -> void:
-	_fail_current_round()
+func test_outburst_comes_once_in_round_two() -> void:
 	_fail_current_round()
 	assert_signal_not_emitted(exam, "voice_requested")
-	_fail_current_round()
 	_fail_current_round()
 	assert_signal_emit_count(exam, "voice_requested", 1)
 	assert_signal_emitted_with_parameters(exam, "voice_requested", [&"exam_outburst"])
